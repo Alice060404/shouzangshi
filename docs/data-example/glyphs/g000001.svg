@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none" stroke="#2b2622" stroke-width="7" stroke-linecap="round">
+  <!-- 格式演示用的字图：左「木」右「咅」 -->
+  <path d="M10 34 H44 M27 12 V90 M27 40 L10 66 M27 40 L44 58"/>
+  <path d="M70 10 V20 M54 24 H88 M60 32 L64 44 M82 32 L78 44 M52 50 H90 M58 62 H84 V88 H58 Z"/>
+</svg>

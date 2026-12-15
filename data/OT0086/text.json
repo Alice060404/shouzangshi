@@ -1,0 +1,97 @@
+{
+  "id": "OT0086",
+  "title": "重修龙虎山志",
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "娄近垣",
+      "role": "撰",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "simp",
+  "punctuation": "modern",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "卷一"
+    },
+    {
+      "juan_no": 2,
+      "title": "卷二"
+    },
+    {
+      "juan_no": 3,
+      "title": "卷三"
+    },
+    {
+      "juan_no": 4,
+      "title": "卷四"
+    },
+    {
+      "juan_no": 5,
+      "title": "卷五"
+    },
+    {
+      "juan_no": 6,
+      "title": "卷六"
+    },
+    {
+      "juan_no": 7,
+      "title": "卷七"
+    },
+    {
+      "juan_no": 8,
+      "title": "卷八"
+    },
+    {
+      "juan_no": 9,
+      "title": "卷九"
+    },
+    {
+      "juan_no": 10,
+      "title": "卷十"
+    },
+    {
+      "juan_no": 11,
+      "title": "卷十一"
+    },
+    {
+      "juan_no": 12,
+      "title": "卷十二"
+    },
+    {
+      "juan_no": 13,
+      "title": "卷十三"
+    },
+    {
+      "juan_no": 14,
+      "title": "卷十四"
+    },
+    {
+      "juan_no": 15,
+      "title": "卷十五"
+    },
+    {
+      "juan_no": 16,
+      "title": "卷十六"
+    },
+    {
+      "juan_no": 17,
+      "title": "卷十七"
+    },
+    {
+      "juan_no": 18,
+      "title": "卷十八"
+    }
+  ],
+  "source": {
+    "base_edition": "清乾隆五年刊道光十二年修补本",
+    "digital": "项目负责人自行录入校对（据原书影像）",
+    "license": "CC-BY-SA-4.0",
+    "notes": "识典编号 ZHXDZ013（出处据编号推断：中华续道藏）；项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序；本站修改：自动分卷（见 docs/gaps/18-识典经分卷.csv），删去各卷卷首题；整理稿中代替未录字的「1」、句中空格与乱码改为 [缺]（见 docs/gaps/6-自录经待核.csv），名号列表间的空格改为全角空格；删去整理稿中混入的「校订质量问题反馈」行"
+  }
+}

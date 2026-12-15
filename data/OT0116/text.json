@@ -1,0 +1,30 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0116",
+  "title": "太上洞玄灵宝天尊说救苦拔罪妙经",
+  "title_alt": [
+    "救苦拔罪妙经",
+    "救苦经",
+    "太乙救苦拔罪妙经"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [],
+  "dynasty": "清",
+  "script": "simp",
+  "punctuation": "modern",
+  "summary": "道教晚坛功课与度亡法事必诵之救苦经典通行本，题名与部分经句同《正统道藏》本《太上洞玄灵宝救苦妙经》（DZ0374）略有异文。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清末民国宫观晚坛功课通行本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B8%8A%E6%B4%9E%E7%8E%84%E7%81%B5%E5%AE%9D%E5%A4%A9%E5%B0%8A%E8%AF%B4%E6%95%91%E8%8B%A6%E6%8B%94%E7%BD%AA%E5%A6%99%E7%BB%8F",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.220901（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

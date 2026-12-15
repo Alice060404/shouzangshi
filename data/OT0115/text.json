@@ -1,0 +1,35 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0115",
+  "title": "孚佑帝君醒心真經",
+  "title_alt": [
+    "吕祖醒心真经",
+    "醒心真经",
+    "吕帝醒心经"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "吕洞宾（托名）",
+      "role": "撰"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "托名吕洞宾（孚佑帝君）降示的劝善经，见载《吕祖全书》，清末民国吕祖道堂与鸾堂中常单行印送。前有开经偈「祸福无因，惟人自取」；正文述无上仙师（吕祖）云游空中，见下界黑气瘴蔽、为善者少作恶者多，于是说法醒人之心：私欲不绝则恶端日起，当改过自新、孝亲、戒杀、戒淫、积善；末附《孚佑帝君救苦救难神咒》。全文约三千六百字。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清末民国吕祖道堂通行本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%AD%9A%E4%BD%91%E5%B8%9D%E5%90%9B%E9%86%92%E5%BF%83%E7%9C%9F%E7%B6%93",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.348441（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

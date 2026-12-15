@@ -1,0 +1,34 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "ZW0253",
+  "title": "神室八法",
+  "title_alt": [
+    "道书十二种"
+  ],
+  "collection": "藏外道书",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "刘一明",
+      "role": "撰",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清代全真龙门派刘一明（悟元子，1734–1821）撰，收入《道书十二种》。序说「道本无为而法有作」，修道须以法为用，才能性命双修、循序渐进；书以营建「神室」为喻，论修真者自身须具备的八种德性：刚、柔、诚、信、和、静、虚、灵，每法一篇，讲其义理与用功之处，八法俱备则神室坚固，丹道可成。全文约六千字。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清嘉庆刻《道书十二种》本（《藏外道书》收）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E7%A5%9E%E5%AE%A4%E5%85%AB%E6%B3%95",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.1511940（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

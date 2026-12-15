@@ -1,0 +1,41 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "ZW0266",
+  "title": "文昌帝君陰騭文廣義節錄",
+  "title_alt": [
+    "文昌帝君阴骘文广义",
+    "阴骘文广义",
+    "周安士阴骘文广义",
+    "安士全书阴骘文广义"
+  ],
+  "collection": "藏外道书",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "周安士",
+      "role": "注",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清代周梦颜（安士）注疏《文昌帝君阴骘文》之经典广义本，分上下二卷，逐句融会儒道佛三教经史与感应事迹详加阐发，清末民国善堂翻刻宣讲极盛。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "卷上"
+    },
+    {
+      "juan_no": 2,
+      "title": "卷下"
+    }
+  ],
+  "source": {
+    "base_edition": "清康熙至民国通行《安士全书》刊本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%AE%89%E5%A3%AB%E5%85%A8%E6%9B%B8%2F%E6%96%87%E6%98%8C%E5%B8%9D%E5%90%9B%E9%99%B0%E9%A8%AD%E6%96%87%E5%BB%A3%E7%BE%A9%E7%AF%80%E9%8C%84",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2398401（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

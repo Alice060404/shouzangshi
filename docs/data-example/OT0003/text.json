@@ -1,0 +1,17 @@
+{
+  "$schema": "../../text.schema.json",
+  "id": "OT0003",
+  "title": "示例白文经",
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "dynasty": "先秦",
+  "script": "simp",
+  "punctuation": "none",
+  "source": {
+    "base_edition": "（示例）某本",
+    "digital": "自行录入",
+    "license": "self-entered",
+    "notes": "正文取自《道德经》第四章，演示无标点白文。"
+  }
+}

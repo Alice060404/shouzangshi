@@ -1,0 +1,37 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0121",
+  "title": "增補玉匣記",
+  "title_alt": [
+    "增补万全玉匣记",
+    "玉匣记通书",
+    "万全玉匣记",
+    "玉匣记"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "许逊（托名）",
+      "role": "撰",
+      "dynasty": "东晋"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清末民国民间流传最广的道教日用择吉通书，载三元五腊、诸神圣诞、十殿阎君圣诞、二十八宿、彭祖百忌及各类占验法诀（明代早期短本见 DZ1480B）。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清末民国通行扩增本（已去维基文库编者现代导语）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2637999（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

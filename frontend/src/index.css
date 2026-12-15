@@ -1,0 +1,769 @@
+@import 'tailwindcss';
+
+/* 以 .dark 类切换主题 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- 色板：宣纸微黄 / 玄黑护眼 ---------- */
+:root {
+  --c-paper: #f4eedf; /* 宣纸底 */
+  --c-paper-2: #ebe3cf; /* 稍深的纸色，用于卡片/侧栏 */
+  --c-ink: #2b2622; /* 墨 */
+  --c-ink-soft: #5e554b; /* 淡墨（加深一档：说明小字在纸色上对比度约 6.5） */
+  --c-line: #d6c9ad; /* 界栏 */
+  --c-cinnabar: #a8312a; /* 朱砂 */
+  --c-gold: #775c30; /* 泥金（加深到小字在纸色上对比度≥4.5） */
+  --c-mark: #f3d79b; /* 检索高亮 */
+  /* 矿物色：各栏目的辅色，只用于印章、标题小饰、图示，不作大面积底色。小字在纸色上对比度均 ≥4.5 */
+  --c-azurite: #2f5a7a; /* 石青 */
+  --c-malachite: #33664f; /* 石绿 */
+  --c-ochre: #8a4a2b; /* 赭石 */
+  --c-shade: var(--c-ink); /* 书衣、书脊压暗用：浅色主题混墨，深色主题混底色 */
+  --c-slip: #f7f1e3; /* 题签纸：两种主题都是浅纸 */
+  --shade-pct: 68%; /* 书衣里颜料所占比例 */
+  --c-slip-ink: #2b2622;
+  color-scheme: light;
+}
+.dark {
+  --c-paper: #15130f;
+  --c-paper-2: #1e1b16;
+  --c-ink: #d8cfbd;
+  --c-ink-soft: #ab9f8c;
+  --c-line: #3a342a;
+  --c-cinnabar: #d96459; /* 提亮到小字在深底上对比度≥4.5，作按钮底色时深色字也清楚 */
+  --c-gold: #c2a46b;
+  --c-mark: #6b4f1d;
+  --c-azurite: #86a9c6;
+  --c-malachite: #86b59c;
+  --c-ochre: #cc8f68;
+  --c-shade: var(--c-paper);
+  --shade-pct: 48%;
+  --c-slip: #d9cfbb;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-paper-2: var(--c-paper-2);
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-line: var(--c-line);
+  --color-cinnabar: var(--c-cinnabar);
+  --color-gold: var(--c-gold);
+  --color-mark: var(--c-mark);
+  --color-azurite: var(--c-azurite);
+  --color-malachite: var(--c-malachite);
+  --color-ochre: var(--c-ochre);
+
+  /* 字号阶梯：最小字 13px（原 12px 在宣纸底上看着吃力）；中文行距放宽 */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.7;
+  --text-base: 1rem;
+  --text-base--line-height: 1.75;
+
+  /* 字距：中文不宜疏排。display 用于首页与各页大标题，title 用于节标题、卡片标题，widest 用于导航与小标签 */
+  --tracking-display: 0.16em;
+  --tracking-title: 0.08em;
+  --tracking-widest: 0.05em;
+
+  /* 圆角：古籍风格以方为主，只留一点圆 */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  /* 界面与标题：Dao Serif / Dao Kai 为自托管裁剪字体（fonts.css，按 unicode-range 分片按需加载），缺失时回退系统字体。
+     Dao Rare（字雲）只含扩展区生僻字，紧跟在主字体之后，避免回退到各系统字形不一的字体或显示方框 */
+  --font-serif: 'Dao Serif', 'Dao Rare', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', 'Songti SC', 'STSong', 'SimSun',
+    'Noto Serif CJK SC', serif;
+  --font-kai: 'Dao Kai', 'Dao Rare', 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'AR PL UKai CN', var(--font-serif);
+
+  /* 经文正文（阅读区、检索摘要）：用系统字体。古籍一卷用字上千，自托管字体每卷要下载约 3 MB（ROADMAP「正文字体流量」）。
+     系统字体缺的扩展区字由 Dao Rare 补：排在系统字体之后，系统有字形时不会下载 */
+  --font-text: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', 'SimSun',
+    'Dao Rare', serif;
+  --font-text-kai: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'AR PL UKai CN', var(--font-text);
+}
+
+html {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-serif);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  min-height: 100vh;
+  /* 极淡的纸纹：两层径向渐变，纯 CSS 无图片请求 */
+  background-image:
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--c-gold) 7%, transparent) 0, transparent 40%),
+    radial-gradient(circle at 85% 70%, color-mix(in srgb, var(--c-ink) 5%, transparent) 0, transparent 45%);
+  background-attachment: fixed;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+/* ---------- 通用部件：卡片、按钮、输入框、小标签（四边全框，不用侧边色条） ---------- */
+/* 卡片：纸色略深的底 + 界栏色边框 */
+@utility card {
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c-paper-2) 55%, transparent);
+}
+/* 可点的卡片：悬停时边框转朱、轻微投影 */
+@utility card-link {
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+  &:hover {
+    border-color: var(--c-cinnabar);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--c-ink) 8%, transparent);
+  }
+}
+/* 次要按钮：细框淡墨字，悬停转朱 */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.85rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--c-ink-soft);
+  background: var(--c-paper);
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background-color 0.15s;
+  &:hover:not(:disabled) {
+    border-color: var(--c-cinnabar);
+    color: var(--c-cinnabar);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+/* 主按钮：朱底纸色字 */
+@utility btn-primary {
+  border-color: var(--c-cinnabar);
+  background: var(--c-cinnabar);
+  color: var(--c-paper);
+  &:hover:not(:disabled) {
+    color: var(--c-paper);
+    background: color-mix(in srgb, var(--c-cinnabar) 88%, var(--c-ink));
+  }
+}
+/* 朱框按钮：次一等的强调 */
+@utility btn-accent {
+  border-color: var(--c-cinnabar);
+  color: var(--c-cinnabar);
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--c-cinnabar) 6%, transparent);
+  }
+}
+/* 小按钮（工具条、行内操作） */
+@utility btn-sm {
+  padding: 0.125rem 0.5rem;
+  font-size: var(--text-xs);
+}
+/* 输入框 */
+@utility field {
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-paper);
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+  &::placeholder {
+    color: var(--c-ink-soft);
+    opacity: 0.8;
+  }
+  &:focus {
+    border-color: var(--c-cinnabar);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-cinnabar) 12%, transparent);
+  }
+}
+/* 小标签（卷数、类别等） */
+@utility chip {
+  display: inline-block;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  padding: 0 0.3rem;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--c-ink-soft);
+}
+
+/* 键盘焦点：统一朱色细框 */
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--c-cinnabar) 70%, transparent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c-cinnabar) 25%, transparent);
+}
+
+mark {
+  background: var(--c-mark);
+  color: var(--c-ink); /* 检索片段是淡墨字，命中处用正文墨色，深色主题下才看得清 */
+  border-radius: 2px;
+  padding: 0 1px;
+}
+/* 检索结果列表：命中词用朱字加淡朱底，比黄底更醒目、扫读时一眼看到 */
+.hit-list mark {
+  background: color-mix(in srgb, var(--c-cinnabar) 7%, transparent); /* 7%：深色主题下朱字对比度仍 ≥4.5 */
+  color: var(--c-cinnabar);
+  padding: 0 0.05em;
+}
+mark.is-current {
+  outline: 2px solid var(--c-cinnabar);
+}
+
+/* 古籍竖排：右起左行 */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  line-break: strict;
+}
+/* 竖排时标点居中显示（支持的浏览器） */
+.vertical-text p {
+  text-spacing-trim: space-all;
+}
+
+/* ---------- 古籍版式：四周双边 + 朱丝栏 + 书口 ---------- */
+.guji {
+  --rule: color-mix(in srgb, var(--c-cinnabar) 45%, transparent);
+  border: 3px solid var(--rule);
+  padding: 3px;
+}
+.guji-inner {
+  border: 1px solid var(--rule);
+}
+/* 界栏：每列宽度 = 行高（--col），竖线随内容一起滚动 */
+.guji-text {
+  line-height: var(--col);
+  background-image: repeating-linear-gradient(
+    to left,
+    transparent 0,
+    transparent calc(var(--col) - 1px),
+    var(--rule) calc(var(--col) - 1px),
+    var(--rule) var(--col)
+  );
+  background-origin: content-box;
+  background-clip: content-box;
+  background-position: right top;
+  background-attachment: local;
+}
+.guji-text p {
+  margin: 0;
+}
+/* 书口（版心） */
+.guji-banxin {
+  border-right: 1px solid var(--rule);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* ---------- 正文标记（DocView，数据规范 §5） ---------- */
+/* 正文用系统字体（见 --font-text）；竖排用楷体 */
+/* 载入中先显示的服务器正文（lib/ssr.ts）：素排，只给标题、段落留出层次 */
+.ssr-content {
+  line-height: 2;
+}
+.ssr-content nav {
+  font-size: 0.875rem;
+  color: var(--c-ink-soft);
+}
+.ssr-content h1 {
+  margin: 0.75rem 0 0.5rem;
+  font-family: var(--font-text-kai);
+  font-size: 1.75rem;
+}
+.ssr-content h2 {
+  margin: 1.5rem 0 0.25rem;
+  font-family: var(--font-text-kai);
+  font-size: 1.3rem;
+}
+.ssr-content h3 {
+  margin: 1rem 0 0.25rem;
+  font-family: var(--font-text-kai);
+  font-size: 1.1rem;
+}
+.ssr-content a {
+  color: var(--c-cinnabar);
+}
+.ssr-content small {
+  color: var(--c-ink-soft);
+}
+.ssr-content dt {
+  float: left;
+  clear: left;
+  margin-right: 1em;
+  color: var(--c-ink-soft);
+}
+.ssr-content ol,
+.ssr-content ul {
+  padding-left: 1.5em;
+  list-style: revert;
+}
+
+.dz-doc {
+  font-family: var(--font-text);
+}
+.dz-doc.vertical-text {
+  font-family: var(--font-text-kai);
+}
+.dz-h1,
+.dz-h2 {
+  font-family: var(--font-text-kai);
+  font-weight: normal;
+}
+.dz-h1 {
+  font-size: 1.2em;
+  letter-spacing: 0.15em;
+}
+.dz-h2 {
+  font-size: 1.05em;
+  letter-spacing: 0.1em;
+  color: var(--c-ink-soft);
+}
+/* 夹注、疏：横排为行内小字；竖排为双行小注（.dz-wari，见下） */
+.dz-note {
+  font-size: 0.72em;
+  color: var(--c-gold);
+  margin-inline: 0.15em;
+}
+.dz-shu {
+  font-size: 0.62em;
+  color: var(--c-ink-soft);
+  margin-inline: 0.1em;
+}
+.dz-note-block {
+  font-size: 0.85em;
+  color: var(--c-ink-soft);
+}
+.dz-jiao {
+  font-size: 0.5em;
+  color: var(--c-cinnabar);
+  cursor: pointer;
+  margin-inline: 0.1em;
+}
+.dz-jiao:focus-visible {
+  outline: 1px solid var(--c-cinnabar);
+  outline-offset: 1px;
+}
+/* 校勘记浮窗：点按「校」打开；挂在 body 上固定定位（位置由 DocView 的 Jiao 计算），横向书写 */
+.dz-jiao-pop {
+  position: fixed;
+  z-index: 40;
+  visibility: hidden; /* 量好位置后再显示 */
+  writing-mode: horizontal-tb;
+  inline-size: max-content;
+  max-inline-size: min(18rem, 80vw);
+  padding: 0.4rem 0.6rem;
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-align: start;
+  white-space: normal;
+  color: var(--c-ink);
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+.dz-jiao-pop-label {
+  margin-inline-end: 0.5em;
+  color: var(--c-cinnabar);
+}
+.dz-page {
+  font-family: var(--font-text);
+  font-size: 0.5em;
+  color: var(--c-ink-soft);
+  margin-inline: 0.2em;
+}
+.dz-que,
+.dz-ids {
+  color: var(--c-ink-soft);
+}
+/* 组字式：部件缩小挤在一个字的位置里，虚线框表示合为一字 */
+.dz-ids {
+  display: inline-block;
+  font-size: 0.5em;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  padding: 0.15em 0.1em;
+  margin-inline: 0.1em;
+  border: 1px dashed var(--c-ink-soft);
+  border-radius: 2px;
+  vertical-align: 0.2em;
+  text-indent: 0; /* 否则继承段落的首行缩进 */
+  cursor: help;
+}
+/* 字图：内联 SVG，随文字颜色；竖排时同样占一个字的方格 */
+.dz-glyph {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+}
+/* 圈字、框字：底本里字外画圈或画框；多个字时圈成长圆 */
+.dz-quan,
+.dz-kuang {
+  display: inline-block; /* 几个字圈在一起，不在中间换行 */
+  line-height: 1.15;
+  border: 1px solid currentColor;
+  padding: 0.05em 0.12em;
+  margin-inline: 0.08em;
+  text-indent: 0;
+}
+.dz-quan {
+  border-radius: 0.75em;
+}
+.dz-kuang {
+  border-radius: 1px;
+}
+/* 字阵里的圈字、框字只占一个字位：用不占空间的轮廓线画圈，各行的字才能上下对齐 */
+.dz-zhen .dz-quan,
+.dz-zhen .dz-kuang {
+  border-color: transparent;
+  padding: 0;
+  margin: 0;
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+}
+/* 竖排以中线为基线：不下移，否则会偏向左边 */
+.vertical-text .dz-glyph {
+  vertical-align: 0;
+}
+.dz-gw::after {
+  content: '\2060'; /* 字连接符：不可见、不断行，但会带上 letter-spacing */
+}
+.dz-figure {
+  text-align: center;
+}
+.dz-figure img {
+  max-width: 100%;
+  max-height: 60vh;
+  margin-inline: auto;
+}
+.dz-figure figcaption {
+  font-size: 0.75em;
+  color: var(--c-ink-soft);
+}
+.dz-figure-missing {
+  border: 1px dashed var(--c-line);
+  padding: 1.5em;
+  font-size: 0.7em;
+  color: var(--c-ink-soft);
+}
+
+/* 横排 */
+.dz-horizontal .dz-p {
+  margin-block-end: 0.9em;
+  text-indent: 2em;
+}
+.dz-horizontal .dz-h1 {
+  text-align: center;
+  margin-block: 1em 0.6em;
+}
+.dz-horizontal .dz-h2 {
+  margin-block: 0.8em 0.4em;
+}
+.dz-horizontal .dz-note-block {
+  margin-block-end: 0.9em;
+  padding-inline-start: 2em;
+}
+.dz-horizontal .dz-verse {
+  padding-inline-start: 4em;
+}
+.dz-horizontal .dz-verse:not(:has(+ .dz-verse)) {
+  margin-block-end: 0.9em;
+}
+.dz-horizontal .dz-figure {
+  margin-block: 1em;
+}
+/* 字阵：低两格，行与行紧贴；横排时一行不折（宽屏放得下），窄屏才折行 */
+.dz-horizontal .dz-zhen {
+  padding-inline-start: 2em;
+  line-height: 1.7;
+}
+.dz-horizontal .dz-zhen:not(:has(+ .dz-zhen)) {
+  margin-block-end: 0.9em;
+}
+.dz-horizontal .dz-zhen:not(.dz-zhen + .dz-zhen) {
+  margin-block-start: 0.4em;
+}
+@media (min-width: 640px) {
+  .dz-horizontal .dz-zhen {
+    white-space: nowrap;
+  }
+}
+
+/* 竖排：块与块之间不留外边距，保持朱丝栏对齐；「低格」用行首留白表示 */
+.guji-text > * {
+  margin: 0;
+}
+/* 低格：每列从顶上空出几格（竖排的行首在上方） */
+.vertical-text .dz-note-block,
+.vertical-text .dz-verse {
+  padding-inline-start: 2em;
+}
+/* 字阵竖排不低格（一行须排进一列），不折行 */
+.vertical-text .dz-zhen {
+  white-space: nowrap;
+}
+.vertical-text .dz-h2 {
+  padding-inline-start: 1em;
+}
+/* 双行小注：小字两行并排，占正文一个字的宽度；先右行后左行。--n 为每行字数（由 DocView 按列高切段算出） */
+.vertical-text .dz-wari {
+  display: inline-block;
+  font-size: 0.5em;
+  line-height: 1;
+  /* --adv：每字实际占的长度（字号的倍数，阅读页实测） */
+  inline-size: calc(var(--n) * var(--adv, 1) * 1em);
+  /* 占满整列宽（列宽 = 两个正文字 = 四个小字），两行小字居中：比 vertical-align: middle 可靠（后者随字体的 x 高度偏移） */
+  block-size: 4em;
+  padding-block: 1em;
+  margin: 0;
+  vertical-align: top;
+  text-indent: 0;
+  letter-spacing: 0;
+  white-space: normal;
+  line-break: anywhere;
+  overflow: visible;
+}
+.vertical-text .dz-figure img {
+  max-height: 90%;
+}
+
+/* ---------- 句读：朱笔圈点，附于字的右下，不占字位 ---------- */
+.judou {
+  display: inline-block;
+  position: relative;
+  inline-size: 0;
+  block-size: 1em;
+  vertical-align: baseline;
+}
+.judou::after {
+  content: '';
+  position: absolute;
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 50%;
+  /* 横排：位于前一字右下 */
+  left: -0.12em;
+  bottom: -0.12em;
+}
+.judou.ju::after {
+  border: 0.07em solid var(--c-cinnabar);
+}
+.judou.dou::after {
+  background: var(--c-cinnabar);
+  width: 0.22em;
+  height: 0.22em;
+}
+/* 竖排：位于前一字右下（列的右侧、字的底部） */
+.vertical-text .judou::after {
+  left: auto;
+  bottom: auto;
+  right: -0.32em;
+  top: -0.36em;
+}
+
+/* 专注阅读（道藏大全）：收起页眉、页脚、目录与检索栏，工具条吸在最顶上 */
+.focus-mode [data-focus-hide] {
+  display: none !important;
+}
+.focus-mode [data-reader-toolbar] {
+  top: 0;
+}
+
+/* 细滚动条 */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}
+
+/* 范围输入（进度条） */
+input[type='range'].dao-range {
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--c-cinnabar) var(--pct, 0%), var(--c-line) var(--pct, 0%));
+  cursor: pointer;
+}
+input[type='range'].dao-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c-cinnabar);
+  border: 2px solid var(--c-paper);
+}
+input[type='range'].dao-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-cinnabar);
+  border: 2px solid var(--c-paper);
+}
+
+@keyframes dao-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-in {
+  /* 不用 both：结束后若仍保留 transform，元素会成为 position: fixed 子元素的定位参照，
+     页面一滚动，里面的弹窗、「勘误此句」浮钮就跑到屏幕外。终帧与默认样式相同，不留填充也一样 */
+  animation: dao-fade-in 0.2s ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 分片挂载：尚未挂载部分的占位，滚动接近时加载下一批 */
+.dz-more {
+  color: var(--c-ink-soft);
+  text-align: center;
+  letter-spacing: 0.3em;
+  opacity: 0.6;
+}
+
+/* 讳字大全收了的字：朱色、下加点线，点开看释义（阅读页正文） */
+.dz-hz {
+  color: var(--c-cinnabar);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  border-radius: 2px;
+}
+.dz-hz:hover,
+.dz-hz:focus-visible {
+  background: color-mix(in srgb, var(--c-cinnabar) 12%, transparent);
+}
+.dz-hz .dz-ids {
+  border-color: var(--c-cinnabar);
+}
+.dz-hz.is-current {
+  outline: 2px solid var(--c-cinnabar);
+}
+
+/* 云篆对照（lib/yunzhuan.ts）：字旁注出原书的云篆。拼图只有 alpha，当遮罩、填正文颜色，深浅色都清楚；
+   横排注在字上方，竖排注在字右侧（ruby 自带） */
+.dz-yz {
+  ruby-align: center;
+}
+.dz-yz > rt {
+  font-size: 1em;
+  line-height: 1;
+  padding-block-end: 0.1em;
+  user-select: none;
+}
+.dz-yz-g {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  vertical-align: bottom;
+  background-color: currentColor;
+  opacity: 0.85;
+  -webkit-mask-image: var(--yz-img);
+  mask-image: var(--yz-img);
+  -webkit-mask-size: var(--yz-size);
+  mask-size: var(--yz-size);
+  -webkit-mask-position: var(--yz-pos);
+  mask-position: var(--yz-pos);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  print-color-adjust: exact;
+}
+
+/* ---------- 打印：只印经名与正文，不印页眉、目录、工具条、按钮与播放器 ---------- */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  :root,
+  .dark {
+    --c-paper: #fff;
+    --c-paper-2: #fff;
+    --c-ink: #000;
+    --c-ink-soft: #444;
+    --c-line: #bbb;
+    --c-cinnabar: #a8312a;
+    --c-gold: #6b5228;
+    --c-mark: transparent;
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  [data-focus-hide],
+  [data-reader-toolbar],
+  [data-print-hide] {
+    display: none !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  article {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  /* 正文用印刷常用字号，不跟屏幕上调的字号走 */
+  .dz-doc.dz-horizontal {
+    font-size: 12pt !important;
+    max-width: none !important;
+    padding: 1em 0 !important;
+  }
+  .dz-more {
+    display: none;
+  }
+  mark,
+  .hit-list mark {
+    background: none;
+    color: inherit;
+  }
+  p,
+  .dz-p {
+    orphans: 3;
+    widows: 3;
+  }
+  h1,
+  .dz-h1,
+  .dz-h2 {
+    break-after: avoid;
+  }
+}
+
+/* 书影这一面对应的正文（ScriptureReader 用 CSS Custom Highlight 标出） */
+::highlight(scan-face) {
+  background-color: color-mix(in srgb, var(--c-cinnabar) 14%, transparent);
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0130",
+  "title": "太上老君說天仙玉女碧霞元君護世弘濟妙經",
+  "title_alt": [
+    "碧霞元君护世弘济妙经",
+    "碧霞元君护世弘恩宝经",
+    "泰山碧霞元君护世弘济妙经",
+    "泰山老母经",
+    "泰山奶奶经"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [],
+  "dynasty": "明",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "与《万历续道藏》所收《碧霞元君护国庇民普济保生妙经》（DZ1445）异本并行的泰山碧霞元君核心经典，述永寿二年太上老君于王屋洞天为碧霞元君演说护世弘济之法，文末附《碧霞元君宝诰》。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "明清民国华北泰山香会及宫观通行经本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B8%8A%E8%80%81%E5%90%9B%E8%AA%AA%E5%A4%A9%E4%BB%99%E7%8E%89%E5%A5%B3%E7%A2%A7%E9%9C%9E%E5%85%83%E5%90%9B%E8%AD%B7%E4%B8%96%E5%BC%98%E6%BF%9F%E5%A6%99%E7%B6%93",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2074023（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

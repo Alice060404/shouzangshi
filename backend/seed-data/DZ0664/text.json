@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../docs/text.schema.json",
+  "id": "DZ0664",
+  "dz_no": 664,
+  "title": "道德真经",
+  "title_alt": [
+    "道德经",
+    "老子"
+  ],
+  "collection": "正统道藏",
+  "bu": "洞神部",
+  "lei": "本文类",
+  "dynasty": "先秦",
+  "script": "simp",
+  "punctuation": "modern",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "节选（第一至五章）"
+    }
+  ],
+  "source": {
+    "base_edition": "正统道藏",
+    "digital": "本项目演示录入",
+    "license": "self-entered",
+    "notes": "演示数据，只录入部分内容。DZ 编号据《道藏通检》，用于正式数据前请再核对。"
+  }
+}

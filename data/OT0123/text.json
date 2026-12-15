@@ -1,0 +1,71 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0123",
+  "title": "八仙得道傳",
+  "title_alt": [
+    "八仙得道",
+    "八仙全传"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "无垢道人",
+      "role": "撰",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清末民国流传最广的道教神仙章回演义，全书一百回（本站按每十回编为一卷，共十卷），详述八仙修道得度之因缘并寓内丹修真之理。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "卷一（第1–10回）"
+    },
+    {
+      "juan_no": 2,
+      "title": "卷二（第11–20回）"
+    },
+    {
+      "juan_no": 3,
+      "title": "卷三（第21–30回）"
+    },
+    {
+      "juan_no": 4,
+      "title": "卷四（第31–40回）"
+    },
+    {
+      "juan_no": 5,
+      "title": "卷五（第41–50回）"
+    },
+    {
+      "juan_no": 6,
+      "title": "卷六（第51–60回）"
+    },
+    {
+      "juan_no": 7,
+      "title": "卷七（第61–70回）"
+    },
+    {
+      "juan_no": 8,
+      "title": "卷八（第71–80回）"
+    },
+    {
+      "juan_no": 9,
+      "title": "卷九（第81–90回）"
+    },
+    {
+      "juan_no": 10,
+      "title": "卷十（第91–100回）"
+    }
+  ],
+  "source": {
+    "base_edition": "清同治七年（1868）成书，清末民国石印/铅印百回本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%85%AB%E4%BB%99%E5%BE%97%E9%81%93",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.1564466（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

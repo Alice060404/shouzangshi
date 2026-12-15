@@ -1,0 +1,18 @@
+{
+  "id": "DZ0061",
+  "dz_no": 61,
+  "title": "太上洞真賢門經",
+  "collection": "正统道藏",
+  "bu": "洞真部",
+  "lei": "本文类",
+  "authors": [],
+  "dynasty": "隋唐五代",
+  "script": "trad",
+  "punctuation": "modern",
+  "source": {
+    "base_edition": "正统道藏（据维基文库《太上洞真賢門經》补全）",
+    "digital": "维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B8%8A%E6%B4%9E%E7%9C%9F%E8%B3%A2%E9%96%80%E7%B6%93",
+    "license": "CC-BY-SA-4.0",
+    "notes": "中华道藏位置 ZHDZ04p0251；据漢籍リポジトリ目录 KR5a0061，原卷一残缺仅余一字，今据维基文库《正统道藏》本补全"
+  }
+}

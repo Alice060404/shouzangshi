@@ -1,0 +1,5 @@
+{
+  "说明": "站长邮箱：页脚「联系」、出错页、载入失败与 404 页、「关于本站」（about.json 里的 {email}）共用；服务器写的 /about 正文、404 页、首页结构化数据与 /.well-known/security.txt 也读这份。site 是页脚显示的网站地址。",
+  "email": "dao@litcheng.com",
+  "site": "dao.litcheng.com"
+}

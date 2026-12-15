@@ -1,0 +1,36 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0126",
+  "title": "太上玄門正一日誦早晚功課經",
+  "title_alt": [
+    "正一玄门早晚功课经",
+    "太上正一早晚功课经",
+    "正一早晚功课经",
+    "正一早课",
+    "正一晚课"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "正一派宫观及散居道士每日卯酉二时日诵功课，分早课、晚课二卷，含澄清韵、步虚韵、八大神咒、《常清静经》《救苦妙经》《生天经》及天师与雷部诸真宝诰。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "卷一 正一日誦早課"
+    },
+    {
+      "juan_no": 2,
+      "title": "卷二 正一日誦晚課"
+    }
+  ],
+  "source": {
+    "base_edition": "清末民国以来正一派宫观与道坛通行本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B8%8A%E7%8E%84%E9%97%A8%E6%AD%A3%E4%B8%80%E6%97%A5%E8%AF%B5%E6%97%A9%E8%AF%BE",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2644701（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

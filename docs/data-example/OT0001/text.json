@@ -1,0 +1,27 @@
+{
+  "$schema": "../../text.schema.json",
+  "id": "OT0001",
+  "title": "示例经",
+  "title_alt": ["标记演示经"],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    { "name": "示例撰者", "role": "撰", "dynasty": "唐" },
+    { "name": "示例注者", "role": "注" }
+  ],
+  "dynasty": "隋唐五代",
+  "script": "simp",
+  "punctuation": "modern",
+  "summary": "演示 DATA_SPEC.md 第 5 节全部标记的写法。",
+  "volumes": [
+    { "juan_no": 1, "title": "卷上" },
+    { "juan_no": 2, "title": "卷下" }
+  ],
+  "source": {
+    "base_edition": "（示例）某本",
+    "digital": "自行录入",
+    "license": "self-entered",
+    "notes": "正文取自《道德经》，注文与校勘记为格式演示。"
+  }
+}

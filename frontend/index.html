@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f4eedf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="baidu-site-verification" content="codeva-JRBOv9g0Nv" />
+    <meta name="description" content="守藏室：道藏与道教文化数字典藏。三洞四辅经文全文检索、讳字、道历、道史、道韵。" />
+    <!-- 自托管裁剪字体（npm run fonts 生成，随静态资源上传 R2）。样式表异步加载，不挡首屏（字体先用系统字显示）：
+         这里只预取，下面的内联脚本再用脚本插入样式表（脚本插入的不阻塞渲染）；不用 onload 属性，免得 CSP 要放行内联事件。
+         楷体、宋体首片由 vite.config.ts 的 daoFonts 预加载 -->
+    <link id="dao-fonts" rel="preload" as="style" href="%VITE_ASSET_BASE_URL%/fonts/fonts.css" crossorigin />
+    <noscript><link rel="stylesheet" href="%VITE_ASSET_BASE_URL%/fonts/fonts.css" crossorigin /></noscript>
+    <title>守藏室 · 道藏与道教文化数字典藏</title>
+    <script>
+      // 首屏前应用主题，避免闪烁；再插入字体样式表（见上）。这段脚本按 sha256 列进 CSP（backend/src/security.ts 自动算）
+      try {
+        var t = localStorage.getItem('dao-theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark');
+      } catch (e) {}
+      (function () {
+        var p = document.getElementById('dao-fonts');
+        if (!p) return;
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = p.href;
+        l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

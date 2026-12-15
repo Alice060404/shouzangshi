@@ -1,0 +1,41 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "ZW0261",
+  "title": "女金丹法要",
+  "title_alt": [
+    "女金丹",
+    "坤道丹经",
+    "真一坤宁妙品经",
+    "坤宁经"
+  ],
+  "collection": "藏外道书",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "傅金铨",
+      "role": "编",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "simp",
+  "punctuation": "modern",
+  "summary": "清代傅金铨（济一子）汇辑的女丹修炼代表专著，收《上药灵镜》《太阴炼形法》《先天玄微》《真一坤宁妙品经》及诸家女丹口诀，与《女丹合编》（KR5I0109）互为补足。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "卷上"
+    },
+    {
+      "juan_no": 2,
+      "title": "卷下"
+    }
+  ],
+  "source": {
+    "base_edition": "清嘉庆道光间济一子傅金铨汇辑刊本（民国翻刻通行）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%A5%B3%E9%87%91%E4%B8%B9%E6%B3%95%E8%A6%81",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2092424（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

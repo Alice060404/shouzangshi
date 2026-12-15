@@ -1,0 +1,39 @@
+node_modules/
+dist/
+*.db
+*.db-shm
+*.db-wal
+backend/data/
+.env
+.env.local
+*.log
+*.tsbuildinfo
+.DS_Store
+fonts-src/
+frontend/public/mock-assets/fonts/
+frontend/public/mock-assets/glyphs/
+# 书影旧输出位置（现在 npm run scans:build 输出到 .scans/site）
+frontend/public/mock-assets/scans/
+import-report-*.md
+.import-reports/
+.kanripo/
+.glyph-cache/
+# 自行整理的经文原稿（含原书影像，体积大）；转换结果在 data/，由 npm run books:convert 生成
+docs/gaps/file/
+# 第三方参考资料（版权不明，只在本地用），说明见 docs/references/README.md
+docs/references/*
+!docs/references/README.md
+# 发布脚本本机产物与环境配置（含服务器地址/密钥，不进 git）
+.release/
+deploy/.env.release.ps1
+
+# 讳字图片的压缩包，与 讳字图片/ 文件夹内容相同
+docs/gaps/huizi-files/*.zip
+# 书影原始图源与中间文件（Internet Archive 三家本等，体积大，不进 git）
+.scans/
+
+# Python 缓存
+__pycache__/
+
+# 宣传短片的渲染输出与中间帧
+promo/out/

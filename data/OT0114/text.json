@@ -1,0 +1,35 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0114",
+  "title": "關聖帝君覺世真經",
+  "title_alt": [
+    "觉世真经",
+    "觉世经",
+    "关帝觉世经"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "关圣帝君（托名）",
+      "role": "撰"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "托名关圣帝君（关羽）降示的劝善书，约出于清初，与《太上感应篇》《文昌帝君阴骘文》合称「三圣经」，明清以来流传极广。全文八百余字，以「帝君曰」开篇，说人生在世贵尽忠孝节义，「心即神，神即心」，欺心即是欺神；继而列举当行的诸善（敬天地、礼神明、奉祖先、孝双亲等）与当戒的诸恶，劝人「众善奉行」，祸福报应昭然不爽。本站所收为单行白文本。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清末民国善堂通行单行本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E9%97%9C%E8%81%96%E5%B8%9D%E5%90%9B%E8%A6%BA%E4%B8%96%E7%9C%9F%E7%B6%93",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.11199424（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

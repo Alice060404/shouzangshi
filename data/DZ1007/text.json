@@ -1,0 +1,42 @@
+{
+  "id": "DZ1007",
+  "dz_no": 1007,
+  "title": "周易参同契解",
+  "collection": "正统道藏",
+  "bu": "太玄部",
+  "lei": null,
+  "authors": [
+    {
+      "name": "陈显微",
+      "role": "撰",
+      "dynasty": "南宋"
+    }
+  ],
+  "dynasty": "宋",
+  "script": "simp",
+  "punctuation": "modern",
+  "volumes": [
+    {
+      "juan_no": 0,
+      "title": "叙"
+    },
+    {
+      "juan_no": 1,
+      "title": "上篇"
+    },
+    {
+      "juan_no": 2,
+      "title": "中篇"
+    },
+    {
+      "juan_no": 3,
+      "title": "下篇"
+    }
+  ],
+  "source": {
+    "base_edition": "上海涵芬楼影印明《正统道藏》本（民国）",
+    "digital": "项目负责人自行录入校对（据原书影像）",
+    "license": "CC-BY-SA-4.0",
+    "notes": "本站编号据漢籍リポジトリ目录 KR5d0025（周易參同契解）；中华道藏位置 ZHDZ16p0171；项目负责人据原书影像录入、加新式标点并校对；[页:N] 为整理时原书影像的页序；本站修改：删去各卷卷首题（卷名见卷目）；整理稿中代替未录字的符号改为 [缺]（见 docs/gaps/6-自录经待核.csv）；删去录入残留的「/」"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0118",
+  "title": "太上感應篇直講",
+  "title_alt": [
+    "感应篇直讲"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清代流传最广的《太上感应篇》白话讲解本，撰人不详，民国时屡次重印，卷首有印光法师序与《重印太上感应篇直讲序》。按经文顺序分十章：明义、示警、鉴察、积善、善报、诸恶、恶报、指微、悔过、力行，每句先列原文，再用浅白的口语讲明大意，并注难字读音（如「算，音蒜」）。印光序以格物致知、克除人欲解「感应」之理，劝人以此书为修身齐家之本。全书约三万六千字。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清乾嘉间刻、民国屡次重印通行本（卷首附印光法师序）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B8%8A%E6%84%9F%E6%87%89%E7%AF%87%E7%9B%B4%E8%AC%9B",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.1445117（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

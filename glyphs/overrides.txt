@@ -1,0 +1,45 @@
+# 自定义 KAGE 字形覆盖表（TSV 格式：组字式<TAB>KAGE数据）
+#
+# 用途：
+#   1. 补齐含减笔符 ㇯ 的字（无法全自动减笔）
+#   2. 微调自动拼合后比例不够理想的字
+#
+# 编辑工具推荐：Kage Editor（https://kurgm.github.io/kage-editor/）
+# 在 Kage Editor 中调好字形后，复制 KAGE 文本粘贴到对应行末尾，去掉行首 # 即可生效。
+# 修改后重新运行 npm run glyphs 即可按同一明朝体风格重新导出 SVG。
+#
+# ── 以下为清单中含减笔符 ㇯ 的条目（按频次降序） ──
+# ⿰禾㇯嵗丿	# 18次 · 高上玉皇本行集经 卷二 · https://dao.litcheng.com/daozang/kr5i0015/2
+# ⿱刀㇯周口	# 8次 · 易说 卷四 · https://dao.litcheng.com/daozang/kr5i0052/4
+# ⿱出㇯工一	# 6次 · 太公阴符经 卷二 · https://dao.litcheng.com/daozang/kr5i0061/2
+# ⿰嵗㇯刊干	# 3次 · 南华真经注疏 卷三 · https://dao.litcheng.com/daozang/kr5i0036/3
+# ⿳㇯宴女大㇯介人	# 3次 · 太公阴符经 卷二 · https://dao.litcheng.com/daozang/kr5i0061/2
+# ⿰㇯打丁㇯倢亻	# 3次 · 仙佛合宗语录 卷三 · https://dao.litcheng.com/daozang/kr5i0066/3
+# ⿰⿳一口睪㇯滅氵	# 2次 · 元始大洞玉经 卷二 · https://dao.litcheng.com/daozang/kr5i0003/2
+# ⿰月㇯㧞扌	# 2次 · 南华真经注疏 卷五 · https://dao.litcheng.com/daozang/kr5i0036/5
+# ㇯言口	# 2次 · 天仙金丹心法 卷三 · https://dao.litcheng.com/daozang/kr5i0056/3
+# ⿱㇯宴女⿱大㇯介人	# 2次 · 太公阴符经 卷二 · https://dao.litcheng.com/daozang/kr5i0061/2
+# ⿳㇯罕干⿰吅口夾	# 2次 · 太公阴符经 卷二 · https://dao.litcheng.com/daozang/kr5i0061/2
+# ㇯勺一	# 2次 · 太公阴符经 卷二 · https://dao.litcheng.com/daozang/kr5i0061/2
+# ⿰牛㇯癿白	# 2次 · 五篇灵文 卷一 · https://dao.litcheng.com/daozang/kr5i0062/1
+# ㇯鑴山	# 1次 · 梓潼帝君化书 卷二 · https://dao.litcheng.com/daozang/dz0170/2
+# ⿱雨⿲口㇯扛工㇯你亻	# 1次 · 元始大洞玉经 卷二 · https://dao.litcheng.com/daozang/kr5i0001/2
+# ⿰⺭㇯夗夕	# 1次 · 南华真经注疏 卷四 · https://dao.litcheng.com/daozang/kr5i0036/4
+# ⿱失㇯衣亠	# 1次 · 南华真经注疏 卷四 · https://dao.litcheng.com/daozang/kr5i0036/4
+# ⿰石㇯鹵卜	# 1次 · 十六品经 卷三 · https://dao.litcheng.com/daozang/kr5i0044/3
+# ⿱卄⿰㇯肆聿兵	# 1次 · 琼琯白真人集 卷三 · https://dao.litcheng.com/daozang/kr5i0060/3
+# ⿱㇯荅口君	# 1次 · 琼琯白真人集 卷五 · https://dao.litcheng.com/daozang/kr5i0060/5
+# ⿰木⿱㇯靈巫㇯污⺡	# 1次 · 太公阴符经 卷二 · https://dao.litcheng.com/daozang/kr5i0061/2
+# ㇯應亻	# 1次 · 金液还丹印证图诗 卷一 · https://dao.litcheng.com/daozang/kr5i0065/1
+# ⿰㇯既旡㇯耶耳	# 1次 · 金液还丹印证图诗 卷一 · https://dao.litcheng.com/daozang/kr5i0065/1
+# ⿰禾㇯徳彳	# 1次 · 仙佛合宗语录 卷三 · https://dao.litcheng.com/daozang/kr5i0066/3
+# ⿰⿱土石㇯列歹	# 1次 · 张三丰先生全集 卷五 · https://dao.litcheng.com/daozang/kr5i0071/5
+# ⿰⺡⿱昷㇯万一	# 1次 · 三宝万灵法忏 卷五 · https://dao.litcheng.com/daozang/kr5i0077/5
+# ⿱⿰㇯打丁㇯你人⿰㇯你亻㇯你亻	# 1次 · 关帝忠孝忠义经/三界伏魔关圣帝君忠孝忠义真经 卷一 · https://dao.litcheng.com/daozang/kr5i0088/1
+# ⿰䖒㇯污氵	# 1次 · 灵宝文检 卷十七 · https://dao.litcheng.com/daozang/kr5i0092/17
+# ⿳耴㇯系糸㇯衣亠	# 1次 · 雅宜集 卷三 · https://dao.litcheng.com/daozang/kr5i0094/3
+# ⿰⻏⿱先㇯舛夕	# 1次 · 雅宜集 卷三 · https://dao.litcheng.com/daozang/kr5i0094/3
+# ⿱亠㇯還辶	# 1次 · 雅宜集 卷九 · https://dao.litcheng.com/daozang/kr5i0094/9
+# ⿰⿱合㇯侖亼欠	# 1次 · 天下名山记 卷三 · https://dao.litcheng.com/daozang/kr5i0105/3
+# ㇯𩕳丁	# 1次 · 天下名山记 卷六 · https://dao.litcheng.com/daozang/kr5i0105/6
+# ⿰言㇯淫⺡	# 1次 · 青玄济炼铁贯斛食 卷一 · https://dao.litcheng.com/daozang/kr5i0106/1

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0119",
+  "title": "純陽呂公百字碑",
+  "title_alt": [
+    "吕祖百字碑",
+    "百字碑",
+    "百字铭"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "吕洞宾（托名）",
+      "role": "撰",
+      "dynasty": "唐"
+    }
+  ],
+  "dynasty": "不详",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "托名吕洞宾（纯阳子）所作的内丹诗诀，五言二十句共百字，故称「百字碑」。自「养气忘言守，降心为不为」起，依次讲养气降心、动静知宗、应物不迷、性住气回、气回丹结、坎离交配，以至「白云朝顶上，甘露洒须弥」，末以「都来二十句，端的上天梯」作结，被视为内丹修炼次第的纲要。明清以来注家甚多，陆西星有测疏（本站另收 ZW0017）。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "明清民国通行单行本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E7%99%BE%E5%AD%97%E7%A2%91",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.1374751（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

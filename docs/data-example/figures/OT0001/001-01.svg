@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200" width="120" height="200" fill="none" stroke="#a8312a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 格式演示用的示意符图，不是真实符箓 -->
+  <rect x="6" y="6" width="108" height="188" rx="4" stroke-width="2" opacity=".5"/>
+  <path d="M30 30 H90 M60 30 V60 M36 44 V58 M36 44 H84 V58"/>
+  <circle cx="60" cy="88" r="16"/>
+  <path d="M60 104 V176 M40 130 H80 M44 150 c10 -8 22 -8 32 0 M48 172 c8 6 16 6 24 0"/>
+</svg>

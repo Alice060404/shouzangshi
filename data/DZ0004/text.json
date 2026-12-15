@@ -1,0 +1,24 @@
+{
+  "id": "DZ0004",
+  "dz_no": 4,
+  "title": "無上內祕真藏經",
+  "collection": "正统道藏",
+  "bu": "洞真部",
+  "lei": "本文类",
+  "authors": [],
+  "dynasty": "隋唐五代",
+  "script": "trad",
+  "punctuation": "none",
+  "volumes": [
+    {
+      "juan_no": 0,
+      "title": "卷首"
+    }
+  ],
+  "source": {
+    "base_edition": "涵芬楼影印本正统道藏",
+    "digital": "漢籍リポジトリ（Kanseki Repository）KR5a0004：https://github.com/kanripo/KR5a0004",
+    "license": "CC-BY-SA-4.0",
+    "notes": "中华道藏位置 ZHDZ05p0412；卷一至六、卷十据漢籍リポジトリ KR5a0004（涵芬楼影印本正统道藏）；原卷七至九残缺，今据维基文库《無上內秘真藏經》（CC BY-SA 4.0，去新式标点以合全经体例）补齐"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ZW0071",
+  "title": "逍遥子导引诀",
+  "collection": "藏外道书",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "逍遥子",
+      "role": "撰",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "simp",
+  "punctuation": "modern",
+  "volumes": [],
+  "source": {
+    "base_edition": "夷门广牍本（明）",
+    "digital": "项目负责人自行录入校对（据原书影像）",
+    "license": "CC-BY-SA-4.0",
+    "notes": "识典编号 ZWDS0153（出处据编号推断：藏外道书）；项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序；本站修改：自动分卷（见 docs/gaps/18-识典经分卷.csv），删去各卷卷首题；整理稿中代替未录字的「1」、句中空格与乱码改为 [缺]（见 docs/gaps/6-自录经待核.csv），名号列表间的空格改为全角空格；删去整理稿中混入的「校订质量问题反馈」行"
+  }
+}

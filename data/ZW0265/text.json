@@ -1,0 +1,41 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "ZW0265",
+  "title": "金華直指女功正法",
+  "title_alt": [
+    "女功正法",
+    "陈撄宁删订金华直指女功正法",
+    "陈撄宁女丹"
+  ],
+  "collection": "藏外道书",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "青霞灵阳道人",
+      "role": "撰",
+      "dynasty": "清"
+    },
+    {
+      "name": "陈撄宁",
+      "role": "校",
+      "dynasty": "民国"
+    }
+  ],
+  "dynasty": "民国",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清代青霞灵阳道人所撰女丹功法专著，民国仙学大师陈撄宁据咸丰八年杨一羽刻本细加删订、去芜存菁并作长序评析女丹实修要领，为民国仙学复兴运动整理传统女丹典籍之代表作。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "民国上海翼化堂《扬善半月刊》陈撄宁删订刊本（参校清咸丰八年杨一羽刻本）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E9%87%91%E8%8F%AF%E7%9B%B4%E6%8C%87%E5%A5%B3%E5%8A%9F%E6%AD%A3%E6%B3%95",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2353687（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

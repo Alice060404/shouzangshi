@@ -1,0 +1,33 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0127",
+  "title": "福德正神金經",
+  "title_alt": [
+    "福德正神土地真经",
+    "太上老君说福德正神土地真经",
+    "土地真经",
+    "土地经",
+    "地主经",
+    "福德正神宝经"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清末民国基层乡社与宫庙朔望、社日及安宅祈福最常持诵的福德正神（土地公）真经，含福神咒、净心咒、明经咒、通神咒及经文收经偈。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清末民国民间善堂与宫庙通行经本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E7%A6%8F%E5%BE%B7%E6%AD%A3%E7%A5%9E%E9%87%91%E7%B6%93",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2076057（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

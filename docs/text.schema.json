@@ -1,0 +1,347 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dao.litcheng.com/schema/text.schema.json",
+  "title": "道藏经文元数据 text.json（数据规范 v0.4）",
+  "description": "见 docs/DATA_SPEC.md §3。导入程序会做更完整的校验（如 dz_no 与 id 一致、卷文件连续等）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "collection",
+    "script",
+    "punctuation",
+    "source"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "description": "文本编号：DZ+4 位数字（可带一个大写字母后缀表示分册）、ZW/OT+4 位数字，或无 DZ 编号时沿用漢籍リポジトリ编号（如 KR5I0010）；与目录名一致，发布后不可更改",
+      "type": "string",
+      "pattern": "^(DZ[0-9]{4}[A-Z]?|ZW[0-9]{4}|OT[0-9]{4}|KR5[A-Z][0-9]{4})$"
+    },
+    "dz_no": {
+      "description": "施舟人《道藏通检》编号；须与 id 中的 4 位数字一致（分册共用同一编号）",
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "description": "经名",
+      "type": "string",
+      "minLength": 1
+    },
+    "title_alt": {
+      "description": "异名、简称",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "collection": {
+      "description": "所属丛书",
+      "enum": [
+        "正统道藏",
+        "万历续道藏",
+        "藏外道书",
+        "其他"
+      ]
+    },
+    "bu": {
+      "description": "三洞四辅部名；续道藏为「续道藏」；藏外与其他为 null",
+      "enum": [
+        "洞真部",
+        "洞玄部",
+        "洞神部",
+        "太玄部",
+        "太平部",
+        "太清部",
+        "正一部",
+        "续道藏",
+        null
+      ]
+    },
+    "lei": {
+      "description": "十二类，仅三洞填写；其余为 null",
+      "enum": [
+        "本文类",
+        "神符类",
+        "玉诀类",
+        "灵图类",
+        "谱录类",
+        "戒律类",
+        "威仪类",
+        "方法类",
+        "众术类",
+        "记传类",
+        "赞颂类",
+        "表奏类",
+        null
+      ]
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "role"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "撰",
+              "注",
+              "疏",
+              "述",
+              "集",
+              "编",
+              "校",
+              "传"
+            ]
+          },
+          "dynasty": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dynasty": {
+      "description": "成书时代（粗分）",
+      "enum": [
+        "先秦",
+        "秦汉",
+        "魏晋南北朝",
+        "隋唐五代",
+        "宋",
+        "金元",
+        "明",
+        "清",
+        "民国",
+        "不详"
+      ]
+    },
+    "script": {
+      "description": "正文字形：simp 简体 / trad 繁体（繁体为权威文本，系统转出简体）",
+      "enum": [
+        "simp",
+        "trad"
+      ]
+    },
+    "punctuation": {
+      "description": "modern 新式标点 / judou 只有句读（。、）/ none 无标点",
+      "enum": [
+        "modern",
+        "judou",
+        "none"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "volumes": {
+      "description": "各卷标题；卷序 0 为卷首（000.txt，序、目录等）；省略时自动生成「卷首」「卷一」「卷二」……",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "juan_no",
+          "title"
+        ],
+        "properties": {
+          "juan_no": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_edition",
+        "digital",
+        "license"
+      ],
+      "properties": {
+        "base_edition": {
+          "description": "底本",
+          "type": "string",
+          "minLength": 1
+        },
+        "digital": {
+          "description": "电子文本来源",
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "description": "public-domain / self-entered / authorized（须在 notes 写明授权方）/ SPDX 标识如 CC-BY-4.0",
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "id": {
+            "pattern": "^DZ"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "then": {
+        "required": [
+          "dz_no"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "collection": {
+            "const": "正统道藏"
+          }
+        },
+        "required": [
+          "collection"
+        ]
+      },
+      "then": {
+        "required": [
+          "bu"
+        ],
+        "properties": {
+          "bu": {
+            "enum": [
+              "洞真部",
+              "洞玄部",
+              "洞神部",
+              "太玄部",
+              "太平部",
+              "太清部",
+              "正一部"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "collection": {
+            "const": "万历续道藏"
+          }
+        },
+        "required": [
+          "collection"
+        ]
+      },
+      "then": {
+        "properties": {
+          "bu": {
+            "const": "续道藏"
+          },
+          "lei": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "bu": {
+            "enum": [
+              "洞真部",
+              "洞玄部",
+              "洞神部"
+            ]
+          }
+        },
+        "required": [
+          "bu"
+        ]
+      },
+      "then": {
+        "required": [
+          "lei"
+        ],
+        "properties": {
+          "lei": {
+            "enum": [
+              "本文类",
+              "神符类",
+              "玉诀类",
+              "灵图类",
+              "谱录类",
+              "戒律类",
+              "威仪类",
+              "方法类",
+              "众术类",
+              "记传类",
+              "赞颂类",
+              "表奏类"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "lei": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "required": [
+              "license"
+            ],
+            "properties": {
+              "license": {
+                "const": "authorized"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "required": [
+              "notes"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

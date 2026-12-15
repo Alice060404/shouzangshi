@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../docs/text.schema.json",
+  "id": "DZ0620",
+  "dz_no": 620,
+  "title": "太上老君说常清静经",
+  "title_alt": [
+    "清静经"
+  ],
+  "collection": "正统道藏",
+  "bu": "洞神部",
+  "lei": "本文类",
+  "dynasty": "隋唐五代",
+  "script": "simp",
+  "punctuation": "modern",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "正统道藏",
+    "digital": "本项目演示录入",
+    "license": "self-entered",
+    "notes": "演示数据，只录入部分内容。DZ 编号据《道藏通检》，用于正式数据前请再核对。"
+  }
+}

@@ -1,0 +1,1080 @@
+{
+  "说明": "道韵页曲目表（哔哩哔哩嵌入）。改动后跑 npm run audio:check 校验；docs/gaps/28-道韵曲目待补.csv 与此同步。place 宫观、yun 韵腔只按视频标题与介绍里写明的填，看不出的留空；origin 是转载视频注明的最初出处。sourceText.to 是本站阅读页网址 /daozang/编号/卷序，juan 写该卷卷名。 shengdan 是这首宝诰对应的神仙圣诞（shengdan.json 的 id），圣诞当天道韵页「今日一曲」优先推荐；compare 是可并排对照的同一种功课（如「早课」「晚课」），展开曲目时列出同组的其他宫观、韵腔。",
+  "categories": [
+    "早晚功课与经韵",
+    "经典诵持",
+    "常用神咒",
+    "诸真宝诰",
+    "地方韵腔与科仪",
+    "道教古琴"
+  ],
+  "items": [
+    {
+      "id": "A01",
+      "bvid": "BV1kczPB1EUm",
+      "page": 1,
+      "title": "玄门日诵早课（白云观半坛）",
+      "biliTitle": "玄门早课白云观半坛",
+      "category": "早晚功课与经韵",
+      "duration": 2413,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "白云观",
+      "yun": "十方韵",
+      "intro": "全真十方丛林早坛功课实录，包含澄清韵、八大神咒、清静经、心印经及早课诸真宝诰。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0128/1"
+      },
+      "compare": [
+        "早课"
+      ]
+    },
+    {
+      "id": "A02",
+      "bvid": "BV16FKAzrExu",
+      "page": 1,
+      "title": "玄门日诵晚课（武当紫霄宫）",
+      "biliTitle": "武当晚课紫霄宫（老版重置）",
+      "category": "早晚功课与经韵",
+      "duration": 2876,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "武当紫霄宫",
+      "yun": "武当韵",
+      "intro": "武当山紫霄宫晚坛功课实录，含步虚、救苦经、生天经、解冤经及晚课诸真宝诰。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷二",
+        "to": "/daozang/ot0128/2"
+      },
+      "compare": [
+        "晚课"
+      ]
+    },
+    {
+      "id": "A03",
+      "bvid": "BV1LVWSeDEya",
+      "page": 1,
+      "title": "正一日诵早晚课（龙虎山）",
+      "biliTitle": "《龙虎山早晚课》",
+      "category": "早晚功课与经韵",
+      "duration": 1722,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "龙虎山",
+      "yun": "龙虎山韵",
+      "intro": "龙虎山正一派早晚课诵实录，体现正一经韵板眼与祖师宝诰传承。",
+      "sourceText": {
+        "title": "太上玄门正一日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0126/1"
+      },
+      "compare": [
+        "早课",
+        "晚课"
+      ]
+    },
+    {
+      "id": "A04",
+      "bvid": "BV12sMiznEfV",
+      "page": 1,
+      "title": "武当功课经（紫霄宫全坛早课）",
+      "biliTitle": "武当紫霄宫早课（全坛）老版重置",
+      "category": "早晚功课与经韵",
+      "duration": 2890,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "武当紫霄宫",
+      "yun": "武当韵",
+      "intro": "武当紫霄宫全坛早课实录，兼全真十方韵与武当道乐特征。",
+      "sourceText": {
+        "title": "道林功课经（武当功课）",
+        "juan": "卷一",
+        "to": "/daozang/ot0025/1"
+      },
+      "compare": [
+        "早课"
+      ]
+    },
+    {
+      "id": "A05",
+      "bvid": "BV1FcydBKE5L",
+      "page": 1,
+      "title": "澄清韵（白云观）",
+      "biliTitle": "澄清韵白云观",
+      "category": "早晚功课与经韵",
+      "duration": 360,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "白云观",
+      "yun": "十方韵",
+      "intro": "早坛功课开经第一大韵：「琳琅振响，十方肃清」，北京白云观十方韵示范。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0128/1"
+      }
+    },
+    {
+      "id": "A06",
+      "bvid": "BV1GL4y1b7xE",
+      "page": 1,
+      "title": "北斗吊挂·慢澄清韵（白云观）",
+      "biliTitle": "《慢澄清韵》白云观 北斗吊挂 十方韵",
+      "category": "早晚功课与经韵",
+      "duration": 285,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "白云观",
+      "yun": "十方韵",
+      "intro": "十方韵「慢澄清」与「吊挂」联唱实录，清越平和，摄心净意。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0128/1"
+      }
+    },
+    {
+      "id": "A07",
+      "bvid": "BV1bWYLzZEAW",
+      "page": 1,
+      "title": "步虚韵（白云观）",
+      "biliTitle": "步虚韵白云观",
+      "category": "早晚功课与经韵",
+      "duration": 135,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "白云观",
+      "yun": "十方韵",
+      "intro": "步虚韵腔舒缓悠长，相传仿众仙缥缈步行虚空之声。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷二",
+        "to": "/daozang/ot0128/2"
+      }
+    },
+    {
+      "id": "A08",
+      "bvid": "BV1iSc4zoEfu",
+      "page": 1,
+      "title": "玉皇大赞（白云观）",
+      "biliTitle": "《玉皇大赞》白云观",
+      "category": "早晚功课与经韵",
+      "duration": 280,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "白云观",
+      "yun": "十方韵",
+      "intro": "斋醮与大型祝寿科仪常用赞韵，钟磬齐鸣，仪轨庄严。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0128/1"
+      }
+    },
+    {
+      "id": "A09",
+      "bvid": "BV1rjeuzAESg",
+      "page": 1,
+      "title": "五供养（供养仪韵·粤语）",
+      "biliTitle": "五供养粤语",
+      "category": "早晚功课与经韵",
+      "duration": 202,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "yun": "广府韵",
+      "intro": "科仪献香花灯涂果「五供养」唱赞（宇静道人未见单录《供斋咒》，以此近韵暂代）。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "附录",
+        "to": "/daozang/ot0128/3"
+      }
+    },
+    {
+      "id": "B01",
+      "bvid": "BV1APikB7E7o",
+      "page": 1,
+      "title": "太上老君说常清静妙经",
+      "biliTitle": "清静經宝岛清微韵",
+      "category": "经典诵持",
+      "duration": 195,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "yun": "清微韵",
+      "intro": "早课必诵要经，清微韵念诵清晰平和，适合配合原经文跟读。",
+      "sourceText": {
+        "title": "太上老君说常清静妙经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0620/1"
+      }
+    },
+    {
+      "id": "B02",
+      "bvid": "BV1Ti421v7Hn",
+      "page": 1,
+      "title": "道德真经（全本诵读）",
+      "biliTitle": "《道德经》全本诵读",
+      "category": "经典诵持",
+      "duration": 3204,
+      "uploader": "诵读客",
+      "uploaderTag": "原创诵读",
+      "uploaderUrl": "https://space.bilibili.com/3176828",
+      "intro": "《道德经》八十一章全本诵读（选用原创人声诵读替代）。",
+      "sourceText": {
+        "title": "道德真经",
+        "juan": "卷一",
+        "to": "/daozang/dz0664/1"
+      }
+    },
+    {
+      "id": "B03",
+      "bvid": "BV1UbVDzkEH9",
+      "page": 1,
+      "title": "灵宝无量度人上品妙经（龙虎山版）",
+      "biliTitle": "龙虎山度人重置",
+      "category": "经典诵持",
+      "duration": 2399,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "龙虎山",
+      "yun": "龙虎山韵",
+      "intro": "《正统道藏》首经，龙虎山韵念诵重置版。",
+      "sourceText": {
+        "title": "灵宝无量度人上品妙经",
+        "juan": "卷一",
+        "to": "/daozang/dz0001/1"
+      }
+    },
+    {
+      "id": "B04",
+      "bvid": "BV1ZRWQe8E6Q",
+      "page": 1,
+      "title": "太上玄灵北斗本命延生真经（白云观）",
+      "biliTitle": "白云观北斗",
+      "category": "经典诵持",
+      "duration": 5241,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "白云观",
+      "yun": "十方韵",
+      "intro": "礼斗祈安必诵经典，北京白云观科仪版。",
+      "sourceText": {
+        "title": "太上玄灵北斗本命延生真经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0622/1"
+      }
+    },
+    {
+      "id": "B05",
+      "bvid": "BV1eGJhz5EhR",
+      "page": 1,
+      "title": "太上三元赐福赦罪解厄消灾延生保命妙经（三官经）",
+      "biliTitle": "龙虎山三官新版重置",
+      "category": "经典诵持",
+      "duration": 1549,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "龙虎山",
+      "yun": "龙虎山韵",
+      "intro": "龙虎山版《三官经》念诵，三元节及日常祈福常诵。",
+      "sourceText": {
+        "title": "太上三元赐福赦罪解厄消灾延生保命妙经",
+        "juan": "全一卷",
+        "to": "/daozang/dz1442/1"
+      }
+    },
+    {
+      "id": "B06",
+      "bvid": "BV1aY411W739",
+      "page": 1,
+      "title": "高上玉皇心印妙经（茅山）",
+      "biliTitle": "《心印妙经》茅山 道乐 经韵",
+      "category": "经典诵持",
+      "duration": 82,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "茅山",
+      "yun": "茅山韵",
+      "intro": "早课及内丹修行核心短经：「上药三品，神与气精」。",
+      "sourceText": {
+        "title": "高上玉皇心印经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0013/1"
+      }
+    },
+    {
+      "id": "B07",
+      "bvid": "BV18a411r7TG",
+      "page": 1,
+      "title": "黄帝阴符经（古琴唱诵版）",
+      "biliTitle": "《黄帝阴符经》古琴唱诵版 转载于道之音 勿投币",
+      "category": "经典诵持",
+      "duration": 404,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "origin": {
+        "name": "道之音"
+      },
+      "intro": "古琴伴奏吟诵《黄帝阴符经》三百余言，清越古朴。",
+      "sourceText": {
+        "title": "黄帝阴符经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0031/1"
+      }
+    },
+    {
+      "id": "B08",
+      "bvid": "BV1KF411z7i2",
+      "page": 1,
+      "title": "九天应元雷声普化天尊玉枢宝经（永修天师宫）",
+      "biliTitle": "《玉枢宝经》永修天师宫版 道乐 经韵",
+      "category": "经典诵持",
+      "duration": 1421,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "永修天师宫",
+      "intro": "雷法与正一派核心宝经，永修天师宫念诵本。",
+      "sourceText": {
+        "title": "九天应元雷声普化天尊玉枢宝经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0016/1"
+      }
+    },
+    {
+      "id": "B09",
+      "bvid": "BV1tR4y1s7Yd",
+      "page": 1,
+      "title": "太上升玄消灾护命妙经（龙门洞）",
+      "biliTitle": "《灵宝升玄消灾护命妙经》龙门洞 道乐 经韵",
+      "category": "经典诵持",
+      "duration": 112,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "龙门洞",
+      "yun": "十方韵",
+      "intro": "早课及日常持诵经典，龙门洞经韵版。",
+      "sourceText": {
+        "title": "太上升玄消灾护命妙经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0019/1"
+      }
+    },
+    {
+      "id": "B10",
+      "bvid": "BV1q44y1a7mo",
+      "page": 1,
+      "title": "太上洞玄灵宝救苦妙经（茅山）",
+      "biliTitle": "《灵宝救苦经》茅山 道乐 经韵",
+      "category": "经典诵持",
+      "duration": 198,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "茅山",
+      "yun": "茅山韵",
+      "intro": "晚课及度亡科仪常诵经典，茅山韵。",
+      "sourceText": {
+        "title": "太上洞玄灵宝救苦妙经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0374/1"
+      }
+    },
+    {
+      "id": "B11",
+      "bvid": "BV1yu411S7CT",
+      "page": 1,
+      "title": "太上说南斗六司延寿度人妙经（闽南语）",
+      "biliTitle": "《南斗经》闽南语 道乐经韵",
+      "category": "经典诵持",
+      "duration": 2464,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "yun": "闽南语",
+      "intro": "礼斗延寿经典，闽南语传统腔调保留古音韵律。",
+      "sourceText": {
+        "title": "太上说南斗六司延寿度人妙经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0624/1"
+      }
+    },
+    {
+      "id": "B12",
+      "bvid": "BV1L34y197iw",
+      "page": 1,
+      "title": "太上道君说解冤拔度妙经（茅山）",
+      "biliTitle": "《解冤拔罪妙经》茅山道乐 经韵",
+      "category": "经典诵持",
+      "duration": 140,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "茅山",
+      "yun": "茅山韵",
+      "intro": "晚课及解冤拔罪科仪常诵经典，茅山韵。",
+      "sourceText": {
+        "title": "太上道君说解冤拔度妙经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0372/1"
+      }
+    },
+    {
+      "id": "B13",
+      "bvid": "BV1NM4y1A7m8",
+      "page": 1,
+      "title": "太上灵宝天尊说禳灾度厄经（龙门洞）",
+      "biliTitle": "《禳灾度厄经》龙门洞 道乐 经韵",
+      "category": "经典诵持",
+      "duration": 67,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "龙门洞",
+      "yun": "十方韵",
+      "intro": "晚课及祈安消灾常诵短经，龙门洞十方韵。",
+      "sourceText": {
+        "title": "太上灵宝天尊说禳灾度厄经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0357/1"
+      }
+    },
+    {
+      "id": "B14",
+      "bvid": "BV1M1cLeHEMB",
+      "page": 1,
+      "title": "太上老君说天妃救苦灵验经（妈祖经）",
+      "biliTitle": "《妈祖经》",
+      "category": "经典诵持",
+      "duration": 3145,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "intro": "东南沿海宫观及天妃信俗重要诵经。",
+      "sourceText": {
+        "title": "太上老君说天妃救苦灵验经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0649/1"
+      }
+    },
+    {
+      "id": "B15",
+      "bvid": "BV1CPikB7EEj",
+      "page": 1,
+      "title": "丘祖忏悔文（武当韵）",
+      "biliTitle": "丘祖忏悔文武当韵",
+      "category": "经典诵持",
+      "duration": 135,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "yun": "武当韵",
+      "intro": "全真功课与自省修持高频名篇，武当韵诵持。"
+    },
+    {
+      "id": "C01",
+      "bvid": "BV1hbBaBTEMS",
+      "page": 1,
+      "title": "八大神咒（武当韵）",
+      "biliTitle": "八大神咒武当韵",
+      "category": "常用神咒",
+      "duration": 103,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "yun": "武当韵",
+      "intro": "早坛功课启诵之八大神咒（净心、净口、净身、安土地、净天地、祝香、金光、玄蕴）。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0128/1"
+      }
+    },
+    {
+      "id": "C02",
+      "bvid": "BV13341117tQ",
+      "page": 1,
+      "title": "金光神咒（十三版合集·附字幕）",
+      "biliTitle": "《金光咒》十三版合集，附字幕 道乐 经韵",
+      "category": "常用神咒",
+      "duration": 717,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "intro": "汇集各派传统金光神咒念诵腔调（附唱词字幕），便于对比听辨。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0128/1"
+      }
+    },
+    {
+      "id": "C03",
+      "bvid": "BV1KTeuzuELT",
+      "page": 1,
+      "title": "祝香咒（白云观）",
+      "biliTitle": "祝香咒白云观",
+      "category": "常用神咒",
+      "duration": 177,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "白云观",
+      "yun": "十方韵",
+      "intro": "「道由心学，心假香传」，早晚课及科仪上香必诵之咒。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0128/1"
+      }
+    },
+    {
+      "id": "C04",
+      "bvid": "BV1kL4y137bF",
+      "page": 1,
+      "title": "先天豁落灵官咒（北极宫）",
+      "biliTitle": "《王帅诰》（灵官咒）北极宫",
+      "category": "常用神咒",
+      "duration": 93,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "北极宫",
+      "intro": "王灵官护法神咒，常见于早课与护坛科仪。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0128/1"
+      }
+    },
+    {
+      "id": "C05",
+      "bvid": "BV1Au4y1n7Mx",
+      "page": 1,
+      "title": "天蓬神咒",
+      "biliTitle": "天蓬神咒",
+      "category": "常用神咒",
+      "duration": 244,
+      "uploader": "清微道宗",
+      "uploaderTag": "原创发布",
+      "uploaderUrl": "https://space.bilibili.com/660898592",
+      "intro": "北帝法脉核心护身大咒（宇静道人仅收天蓬宝诰，此条采用清微道宗原发版）。",
+      "sourceText": {
+        "title": "太上洞渊北帝天蓬护命消灾神咒妙经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0053/1"
+      }
+    },
+    {
+      "id": "C06",
+      "bvid": "BV1g34y167Hc",
+      "page": 1,
+      "title": "北斗咒（紫霄宫武当韵）",
+      "biliTitle": "《北斗咒》紫霄宫 武当韵 道乐 经韵",
+      "category": "常用神咒",
+      "duration": 83,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "武当紫霄宫",
+      "yun": "武当韵",
+      "intro": "礼斗及北斗经中配套神咒，武当山紫霄宫腔调。",
+      "sourceText": {
+        "title": "太上玄灵北斗本命延生真经",
+        "juan": "全一卷",
+        "to": "/daozang/dz0622/1"
+      }
+    },
+    {
+      "id": "C07",
+      "bvid": "BV1vntRzvEPs",
+      "page": 1,
+      "title": "洒净韵（白云观）",
+      "biliTitle": "洒净韵白云观",
+      "category": "常用神咒",
+      "duration": 366,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "白云观",
+      "yun": "十方韵",
+      "intro": "斋醮开坛净坛洒净科仪经韵，北京白云观十方韵。",
+      "sourceText": {
+        "title": "广成仪制",
+        "juan": "卷首",
+        "to": "/daozang/zw0124/0"
+      }
+    },
+    {
+      "id": "D01",
+      "bvid": "BV15h4y1f7w9",
+      "page": 1,
+      "title": "三清总诰（唱诵版）",
+      "biliTitle": "《三清总诰》唱诵版",
+      "category": "诸真宝诰",
+      "duration": 211,
+      "uploader": "健康兴善-",
+      "uploaderTag": "原创唱诵",
+      "uploaderUrl": "https://space.bilibili.com/3494378519661260",
+      "intro": "总赞三清圣号之宝诰（另有宇静道人《诸真宝诰》合集 BV17341147oz）。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "laojun",
+        "lingbao",
+        "yuanshi"
+      ]
+    },
+    {
+      "id": "D02",
+      "bvid": "BV1Eb4y1e7HL",
+      "page": 1,
+      "title": "弥罗宝诰（玉皇宝诰·武当韵）",
+      "biliTitle": "《弥罗宝诰》武当韵 紫霄宫 道乐 经韵",
+      "category": "诸真宝诰",
+      "duration": 76,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "武当紫霄宫",
+      "yun": "武当韵",
+      "intro": "全真早课四御首诰，武当紫霄宫韵。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "yuhuang"
+      ]
+    },
+    {
+      "id": "D03",
+      "bvid": "BV1xq4y1c7Cn",
+      "page": 1,
+      "title": "斗姥宝诰（拜诰·龙门洞）",
+      "biliTitle": "《斗姥宝诰》拜诰 龙门洞 十方韵 道乐",
+      "category": "诸真宝诰",
+      "duration": 682,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "龙门洞",
+      "yun": "十方韵",
+      "intro": "全真晚课及礼斗核心宝诰，龙门洞十方韵拜诰全本。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "doumu"
+      ]
+    },
+    {
+      "id": "D04",
+      "bvid": "BV1eF411h7tt",
+      "page": 1,
+      "title": "三官宝诰（合集）",
+      "biliTitle": "《三官宝诰合集》（赐福、赦罪、解厄）道乐 经韵",
+      "category": "诸真宝诰",
+      "duration": 369,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "intro": "涵盖天官赐福、地官赦罪、水官解厄三官宝诰合集。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "tianguan",
+        "diguan",
+        "shuiguan"
+      ]
+    },
+    {
+      "id": "D05",
+      "bvid": "BV1PL41177XN",
+      "page": 1,
+      "title": "玄天宝诰（武当韵）",
+      "biliTitle": "《玄天宝诰》武当韵 道乐 经韵",
+      "category": "诸真宝诰",
+      "duration": 59,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "yun": "武当韵",
+      "intro": "真武大帝宝诰，武当山传统经韵。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "zhenwu"
+      ]
+    },
+    {
+      "id": "D06",
+      "bvid": "BV1P8PFzqEZU",
+      "page": 1,
+      "title": "祖天师宝诰（宝岛天师府版）",
+      "biliTitle": "《礼天师》宝岛天师府版",
+      "category": "诸真宝诰",
+      "duration": 203,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "台湾天师府",
+      "intro": "正一祖师张道陵天师宝诰，正一与全真晚课均诵。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "tianshi"
+      ]
+    },
+    {
+      "id": "D07",
+      "bvid": "BV167gPzXETF",
+      "page": 1,
+      "title": "普化宝诰（雷祖宝诰）",
+      "biliTitle": "普化宝诰（新版）六月二十四",
+      "category": "诸真宝诰",
+      "duration": 37,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "intro": "九天应元雷声普化天尊宝诰，早课末及玉枢经前常诵。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "leizu"
+      ]
+    },
+    {
+      "id": "D08",
+      "bvid": "BV1N44y1s71Z",
+      "page": 1,
+      "title": "太乙救苦宝诰（龙门洞）",
+      "biliTitle": "《救苦宝诰》龙门洞 十方韵",
+      "category": "诸真宝诰",
+      "duration": 54,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "龙门洞",
+      "yun": "十方韵",
+      "intro": "东极青华大帝太乙救苦天尊宝诰，晚课核心宝诰。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "jiuku"
+      ]
+    },
+    {
+      "id": "D09",
+      "bvid": "BV13T4y127Gu",
+      "page": 1,
+      "title": "报恩宝诰（龙门洞）",
+      "biliTitle": "《报恩宝诰》龙门洞 十方韵 道乐",
+      "category": "诸真宝诰",
+      "duration": 58,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "龙门洞",
+      "yun": "十方韵",
+      "intro": "「玄元应化，武曲分真」，晚课报父母恩德宝诰。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      }
+    },
+    {
+      "id": "D10",
+      "bvid": "BV1dY41187S2",
+      "page": 1,
+      "title": "文昌帝君宝诰（龙门洞）",
+      "biliTitle": "《文昌宝诰》龙门洞 十方韵 道乐",
+      "category": "诸真宝诰",
+      "duration": 67,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "龙门洞",
+      "yun": "十方韵",
+      "intro": "文昌梓潼帝君宝诰，龙门洞十方韵。",
+      "sourceText": {
+        "title": "诸师真诰",
+        "juan": "卷一",
+        "to": "/daozang/dz0309/1"
+      },
+      "shengdan": [
+        "wenchang"
+      ]
+    },
+    {
+      "id": "D11",
+      "bvid": "BV1JL4y1x7UH",
+      "page": 1,
+      "title": "王灵官宝诰（南岳大庙）",
+      "biliTitle": "《灵官宝诰》南岳大庙 十方韵",
+      "category": "诸真宝诰",
+      "duration": 160,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "南岳大庙",
+      "yun": "十方韵",
+      "intro": "豁落灵官王天君宝诰，南岳大庙十方韵。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      }
+    },
+    {
+      "id": "D12",
+      "bvid": "BV1CF411q7Ch",
+      "page": 1,
+      "title": "吕祖宝诰（蓬瀛仙馆广府韵）",
+      "biliTitle": "《吕祖宝诰》蓬瀛仙馆 广府韵 道乐 经韵",
+      "category": "诸真宝诰",
+      "duration": 55,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "蓬瀛仙馆",
+      "yun": "广府韵",
+      "intro": "纯阳祖师吕洞宾宝诰，香港蓬瀛仙馆广府韵。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "lvzu"
+      ]
+    },
+    {
+      "id": "D13",
+      "bvid": "BV1pu411X7Jw",
+      "page": 1,
+      "title": "邱祖宝诰（合集）",
+      "biliTitle": "《邱祖宝诰合集》（丘处机）",
+      "category": "诸真宝诰",
+      "duration": 304,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "intro": "长春真人丘处机祖师宝诰。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      },
+      "shengdan": [
+        "qiuzu"
+      ]
+    },
+    {
+      "id": "D14",
+      "bvid": "BV1BP4y1n7iA",
+      "page": 1,
+      "title": "三茅真君宝诰（茅山）",
+      "biliTitle": "《三茅真君宝诰》茅山 道乐 经韵",
+      "category": "诸真宝诰",
+      "duration": 81,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "茅山",
+      "yun": "茅山韵",
+      "intro": "上清茅山三茅真君宝诰，茅山道乐传本。",
+      "sourceText": {
+        "title": "诸真宝诰",
+        "juan": "全一卷",
+        "to": "/daozang/ot0139/1"
+      }
+    },
+    {
+      "id": "E01",
+      "bvid": "BV19gCwBiEVt",
+      "page": 1,
+      "title": "成都青羊宫晚课（广成韵）",
+      "biliTitle": "青羊宫晚课广成韵",
+      "category": "地方韵腔与科仪",
+      "duration": 3697,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "青羊宫",
+      "yun": "广成韵",
+      "intro": "西南全真代表性非遗韵腔「广成韵」，成都青羊宫晚坛功课实录。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷二",
+        "to": "/daozang/ot0128/2"
+      },
+      "compare": [
+        "晚课"
+      ]
+    },
+    {
+      "id": "E02",
+      "bvid": "BV1mtC4BcEsb",
+      "page": 1,
+      "title": "茅山早课（上清茅山韵）",
+      "biliTitle": "茅山早课",
+      "category": "地方韵腔与科仪",
+      "duration": 2454,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "茅山",
+      "yun": "茅山韵",
+      "intro": "江南道教名山茅山早坛功课实录，声腔别具古意。",
+      "sourceText": {
+        "title": "玄门日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0128/1"
+      },
+      "compare": [
+        "早课"
+      ]
+    },
+    {
+      "id": "E03",
+      "bvid": "BV15655zpEk8",
+      "page": 1,
+      "title": "上海韵虹庙早课（江南正一）",
+      "biliTitle": "上海韵虹庙早课",
+      "category": "地方韵腔与科仪",
+      "duration": 1275,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "place": "上海韵虹庙",
+      "yun": "江南正一",
+      "intro": "上海正一宫观早课实录，蕴含江南丝竹与地方道乐底色。",
+      "sourceText": {
+        "title": "太上玄门正一日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0126/1"
+      },
+      "compare": [
+        "早课"
+      ]
+    },
+    {
+      "id": "E04",
+      "bvid": "BV17JgVzVEgs",
+      "page": 1,
+      "title": "广府粤语三皈依（吕祖忏）",
+      "biliTitle": "粤语三皈依（吕祖忏）",
+      "category": "地方韵腔与科仪",
+      "duration": 283,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "yun": "广府韵",
+      "intro": "岭南广府韵《吕祖忏》三皈依唱段，体现广府科仪音乐特色。",
+      "sourceText": {
+        "title": "吕祖无极宝忏",
+        "juan": "卷一",
+        "to": "/daozang/ot0015/1"
+      }
+    },
+    {
+      "id": "E05",
+      "bvid": "BV1nLreBvEWK",
+      "page": 1,
+      "title": "宝岛清微早坛功课（闽南语）",
+      "biliTitle": "清微早坛功课宝岛闽南语",
+      "category": "地方韵腔与科仪",
+      "duration": 3539,
+      "uploader": "宇静道人",
+      "uploaderTag": "UP主转载整理",
+      "uploaderUrl": "https://space.bilibili.com/1442376442",
+      "yun": "清微韵",
+      "intro": "闽南语诵持之清微早坛功课，保留古汉语声韵特征。",
+      "sourceText": {
+        "title": "太上玄门正一日诵早晚功课经",
+        "juan": "卷一",
+        "to": "/daozang/ot0126/1"
+      },
+      "compare": [
+        "早课"
+      ]
+    },
+    {
+      "id": "F01",
+      "bvid": "BV1KxPHegEhP",
+      "page": 1,
+      "title": "道乐古琴·南清宫全曲",
+      "biliTitle": "道乐古琴—南清宫全曲",
+      "category": "道教古琴",
+      "duration": 196,
+      "uploader": "十三琴斋主人",
+      "uploaderTag": "琴家原创",
+      "uploaderUrl": "https://space.bilibili.com/10361130",
+      "intro": "成都琴家宋文庭将全真广成韵名曲《南清宫》移植为古琴独奏。",
+      "sourceText": {
+        "title": "南华真经",
+        "juan": "卷一",
+        "to": "/daozang/dz0670/1"
+      }
+    },
+    {
+      "id": "F02",
+      "bvid": "BV1Ts411y7Qx",
+      "page": 1,
+      "title": "古琴·神人畅（钧天坊）",
+      "biliTitle": "［古琴］神人畅",
+      "category": "道教古琴",
+      "duration": 435,
+      "uploader": "钧天坊",
+      "uploaderTag": "非遗基地官号",
+      "uploaderUrl": "https://space.bilibili.com/37627277",
+      "intro": "古琴传统大曲《神人畅》，钧天坊（国家级非遗保护研究基地）演奏。",
+      "sourceText": {
+        "title": "南华真经",
+        "juan": "卷一",
+        "to": "/daozang/dz0670/1"
+      }
+    }
+  ]
+}

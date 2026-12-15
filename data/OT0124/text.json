@@ -1,0 +1,35 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0124",
+  "title": "無根樹",
+  "title_alt": [
+    "无根树词",
+    "张三丰无根树"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "张三丰（托名）",
+      "role": "撰",
+      "dynasty": "明"
+    }
+  ],
+  "dynasty": "明",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "托名明代张三丰所作的内丹道情，共二十四首，每首以「无根树，花正……」起句（花正幽、花正微、花正孤……），借「无根树」比喻人身无根、浮生如寄，劝人及早回头修道，并以树木嫁接、阴阳配合等譬喻讲内丹修炼。语言通俗、可歌可诵，清代收入《张三丰全书》，刘一明（悟元子）有注，本站正文附有悟元注本的异文小注。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清代《张三丰全书》及民国通行单行本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E7%84%A1%E6%A0%B9%E6%A8%B9",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2330257（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

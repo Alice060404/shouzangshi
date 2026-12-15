@@ -1,0 +1,36 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0129",
+  "title": "呂祖心經",
+  "title_alt": [
+    "吕帝心经",
+    "纯阳帝君心经",
+    "纯阳吕祖心经"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "吕洞宾（托名）",
+      "role": "撰",
+      "dynasty": "唐"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清末民国流传极广的吕祖修心劝善短经，全篇四言韵文，以「天生万物，惟人最灵」「欲善其身，先治其心」为纲，畅论以正心治妄心、明心见性之要。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清末民国宫观与鸾堂通行单行本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%91%82%E7%A5%96%E5%BF%83%E7%B6%93",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2617882（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

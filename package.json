@@ -1,0 +1,53 @@
+{
+  "name": "dao-litcheng",
+  "private": true,
+  "description": "守藏室：道藏与道教文化数字典藏 · dao.litcheng.com",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:api": "npm run dev -w backend",
+    "dev:web": "npm run dev -w frontend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "build": "npm run audio:check && npm run build -w frontend && npm run build -w backend",
+    "start": "npm run start -w backend",
+    "db:reset": "npm run db:reset -w backend",
+    "fonts": "npm run fonts -w backend",
+    "gaps": "npm run gaps -w backend",
+    "audio:check": "npm run audio:check -w backend --",
+    "daily": "npm run daily -w backend",
+    "huizi:import": "npm run huizi:import -w backend",
+    "huizi:compose": "npm run huizi:compose -w backend --",
+    "glyphs": "npm run glyphs -w backend --",
+    "glyphs:sync": "npm run glyphs:sync -w backend --",
+    "import": "npm run import -w backend --",
+    "test": "npm test -w backend && npm test -w frontend",
+    "smoke": "node scripts/smoke.mjs",
+    "books:convert": "npm run books:convert -w backend --",
+    "catalog:alts": "npm run catalog:alts -w backend",
+    "wikisource:fetch": "npm run wikisource:fetch -w backend --",
+    "ocr:pdf": "python backend/scripts/ocr/pdf-to-book.py",
+    "scans:build": "python backend/scripts/scans/build.py",
+    "scans:sjb:extract": "python -X utf8 backend/scripts/scans/sjb_extract.py",
+    "scans:sjb": "python -X utf8 backend/scripts/scans/sjb_plan.py && python -X utf8 backend/scripts/scans/sjb_align.py",
+    "scans:sjb:hd": "python -X utf8 backend/scripts/scans/sjb_hd.py",
+    "scans:sjb:spotcheck": "python -X utf8 backend/scripts/scans/sjb_spotcheck.py",
+    "kanripo:fetch": "npm run kanripo:fetch -w backend --",
+    "kanripo:convert": "npm run kanripo:convert -w backend --",
+    "kanripo:composites": "npm run kanripo:composites -w backend --",
+    "kanripo:line-review": "npm run kanripo:line-review -w backend --"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
+  }
+}

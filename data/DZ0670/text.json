@@ -1,0 +1,27 @@
+{
+  "id": "DZ0670",
+  "dz_no": 670,
+  "title": "南華真經",
+  "title_alt": [
+    "莊子",
+    "南華經"
+  ],
+  "collection": "正统道藏",
+  "bu": "洞神部",
+  "lei": "本文类",
+  "authors": [
+    {
+      "name": "莊周",
+      "role": "撰"
+    }
+  ],
+  "dynasty": "先秦",
+  "script": "trad",
+  "punctuation": "modern",
+  "source": {
+    "base_edition": "CHANT（据漢籍リポジトリ《莊子》三十三篇按《正统道藏》十卷分卷补全）",
+    "digital": "漢籍リポジトリ（Kanseki Repository）KR5c0051（补全底本：https://github.com/kanripo/KR5c0126）",
+    "license": "CC-BY-SA-4.0",
+    "notes": "中华道藏位置 ZHDZ13p0001；据漢籍リポジトリ目录 KR5c0051（四部丛刊本）原卷一、二全缺且多卷卷首残损，今据同源 KR5c0126（CHANT 本《莊子》三十三篇）按《正统道藏》十卷分卷补全，并补内、外、杂篇题"
+  }
+}

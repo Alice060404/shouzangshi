@@ -1,0 +1,46 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "ZW0263",
+  "title": "圓嶠內篇",
+  "title_alt": [
+    "李涵虚西派丹经",
+    "后天串述",
+    "后天串述文终经",
+    "循途录",
+    "李涵虚道情诗词杂著"
+  ],
+  "collection": "藏外道书",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "李涵虚",
+      "role": "撰",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "内丹西派祖师李涵虚代表作《圆峤内篇》未收三编合刊：卷一《后天串述文终经》（九层筑基入门次第）、卷二《循途录》（九层炼心功夫）、卷三《道情诗词杂著》。全编另含《道窍谈》（ZW0187）、《三车秘旨》（ZW0188）及《太上十三经注解》（ZW0262），至此六编全齐。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "卷一 後天串述文終經"
+    },
+    {
+      "juan_no": 2,
+      "title": "卷二 循途錄"
+    },
+    {
+      "juan_no": 3,
+      "title": "卷三 道情詩詞雜著"
+    }
+  ],
+  "source": {
+    "base_edition": "清道光咸丰间李西月（涵虚）《圆峤内篇》刻本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%9C%93%E5%B6%A0%E5%85%A7%E7%AF%87",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.807954（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

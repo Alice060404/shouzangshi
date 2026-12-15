@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../docs/text.schema.json",
+  "id": "DZ0001",
+  "dz_no": 1,
+  "title": "灵宝无量度人上品妙经",
+  "title_alt": [
+    "度人经"
+  ],
+  "collection": "正统道藏",
+  "bu": "洞真部",
+  "lei": "本文类",
+  "dynasty": "魏晋南北朝",
+  "script": "simp",
+  "punctuation": "modern",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "卷一（节选）"
+    }
+  ],
+  "source": {
+    "base_edition": "正统道藏",
+    "digital": "本项目演示录入",
+    "license": "self-entered",
+    "notes": "演示数据，只录入部分内容。DZ 编号据《道藏通检》，用于正式数据前请再核对。"
+  }
+}

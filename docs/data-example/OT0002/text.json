@@ -1,0 +1,17 @@
+{
+  "$schema": "../../text.schema.json",
+  "id": "OT0002",
+  "title": "示例繁體句讀經",
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "dynasty": "隋唐五代",
+  "script": "trad",
+  "punctuation": "judou",
+  "source": {
+    "base_edition": "（示例）某本",
+    "digital": "自行录入",
+    "license": "self-entered",
+    "notes": "正文取自《清静经》，演示繁体权威文本与句读写法。"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@dao/backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cross-env DAO_API_NO_CACHE=1 tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.scripts.json",
+    "start": "cross-env NODE_ENV=production node --max-old-space-size=64 --max-semi-space-size=2 dist/index.js",
+    "db:reset": "tsx src/reset.ts",
+    "fonts": "tsx scripts/build-fonts.ts",
+    "gaps": "tsx scripts/gaps.ts",
+    "indexnow": "tsx scripts/indexnow.ts",
+    "audio:check": "tsx scripts/audio-check.ts",
+    "huizi:import": "tsx scripts/huizi/import.ts",
+    "huizi:compose": "tsx scripts/huizi/compose.ts",
+    "glyphs": "tsx scripts/glyphs/build.ts",
+    "glyphs:sync": "tsx scripts/glyphs/publish.ts",
+    "import": "tsx scripts/import.ts",
+    "test": "tsx --test test/*.test.ts",
+    "t2s": "tsx scripts/build-t2s.ts",
+    "books:convert": "tsx scripts/books/convert.ts",
+    "catalog:alts": "tsx scripts/catalog/apply-alts.ts",
+    "catalog:drafts": "tsx scripts/catalog/summary-drafts.ts",
+    "wikisource:fetch": "tsx scripts/wikisource/fetch.ts",
+    "kanripo:fetch": "tsx scripts/kanripo/fetch.ts",
+    "kanripo:convert": "tsx scripts/kanripo/convert.ts",
+    "kanripo:composites": "tsx scripts/kanripo/build-composites.ts",
+    "kanripo:line-review": "tsx scripts/kanripo/line-review.ts",
+    "daily": "tsx scripts/daily.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.0",
+    "ajv": "^8.20.0",
+    "better-sqlite3": "^12.2.0",
+    "hono": "^4.6.0",
+    "opencc-js": "^1.4.2"
+  },
+  "devDependencies": {
+    "@kurgm/kage-engine": "^0.7.0",
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.0.0",
+    "cross-env": "^7.0.3",
+    "harfbuzzjs": "^1.6.4",
+    "subset-font": "^2.9.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

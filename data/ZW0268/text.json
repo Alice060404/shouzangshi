@@ -1,0 +1,41 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "ZW0268",
+  "title": "與林奮千先生書",
+  "title_alt": [
+    "与林奋千书",
+    "古书隐楼藏书与林奋千书",
+    "闵一得与林奋千书"
+  ],
+  "collection": "藏外道书",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "陆世忱",
+      "role": "撰",
+      "dynasty": "清"
+    },
+    {
+      "name": "闵一得",
+      "role": "编",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清代陆世忱（古棠约菴）撰、闵一得辑入《古书隐楼藏书》第十二册《清规玄妙》附刻未收单篇，以书札往还形式详论心性之「觉」与全真内丹修持关窍。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清道光辑、光绪三十年（1904）重刻《古书隐楼藏书》第十二册附刻本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E8%88%87%E6%9E%97%E5%A5%AE%E5%8D%83%E5%85%88%E7%94%9F%E6%9B%B8",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2092425（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

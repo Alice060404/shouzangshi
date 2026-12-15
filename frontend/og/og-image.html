@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  分享卡片（og:image）的底稿：1200×630，用站上的霞鹜文楷（OFL 1.1，fonts-src/ 下，不进 git）与宣纸、朱砂、墨三色。
+  改了这里之后重新生成 frontend/public/og-image.png：
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --hide-scrollbars \
+      --window-size=1200,630 --screenshot=frontend/public/og-image.png frontend/og/og-image.html
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Dao Kai';
+        src: url('../../fonts-src/LXGWWenKai-Regular.ttf');
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        background: #f4eedf;
+        color: #2b2622;
+        font-family: 'Dao Kai', serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 72px;
+      }
+      .frame {
+        position: absolute;
+        inset: 28px;
+        border: 2px solid #2b262233;
+      }
+      svg {
+        width: 220px;
+        height: 220px;
+        flex: none;
+      }
+      h1 {
+        margin: 0;
+        font-size: 128px;
+        font-weight: normal;
+        letter-spacing: 0.18em;
+      }
+      p {
+        margin: 18px 0 0;
+        font-size: 40px;
+        letter-spacing: 0.12em;
+        color: #2b2622cc;
+      }
+      .tags {
+        margin-top: 34px;
+        font-size: 30px;
+        letter-spacing: 0.3em;
+        color: #a8312a;
+      }
+      .host {
+        position: absolute;
+        right: 64px;
+        bottom: 50px;
+        font-family: Georgia, serif;
+        font-size: 24px;
+        letter-spacing: 0.08em;
+        color: #2b262299;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame"></div>
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" fill="#a8312a" />
+      <g transform="translate(32 32) scale(0.8) translate(-32 -32)">
+        <circle cx="32" cy="32" r="20" fill="#f5efe0" />
+        <path d="M32 12a20 20 0 0 1 0 40a10 10 0 0 1 0-20a10 10 0 0 0 0-20z" fill="#2b2622" />
+        <circle cx="32" cy="22" r="3.2" fill="#f5efe0" />
+        <circle cx="32" cy="42" r="3.2" fill="#2b2622" />
+      </g>
+    </svg>
+    <div>
+      <h1>守藏室</h1>
+      <p>道藏与道教文化数字典藏</p>
+      <div class="tags">道藏 · 讳字 · 道历 · 道史 · 道韵</div>
+    </div>
+    <div class="host">dao.litcheng.com</div>
+  </body>
+</html>
