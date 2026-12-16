@@ -5,15 +5,16 @@
 import { CheckCircle2, Flag, Loader2, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
+import { msg, tn, useT } from '../i18n';
 
 export type ErrataCategory = 'typo' | 'glyph' | 'punctuation' | 'structure' | 'other';
 
 const CATEGORIES: { value: ErrataCategory; label: string }[] = [
-  { value: 'typo', label: '错字 / 异文' },
-  { value: 'glyph', label: '缺字 / 字图 / 讳字' },
-  { value: 'punctuation', label: '标点 / 断句' },
-  { value: 'structure', label: '卷次 / 标题 / 排版' },
-  { value: 'other', label: '其他' },
+  { value: 'typo', label: msg('错字 / 异文') },
+  { value: 'glyph', label: msg('缺字 / 字图 / 讳字') },
+  { value: 'punctuation', label: msg('标点 / 断句') },
+  { value: 'structure', label: msg('卷次 / 标题 / 排版') },
+  { value: 'other', label: msg('其他') },
 ];
 
 const SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined)?.trim() ?? '';
@@ -51,7 +52,7 @@ function loadTurnstile(): Promise<TurnstileApi> {
     const existing = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SCRIPT_SRC}"]`);
     if (existing) {
       existing.addEventListener('load', () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('Turnstile 未就绪'))));
-      existing.addEventListener('error', () => reject(new Error('人机验证脚本加载失败')));
+      existing.addEventListener('error', () => reject(new Error(msg('人机验证脚本加载失败'))));
       return;
     }
     const script = document.createElement('script');
@@ -64,7 +65,7 @@ function loadTurnstile(): Promise<TurnstileApi> {
     };
     script.onerror = () => {
       turnstileLoadPromise = null;
-      reject(new Error('人机验证脚本加载失败，请检查网络'));
+      reject(new Error(msg('人机验证脚本加载失败，请检查网络')));
     };
     document.head.appendChild(script);
   });
@@ -84,6 +85,7 @@ export interface ErrataTarget {
 }
 
 export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; onClose: () => void }) {
+  const t = useT();
   const [scope, setScope] = useState<'text' | 'volume'>('text');
   const [category, setCategory] = useState<ErrataCategory>('typo');
   const [quote, setQuote] = useState('');
@@ -171,12 +173,12 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
           'expired-callback': () => {
             if (!alive) return;
             setTurnstileToken('');
-            setTurnstileError('人机验证已过期，请重新验证');
+            setTurnstileError(t('人机验证已过期，请重新验证'));
           },
           'error-callback': () => {
             if (!alive) return;
             setTurnstileToken('');
-            setTurnstileError('人机验证加载异常，请稍后重试');
+            setTurnstileError(t('人机验证加载异常，请稍后重试'));
           },
         });
       })
@@ -218,11 +220,11 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
 
     const trimmedSuggestion = suggestion.trim();
     if (trimmedSuggestion.length < 2) {
-      setSubmitError('请简要填写勘误说明或建议修改（至少 2 个字）');
+      setSubmitError(t('请简要填写勘误说明或建议修改（至少 2 个字）'));
       return;
     }
     if (SITE_KEY && !turnstileToken) {
-      setSubmitError('请等待人机验证完成后再提交');
+      setSubmitError(t('请等待人机验证完成后再提交'));
       return;
     }
 
@@ -244,7 +246,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
       });
       setSubmittedId(res.id ?? 0);
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : '提交失败，请稍后重试');
+      setSubmitError(err instanceof Error ? t(err.message) : t('提交失败，请稍后重试'));
       resetTurnstile();
     } finally {
       setSubmitting(false);
@@ -264,7 +266,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
           type="button"
           onClick={requestClose}
           className="absolute top-3 right-3 rounded-full p-1.5 text-ink-soft hover:bg-paper-2 hover:text-cinnabar"
-          aria-label="关闭"
+          aria-label={t('关闭')}
         >
           <X className="size-5" />
         </button>
@@ -272,7 +274,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
         <div className="flex items-center gap-2">
           <Flag className="size-4 text-cinnabar" />
           <h2 id="errata-title" className="font-kai text-xl tracking-title">
-            经文勘误
+            {t('经文勘误')}
           </h2>
         </div>
 
@@ -281,7 +283,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="font-kai text-base">《{target.textTitle}》</span>
             <span className="text-xs text-ink-soft">{target.textId}</span>
-            <span className="text-xs text-ink-soft">· {target.script === 'trad' ? '繁体视图' : '简体视图'}</span>
+            <span className="text-xs text-ink-soft">· {target.script === 'trad' ? t('繁体视图') : t('简体视图')}</span>
           </div>
           {canSwitchScope ? (
             <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-ink-soft">
@@ -293,7 +295,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
                   onChange={() => setScope('volume')}
                   className="accent-cinnabar"
                 />
-                <span>本卷（{target.juanTitle || `第 ${target.juan} 卷`}）</span>
+                <span>{t('本卷（{title}）', { title: target.juanTitle || t('第 {n} 卷', { n: target.juan ?? '' }) })}</span>
               </label>
               <label className="inline-flex cursor-pointer items-center gap-1">
                 <input
@@ -303,24 +305,24 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
                   onChange={() => setScope('text')}
                   className="accent-cinnabar"
                 />
-                <span>整部经目</span>
+                <span>{t('整部经目')}</span>
               </label>
             </div>
           ) : (
-            <div className="mt-0.5 text-xs text-ink-soft">范围：整部经目</div>
+            <div className="mt-0.5 text-xs text-ink-soft">{t('范围：整部经目')}</div>
           )}
         </div>
 
         {submittedId !== null ? (
           <div className="py-6 text-center">
             <CheckCircle2 className="mx-auto size-10 text-cinnabar" />
-            <p className="mt-3 font-kai text-xl tracking-title">已收到勘误，谨致谢忱</p>
+            <p className="mt-3 font-kai text-xl tracking-title">{t('已收到勘误，谨致谢忱')}</p>
             <p className="mt-1.5 text-sm text-ink-soft">
-              {submittedId > 0 ? `记录编号 #${submittedId}，` : ''}
-              我们将在核对底本后修订。
+              {submittedId > 0 ? t('记录编号 #{id}，', { id: submittedId }) : ''}
+              {t('我们将在核对底本后修订。')}
             </p>
             <button type="button" onClick={onClose} className="btn btn-primary mt-5 px-6">
-              返回阅读
+              {t('返回阅读')}
             </button>
           </div>
         ) : (
@@ -340,7 +342,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
             </div>
 
             <div>
-              <div className="mb-1.5 text-xs tracking-widest text-ink-soft">问题类型</div>
+              <div className="mb-1.5 text-xs tracking-widest text-ink-soft">{t('问题类型')}</div>
               <div className="flex flex-wrap gap-1.5">
                 {CATEGORIES.map((c) => (
                   <button
@@ -354,7 +356,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
                         : 'border-line bg-paper hover:border-cinnabar hover:text-cinnabar'
                     }`}
                   >
-                    {c.label}
+                    {t(c.label)}
                   </button>
                 ))}
               </div>
@@ -362,7 +364,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
 
             <div>
               <label htmlFor="errata-quote" className="mb-1 flex items-center justify-between text-xs text-ink-soft">
-                <span>原文片段（选填）</span>
+                <span>{t('原文片段（选填）')}</span>
                 <span className="tabular-nums">{quote.length} / 200</span>
               </label>
               <textarea
@@ -371,12 +373,12 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
                 maxLength={200}
                 value={quote}
                 onChange={(e) => setQuote(e.target.value)}
-                placeholder="可粘贴或划词带入有误的句子"
+                placeholder={t('可粘贴或划词带入有误的句子')}
                 className="field w-full resize-y px-2.5 py-1.5 font-text text-sm"
               />
               {context && (
                 <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                  <span className="mr-1">上下文（随勘误一并提交）：</span>
+                  <span className="mr-1">{t('上下文（随勘误一并提交）：')}</span>
                   <span className="font-text">{context}</span>
                 </p>
               )}
@@ -385,7 +387,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
             <div>
               <label htmlFor="errata-suggestion" className="mb-1 flex items-center justify-between text-xs text-ink-soft">
                 <span>
-                  勘误说明与建议修改 <span className="text-cinnabar">*</span>
+                  {t('勘误说明与建议修改')} <span className="text-cinnabar">*</span>
                 </span>
                 <span className="tabular-nums">{suggestion.length} / 1000</span>
               </label>
@@ -397,14 +399,14 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
                 required
                 value={suggestion}
                 onChange={(e) => setSuggestion(e.target.value)}
-                placeholder="请写明错处、建议改为何字，以及所据底本（如有）"
+                placeholder={t('请写明错处、建议改为何字，以及所据底本（如有）')}
                 className="field w-full resize-y px-2.5 py-1.5 text-sm"
               />
             </div>
 
             <div>
               <label htmlFor="errata-contact" className="mb-1 block text-xs text-ink-soft">
-                称呼或联系方式（选填，留空即匿名）
+                {t('称呼或联系方式（选填，留空即匿名）')}
               </label>
               <input
                 id="errata-contact"
@@ -412,7 +414,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
                 maxLength={100}
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
-                placeholder="昵称、邮箱等，不会公开"
+                placeholder={t('昵称、邮箱等，不会公开')}
                 className="field w-full px-2.5 py-1.5 text-sm"
               />
             </div>
@@ -429,10 +431,10 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
             {confirmClose ? (
               // 两种底栏用不同 key，免得 React 复用同一个按钮节点：点「继续填写」后它变成提交按钮，会被当成提交
               <div key="confirm" className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3" role="alert">
-                <p className="text-sm text-cinnabar">已填写的内容还没提交，关闭后不会保留。</p>
+                <p className="text-sm text-cinnabar">{t('已填写的内容还没提交，关闭后不会保留。')}</p>
                 <div className="flex items-center gap-2">
                   <button type="button" onClick={onClose} className="btn btn-sm">
-                    放弃并关闭
+                    {t('放弃并关闭')}
                   </button>
                   <button
                     type="button"
@@ -443,26 +445,29 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
                     }}
                     className="btn btn-primary px-4"
                   >
-                    继续填写
+                    {t('继续填写')}
                   </button>
                 </div>
               </div>
             ) : (
               <div key="actions" className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
                 <p className="text-xs text-ink-soft">
-                  免登录上报，规则见{' '}
-                  <a
-                    href="/about#contact"
-                    target="_blank"
-                    rel="noopener"
-                    className="underline underline-offset-2 hover:text-cinnabar"
-                  >
-                    关于本站
-                  </a>
+                  {tn('免登录上报，规则见 {link}', {
+                    link: (
+                      <a
+                        href="/about#contact"
+                        target="_blank"
+                        rel="noopener"
+                        className="underline underline-offset-2 hover:text-cinnabar"
+                      >
+                        {t('关于本站')}
+                      </a>
+                    ),
+                  })}
                 </p>
                 <div className="flex items-center gap-2">
                   <button type="button" onClick={requestClose} className="btn btn-sm">
-                    取消
+                    {t('取消')}
                   </button>
                   <button
                     type="submit"
@@ -470,7 +475,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
                     className="btn btn-primary px-4"
                   >
                     {submitting && <Loader2 className="size-4 animate-spin" />}
-                    {submitting ? '提交中…' : '提交勘误'}
+                    {submitting ? t('提交中…') : t('提交勘误')}
                   </button>
                 </div>
               </div>

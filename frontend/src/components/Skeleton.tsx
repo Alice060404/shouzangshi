@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { ssrHtml } from '../lib/ssr';
+import { msg, useT } from '../i18n';
 
 /**
  * 首次打开的网址还在载入时，不画占位条，先显示服务器写进 HTML 的正文（见 lib/ssr.ts），
@@ -15,10 +16,11 @@ export function Bar({ className = '', style }: { className?: string; style?: CSS
 }
 
 /** 整块占位的外壳：读屏只念一句「载入中」 */
-function Shell({ label = '载入中', className = '', children }: { label?: string; className?: string; children: ReactNode }) {
+function Shell({ label = msg('载入中'), className = '', children }: { label?: string; className?: string; children: ReactNode }) {
+  const t = useT();
   return (
     <div role="status" aria-live="polite" className={className}>
-      <span className="sr-only">{label}…</span>
+      <span className="sr-only">{t(label)}…</span>
       {children}
     </div>
   );
@@ -40,7 +42,7 @@ export function ReaderSkeleton() {
   const html = ssrHtml();
   if (html) return <SsrContent html={html} className="mx-auto max-w-3xl" />;
   return (
-    <Shell label="正在载入经文" className="overflow-hidden rounded-md border border-line bg-paper">
+    <Shell label={msg('正在载入经文')} className="overflow-hidden rounded-md border border-line bg-paper">
       <div className="flex flex-col items-center gap-2 border-b border-line bg-paper-2/50 px-5 pt-6 pb-4">
         <Bar className="h-3 w-40" />
         <Bar className="h-7 w-64 max-w-full" />
@@ -63,7 +65,7 @@ export function ReaderSkeleton() {
 /** 检索结果：几张结果卡片 */
 export function ResultsSkeleton({ n = 4 }: { n?: number }) {
   return (
-    <Shell label="正在检索" className="space-y-3">
+    <Shell label={msg('正在检索')} className="space-y-3">
       {Array.from({ length: n }, (_, i) => (
         <div key={i} className="card space-y-2.5 px-5 py-4">
           <Bar className="h-5 w-56 max-w-full" />

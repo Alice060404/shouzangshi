@@ -14,6 +14,7 @@ import { Glyph, IdsChar } from './Glyph';
 import type { HuiziMarks } from '../lib/huizi-marks';
 import type { Block, Huizi, Inline } from '../lib/types';
 import { CJK_RE, glyphStyle, type YunzhuanManifest } from '../lib/yunzhuan';
+import { t } from '../i18n';
 
 export type Punct = 'modern' | 'judou' | 'plain';
 
@@ -99,8 +100,8 @@ function Jiao({ text }: { text: string }) {
         role="button"
         tabIndex={0}
         aria-expanded={open}
-        aria-label={`校勘：${text}`}
-        title={open ? undefined : `校勘：${text}`}
+        aria-label={t('校勘：{text}', { text })}
+        title={open ? undefined : t('校勘：{text}', { text })}
         onClick={() => setOpen(!open)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -109,12 +110,12 @@ function Jiao({ text }: { text: string }) {
           }
         }}
       >
-        校
+        {t('校')}
       </sup>
       {open &&
         createPortal(
           <span ref={popRef} className="dz-jiao-pop" role="tooltip">
-            <span className="dz-jiao-pop-label">校勘</span>
+            <span className="dz-jiao-pop-label">{t('校勘')}</span>
             {text}
           </span>,
           document.body
@@ -128,7 +129,7 @@ function Figure({ src, block, children }: { src: string; block: number; children
   return (
     <figure className="dz-figure" data-b={block}>
       {failed ? (
-        <div className="dz-figure-missing">图片暂缺：{src}</div>
+        <div className="dz-figure-missing">{t('图片暂缺：{src}', { src })}</div>
       ) : (
         <img src={assetUrl(src)} alt="" loading="lazy" onError={() => setFailed(true)} />
       )}
@@ -176,7 +177,7 @@ function hzMark(h: Huizi, ctx: Ctx, key: Key, child: ReactNode): ReactNode {
       tabIndex={0}
       className="dz-hz"
       data-hz={h.id}
-      title={`与「讳字」所收「${h.name}」同字，点看释义`}
+      title={t('与「讳字」所收「{name}」同字，点看释义', { name: h.name })}
       onClick={() => hz.open(h)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -453,19 +454,19 @@ function renderInline(list: Inline[], slist: Inline[] | undefined, ctx: Ctx): Re
       case '框':
         // 底本里圈起来、框起来的字（丹法图说、批点常见）
         return (
-          <span key={key} className={n.k === '圈' ? 'dz-quan' : 'dz-kuang'} title={n.k === '圈' ? '底本此处字外有圈' : '底本此处字外有框'}>
+          <span key={key} className={n.k === '圈' ? 'dz-quan' : 'dz-kuang'} title={n.k === '圈' ? t('底本此处字外有圈') : t('底本此处字外有框')}>
             {renderInline(n.c, sc, { ...ctx, lay: undefined })}
           </span>
         );
       case '页':
         return (
-          <span key={key} className="dz-page" title="底本叶码">
+          <span key={key} className="dz-page" title={t('底本叶码')}>
             {n.v}
           </span>
         );
       case '缺':
         return (
-          <span key={key} className="dz-que" title="缺字数目不详">
+          <span key={key} className="dz-que" title={t('缺字数目不详')}>
             （缺）
           </span>
         );
@@ -657,7 +658,7 @@ export function renderDoc(
         const len = b.c.reduce((a, x) => a + noteUnits(x, punct), 0);
         const fit = vm && len > vm.col ? { fontSize: `${Math.max(0.6, vm.col / len).toFixed(3)}em` } : undefined;
         shells[i] = (c) => (
-          <p key={i} data-b={i} className="dz-zhen" style={fit} title="字阵：照底本行列排出">
+          <p key={i} data-b={i} className="dz-zhen" style={fit} title={t('字阵：照底本行列排出')}>
             {c}
           </p>
         );

@@ -1,6 +1,7 @@
 import { Download, Upload } from 'lucide-react';
 import { useRef, useState, type ChangeEvent } from 'react';
 import { exportReading, importReading } from '../lib/reading';
+import { useT } from '../i18n';
 
 /**
  * 阅读进度与书签的导出、导入（只存在本浏览器里，换设备或清浏览器数据前可先备份）。
@@ -8,18 +9,19 @@ import { exportReading, importReading } from '../lib/reading';
  */
 export function ReadingBackup({ canExport = true, className = '' }: { canExport?: boolean; className?: string }) {
   const fileRef = useRef<HTMLInputElement>(null);
+  const t = useT();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const doExport = () => {
     const url = URL.createObjectURL(new Blob([exportReading()], { type: 'application/json' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `守藏室-阅读进度与书签-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `${t('守藏室-阅读进度与书签')}-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMsg({ ok: true, text: '已导出' });
+    setMsg({ ok: true, text: t('已导出') });
   };
 
   const onFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -27,14 +29,17 @@ export function ReadingBackup({ canExport = true, className = '' }: { canExport?
     e.target.value = '';
     if (!file) return;
     try {
-      if (file.size > 5 * 1024 * 1024) throw new Error('文件太大，不是本站导出的备份');
+      if (file.size > 5 * 1024 * 1024) throw new Error(t('文件太大，不是本站导出的备份'));
       const r = importReading(await file.text());
       setMsg({
         ok: true,
-        text: r.progress || r.bookmarks ? `已导入：进度 ${r.progress} 部、书签 ${r.bookmarks} 条` : '没有新的进度或书签，本机已是最新',
+        text:
+          r.progress || r.bookmarks
+            ? t('已导入：进度 {p} 部、书签 {b} 条', { p: r.progress, b: r.bookmarks })
+            : t('没有新的进度或书签，本机已是最新'),
       });
     } catch (err) {
-      setMsg({ ok: false, text: err instanceof Error ? err.message : '导入失败' });
+      setMsg({ ok: false, text: err instanceof Error ? t(err.message) : t('导入失败') });
     }
   };
 
@@ -42,14 +47,14 @@ export function ReadingBackup({ canExport = true, className = '' }: { canExport?
   return (
     <div className={`flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-ink-soft ${className}`}>
       {canExport && (
-        <button type="button" onClick={doExport} className={btn} title="把阅读进度与书签存成一个文件">
+        <button type="button" onClick={doExport} className={btn} title={t('把阅读进度与书签存成一个文件')}>
           <Download className="size-3.5" />
-          导出进度与书签
+          {t('导出进度与书签')}
         </button>
       )}
-      <button type="button" onClick={() => fileRef.current?.click()} className={btn} title="从导出的文件恢复，与本机已有的合并">
+      <button type="button" onClick={() => fileRef.current?.click()} className={btn} title={t('从导出的文件恢复，与本机已有的合并')}>
         <Upload className="size-3.5" />
-        导入
+        {t('导入')}
       </button>
       <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={onFile} />
       {msg && (

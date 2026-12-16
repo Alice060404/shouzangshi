@@ -19,6 +19,7 @@
     "import": "tsx scripts/import.ts",
     "test": "tsx --test test/*.test.ts",
     "t2s": "tsx scripts/build-t2s.ts",
+    "i18n": "tsx scripts/i18n.ts",
     "books:convert": "tsx scripts/books/convert.ts",
     "catalog:alts": "tsx scripts/catalog/apply-alts.ts",
     "catalog:drafts": "tsx scripts/catalog/summary-drafts.ts",

@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import type { TextMeta, VolumeDoc, VolumeRef } from '../../lib/types';
 import { Colophon } from '../Marks';
 import { SourceLines } from '../SourceInfo';
+import { useT } from '../../i18n';
 
 /** 黑鱼尾：书口中标示经名位置的版刻符号；flip 为下鱼尾 */
 function Yuwei({ flip = false }: { flip?: boolean }) {
@@ -73,6 +74,7 @@ export function VolumeNav({
   nextVol?: VolumeRef;
   onNavigate: (juan: number) => void;
 }) {
+  const t = useT();
   if (vol.volumes.length <= 1 && !vol.prev && !vol.next) return null;
   return (
     <footer data-print-hide className="flex items-center justify-between gap-2 border-t border-line px-4 py-3 text-sm">
@@ -85,15 +87,15 @@ export function VolumeNav({
         <Link
           to={`/daozang/${vol.prev.id.toLowerCase()}/${vol.prev.first_juan}`}
           className="btn btn-sm max-w-[45%] min-w-0"
-          title={`上一部：《${vol.prev.title}》`}
+          title={t('上一部：《{title}》', { title: vol.prev.title })}
         >
           <ChevronLeft className="size-4" />
-          <span className="truncate">上一部：《{vol.prev.title}》</span>
+          <span className="truncate">{t('上一部：《{title}》', { title: vol.prev.title })}</span>
         </Link>
       ) : (
         <button disabled className="btn btn-sm max-w-[45%] min-w-0">
           <ChevronLeft className="size-4" />
-          <span className="truncate">已是首卷</span>
+          <span className="truncate">{t('已是首卷')}</span>
         </button>
       )}
       {vol.volumes.length > 1 && (
@@ -110,14 +112,14 @@ export function VolumeNav({
         <Link
           to={`/daozang/${vol.next.id.toLowerCase()}/${vol.next.first_juan}`}
           className="btn btn-sm max-w-[45%] min-w-0"
-          title={`下一部：《${vol.next.title}》`}
+          title={t('下一部：《{title}》', { title: vol.next.title })}
         >
-          <span className="truncate">下一部：《{vol.next.title}》</span>
+          <span className="truncate">{t('下一部：《{title}》', { title: vol.next.title })}</span>
           <ChevronRight className="size-4" />
         </Link>
       ) : (
         <button disabled className="btn btn-sm max-w-[45%] min-w-0">
-          <span className="truncate">已是末卷</span>
+          <span className="truncate">{t('已是末卷')}</span>
           <ChevronRight className="size-4" />
         </button>
       )}

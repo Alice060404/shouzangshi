@@ -1,0 +1,12 @@
+{
+  "yuan": { "title": "Three Primes fasting days", "desc": "The Upper Prime on the 15th of the 1st month, the Middle Prime on the 15th of the 7th, and the Lower Prime on the 15th of the 10th: the days when the Three Officials of Heaven, Earth and Water examine human conduct." },
+  "la": { "title": "Five La days", "desc": "Heavenly La on the 1st of the 1st month, Earthly La on the 5th of the 5th, La of the Dao and Virtue on the 7th of the 7th, La of the People’s Year on the 1st of the 10th, and La of Kings and Lords on the 8th of the 12th: days when the Five Emperors settle people’s merits and faults, suited to fasting and offerings and to sacrifices to ancestors. Early scriptures give La of Kings and Lords only as “the La day of the 12th month” or “the festival day of the 12th month”; the birthday table of the Yuxia ji 玉匣记 sets it on the 8th of the 12th month." },
+  "hui": { "title": "Three Assemblies", "desc": "The Upper Assembly on the 7th of the 1st month, the Middle Assembly on the 7th of the 7th, and the Lower Assembly on the 5th of the 10th." },
+  "shi": { "title": "Four Beginnings fasting days", "desc": "The 1st day of the 1st, 4th, 7th and 10th months." },
+  "jie": { "title": "Eight Nodes fasting days", "desc": "Start of Spring, Spring Equinox, Start of Summer, Summer Solstice, Start of Autumn, Autumn Equinox, Start of Winter and Winter Solstice." },
+  "zhi": { "title": "Ten Fasting Days", "desc": "The 1st, 8th, 14th, 15th, 18th, 23rd, 24th, 28th, 29th and 30th of every month; a short month has no 30th, so the 27th is taken instead. Leap months are the same." },
+  "jiazi": { "title": "Jiazi days", "desc": "Once every sixty days; suited to long fasts and reciting scriptures." },
+  "gengshen": { "title": "Gengshen days", "desc": "Once every sixty days. It was said of old that on this night the Three Corpses rise to heaven to report a person’s faults, so practitioners stay awake all night to guard against them, called “keeping gengshen”." },
+  "benming": { "title": "Benming days", "desc": "Days whose stem and branch match those of your birth year, once every sixty days. Enter your birth year under “Benming days” on the Calendar page to have them marked in the calendar." },
+  "wu": { "title": "Six Wu days", "desc": "Days whose heavenly stem is wu 戊 (wuzi, wuyin, wuchen, wuwu, wushen, wuxu). Fasting rites should avoid them; as the saying goes, “on wu days one does not pay court to the Perfected”." }
+}

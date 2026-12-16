@@ -5,6 +5,7 @@
  * 段落序号不随简繁、标点样式、检索高亮、字号、横竖排变化，分片挂载时也能先挂载到该段落再滚动过去。
  */
 import { useSyncExternalStore } from 'react';
+import { msg, t } from '../i18n';
 
 export interface ReadingPos {
   block: number;
@@ -169,11 +170,11 @@ export function importReading(text: string): { progress: number; bookmarks: numb
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error('不是有效的备份文件');
+    throw new Error(msg('不是有效的备份文件'));
   }
   const d = data as { kind?: unknown; progress?: unknown; bookmarks?: unknown };
   if (!d || d.kind !== BACKUP_KIND || !Array.isArray(d.progress) || !Array.isArray(d.bookmarks)) {
-    throw new Error('不是本站导出的阅读进度与书签文件');
+    throw new Error(msg('不是本站导出的阅读进度与书签文件'));
   }
   const progress = { ...getProgress() };
   let nP = 0;
@@ -212,7 +213,7 @@ export const useProgress = () => useSyncExternalStore(subscribe, getProgress);
 export const useBookmarks = () => useSyncExternalStore(subscribe, getBookmarks);
 
 /** 读到卷中何处的说法：不到 1% 说「卷首」，而不是「约 0%」 */
-export const whereIn = (p: { percent: number }) => (p.percent < 1 ? '卷首' : `约 ${p.percent}%`);
+export const whereIn = (p: { percent: number }) => (p.percent < 1 ? t('卷首') : t('约 {n}%', { n: p.percent }));
 
 /** 打开某卷并跳到某处的网址与路由 state（ScriptureReader 读取 state.pos） */
 export const readingLink = (r: { tid: string; juan: number } & ReadingPos) => ({

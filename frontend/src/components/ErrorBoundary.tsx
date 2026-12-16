@@ -1,6 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { CONTACT_EMAIL } from '../lib/contact';
 import { useTitle } from '../lib/useTitle';
+import { useT } from '../i18n';
 
 /**
  * 出错时的兜底页面：某一页的组件抛错时显示，而不是整页白屏。
@@ -52,38 +53,44 @@ export class ErrorBoundary extends Component<Props, { error: Error | null; key?:
 }
 
 function ErrorPage({ error }: { error: Error }) {
-  useTitle('出错了');
+  const t = useT();
+  useTitle(t('出错了'));
   const chunk = CHUNK_ERROR.test(error.message);
   const offline = !navigator.onLine;
   const report = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('【出错】' + location.pathname)}&body=${encodeURIComponent(
-    `网址：${location.href}\n时间：${new Date().toLocaleString('zh-CN')}\n浏览器：${navigator.userAgent}\n错误：${error.message}\n\n我当时在做什么（可选）：\n`
+    t('网址：{url}\n时间：{time}\n浏览器：{ua}\n错误：{err}\n\n我当时在做什么（可选）：\n', {
+      url: location.href,
+      time: new Date().toLocaleString('zh-CN'),
+      ua: navigator.userAgent,
+      err: error.message,
+    })
   )}`;
   return (
     <div role="alert" className="mx-auto max-w-xl py-16 text-center sm:py-24">
-      <p className="font-kai text-6xl text-cinnabar">阻</p>
-      <h1 className="mt-5 font-kai text-2xl tracking-title">此页出了点问题，暂时显示不出来</h1>
+      <p className="font-kai text-6xl text-cinnabar">{t('阻')}</p>
+      <h1 className="mt-5 font-kai text-2xl tracking-title">{t('此页出了点问题，暂时显示不出来')}</h1>
       <p className="mt-2 text-sm text-ink-soft">
         {offline
-          ? '当前离线：没保存过的内容要联网才能打开，联网后再试。'
+          ? t('当前离线：没保存过的内容要联网才能打开，联网后再试。')
           : chunk
-            ? '网站可能刚更新过，重新载入即可。'
-            : '可以重新载入试试；若一再出现，烦请来信告知，附上下面的错误信息。'}
+            ? t('网站可能刚更新过，重新载入即可。')
+            : t('可以重新载入试试；若一再出现，烦请来信告知，附上下面的错误信息。')}
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <button onClick={() => location.reload()} className="btn btn-accent">
-          重新载入
+          {t('重新载入')}
         </button>
         <a href="/" className="btn">
-          返回首页
+          {t('返回首页')}
         </a>
         {!chunk && (
           <a href={report} className="btn">
-            来信告知
+            {t('来信告知')}
           </a>
         )}
       </div>
       <details className="mt-8 text-left text-xs text-ink-soft">
-        <summary className="cursor-pointer text-center">错误信息</summary>
+        <summary className="cursor-pointer text-center">{t('错误信息')}</summary>
         <pre className="mt-2 overflow-x-auto whitespace-pre-wrap card p-3 font-mono">
           {error.message || String(error)}
         </pre>

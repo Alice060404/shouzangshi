@@ -1,5 +1,5 @@
 {
-  "说明": "道韵页曲目表（哔哩哔哩嵌入）。改动后跑 npm run audio:check 校验；docs/gaps/28-道韵曲目待补.csv 与此同步。place 宫观、yun 韵腔只按视频标题与介绍里写明的填，看不出的留空；origin 是转载视频注明的最初出处。sourceText.to 是本站阅读页网址 /daozang/编号/卷序，juan 写该卷卷名。 shengdan 是这首宝诰对应的神仙圣诞（shengdan.json 的 id），圣诞当天道韵页「今日一曲」优先推荐；compare 是可并排对照的同一种功课（如「早课」「晚课」），展开曲目时列出同组的其他宫观、韵腔。",
+  "说明": "道韵页曲目表（哔哩哔哩嵌入）。改动后跑 npm run audio:check 校验；docs/gaps/28-道韵曲目待补.csv 与此同步。place 宫观、yun 韵腔只按视频标题与介绍里写明的填，看不出的留空；origin 是转载视频注明的最初出处。sourceText.to 是本站阅读页网址 /daozang/编号/卷序，juan 写该卷卷名。 shengdan 是这首宝诰对应的神仙圣诞（shengdan.json 的 id），圣诞当天道韵页「今日一曲」优先推荐；compare 是可并排对照的同一种功课（如「早课」「晚课」），展开曲目时列出同组的其他宫观、韵腔。繁体、英文译本在 frontend/src/i18n/data/bili-audio.*.json（要译的字段见 frontend/scripts/i18n-data.ts 的 ITEM_DATA）：加条目或改了这些字段，要同步改英文版，再跑 npm run i18n。",
   "categories": [
     "早晚功课与经韵",
     "经典诵持",

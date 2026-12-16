@@ -12,6 +12,7 @@ import { Link } from 'react-router-dom';
 import { playerUrl, type BiliAudioItem } from '../data/bili-types';
 import { markHeard, toggleFav, useAudioPrefs } from '../lib/audioPrefs';
 import { useMedia } from '../lib/useMedia';
+import { useT } from '../i18n';
 
 interface BiliPlayerState {
   current: BiliAudioItem | null;
@@ -150,39 +151,40 @@ function BiliHost({
       : `fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-paper shadow-[0_-4px_16px_rgb(0_0_0/0.12)] ${big ? 'flex-col' : 'items-center'}`;
   const frame = inline ? 'size-full' : wide ? 'aspect-video w-full' : big ? 'order-first aspect-video w-full' : 'order-first aspect-video w-36 shrink-0';
 
+  const t = useT();
   const iconBtn = 'grid size-8 shrink-0 place-items-center rounded-full text-ink-soft hover:bg-paper-2 hover:text-cinnabar';
   return (
-    <div ref={boxRef} data-print-hide className={box} role={inline ? undefined : 'region'} aria-label={inline ? undefined : '道韵播放小窗'}>
+    <div ref={boxRef} data-print-hide className={box} role={inline ? undefined : 'region'} aria-label={inline ? undefined : t('道韵播放小窗')}>
       {!inline && (
         <div className="flex min-w-0 flex-1 items-center gap-1 px-3 py-1.5">
-          <Link to={`/audio?id=${item.id}`} className="min-w-0 flex-1" title="回到道韵页">
+          <Link to={`/audio?id=${item.id}`} className="min-w-0 flex-1" title={t('回到道韵页')}>
             <span className="block truncate font-kai text-base hover:text-cinnabar">{item.title}</span>
             <span className="block truncate text-xs text-ink-soft">
-              {item.uploader} · 哔哩哔哩
+              {item.uploader} · {t('哔哩哔哩')}
             </span>
           </Link>
           {(prev || next) && (
             <>
-              <button onClick={() => onStep(-1)} disabled={!prev} className={`${iconBtn} disabled:opacity-30`} aria-label="上一首" title={prev ? `上一首：${prev.title}` : '已是第一首'}>
+              <button onClick={() => onStep(-1)} disabled={!prev} className={`${iconBtn} disabled:opacity-30`} aria-label={t('上一首')} title={prev ? t('上一首：{title}', { title: prev.title }) : t('已是第一首')}>
                 <SkipBack className="size-4" />
               </button>
-              <button onClick={() => onStep(1)} disabled={!next} className={`${iconBtn} disabled:opacity-30`} aria-label="下一首" title={next ? `下一首：${next.title}` : '已是最后一首'}>
+              <button onClick={() => onStep(1)} disabled={!next} className={`${iconBtn} disabled:opacity-30`} aria-label={t('下一首')} title={next ? t('下一首：{title}', { title: next.title }) : t('已是最后一首')}>
                 <SkipForward className="size-4" />
               </button>
             </>
           )}
           {/* 手机吸底条收起时位置窄，收藏按钮先不放（列表里有），展开后再显示 */}
           {(wide || big || !(prev || next)) && (
-            <button onClick={() => toggleFav(item.id)} className={iconBtn} aria-pressed={isFav} aria-label={isFav ? '取消收藏' : '收藏'} title={isFav ? '取消收藏' : '收藏'}>
+            <button onClick={() => toggleFav(item.id)} className={iconBtn} aria-pressed={isFav} aria-label={isFav ? t('取消收藏') : t('收藏')} title={isFav ? t('取消收藏') : t('收藏')}>
               <Star className={`size-4 ${isFav ? 'fill-gold text-gold' : ''}`} />
             </button>
           )}
           {!wide && (
-            <button onClick={() => setBig(!big)} className={iconBtn} aria-label={big ? '缩小' : '放大'} title={big ? '缩小' : '放大'}>
+            <button onClick={() => setBig(!big)} className={iconBtn} aria-label={big ? t('缩小') : t('放大')} title={big ? t('缩小') : t('放大')}>
               {big ? <ChevronDown className="size-4" /> : <ChevronUp className="size-4" />}
             </button>
           )}
-          <button onClick={onClose} className={iconBtn} aria-label="关闭播放器" title="关闭（停止播放）">
+          <button onClick={onClose} className={iconBtn} aria-label={t('关闭播放器')} title={t('关闭（停止播放）')}>
             <X className="size-4" />
           </button>
         </div>

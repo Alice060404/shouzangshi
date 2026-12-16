@@ -58,6 +58,8 @@ import { yunzhuanFor, yunzhuanManifest, type YunzhuanManifest } from '../lib/yun
 import { useMedia } from '../lib/useMedia';
 import { pointIn, quoteForLink, textLen } from '../lib/textpos';
 import { Banxin, SourceFooter, ToolBtn, VolumeNav } from './reader/ReaderParts';
+import { msg, useT } from '../i18n';
+import { zhName } from '../i18n/names';
 
 // 勘误表单（连人机验证）、讳字卡片、书影只在点开时用到：按需载入，不压在阅读页的包里
 const ErrataModal = lazy(() => import('./ErrataModal').then((m) => ({ default: m.ErrataModal })));
@@ -70,7 +72,7 @@ const FONT_MAX = 34;
 const MOUNT_FIRST = 3000;
 const MOUNT_STEP = 4000;
 
-const PUNCT_LABEL: Record<Punct, string> = { modern: '标点', judou: '句读', plain: '白文' };
+const PUNCT_LABEL: Record<Punct, string> = { modern: msg('标点'), judou: msg('句读'), plain: msg('白文') };
 /** 原文的标点类型决定可选的显示方式：无标点的原文无法显示标点或句读 */
 const PUNCT_ALLOWED: Record<TextMeta['punctuation'], Punct[]> = {
   modern: ['modern', 'judou', 'plain'],
@@ -146,9 +148,10 @@ export function ScriptureReader({
   const toolbarRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const tr = useT();
   useTitle(
     vol && vol.text.id === tid && vol.juan_no === juan
-      ? `${vol.text.title_disambig ? `《${vol.text.title}》（${vol.text.title_disambig}）` : `《${vol.text.title}》`}${vol.title} · 道藏`
+      ? `${vol.text.title_disambig ? `《${vol.text.title}》（${vol.text.title_disambig}）` : `《${vol.text.title}》`}${vol.title} · ${tr('道藏')}`
       : null
   );
 
@@ -289,7 +292,8 @@ export function ScriptureReader({
   const hasPages = useMemo(() => !!vol && JSON.stringify(vol.doc).includes('"k":"页"'), [vol]); // 叶码也可能在注文里
   const rendered = useMemo(
     () => (vol ? renderDoc(vol.doc, vol.doc_s, terms, punct, vertical ? metrics : undefined, hzMarking, showPages, yzPref ? yz : null) : null),
-    [vol, terms, punct, vertical, metrics, hzMarking, showPages, yzPref, yz]
+    // tr：换界面语言时，正文里的提示（校勘、叶码等）跟着换
+    [vol, terms, punct, vertical, metrics, hzMarking, showPages, yzPref, yz, tr]
   );
   const hitCount = rendered?.hitCount ?? 0;
   const headings = useMemo(() => (vol ? headingsOf(vol.doc) : []), [vol]);
@@ -796,7 +800,7 @@ export function ScriptureReader({
   const volIdx = vol.volumes.findIndex((v) => v.juan_no === vol.juan_no);
   const prevVol = vol.volumes[volIdx - 1];
   const nextVol = vol.volumes[volIdx + 1];
-  const category = [t.bu ?? t.collection, t.lei].filter(Boolean).join('·');
+  const category = [t.bu ?? t.collection, t.lei].filter((x): x is string => !!x).map(zhName).join('·');
   const authors = [...t.authors].sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
 
   const jumpTo = (idx: number) => {
@@ -807,38 +811,38 @@ export function ScriptureReader({
   };
   const viewCtrls = (
     <>
-      <ToolBtn onClick={() => setTrad(!trad)} active={trad} label={trad ? '切换为简体' : '切换为繁体'}>
+      <ToolBtn onClick={() => setTrad(!trad)} active={trad} label={trad ? tr('切换为简体') : tr('切换为繁体')}>
         {loading ? <Loader2 className="size-4 animate-spin" /> : <Languages className="size-4" />}
-        {trad ? '繁' : '简'}
+        {trad ? tr('繁') : tr('简')}
       </ToolBtn>
-      <ToolBtn onClick={() => setVertical(!vertical)} active={vertical} label={vertical ? '切换为横排' : '切换为古籍竖排'}>
+      <ToolBtn onClick={() => setVertical(!vertical)} active={vertical} label={vertical ? tr('切换为横排') : tr('切换为古籍竖排')}>
         {vertical ? <Columns3 className="size-4" /> : <Rows3 className="size-4" />}
-        {vertical ? '竖排' : '横排'}
+        {vertical ? tr('竖排') : tr('横排')}
       </ToolBtn>
       {allowed.length > 1 ? (
         <ToolBtn
           onClick={() => setPunctPref(nextPunct)}
           active={punct !== 'modern'}
-          label={`标点样式：${PUNCT_LABEL[punct]}（点击切换为${PUNCT_LABEL[nextPunct]}）`}
+          label={tr('标点样式：{a}（点击切换为{b}）', { a: tr(PUNCT_LABEL[punct]), b: tr(PUNCT_LABEL[nextPunct]) })}
         >
           <CircleDot className="size-4" />
-          {PUNCT_LABEL[punct]}
+          {tr(PUNCT_LABEL[punct])}
         </ToolBtn>
       ) : (
-        <span className="px-1.5 text-xs text-ink-soft sm:px-2" title="原文无标点">
-          白文
+        <span className="px-1.5 text-xs text-ink-soft sm:px-2" title={tr('原文无标点')}>
+          {tr('白文')}
         </span>
       )}
       {hasPages && (
-        <ToolBtn onClick={() => setShowPages(!showPages)} active={showPages} label={showPages ? '隐藏底本叶码' : '显示底本叶码（如 1-16b：卷一第 16 叶 b 面）'}>
+        <ToolBtn onClick={() => setShowPages(!showPages)} active={showPages} label={showPages ? tr('隐藏底本叶码') : tr('显示底本叶码（如 1-16b：卷一第 16 叶 b 面）')}>
           <FileDigit className="size-4" />
-          叶码
+          {tr('叶码')}
         </ToolBtn>
       )}
       {yz && (
-        <ToolBtn onClick={() => setYzPref(!yzPref)} active={yzPref} label={yzPref ? '隐藏云篆' : '云篆对照：在每个字旁显示原书的云篆'}>
+        <ToolBtn onClick={() => setYzPref(!yzPref)} active={yzPref} label={yzPref ? tr('隐藏云篆') : tr('云篆对照：在每个字旁显示原书的云篆')}>
           <Cloud className="size-4" />
-          云篆
+          {tr('云篆')}
         </ToolBtn>
       )}
     </>
@@ -846,9 +850,9 @@ export function ScriptureReader({
   const tailCtrls = (
     <>
       {onFocusChange && (
-        <ToolBtn onClick={() => onFocusChange(!focus)} active={focus} label={focus ? '退出专注阅读（Esc）' : '专注阅读：收起页眉与目录'}>
+        <ToolBtn onClick={() => onFocusChange(!focus)} active={focus} label={focus ? tr('退出专注阅读（Esc）') : tr('专注阅读：收起页眉与目录')}>
           {focus ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
-          <span>{focus ? '退出专注' : '专注'}</span>
+          <span>{focus ? tr('退出专注') : tr('专注')}</span>
         </ToolBtn>
       )}
       <ToolBtn
@@ -867,19 +871,19 @@ export function ScriptureReader({
             context: captured?.context,
           });
         }}
-        label="勘误本卷（选中正文文字可自动带入）"
+        label={tr('勘误本卷（选中正文文字可自动带入）')}
       >
         <Flag className="size-4" />
-        <span>勘误</span>
+        <span>{tr('勘误')}</span>
       </ToolBtn>
       {/* 字号三件放在一组：窄屏一行放不下时整组换行、靠右，不会只剩一个按钮掉到下一行 */}
       <div className="ml-auto flex items-center sm:ml-0">
         <span className="mx-1 hidden h-5 w-px bg-line sm:block" />
-        <ToolBtn onClick={() => setFontSize(Math.max(FONT_MIN, fontSize - 2))} label="缩小字号" disabled={fontSize <= FONT_MIN}>
+        <ToolBtn onClick={() => setFontSize(Math.max(FONT_MIN, fontSize - 2))} label={tr('缩小字号')} disabled={fontSize <= FONT_MIN}>
           <AArrowDown className="size-4" />
         </ToolBtn>
         <span className="w-6 text-center text-xs text-ink-soft tabular-nums sm:w-8">{fontSize}</span>
-        <ToolBtn onClick={() => setFontSize(Math.min(FONT_MAX, fontSize + 2))} label="放大字号" disabled={fontSize >= FONT_MAX}>
+        <ToolBtn onClick={() => setFontSize(Math.min(FONT_MAX, fontSize + 2))} label={tr('放大字号')} disabled={fontSize >= FONT_MAX}>
           <AArrowUp className="size-4" />
         </ToolBtn>
       </div>
@@ -896,7 +900,7 @@ export function ScriptureReader({
       {/* 标题：部类与编号 / 经名 / 卷名·作者·经目信息 */}
       <header className="border-b border-line bg-paper-2/50 px-5 pt-5 pb-3 text-center">
         <div className="mb-1 text-xs tracking-widest text-gold">
-          {[category, t.dynasty, t.dz_no != null ? `DZ ${t.dz_no}` : t.id].filter(Boolean).join(' · ')}
+          {[category, t.dynasty && zhName(t.dynasty), t.dz_no != null ? `DZ ${t.dz_no}` : t.id].filter(Boolean).join(' · ')}
         </div>
         {/* 卷端题：一对鱼尾夹住经名，像书口 */}
         <div className="flex items-center justify-center gap-3">
@@ -909,15 +913,15 @@ export function ScriptureReader({
           {authors.length > 0 && (
             <span className="text-xs">{authors.map((a) => `${a.dynasty ? `${a.dynasty}·` : ''}${a.name} ${a.role}`).join('　')}</span>
           )}
-          <Link data-print-hide to={`/daozang/${t.id.toLowerCase()}/info`} className="text-xs underline underline-offset-2 hover:text-cinnabar" title="卷目、字数、出处与引用格式">
-            经目信息
+          <Link data-print-hide to={`/daozang/${t.id.toLowerCase()}/info`} className="text-xs underline underline-offset-2 hover:text-cinnabar" title={tr('卷目、字数、出处与引用格式')}>
+            {tr('经目信息')}
           </Link>
           <AudioHint tid={t.id} juan={vol.juan_no} />
         </div>
         {progress && progress.juan !== vol.juan_no && !terms.length && (
           <button data-print-hide onClick={() => openMark(progress)} className="btn btn-sm mt-2">
             <Bookmark className="size-3" />
-            上次读到{progress.volTitle}（{whereIn(progress)}），继续阅读
+            {tr('上次读到{vol}（{where}），继续阅读', { vol: progress.volTitle, where: whereIn(progress) })}
           </button>
         )}
       </header>
@@ -930,7 +934,7 @@ export function ScriptureReader({
       >
         {vol.volumes.length > 1 && (
           <div className="flex items-center sm:relative">
-            <ToolBtn onClick={() => prevVol && onNavigate(prevVol.juan_no)} label={prevVol ? `上一卷：${prevVol.title}（←）` : '已是首卷'} disabled={!prevVol}>
+            <ToolBtn onClick={() => prevVol && onNavigate(prevVol.juan_no)} label={prevVol ? tr('上一卷：{title}（←）', { title: prevVol.title }) : tr('已是首卷')} disabled={!prevVol}>
               <ChevronLeft className="size-4" />
             </ToolBtn>
             <ToolBtn
@@ -941,7 +945,7 @@ export function ScriptureReader({
                 setShowMore(false);
               }}
               active={showVols}
-              label="选卷"
+              label={tr('选卷')}
             >
               <span className="max-w-[6em] truncate font-kai">{vol.title}</span>
               <span className="text-xs tabular-nums opacity-75">
@@ -949,7 +953,7 @@ export function ScriptureReader({
               </span>
               <ChevronDown className="size-3.5" />
             </ToolBtn>
-            <ToolBtn onClick={() => nextVol && onNavigate(nextVol.juan_no)} label={nextVol ? `下一卷：${nextVol.title}（→）` : '已是末卷'} disabled={!nextVol}>
+            <ToolBtn onClick={() => nextVol && onNavigate(nextVol.juan_no)} label={nextVol ? tr('下一卷：{title}（→）', { title: nextVol.title }) : tr('已是末卷')} disabled={!nextVol}>
               <ChevronRight className="size-4" />
             </ToolBtn>
             {showVols && (
@@ -964,7 +968,7 @@ export function ScriptureReader({
                   }}
                 >
                   <label htmlFor="juan-jump" className="text-ink-soft">
-                    跳到第
+                    {tr('跳到第')}
                   </label>
                   <input
                     id="juan-jump"
@@ -977,7 +981,7 @@ export function ScriptureReader({
                     className="field w-16 px-2 py-0.5 text-center tabular-nums"
                     autoFocus
                   />
-                  <span className="text-ink-soft">卷（共 {vol.volumes.length} 卷）</span>
+                  <span className="text-ink-soft">{tr('卷（共 {n} 卷）', { n: vol.volumes.length })}</span>
                 </form>
                 <ul className="thin-scroll grid max-h-72 grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-1 overflow-y-auto">
                   {vol.volumes.map((v) => {
@@ -1007,9 +1011,9 @@ export function ScriptureReader({
         {headings.length > 1 && (
           // 窄屏时菜单相对整条工具栏定位、与之同宽，不会伸出屏幕右边
           <div className="sm:relative">
-            <ToolBtn onClick={() => { setShowToc(!showToc); setShowVols(false); setShowMarks(false); setShowMore(false); }} active={showToc} label="卷内目录">
+            <ToolBtn onClick={() => { setShowToc(!showToc); setShowVols(false); setShowMarks(false); setShowMore(false); }} active={showToc} label={tr('卷内目录')}>
               <ListTree className="size-4" />
-              <span className="hidden sm:inline">目录</span>
+              <span className="hidden sm:inline">{tr('目录')}</span>
             </ToolBtn>
             {showToc && (
               <ul className="thin-scroll absolute top-full right-2 left-2 z-20 mt-1 max-h-72 overflow-y-auto rounded-md border border-line bg-paper p-1 shadow-lg sm:right-auto sm:left-0 sm:w-56">
@@ -1028,9 +1032,9 @@ export function ScriptureReader({
           </div>
         )}
         <div className="sm:relative">
-          <ToolBtn onClick={() => { setShowMarks(!showMarks); setShowVols(false); setShowToc(false); setShowMore(false); }} active={showMarks} label="书签">
+          <ToolBtn onClick={() => { setShowMarks(!showMarks); setShowVols(false); setShowToc(false); setShowMore(false); }} active={showMarks} label={tr('书签')}>
             <Bookmark className="size-4" />
-            <span className="hidden sm:inline">书签</span>{bookmarks.length > 0 && <span className="text-xs tabular-nums">{bookmarks.length}</span>}
+            <span className="hidden sm:inline">{tr('书签')}</span>{bookmarks.length > 0 && <span className="text-xs tabular-nums">{bookmarks.length}</span>}
           </ToolBtn>
           {showMarks && (
             <div className="absolute top-full right-2 left-2 z-20 mt-1 rounded-md border border-line bg-paper p-1 shadow-lg sm:right-0 sm:left-auto sm:w-72">
@@ -1039,7 +1043,7 @@ export function ScriptureReader({
                 className="flex w-full items-center gap-1.5 rounded px-2 py-1.5 text-left text-sm text-cinnabar hover:bg-paper-2"
               >
                 <BookmarkPlus className="size-4" />
-                {marked ? '已加书签' : '在当前位置加书签'}
+                {marked ? tr('已加书签') : tr('在当前位置加书签')}
               </button>
               {bookmarks.length > 0 ? (
                 <ul className="thin-scroll max-h-64 overflow-y-auto border-t border-line pt-1">
@@ -1050,13 +1054,13 @@ export function ScriptureReader({
                         className="min-w-0 flex-1 rounded px-2 py-1 text-left hover:bg-paper-2 hover:text-cinnabar"
                       >
                         <span className="block text-xs text-ink-soft">{b.volTitle}</span>
-                        <span className="block truncate font-text text-sm">{b.excerpt || '（卷首）'}</span>
+                        <span className="block truncate font-text text-sm">{b.excerpt || tr('（卷首）')}</span>
                       </button>
                       <button
                         onClick={() => removeBookmark(b.id)}
                         className="mt-1 rounded p-1 text-ink-soft opacity-60 hover:text-cinnabar hover:opacity-100"
-                        aria-label="删除书签"
-                        title="删除书签"
+                        aria-label={tr('删除书签')}
+                        title={tr('删除书签')}
                       >
                         <X className="size-3.5" />
                       </button>
@@ -1064,7 +1068,7 @@ export function ScriptureReader({
                   ))}
                 </ul>
               ) : (
-                <p className="border-t border-line px-2 py-2 text-xs text-ink-soft">本经还没有书签。书签只保存在本浏览器中。</p>
+                <p className="border-t border-line px-2 py-2 text-xs text-ink-soft">{tr('本经还没有书签。书签只保存在本浏览器中。')}</p>
               )}
             </div>
           )}
@@ -1077,10 +1081,10 @@ export function ScriptureReader({
               else setScanSplit(!scanSplit);
             }}
             active={!!scanOpen}
-            label={scanOpen ? '收起书影' : `书影：对照${scan.edition_name}`}
+            label={scanOpen ? tr('收起书影') : tr('书影：对照{ed}', { ed: scan.edition_name })}
           >
             <BookImage className="size-4" />
-            <span className="hidden sm:inline">书影</span>
+            <span className="hidden sm:inline">{tr('书影')}</span>
           </ToolBtn>
         )}
         <div className="hidden sm:contents">{tailCtrls}</div>
@@ -1094,7 +1098,7 @@ export function ScriptureReader({
               setShowMarks(false);
             }}
             active={showMore}
-            label="更多：简繁、竖排、标点、叶码、云篆、字号、勘误"
+            label={tr('更多：简繁、竖排、标点、叶码、云篆、字号、勘误')}
           >
             <Ellipsis className="size-4" />
           </ToolBtn>
@@ -1109,12 +1113,12 @@ export function ScriptureReader({
         {hitCount > 0 && (
           <div className="ml-auto flex items-center gap-1 text-xs text-ink-soft">
             <span className="tabular-nums">
-              命中 {hit + 1} / {hitCount}
+              {tr('命中 {a} / {b}', { a: hit + 1, b: hitCount })}
             </span>
-            <ToolBtn onClick={() => setHit((hit - 1 + hitCount) % hitCount)} label="上一处">
+            <ToolBtn onClick={() => setHit((hit - 1 + hitCount) % hitCount)} label={tr('上一处')}>
               <ChevronUp className="size-4" />
             </ToolBtn>
-            <ToolBtn onClick={() => setHit((hit + 1) % hitCount)} label="下一处">
+            <ToolBtn onClick={() => setHit((hit + 1) % hitCount)} label={tr('下一处')}>
               <ChevronDown className="size-4" />
             </ToolBtn>
           </div>
@@ -1122,7 +1126,7 @@ export function ScriptureReader({
       </div>
 
       {vertical && (
-        <p className="hidden px-5 pt-4 text-sm print:block">竖排版面按屏幕宽度横向滚动，打印只能印出一屏。整卷打印请先在工具条切换为横排。</p>
+        <p className="hidden px-5 pt-4 text-sm print:block">{tr('竖排版面按屏幕宽度横向滚动，打印只能印出一屏。整卷打印请先在工具条切换为横排。')}</p>
       )}
       {/* 手机：上图下文，书影吸在工具栏下面，随正文翻页 */}
       {scanOpen && !wide && scan && scanRange && (
@@ -1200,8 +1204,8 @@ export function ScriptureReader({
             <div
               role="separator"
               aria-orientation="vertical"
-              aria-label="拖动调整书影宽度"
-              title="拖动调整书影宽度，双击复原"
+              aria-label={tr('拖动调整书影宽度')}
+              title={tr('拖动调整书影宽度，双击复原')}
               onPointerDown={(e) => {
                 e.preventDefault();
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -1272,7 +1276,7 @@ export function ScriptureReader({
             className="inline-flex items-center gap-1 rounded-full border border-cinnabar/60 bg-paper px-3 py-1 text-xs font-medium text-cinnabar shadow-md transition-colors hover:bg-cinnabar hover:text-paper"
           >
             <Flag className="size-3.5" />
-            勘误此句
+            {tr('勘误此句')}
           </button>
           <button
             type="button"
@@ -1289,13 +1293,13 @@ export function ScriptureReader({
                   setSelPopup(null);
                 }, 1200);
               } catch {
-                window.prompt('复制这个链接：', url);
+                window.prompt(tr('复制这个链接：'), url);
               }
             }}
             className="inline-flex items-center gap-1 rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-ink-soft shadow-md transition-colors hover:border-cinnabar hover:text-cinnabar"
           >
             {linkCopied ? <Check className="size-3.5" /> : <Link2 className="size-3.5" />}
-            {linkCopied ? '已复制' : '复制链接'}
+            {linkCopied ? tr('已复制') : tr('复制链接')}
           </button>
           {scan && (
             <button
@@ -1306,11 +1310,11 @@ export function ScriptureReader({
                 setSelPopup(null);
                 window.getSelection()?.removeAllRanges();
               }}
-              title="书影翻到这句所在的那一面"
+              title={tr('书影翻到这句所在的那一面')}
               className="inline-flex items-center gap-1 rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-ink-soft shadow-md transition-colors hover:border-cinnabar hover:text-cinnabar"
             >
               <BookImage className="size-3.5" />
-              看书影
+              {tr('看书影')}
             </button>
           )}
         </div>

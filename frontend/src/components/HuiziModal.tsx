@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { meaningSourceShown } from '../lib/huizi-source';
 import type { Huizi, HuiziForm } from '../lib/types';
 import { HuiziGlyphs, huiziForms } from './HuiziGlyph';
+import { useT } from '../i18n';
 
 /** 下载字形 SVG（黑色，不随页面主题）；有几种写法的，文件名带写法名 */
 export function downloadHuiziSvg(item: Huizi, form: HuiziForm = huiziForms(item)[0]) {
@@ -17,22 +18,23 @@ export function downloadHuiziSvg(item: Huizi, form: HuiziForm = huiziForms(item)
 
 /** 释义与用途，下注从哪里来（讳字详情与讳字信息页共用） */
 export function HuiziMeaning({ item, className = '' }: { item: Huizi; className?: string }) {
-  if (!item.meaning && !item.usage) return <p className={`text-ink-soft ${className}`}>释义待补。</p>;
+  const t = useT();
+  if (!item.meaning && !item.usage) return <p className={`text-ink-soft ${className}`}>{t('释义待补。')}</p>;
   return (
     <div className={`space-y-3 ${className}`}>
       {item.meaning && (
         <div>
-          <h3 className="mb-0.5 text-xs tracking-widest text-gold">释义</h3>
+          <h3 className="mb-0.5 text-xs tracking-widest text-gold">{t('释义')}</h3>
           <p className="leading-loose">{item.meaning}</p>
         </div>
       )}
       {item.usage && (
         <div>
-          <h3 className="mb-0.5 text-xs tracking-widest text-gold">用途</h3>
+          <h3 className="mb-0.5 text-xs tracking-widest text-gold">{t('用途')}</h3>
           <p className="leading-loose">{item.usage}</p>
         </div>
       )}
-      {meaningSourceShown(item.meaning_source) && <p className="text-xs text-ink-soft">据{item.meaning_source}。</p>}
+      {meaningSourceShown(item.meaning_source) && <p className="text-xs text-ink-soft">{t('据{src}。', { src: item.meaning_source })}</p>}
     </div>
   );
 }
@@ -60,6 +62,7 @@ export function HuiziModal({
   nav?: { onPrev?: () => void; onNext?: () => void; pos: string };
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const t = useT();
   const [copied, setCopied] = useState<string | boolean>(false);
   // 键盘处理放在 effect 里，取最新的 nav 用 ref，免得每翻一个就重新绑定、焦点跳回关闭钮
   const navRef = useRef(nav);
@@ -119,7 +122,7 @@ export function HuiziModal({
           ref={closeRef}
           onClick={onClose}
           className="absolute top-3 right-3 z-10 rounded-full p-1.5 text-ink-soft hover:bg-paper-2 hover:text-cinnabar"
-          aria-label="关闭"
+          aria-label={t('关闭')}
         >
           <X className="size-5" />
         </button>
@@ -135,7 +138,7 @@ export function HuiziModal({
               {item.name}
             </h2>
             <p className="mt-1 text-ink-soft">{item.deity}</p>
-            {context && <p className="mt-3 text-xs text-ink-soft">经文中这个字与「讳字」所收此讳同字；在这里是否作讳用，要看上下文。</p>}
+            {context && <p className="mt-3 text-xs text-ink-soft">{t('经文中这个字与「讳字」所收此讳同字；在这里是否作讳用，要看上下文。')}</p>}
 
             <HuiziMeaning item={item} className="mt-4" />
 
@@ -147,7 +150,7 @@ export function HuiziModal({
                 className={btn}
               >
                 <Info className="size-3.5" />
-                讳字信息
+                {t('讳字信息')}
               </Link>
               <span className="flex-1" />
               {forms.map((f) => (
@@ -155,12 +158,12 @@ export function HuiziModal({
                   {f.char && (
                     <button onClick={() => copyChar(f)} className={btn}>
                       <Copy className="size-3.5" />
-                      {copied === (f.label || true) ? '已复制' : `复制${many ? f.label : '字'}`}
+                      {copied === (f.label || true) ? t('已复制') : many ? t('复制{label}', { label: t(f.label) }) : t('复制字')}
                     </button>
                   )}
                   <button onClick={() => downloadHuiziSvg(item, f)} className={btn}>
                     <Download className="size-3.5" />
-                    {many ? `${f.label} SVG` : '下载 SVG'}
+                    {many ? `${t(f.label)} SVG` : t('下载 SVG')}
                   </button>
                 </span>
               ))}
@@ -169,17 +172,17 @@ export function HuiziModal({
         </div>
         {nav && (
           <div className="flex items-center justify-between border-t border-line px-4 py-2 text-sm">
-            <button onClick={nav.onPrev} disabled={!nav.onPrev} className="btn btn-sm" aria-label="上一个讳（←）" title="上一个（←）">
+            <button onClick={nav.onPrev} disabled={!nav.onPrev} className="btn btn-sm" aria-label={t('上一个讳（←）')} title={t('上一个（←）')}>
               <ChevronLeft className="size-4" />
-              上一个
+              {t('上一个')}
             </button>
             <span className="text-xs text-ink-soft tabular-nums">
               {nav.pos}
-              <span className="ml-2 hidden sm:inline">← → 翻看</span>
-              <span className="ml-2 sm:hidden">左右滑动翻看</span>
+              <span className="ml-2 hidden sm:inline">{t('← → 翻看')}</span>
+              <span className="ml-2 sm:hidden">{t('左右滑动翻看')}</span>
             </span>
-            <button onClick={nav.onNext} disabled={!nav.onNext} className="btn btn-sm" aria-label="下一个讳（→）" title="下一个（→）">
-              下一个
+            <button onClick={nav.onNext} disabled={!nav.onNext} className="btn btn-sm" aria-label={t('下一个讳（→）')} title={t('下一个（→）')}>
+              {t('下一个')}
               <ChevronRight className="size-4" />
             </button>
           </div>

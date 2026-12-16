@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { licenseInfo } from '../lib/license';
 import type { TextMeta } from '../lib/types';
+import { useT } from '../i18n';
 
 /** 本站录入的经文（npm run books:convert 写的 source.digital） */
 export const SELF_ENTERED = /自行录入/;
@@ -30,21 +31,24 @@ export function Linkify({ text }: { text: string }) {
  */
 export function SourceLines({ source }: { source: TextMeta['source'] }) {
   const lic = licenseInfo(source.license);
+  const t = useT();
   return (
     <>
       <div>
-        底本：{source.base_edition}　电子文本：<Linkify text={source.digital} />
+        {t('底本：')}
+        {source.base_edition}　{t('电子文本：')}
+        <Linkify text={source.digital} />
       </div>
       <div>
-        许可：
+        {t('许可：')}
         {lic.url ? (
           <a href={lic.url} target="_blank" rel="noopener noreferrer license" className="underline underline-offset-2 hover:text-cinnabar">
-            {lic.label}
+            {t(lic.label)}
           </a>
         ) : (
-          lic.label
+          t(lic.label)
         )}
-        {lic.shareAlike && (SELF_ENTERED.test(source.digital) ? '。本站录入、整理的文本以该许可提供。' : '。本站据此转换、整理的文本同样以该许可提供。')}
+        {lic.shareAlike && (SELF_ENTERED.test(source.digital) ? t('。本站录入、整理的文本以该许可提供。') : t('。本站据此转换、整理的文本同样以该许可提供。'))}
       </div>
       {source.notes && (
         <div>
@@ -53,7 +57,7 @@ export function SourceLines({ source }: { source: TextMeta['source'] }) {
       )}
       <div>
         <Link to="/about#known-issues" className="underline underline-offset-2 hover:text-cinnabar">
-          已知问题与本站修改说明
+          {t('已知问题与本站修改说明')}
         </Link>
       </div>
     </>

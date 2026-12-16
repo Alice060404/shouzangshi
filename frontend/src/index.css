@@ -88,6 +88,13 @@
   --font-text-kai: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'AR PL UKai CN', var(--font-text);
 }
 
+/* 英文界面：拉丁字母不加中文那样的字距（经名等中文标题随之略紧，可以接受） */
+html:lang(en) {
+  --tracking-display: 0.02em;
+  --tracking-title: 0.01em;
+  --tracking-widest: 0.02em;
+}
+
 html {
   background: var(--c-paper);
   color: var(--c-ink);

@@ -70,8 +70,9 @@ export async function CHECKS({ page, pass, fail, stopServer }) {
     if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !String(m.params.entry.url).includes('/mock-assets/'))
       errors.push(`${m.params.entry.text} ${m.params.entry.url ?? ''}`);
   });
-  const setPrefs = async ({ theme, vertical }) => {
-    await evaluate(`localStorage.setItem('dao-theme', '${theme}'); localStorage.setItem('dao-reader-vertical', '${vertical}'); true`);
+  /** 界面语言默认固定简体：无头浏览器的语言多是英文，不固定会按它切成英文界面 */
+  const setPrefs = async ({ theme, vertical, lang = 'zh-Hans' }) => {
+    await evaluate(`localStorage.setItem('dao-theme', '${theme}'); localStorage.setItem('dao-reader-vertical', '${vertical}'); localStorage.setItem('dao-lang', '${lang}'); true`);
   };
   const desktop = () => send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
   const phone = () => send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
@@ -112,6 +113,16 @@ export async function CHECKS({ page, pass, fail, stopServer }) {
     const bad = await evaluate(OVERFLOW);
     if (bad.length) fail(`${name}：不出屏`, bad.join('\n      '));
     else pass(`${name}：不出屏`);
+  }
+  // 英文、繁体界面的字多、词长，另查一遍
+  for (const lang of ['en', 'zh-Hant']) {
+    for (const [name, p, vertical] of PAGES) {
+      await setPrefs({ theme: 'light', vertical, lang });
+      await go(p);
+      const bad = await evaluate(OVERFLOW);
+      if (bad.length) fail(`${name}（${lang}）：不出屏`, bad.join('\n      '));
+      else pass(`${name}（${lang}）：不出屏`);
+    }
   }
   await setPrefs({ theme: 'light', vertical: false });
   await go('/daozang/dz0001/1');

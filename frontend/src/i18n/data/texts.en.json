@@ -1,0 +1,1298 @@
+{
+  "DZ0001": {
+    "summary": "The core scripture of the Lingbao corpus. Originally a single juan, one of the ancient Lingbao scriptures compiled by Ge Chaofu 葛巢甫 and others at the end of the Eastern Jin; the present text has sixty-one juan, the first being the scripture itself and the remaining sixty an expansion made by the Shenxiao school under Emperor Huizong of the Northern Song. It tells how Yuanshi Tianzun preached the scripture to save humankind and how the heavens received salvation, with the theme “the way of the immortals values life, and saves people without measure”. Revered as “the ancestor of all rites and head of all scriptures”, it stands first in the Zhengtong Daozang."
+  },
+  "DZ0005": {
+    "summary": "One of the transmitted versions of the Dadong zhenjing 大洞真经. It is said to have been conferred by the Divine Lord Wenchang at a spirit-writing altar in the wuzi year of Qiandao in the Southern Song (1168), hence the names “Zitong Wenchang version” and “Shu version”. Centred on the cult of Wenchang, it teaches methods of visualising the gods and reciting scripture, and exhorts to goodness. This site holds five juan."
+  },
+  "DZ0006": {
+    "summary": "The fundamental scripture of the Shangqing school, revered as the head of all Shangqing scriptures; it came out through Yang Xi 杨羲 with the other Shangqing scriptures in the Xingning years of the Eastern Jin (364–370). Its thirty-nine chapters teach the visualisation of the gods in verse, each chapter visualising one deity descending into a part of the body; the first juan is the visualisation ritual before recitation, the Songjing yujue 诵经玉诀. It was repeatedly expanded in transmission and exists in several versions; the copy on this site opens with a preface by the Northern Song Maoshan patriarch Zhu Ziying 朱自英, making 7 juan with the front matter."
+  },
+  "DZ0010": {
+    "summary": "Known for short as the Yuhuang jing 玉皇经; author unknown, traditionally dated to the Tang or Song. From the prefaces and colophons of the Ming Jiajing edition, Hsieh Tsung-hui 谢聪辉 has shown that it was produced by spirit writing at Pengxi in Sichuan in the Jiading years of the Southern Song (1217–1218). It has five sections (three juan in the copy on this site) and tells of the deeds and merits of the Jade Emperor, the protection of the gods of the heavens, and the merit of reciting it; it is the main scripture of the Jade Emperor cult and is often recited on his birthday, the ninth day of the first month."
+  },
+  "DZ0011": {
+    "dynasty_note": "Traditionally attributed to Zhang Liang 张良 of the Eastern Han, an attribution in name only; the Daozang tiyao 道藏提要 suspects it dates from between the Tang and Song, and modern research dates it to around the Southern Song."
+  },
+  "DZ0016": {
+    "summary": "Known for short as the Yushu jing 玉枢经; author unknown, probably from the late Northern Song or the Southern Song, transmitted by the Shenxiao school and closely connected with Bai Yuchan 白玉蟾 and Shenxiao thunder rites. Centred on the highest thunder god, the Celestial Worthy of Universal Transformation by the Sound of Thunder, Responding to the Primordial in the Nine Heavens, it sets out the principle of the utmost Way, the destinies of human beings, and methods of averting disaster; it is the main scripture of the thunder-ministry cult and thunder rites, often recited on the Thunder Patriarch’s birthday, the 24th of the sixth month.",
+    "dynasty_note": "Author unknown; most scholars date it between the late Northern Song and the early Southern Song. Older claims such as a commentary by Lü Yan 吕喦 of the Tang are mostly later accretions."
+  },
+  "DZ0019": {
+    "summary": "Author unknown, probably Tang, presented as spoken by the Most High Lord of the Dao. A short scripture which, through the contemplation of “form and emptiness”, teaches that a mind attached to nothing averts disaster and protects life; it blends in Buddhist prajñā thought, and is recited in the Quanzhen morning service."
+  },
+  "DZ0024": {
+    "summary": "Author unknown, probably Tang, presented as spoken by Yuanshi Tianzun. A short scripture teaching that by casting off the “six desires” and cutting off the “seven emotions” one transcends to be born in the heavens and attains the Way; it is recited in the Quanzhen evening service."
+  },
+  "DZ0025": {
+    "dynasty_note": "Author unknown; presented as spoken by Yuanshi Tianzun; probably composed in the Song–Yuan period (or from the Southern Song to the Yuan)."
+  },
+  "DZ0027": {
+    "summary": "Author unknown, probably Northern Song; it was already carved in stone on Mount Song in the second year of Yuanfu (1099). It tells how Yuanshi Tianzun ordered Zhenwu 真武 (the Dark Heavenly Emperor) to descend, subdue demons and protect living beings, and is the main scripture of the Zhenwu cult."
+  },
+  "DZ0031": {
+    "summary": "Attributed to the Yellow Emperor; its author and date are unsettled. It was traditionally said to come from the Yellow Emperor, the Warring States or the Shang–Zhou; most modern scholars think it was written in the Northern and Southern Dynasties. Li Quan 李筌 of the Tang is said to have found it in a stone chamber at Hukou Cliff on Mount Song and written a commentary. The text has some three hundred characters (another version over four hundred), usually divided into three parts, and teaches the correspondence of the Way of Heaven and human affairs — “observe the Way of Heaven and hold to the workings of Heaven” — touching on both self-cultivation and military strategy; later commentators are very numerous.",
+    "dynasty_note": "Traditionally attributed to the Yellow Emperor, but in fact pseudepigraphic. Scholars variously date it to the Warring States or Qin–Han, to Kou Qianzhi 寇谦之 of the Northern Wei, to between the Northern and Southern Dynasties and the Sui–Tang, or regard it as forged by Li Quan of the Tang; the main view is that it took shape between the Northern and Southern Dynasties and the Sui–Tang."
+  },
+  "DZ0071": {
+    "summary": "Author unknown, probably Song. Lists the sacred names of the Great Emperors of the Three Primes — the Officials of Heaven, Earth and Water — and other gods, for worship and invocation in prayers for blessings, pardon of sins and release from troubles."
+  },
+  "DZ0088": {
+    "dynasty_note": "Commentary by the Perfected Qingyuan of the Eastern Sea, Southern Song; hymns by the Old Man of Qinghe; eulogies compiled by Guo Wangfeng 郭罔凤."
+  },
+  "DZ0101": {
+    "dynasty_note": "Commentary by Li Daochun 李道纯 of the Yuan."
+  },
+  "DZ0105": {
+    "dynasty_note": "Commentary by Li Daochun of the Yuan; the original scripture, the Taishang datong jing 太上大通经, is said to have been written in the Tang."
+  },
+  "DZ0106": {
+    "dynasty_note": "Commentary by Changquanzi 长筌子, a Quanzhen Daoist of the late Jin and early Yuan."
+  },
+  "DZ0110": {
+    "dynasty_note": "Traditionally attributed to Li Quan of the Tang; one view is that the present text was put together by a Song author from Li Quan’s preface to the Yinfu jing and Yuan Shuzhen’s 袁淑真 Huangdi yinfu jing jijie 黄帝阴符经集解."
+  },
+  "DZ0113": {
+    "dynasty_note": "By Jian Changchen 蹇昌辰 of the Northern Song."
+  },
+  "DZ0117": {
+    "dynasty_note": "Commentary by a Mr Cai of the Song (identified as Cai Wang 蔡望 of the Song)."
+  },
+  "DZ0118": {
+    "dynasty_note": "By Xiao Zhenzai 萧真宰 of the Northern Song."
+  },
+  "DZ0120": {
+    "dynasty_note": "By Xu Yuanyi 胥元一 of Tongchuan in Shu, late Jin to early Yuan."
+  },
+  "DZ0127": {
+    "dynasty_note": "Commentary by Yuan Shuzhen of the Northern Song."
+  },
+  "DZ0130": {
+    "dynasty_note": "Commentary by Master Huanzhen 幻真先生 of the Tang (the original scripture, the Gaoshang yuhuang taixi jing 高上玉皇胎息经, is usually regarded as Sui–Tang or earlier)."
+  },
+  "DZ0136": {
+    "dynasty_note": "Commentary by Yu Yan 俞琰 of the Yuan; the original lyric, Qinyuanchun dan ci 沁园春丹词, is traditionally attributed to Lü Yan of the Tang (perhaps pseudepigraphically)."
+  },
+  "DZ0137": {
+    "dynasty_note": "Commentary by Wang Jie 王玠 (Hunranzi) of the Yuan."
+  },
+  "DZ0140": {
+    "dynasty_note": "Traditionally attributed to Tao Hongjing 陶弘景 of the Liang in the Southern Dynasties; scholars regard it as a compilation of Shangqing practice formulas of the Six Dynasties (Northern and Southern Dynasties), perhaps edited by Tao Hongjing and his Maoshan disciples."
+  },
+  "DZ0143": {
+    "dynasty_note": "Its authors and commentators are of different periods: the content goes back to Weng Baoguang 翁葆光 of the Southern Song, and it was edited into its final form by Dai Qizong 戴起宗 of the Yuan."
+  },
+  "DZ0148": {
+    "dynasty_note": "Compiled by the Daoist Liu Yuandao 刘元道 at the end of the Northern Song."
+  },
+  "DZ0160": {
+    "dynasty_note": "By Liu Mu 刘牧 of the Northern Song."
+  },
+  "DZ0167": {
+    "summary": "By Tao Hongjing of the Liang in the Southern Dynasties, generally dated to 499–517; the earliest surviving fully systematic genealogy of Daoist gods and immortals. It has seven ranks, each with a central principal deity flanked by immortals to left and right; Yuanshi Tianzun stands in the first rank and the Shangqing chief deity, the Lord of the Dao, Mysterious Sovereign, in the second, reflecting the Shangqing standpoint. Historical figures such as the First Emperor of Qin and Confucius are also given places.",
+    "dynasty_note": "By Tao Hongjing of the Liang in the Southern Dynasties; collated and fixed by Lüqiu Fangyuan 闾丘方远 of the Tang."
+  },
+  "DZ0170": {
+    "summary": "A scripture produced by spirit writing in the Wenchang cult of Zitong in Sichuan during the Song–Yuan period, presented as the Divine Lord of Zitong (Wenchang) telling his own story: his deeds in ninety-eight incarnations since the Zhou (with variant counts of ninety-seven or ninety-eight in the present text). It promotes loyalty and filial piety, abstaining from killing and from eating beef, and is an important source for the formation of the Wenchang cult."
+  },
+  "DZ0173": {
+    "dynasty_note": "By Qin Zhi’an 秦志安 of the Yuan (completed in 1241)."
+  },
+  "DZ0183": {
+    "summary": "Author unknown, probably Tang, presented as spoken by the Perfected of the Great Ultimate. Lists twenty-four categories of precepts and explains the stages and merit of keeping the precepts and cultivating the Way."
+  },
+  "DZ0185": {
+    "dynasty_note": "Author unknown; presented as a dialogue between the Yellow Emperor and Chisongzi 赤松子. The Daozang tiyao dates it to around the Wei, Jin and Northern and Southern Dynasties; some scholars think the text only took its final form in the Song."
+  },
+  "DZ0197": {
+    "dynasty_note": "Author unknown; most scholars suppose it was written in the Yuan or early Ming."
+  },
+  "DZ0221": {
+    "dynasty_note": "Compiled and transmitted by Lu Shizhong 路时中 of the Tianxin school, late Northern Song to early Southern Song."
+  },
+  "DZ0238": {
+    "dynasty_note": "Poems with commentary by Yuanyangzi 元阳子 (identified as Yang Canwei 羊参微 of the mid-to-late Tang or Five Dynasties); probably written between the mid-to-late Tang and the Five Dynasties."
+  },
+  "DZ0240": {
+    "summary": "Attributed to Zhang Boduan 张伯端 of the Northern Song, though some think it was written later in his name. It takes mind and nature as the root of inner alchemy, holding that the mind is the sovereign, spirit the master and intention the go-between, and discusses refining the mind, gathering the medicine and the timing of the fire; it is regarded as Zhang Boduan’s work on “mind and nature”."
+  },
+  "DZ0241": {
+    "dynasty_note": "Signed Bixuzi 碧虚子, whose preface says that late in life he met Bai Yuchan of the Southern Song, who taught him the great Way. He is neither the Jin Quanzhen Daoist Yang Mingzhen nor Chen Jingyuan 陈景元 of the Northern Song; the work is in fact pseudepigraphic, by a later follower of the Southern School at the end of the Southern Song or in the Yuan."
+  },
+  "DZ0246": {
+    "summary": "Attributed to Shi Jianwu 施肩吾 of the Tang, probably Song, following the inner-alchemical teaching of Zhongli Quan and Lü Dongbin. The main text has five juan of five sections each: knowing the Way, the method, people, the times and things; nourishing life, the body, qi, the mind and longevity; replenishing the inner, qi, essence, increase and loss; true water and fire, dragon and tiger, elixir, lead and mercury, yin and yang; refining the method to enter the Way, refining the body into qi, qi into spirit, spirit to join the Way, and the Way to enter sagehood. Proceeding from knowing the Way to becoming a sage by refining the Way, it sets out the theory and stages of inner alchemy. 6 juan on this site with the front matter."
+  },
+  "DZ0260": {
+    "dynasty_note": "Author unknown; its content belongs to a mature system of inner alchemy, and it was probably written in the Song–Yuan period."
+  },
+  "DZ0263B": {
+    "dynasty_note": "By Xiao Tingzhi 萧廷芝 of the Southern Song; later included in the Xiuzhen shishu 修真十书, compiled at the end of the Song or beginning of the Yuan."
+  },
+  "DZ0263C": {
+    "summary": "Attributed as “narrated by Zhongli Quan, compiled by Lü Yan (Dongbin), transmitted by Shi Jianwu”; formerly thought to be by Shi Jianwu of the late Tang, it actually dates from around the Northern Song. In the form of dialogues between Zhongli Quan and his disciple Lü Dongbin, its eighteen chapters treat the true immortal, the great Way, heaven and earth, sun and moon, the four seasons, the five phases, water and fire, dragon and tiger, the elixir, lead and mercury, extraction and addition, the river chariot, the returned elixir, refining the body, audience with the origin, inner observation, demonic obstacles and signs of attainment, systematically setting out the Zhong–Lü teaching of inner alchemy; with the Lingbao bifa 灵宝毕法 it is a foundational work of the Zhong–Lü golden elixir school. The copy on this site is the Xiuzhen shishu version."
+  },
+  "DZ0263E": {
+    "summary": "By Zhang Boduan of the Northern Song, with his own preface dated the eighth year of Xining (1075). It discusses inner alchemy in verse: sixteen regulated poems of seven-character lines, sixty-four quatrains, one five-character poem, and a supplement of twelve lyrics to the tune Xijiang yue. Continuing Zhongli Quan and Lü Dongbin’s teaching of cultivating nature and life together, it advocates “life first, then nature”; with the Zhouyi cantong qi 周易参同契 it is regarded as the ancestor of alchemical scriptures, and Zhang Boduan is revered as the first patriarch of the Southern School. The copy on this site is the Xiuzhen shishu version, in five juan."
+  },
+  "DZ0265": {
+    "dynasty_note": "Probably written in the late Tang or Five Dynasties; originally titled as compiled by Yuanyangzi (or Yang Canwei)."
+  },
+  "DZ0280": {
+    "dynasty_note": "Probably written in the Song; originally carries a preface by Zheng De’an 郑德安, Master Ningzhen of Chongxu Miaojing."
+  },
+  "DZ0294": {
+    "summary": "China’s first surviving collection of lives of immortals, traditionally attributed to Liu Xiang 刘向 of the Western Han; Ge Hong was the first to name Liu Xiang as author. The real author cannot be determined: the editors of the Siku quanshu thought it was written in his name by fangshi of the Wei–Jin period, Yang Shoujing 杨守敬 by fangshi of the Eastern Han. The Zhengtong Daozang copy has two juan, with seventy figures from Chisongzi and Ningfengzi to Xuansu (the Zhen’gao says seventy-two), each life followed by a eulogy.",
+    "dynasty_note": "Traditionally attributed to Liu Xiang of the Western Han; the main scholarly view is that it was written in his name by fangshi of the Eastern Han."
+  },
+  "DZ0296": {
+    "summary": "Compiled by Zhao Daoyi 赵道一 (Quanyangzi), a Daoist of the Wannian Palace on Mount Fuyun in the Yuan; known for short as the Xianjian 仙鉴, it is the largest Daoist collection of lives of immortals. The main part has fifty-three juan with 745 figures from the Yellow Emperor to the end of the Song; there are also a continuation in five juan (34 figures, including the Seven Northern Perfected of the late Song and early Yuan) and a sequel in six juan (120 female immortals), each entered separately in the Daozang. This site holds the main part, 54 juan with the front matter."
+  },
+  "DZ0300": {
+    "dynasty_note": "By the Tang Daoist Jia Song 贾嵩."
+  },
+  "DZ0302": {
+    "summary": "The record of communications with immortals kept by Zhou Ziliang 周子良 (497–516), a disciple of Tao Hongjing of the Liang, while practising on Maoshan; after Zhou’s death Tao edited and annotated it and presented it to Emperor Wu of Liang in the sixteenth year of Tianjian (517). It is a first-hand source on Shangqing experiences of contact with the spirits."
+  },
+  "DZ0316": {
+    "dynasty_note": "Author unknown; from its style and format scholars date its overall character and structure to the Tang, though some think it evolved and was compiled between the Tang–Song transition and the Yuan."
+  },
+  "DZ0327": {
+    "summary": "Author unknown, probably Song. A short scripture teaching that “stillness is the nature, the mind is the substance” and that the substance of nature is empty, neither arising nor ceasing; it blends in Chan teaching and is recited in the Quanzhen services."
+  },
+  "DZ0329": {
+    "dynasty_note": "Generally thought to be Tang: it was originally juan 9 of the Tang Taixuan zhenyi benji jing 太玄真一本际经, separated and circulated on its own. (The catalogue also records a view placing it in the Northern and Southern Dynasties.)"
+  },
+  "DZ0331": {
+    "summary": "One of the chief Shangqing scriptures, ranked with the Shangqing dadong zhenjing. Wei Huacun 魏华存 (Lady Wei) is said to have received the Huangting neijing jing 黄庭内景经, which came out through Yang Xi with the other Shangqing scriptures in the Xingning years of the Eastern Jin (364–370). Written in seven-character rhymed verse, it teaches the visualisation of the gods within the body, the three palaces of the Yellow Court and the five viscera and six bowels, and is a foundational scripture for later visualisation and inner alchemy."
+  },
+  "DZ0332": {
+    "summary": "The “outer landscape” part of the Huangting jing 黄庭经, in seven-character rhymed verse; scholars generally think it earlier than the “inner landscape” scripture, from around the Wei–Jin, and it is traditionally attributed to Laozi. The Huangting jing in Wang Xizhi’s 王羲之 calligraphy is this outer scripture. It teaches guarding the Yellow Court, breathing exercises, and conserving essence and nourishing the spirit."
+  },
+  "DZ0335": {
+    "summary": "An important scripture of divine incantations outside the Lingbao school. It presents itself as conferred by the Most High Lord of the Dao on the Daoist Wang Zuan 王纂 at the end of the Western Jin; scholars generally think the first ten juan and juan 19–20 date from the end of the Eastern Jin to the early fifth century, the other eight juan from the Tang, and that Du Guangting 杜光庭 compiled the twenty-juan version early in the Five Dynasties (Liu Yi 刘屹 thinks the twenty-juan version came after Du). It proclaims that a great kalpa is at hand and plague demons are running wild, and that only by holding to this scripture can disaster be averted and demons subdued until the Perfected Lord Li Hong appears to rule the world; it is an important source for Daoist eschatology. 21 juan on this site with the front matter."
+  },
+  "DZ0336": {
+    "summary": "Author unknown, probably from the end of the Northern and Southern Dynasties to the early Tang; a Lingbao scripture. Through dialogues between Yuanshi Tianzun and the Perfected, it explains karmic retribution for good and evil, causes and conditions and rebirth, and the merit of keeping precepts and holding fasts and offerings; Buddhist influence is plain. This site holds ten juan."
+  },
+  "DZ0339": {
+    "dynasty_note": "Probably written between the late Northern and Southern Dynasties and the Sui–Tang; most scholars attribute it to a Sui–Tang Daoist, and it is no later than the early Tang."
+  },
+  "DZ0344": {
+    "dynasty_note": "Probably written at the end of the Eastern Jin or the beginning of the Southern Dynasties; one of the early ancient Lingbao scriptures, already listed in the Lingbao jingmu 灵宝经目 of Lu Xiujing 陆修静 of the Liu Song. (The Eastern Han dating is wrong.)"
+  },
+  "DZ0357": {
+    "dynasty_note": "Author unknown; scholars generally date it to around the Tang–Song transition or the Song."
+  },
+  "DZ0362": {
+    "dynasty_note": "Extracted from the chapter on the Dragon Kings, juan 13 of the Taishang dongyuan shenzhou jing 太上洞渊神咒经 of the Eastern Jin and Northern and Southern Dynasties, and later circulated separately; most scholars regard it as the work of a Tang Daoist or as edited in the Tang. (The attribution to spirit writing by Patriarch Lü is not credible.)"
+  },
+  "DZ0374": {
+    "summary": "Author unknown, probably Tang. It tells how the Celestial Worthy Taiyi Who Saves from Suffering (the Celestial Worthy Who Hears Cries and Saves from Suffering) manifests in the ten directions to save living beings, with special emphasis on delivering the souls of the dead and rescuing those in the underworld; it is often recited in Daoist rites for the dead."
+  },
+  "DZ0377": {
+    "dynasty_note": "Author unknown; scholars generally date it to around the Tang (some place its style between the end of the Liang and the early Sui–Tang)."
+  },
+  "DZ0388": {
+    "summary": "One of the ancient Lingbao scriptures, from around the Three Kingdoms to the Eastern Jin, already in circulation before Ge Chaofu produced the Lingbao scriptures. It tells the legend of Yu of Xia obtaining the five Lingbao talismans and records the talismans of the five directions and recipes for dietetics and avoiding grains; it is one of the source texts of the Lingbao corpus. This site holds three juan."
+  },
+  "DZ0399": {
+    "dynasty_note": "Commentary by Dongyangzi 洞阳子 of the Daoshen Hermitage, Song–Yuan period, with a preface by Zhou Zhun 周准 (Baozhenzi) of Jinjiang; most scholars incline to date it to the late Song and early Yuan, or the Yuan."
+  },
+  "DZ0400": {
+    "summary": "A commentary on the Dongxuan lingbao dingguan jing 洞玄灵宝定观经. The scripture is probably Tang; it discusses the stages of gathering the mind and entering concentration, cultivating concentration and wisdom together, and the “seven signs”, close in thought to Sima Chengzhen’s 司马承祯 Zuowang lun 坐忘论. The commentator is given as Lengranzi 冷然子."
+  },
+  "DZ0410": {
+    "dynasty_note": "By Lu Xiujing of the (Liu) Song in the Southern Dynasties. (This is not an error for the Zhao Song; it really belongs to the Song of the Southern Dynasties.)"
+  },
+  "DZ0421": {
+    "summary": "By Tao Hongjing of the Liang in the Southern Dynasties, produced, like the Zhen’gao 真诰, from his work on the Shangqing manuscripts of Yang Xi and Xu Mi. Where the Zhen’gao mostly records the words of the descending Perfected, this book sets out the concrete practices of the Shangqing school: visualisation, dietetics, scripture recitation, entering the oratory, petitions and talismans. The original had twenty-four juan (or seven); the Daozang copy keeps only three, with very detailed notes by Tao."
+  },
+  "DZ0431": {
+    "dynasty_note": "Its core is the preface to the mirror and sword diagrams presented by Sima Chengzhen of the Tang, with Emperor Xuanzong’s rescript; the present text adds Wu Ji’s 吴及 memorial of the second year of Jingde in the Northern Song (1005) and methods for casting mirrors."
+  },
+  "DZ0438": {
+    "dynasty_note": "Author unknown, written in the Song; originally the second half of the Shangfang dadong zhenyuan miaojing tu 上方大洞真元妙经图."
+  },
+  "DZ0466": {
+    "summary": "A comprehensive collection of Lingbao liturgy of the early Yuan, given as conferred by Ning Quanzhen 宁全真 and compiled by Lin Lingzhen 林灵真. It gathers the rituals, memorials and talismanic diagrams of the Lingbao Yellow Register, Jade Register and other fasts, and is the largest work in the liturgical class of the Daozang.",
+    "dynasty_note": "Transmitted by Ning Quanzhen of the Southern Song and compiled by Lin Lingzhen at the end of the Song and beginning of the Yuan; the present text was expanded and fixed by Daoists between the Yuan and the early Ming."
+  },
+  "DZ0478": {
+    "dynasty_note": "Originally unsigned; written in the Northern Song (probably compiled by Wang Qinruo 王钦若 by imperial order around the eighth year of Dazhong xiangfu, and later revised)."
+  },
+  "DZ0479": {
+    "dynasty_note": "Originally unsigned; written in the Northern Song (probably compiled by Wang Qinruo by imperial order around the eighth year of Dazhong xiangfu, and later revised)."
+  },
+  "DZ0480": {
+    "dynasty_note": "Author unknown; scholars date it to the Song (Northern Song)."
+  },
+  "DZ0484": {
+    "dynasty_note": "Author unknown; scholars generally date it to the Song (perhaps adapted and fixed by Yang Jie 杨杰, Zhang Shangying 张商英 and others in the Northern Song)."
+  },
+  "DZ0485": {
+    "dynasty_note": "Author unknown; scholars generally date it to the Song (perhaps adapted and abridged by Yang Jie, Zhang Shangying and others in the Northern Song)."
+  },
+  "DZ0487A": {
+    "dynasty_note": "Probably written in the early Ming."
+  },
+  "DZ0487B": {
+    "dynasty_note": "Probably written in the early Ming."
+  },
+  "DZ0487C": {
+    "dynasty_note": "Probably written in the early Ming."
+  },
+  "DZ0490": {
+    "dynasty_note": "Date to be determined; scholars generally place it at the end of the Yuan or beginning of the Ming."
+  },
+  "DZ0491": {
+    "dynasty_note": "Probably written in the Ming."
+  },
+  "DZ0507": {
+    "summary": "The Yellow Register fast liturgy as edited by Du Guangting of the late Tang and Five Dynasties. It sets out in detail the procedures, announcements, repentances and offerings of the Great Yellow Register Fast, and marks the point at which the Lingbao fasting rites took their fixed form."
+  },
+  "DZ0508": {
+    "summary": "Compiled by Jiang Shuyu 蒋叔舆 of the Southern Song, gathering the Great Yellow Register Fast rituals current in his day, with ready-made liturgical texts for every stage from setting up the altar and inviting the scriptures, the overnight announcement and the main fast, to reporting merit and the offering; an important source for Song fasts and offerings."
+  },
+  "DZ0513": {
+    "dynasty_note": "Date to be determined; scholars generally place it in the Tang–Song period."
+  },
+  "DZ0518": {
+    "dynasty_note": "Probably written at the end of the Yuan or beginning of the Ming (the text contains Xu Xun’s 许逊 Yuan-dynasty title “Perfected Lord of Divine Merit and Wondrous Salvation”; originally unsigned)."
+  },
+  "DZ0524": {
+    "dynasty_note": "By Lu Xiujing of the Liu Song in the Southern Dynasties."
+  },
+  "DZ0528": {
+    "dynasty_note": "By Lu Xiujing of the Liu Song in the Southern Dynasties."
+  },
+  "DZ0533": {
+    "dynasty_note": "Date to be determined; scholars generally place it between the Tang and Song."
+  },
+  "DZ0534": {
+    "dynasty_note": "Date to be determined; scholars generally place it between the Tang and Song."
+  },
+  "DZ0535": {
+    "dynasty_note": "Date to be determined; scholars generally place it between the Tang and Song."
+  },
+  "DZ0539": {
+    "dynasty_note": "Date to be determined; scholars generally place it in the Song–Yuan period."
+  },
+  "DZ0540": {
+    "dynasty_note": "Date to be determined; scholars generally place it in the Song–Yuan period."
+  },
+  "DZ0541": {
+    "dynasty_note": "Probably written in the Yuan (the “Dasheng” in its title comes from a Yuan title of the Great Emperor of the Eastern Peak; Zhang Yuchu 张宇初 of the Ming directed the compilation of the Daozang and is not the author)."
+  },
+  "DZ0543": {
+    "dynasty_note": "Traditionally attributed to Ge Xuan 葛玄 of the Three Kingdoms, an attribution in name only; the preface is generally thought to be by Li Hanguang 李含光 of the Tang Maoshan school, and the text dates from around the Tang (8th century)."
+  },
+  "DZ0546": {
+    "dynasty_note": "Date to be determined; most scholars place it between the Song and Yuan, or in the Yuan."
+  },
+  "DZ0547": {
+    "dynasty_note": "Author unknown; probably written between the Song and Yuan (Southern Song to early Yuan)."
+  },
+  "DZ0559": {
+    "dynasty_note": "Date to be determined; scholars generally place it in the Song–Yuan period."
+  },
+  "DZ0561": {
+    "dynasty_note": "Probably written in the Southern Song."
+  },
+  "DZ0564": {
+    "dynasty_note": "Traditionally attributed to Xu Xun of the Eastern Jin (also said to have been revealed by spirit writing in the Southern Song); scholars mostly date it to around the Song–Yuan transition (chiefly the Yuan), written in his name by Jingming Daoists."
+  },
+  "DZ0565": {
+    "dynasty_note": "Presented as explained by Xu Xun (Jingyang) of the Jin; scholars show it was actually written in the Southern Song."
+  },
+  "DZ0569": {
+    "dynasty_note": "Probably written between the Tang and Song."
+  },
+  "DZ0572": {
+    "dynasty_note": "Possibly from the Northern Song."
+  },
+  "DZ0577": {
+    "dynasty_note": "Date to be determined; scholars generally place it between the Southern Song and the late Song–early Yuan."
+  },
+  "DZ0601": {
+    "dynasty_note": "By Ni Shouyue 倪守约 of the Southern Song."
+  },
+  "DZ0615": {
+    "summary": "A collection of the early Celestial Masters’ petition rituals, compiled in the Southern Dynasties. It records the choice of days, taboos and pledge offerings for submitting petitions, and preserves a list of 134 petition texts, of which 66 survive, covering healing, praying for rain or fair weather, protecting silkworms, protecting pregnancy, hastening birth, praying for children, release from sins and more; an important source for Celestial Masters petition rites."
+  },
+  "DZ0619": {
+    "dynasty_note": "Attributed to Zhou Fangwen 周方文 (Southern Song), founder of the Jingming Way; the Zhengtong Daozang mostly marks it anonymous, and scholars (such as Yoshioka Yoshitoyo) suppose it took shape around the Song–Yuan transition (or in the Yuan)."
+  },
+  "DZ0620": {
+    "summary": "Probably Tang, author unknown, presented as spoken by Taishang Laojun. Some four hundred characters long, it takes “clarity and stillness” as its theme, teaching people to cast off desires and clear the mind, contemplate emptiness and enter the Way, blending the teaching of Laozi with the Buddhist prajñā idea of emptiness. From the Song–Yuan on it has been a daily service scripture of Quanzhen and other schools, with many commentaries over the ages (Du Guangting, Hou Shanyuan 侯善渊, Li Daochun and others)."
+  },
+  "DZ0621": {
+    "summary": "Author unknown, probably Song. It tells of the divine powers of Doumu Yuanjun 斗姆元君 (mother of the stars of the Northern Dipper) and teaches worshipping the Dipper and reciting the scripture to lengthen life, protect it and avert disaster; it is the main scripture of the Doumu cult, often recited on her birthday, the ninth day of the ninth month."
+  },
+  "DZ0622": {
+    "summary": "Known for short as the Beidou jing 北斗经. It presents itself as conferred by Taishang Laojun on the Celestial Master Zhang on descending to Chengdu in the first year of Yongshou in the Eastern Han (155); scholars disagree on its date: Shi Qinsheng 施秦生 argues it was written between the eighth year of Dazhong xiangfu and the seventh year of Xining in the Northern Song (1015–1074) by Daoists of the Yuju Abbey in Chengdu, while Hsiao Teng-fu 萧登福 thinks it began with Zhang Ling and was expanded by later hands. It tells how the Seven Primordial Star Lords of the Northern Dipper govern people’s natal destinies and life and death, and teaches worshipping the Dipper and reciting the scripture on one’s natal day to avert disaster and lengthen life; it is the main scripture of the rites of Dipper worship.",
+    "dynasty_note": "The text claims to have been conferred by Taishang Laojun on Zhang Daoling in the first year of Yongshou in the Eastern Han; tradition also gives Tang, Five Dynasties and Northern Song dates. Modern scholars (such as Shi Qinsheng) show that it was actually written in the mid Northern Song."
+  },
+  "DZ0624": {
+    "summary": "Known for short as the Nandou jing 南斗经; author unknown, probably Song, presented as spoken by Taishang Laojun. It tells how the six stars of the Southern Dipper (Controller of Destiny, of Emolument, of Longevity, of Added Years, of Deliverance from Danger and of Rebirth Above) govern people’s lifespans, and teaches worship and recitation to lengthen life and escape danger; it is often recited together with the Beidou jing.",
+    "dynasty_note": "The text claims to have been recorded by Zhang Daoling and others of the Eastern Han; scholars show that it was actually written in the Northern Song."
+  },
+  "DZ0626": {
+    "dynasty_note": "The text claims to have been conferred by Taishang Laojun on Zhang Daoling in the Yongshou years of the Eastern Han (recorded by Wang Chang and Zhao Sheng); scholarly and Daoist bibliographic studies generally date it to the early Northern Song."
+  },
+  "DZ0627": {
+    "dynasty_note": "The text claims to have been conferred by Taishang Laojun on Zhang Daoling in the Eastern Han; scholarly and Daoist bibliographic studies generally date it to the early Northern Song."
+  },
+  "DZ0629": {
+    "dynasty_note": "Author unknown; the text claims that Emperor Ming of Han, travelling in the Zhongnan Mountains, met the Seven Primordial Star Lords of the Northern Dipper, who transmitted it to him; scholars show that it was actually written in the Song."
+  },
+  "DZ0632": {
+    "dynasty_note": "Given as received or written by Liang Guangying 梁光映 (most sources say Liang Wuzhen 梁悟真); according to Fu Xiao’s 傅霄 Song colophon in the Zhengtong Daozang and other Daoist sources, it actually came out of Maoshan in the Daguan and Zhenghe years of the Northern Song (around 1109–1112), and was written in the Song."
+  },
+  "DZ0633": {
+    "dynasty_note": "Traditionally attributed to Liang Guangying of the Song; it was in fact produced by expanding the Taishang taiqing tiantong huming miaojing 太上太清天童护命妙经 with additions on thunder rites, the Four Saints and more, and scholars date it to the Song–Yuan period."
+  },
+  "DZ0641": {
+    "summary": "Author unknown, probably Tang, presented as spoken by Taishang Laojun. It first describes how, in the ten months of gestation, the souls and the five viscera take shape step by step, then argues that the mind is master of the whole body, teaching people to look inward at the mind, cast off desire and keep stillness, and so attain the Way."
+  },
+  "DZ0642": {
+    "summary": "Author unknown, probably Tang, presented as spoken by Taishang Laojun. A very short text on “understanding the mind”: when the mind dwells nowhere and is not disturbed by things, one understands the Way."
+  },
+  "DZ0643": {
+    "dynasty_note": "Presented as spoken by Taishang Laojun; author unknown. Scholars date it to between the Tang (after Li Quan) and the Northern Song, without a settled single date."
+  },
+  "DZ0647": {
+    "dynasty_note": "Author unknown; it blends the Buddhist ideas of rebirth in the five paths and karmic retribution, and scholars generally date it between the end of the Northern and Southern Dynasties and the Tang."
+  },
+  "DZ0653": {
+    "summary": "Author unknown, probably Song, presented as spoken by Taishang Laojun. It teaches that at the time of birth one borrows “birth money” from the Star Lords of the Five Dippers and the officials of the underworld, and that reciting the scripture repays it, protecting life and averting disaster.",
+    "dynasty_note": "Author unknown; scholars generally date it between the Tang and Song."
+  },
+  "DZ0660": {
+    "dynasty_note": "Author unknown; the text says “Xuanwu” rather than “Zhenwu”, and scholars generally date it between the late Tang and Five Dynasties and the early Northern Song."
+  },
+  "DZ0664": {
+    "summary": "Traditionally attributed to Laozi (Li Er) of the late Spring and Autumn period; about five thousand characters, in the received text eighty-one chapters, the Dao part in thirty-seven chapters and the De part in forty-four. It takes the Dao as the origin of all things and teaches non-action, holding to softness and knowing contentment, along with self-cultivation and government. The Mawangdui silk manuscripts found in 1973 and the Guodian bamboo slips found in 1993 show that it was already circulating in the Warring States. Daoism reveres it as its fundamental scripture; in the Tang it was honoured as the Daode zhenjing. The copy on this site is the plain text, in two juan, Dao and De."
+  },
+  "DZ0667": {
+    "summary": "That is, the Guan Yinzi 关尹子, traditionally attributed to Yin Xi 尹喜 of the Zhou. The bibliographic treatise of the Hanshu lists it in nine sections, long lost; the present nine sections (“One Universe” to “Nine Medicines”) were circulating in the Northern Song, Lu Dian 陆佃 wrote a commentary, and under Emperor Huizong it was called the Wenshi zhenjing. Since the Ming and Qing, Hu Yinglin 胡应麟, Liang Qichao 梁启超 and others have suspected it to be a later forgery because it mixes in Buddhist ideas. It discusses the substance of the Dao, mind and nature, and self-cultivation."
+  },
+  "DZ0668": {
+    "summary": "Traditionally attributed to Lie Yukou 列御寇 of the Warring States; the present text has eight chapters (Tianrui, Huangdi, King Mu of Zhou, Zhongni, Tangwen, Liming, Yang Zhu, Shuofu), the earliest edition being Zhang Zhan’s 张湛 commentary of the Eastern Jin, and most scholars think it was compiled by people of the Wei–Jin period. Full of parables, it teaches valuing emptiness and following nature. In the first year of Tianbao in the Tang Liezi was enfeoffed as the Perfected of Chongxu and the book named the Chongxu zhenjing; in the Jingde years of the Song the words “zhide” were added."
+  },
+  "DZ0669": {
+    "dynasty_note": "Traditionally attributed to Gengsang Chu 庚桑楚; the present text was compiled and supplemented by Wang Shiyuan 王士元 of the Tang."
+  },
+  "DZ0670": {
+    "summary": "By Zhuang Zhou 庄周 of the Warring States and his later followers; the present thirty-three chapters (seven inner, fifteen outer and eleven miscellaneous) were edited by Guo Xiang 郭象 of the Western Jin. In parables of great literary beauty it sets out the ideas of the equality of things, free wandering and nourishing life. In the first year of Tianbao in the Tang (742) Zhuangzi was enfeoffed as the Perfected of Nanhua and the book named the Nanhua zhenjing. This site holds ten juan."
+  },
+  "DZ0682": {
+    "summary": "That is, the Laozi Heshang Gong zhangju 老子河上公章句, presented as the commentary of the Old Man by the River (Heshang Gong) of the Warring States; its actual date is variously put at the turn of the Western and Eastern Han or between the mid–late Eastern Han and the Wei–Jin. It divides the text into eighty-one chapters, each with a title; the commentary treats both government and nourishing life and adds the Daoist idea of gods within the body. It is one of the Laozi commentaries most valued by Daoism."
+  },
+  "DZ0690": {
+    "summary": "Commentary by Wang Bi 王弼 (226–249) of the Wei in the Three Kingdoms, explaining Laozi through the xuanxue principle of “taking non-being as the root”; concise in style, it is a representative work of Wei–Jin xuanxue and one of the most widely used Laozi commentaries in later ages."
+  },
+  "DZ0693": {
+    "dynasty_note": "Its author and commentator are of different periods: by Yan Zun 严遵 (Western Han), with commentary by Gushenzi 谷神子 (Tang)."
+  },
+  "DZ0694": {
+    "dynasty_note": "Subcommentary by Jiang Cheng 江澄 (or 江澂), a student of the Imperial Academy in the Song, explaining line by line Emperor Huizong’s imperial commentary on the Daode jing; written between the late Northern Song and the early Southern Song."
+  },
+  "DZ0710": {
+    "dynasty_note": "Traditionally attributed to Gu Huan 顾欢 of the Southern Qi. Ruan Yuan of the Qing and the modern Daozang tiyao, among others, show that it quotes Emperor Xuanzong of Tang, Cheng Xuanying and Chen Xianggu’s 陈象古 Daode zhenjing jie of the Northern Song; it is in fact a collected commentary assembled by a Song compiler from various authors."
+  },
+  "DZ0721": {
+    "dynasty_note": "Given as by the Daoist of the Xi Studio (Xizhai daoren 息斋道人); the main scholarly view is that it is by a Daoist of the Yuan."
+  },
+  "DZ0725": {
+    "summary": "By Du Guangting of the late Tang and Five Dynasties. Taking Emperor Xuanzong of Tang’s commentary and subcommentary as its basis, it expounds the text line by line, drawing on over sixty earlier commentaries on Laozi and the twofold-mystery learning of the Sui–Tang; it is the summation of Tang Laozi scholarship. Fifty juan in the Daozang (51 on this site with the front matter)."
+  },
+  "DZ0737": {
+    "dynasty_note": "By Chen Jingyuan 陈景元 (Bixuzi) of the Northern Song."
+  },
+  "DZ0738": {
+    "dynasty_note": "Compiled by the Northern Song Daoist Chen Jingyuan (styled Taichu, Bixuzi), around the seventh year of Yuanfeng (1084)."
+  },
+  "DZ0745": {
+    "summary": "Commentary by Guo Xiang of the Western Jin and subcommentary by Cheng Xuanying of the Tang. Guo explains Zhuangzi through “self-transformation” and “free wandering in accord with one’s nature”; Cheng develops Guo’s commentary through twofold-mystery learning. It is one of the most important commentaries in the history of Zhuangzi studies. 36 juan on this site with the front matter.",
+    "dynasty_note": "Commentary by Guo Xiang of the Western Jin, subcommentary by Cheng Xuanying of the Tang, combined in the Tang."
+  },
+  "DZ0746": {
+    "summary": "That is, the Wenzi 文子, traditionally attributed to Wenzi, a disciple of Laozi. The bibliographic treatise of the Hanshu lists it in nine sections; in the first year of Tianbao in the Tang (742) Xuanzong enfeoffed Wenzi as the Perfected of Tongxuan and the book was named the Tongxuan zhenjing. Bamboo slips of the Wenzi found in 1973 in the Han tomb at Bajiaolang, Dingxian, Hebei, match chapters of the present text such as Daoyuan, Jingcheng, Weiming and Ziran, showing that it is not wholly a forgery; it is generally thought to be no earlier than the end of the Warring States. It mostly develops Laozi’s ideas, discussing the Dao and government."
+  },
+  "DZ0749": {
+    "dynasty_note": "The Tongxuan zhenjing is the pre-Qin Wenzi; this is the commentary by Zhu Bian 朱弁 of the Southern Song."
+  },
+  "DZ0751": {
+    "dynasty_note": "Traditionally given as commentary and hymns by the Perfected Xuanyuan of Mount Kongtong; the prefaces by Li Bai of the Tang and Su Shi of the Song at the front are spirit-writing fabrications. The Daozang tiyao and others show it is no earlier than the reign of Zhenzong of the Northern Song, and most scholars incline to see it as written by a Daoist of the Yuan or Ming."
+  },
+  "DZ0752": {
+    "dynasty_note": "Commentary by the Song Daoist Fu Dongzhen 傅洞真."
+  },
+  "DZ0759": {
+    "dynasty_note": "Commentary by Du Guangting of the late Tang and Five Dynasties (the scripture he comments on, the Chang qingjing jing 常清静经, is attributed to Laozi and Ge Xuan, and scholars date it to around the Tang; Du’s commentary is genuine, a work of the late Tang and Five Dynasties)."
+  },
+  "DZ0764": {
+    "dynasty_note": "Author unknown; presented as conferred by Taishang Laojun on Zhang Daoling; probably between the Tang and Song."
+  },
+  "DZ0768": {
+    "dynasty_note": "The prefatory examples of a combined edition of Tang Shenwei’s 唐慎微 Zhenglei bencao 证类本草 of the Northern Song and Kou Zongshi’s 寇宗奭 Bencao yanyi 本草衍义; given as by Kou Zongshi of the Song and corrected by Xu Hong 许洪 of the Southern Song, the ancestral edition dates from around the late Song and early Yuan."
+  },
+  "DZ0770": {
+    "summary": "Compiled by Xie Shouhao 谢守灏 of the Southern Song in the Shaoxi years, also called the Taishang Laojun hunyuan shengji; the most complete biography of Taishang Laojun, gathering in chronological order the legends and historical events of Laozi’s descents, transformations and manifestations through the ages."
+  },
+  "DZ0774": {
+    "summary": "By Jia Shanxiang 贾善翔 of the Song; a biography of Taishang Laojun, telling how since the opening of heaven Lord Lao has appeared age after age as teacher to rulers, was born as Laozi, went west through the Hangu Pass, and manifested through the ages. With Xie Shouhao’s Hunyuan shengji it is the most important Song biography of Lord Lao."
+  },
+  "DZ0775": {
+    "dynasty_note": "Probably written between the late Tang and Five Dynasties and the early Northern Song; expanded, fixed and popularised in the Northern Song."
+  },
+  "DZ0789": {
+    "summary": "A text of the early Celestial Masters’ teachings and precepts, from around the Three Kingdoms to the Wei–Jin. It includes the Dadao jialing jie 大道家令戒 and other pieces, admonishing the followers in the voice of the Celestial Master and telling of the origins and rules of the Celestial Masters; an important historical source for the early Celestial Masters."
+  },
+  "DZ0790": {
+    "summary": "A code of precepts of the early Celestial Masters, presenting itself as conferred by the Most High Lord of the Great Way on Zhang Ling; from around the Wei, Jin and Northern and Southern Dynasties, originally said to have eight juan, of which six survive. It lists the names of the ghosts and spirits of the world so that followers, knowing their names, can drive them away, and lays down twenty-two statutes for governing the followers, explaining the consequences of breaking each."
+  },
+  "DZ0807": {
+    "dynasty_note": "Probably written in the Song (or the Song–Yuan period); a liturgy of the Tianxin zhengfa school."
+  },
+  "DZ0834": {
+    "dynasty_note": "Traditionally attributed to Sun Simiao 孙思邈 of the Tang; perhaps written in his name between the Sui–Tang transition and the mid Tang."
+  },
+  "DZ0835": {
+    "dynasty_note": "Traditionally attributed to Sun Simiao of the Tang; perhaps a verse formula for nourishing life circulated in his name between the Tang and Song."
+  },
+  "DZ0838": {
+    "summary": "Compiled by Tao Hongjing of the Liang in the Southern Dynasties, in two juan (also said to have been collected by Sun Simiao of the Tang). Drawing mainly on the Yangsheng yaoji 养生要集 compiled by Zhang Zhan and others, and quoting over thirty books, it has six sections: teachings and admonitions, dietary admonitions, miscellaneous taboos for averting harm and praying for good, breath ingestion for curing illness, daoyin and massage, and the benefits and harms of sexual practice. Gathering sayings on nourishing life from before the Wei–Jin, it is one of the earliest surviving books devoted to the subject.",
+    "dynasty_note": "Compiled by Tao Hongjing of the Liang in the Southern Dynasties (around 505); later sometimes wrongly attributed to Sun Simiao of the Tang."
+  },
+  "DZ0841": {
+    "dynasty_note": "Traditionally attributed to Sun Simiao of the Tang; perhaps a compilation made in his name from the Tang–Song on."
+  },
+  "DZ0855": {
+    "dynasty_note": "By an anonymous Daoist of the Northern Song."
+  },
+  "DZ0856": {
+    "dynasty_note": "Probably written in the Song."
+  },
+  "DZ0861": {
+    "dynasty_note": "Probably written in the Song (around the turn of the Northern and Southern Song, or the Southern Song); the preface claims the Way was received by Sun Bin 孙膑 of the Warring States."
+  },
+  "DZ0866": {
+    "dynasty_note": "Traditionally attributed to Li Jing 李靖 of the Tang (the memorial presenting the book in the seventh year of Zhenguan is a forgery); the bibliographic treatise of the Songshi lists it as by Su Deng 苏登 of the Song (the Tongzhi has Cai Deng 蔡登)."
+  },
+  "DZ0880": {
+    "dynasty_note": "Traditionally attributed to Zhang Daoling, Yin Changsheng and others of the Eastern Han, which is spurious; the main content was written between the Eastern Jin and the Southern Dynasties, and the present three-juan version was combined around the Tang–Song transition."
+  },
+  "DZ0885": {
+    "summary": "A classic of external alchemy. Juan 1 is the Huangdi jiuding shendan jing 黄帝九鼎神丹经, already circulating in the Han; the other juan are formulas and commentaries by Tang authors, gathering the method of the Nine Tripods elixir and many other recipes of external alchemy. An important source for ancient Chinese alchemy. This site holds nineteen juan."
+  },
+  "DZ0892": {
+    "dynasty_note": "Probably written in the Tang; author unknown (presented as transmitted by the Most High)."
+  },
+  "DZ0899": {
+    "dynasty_note": "Traditionally attributed to Wei Boyang 魏伯阳 of the Eastern Han, but the text contains “Hu Gangzi asked Wei Boyang”, and it is in fact a work written in his name by a Sui–Tang fangshi."
+  },
+  "DZ0903": {
+    "dynasty_note": "Traditionally attributed to Lü Yan (Lü Dongbin) of the Tang; in fact an anonymous pseudepigraphic work, written between the Tang–Song and the Song–Yuan."
+  },
+  "DZ0905": {
+    "dynasty_note": "By Lu Tianji 卢天骥 of the Northern Song (explaining the Zhouyi cantong qi of Wei Boyang of the Eastern Han)."
+  },
+  "DZ0915": {
+    "dynasty_note": "Formerly attributed to Ge Hong of the Jin; actually written between the late Tang and the Song."
+  },
+  "DZ0923": {
+    "dynasty_note": "Given as by Jin Zhupo 金竹坡, traditionally dated to the Tang; one view is that it includes material written in others’ names or collected by Daoists of the late Tang, Five Dynasties and early Song."
+  },
+  "DZ0927": {
+    "dynasty_note": "Author unknown; presented as a dialogue between Ge Hong of the Jin and Zheng Siyuan 郑思远. Already listed in the bibliographic treatise of the Songshi; probably written between the Tang and Song."
+  },
+  "DZ0931": {
+    "dynasty_note": "By Liu Chongyong 柳冲用; probably written between the Five Dynasties and the early Northern Song."
+  },
+  "DZ0934": {
+    "dynasty_note": "Probably written in the late Tang or Five Dynasties (the Daozang zimu yinde attributes it to Shi Jianwu of that period)."
+  },
+  "DZ0938": {
+    "dynasty_note": "Author unknown; a compilation of alchemical verses of various authors of the late Tang and Five Dynasties, probably from the Five Dynasties or early Song."
+  },
+  "DZ0956": {
+    "dynasty_note": "By Zhu Xiangxian 朱象先 of the Yuan (compiled from the sixteenth year of Zhiyuan; the stele was carved in the thirtieth year of Zhiyuan)."
+  },
+  "DZ0958": {
+    "summary": "A collection of the miraculous deeds of Zhenwu (the Dark Heavenly Emperor) compiled in the Song–Yuan period, recording his origins, cultivation, enfeoffment and manifestations through the ages. Emperor Zhenzong of Song changed Xuanwu to Zhenwu to avoid the taboo name of the Sage Ancestor, successive Song reigns added to his titles, and the book was compiled as this cult flourished. It also records the dimensions and names of Zhenwu’s precious sword. This site holds eight juan."
+  },
+  "DZ0976": {
+    "dynasty_note": "Traditionally attributed to Zhang Heng 张衡 (Zhang Pingzi) of the Eastern Han; in fact a work written in his name by Daoists of the Northern and Southern Dynasties to the Sui–Tang."
+  },
+  "DZ0992": {
+    "dynasty_note": "Author unknown; possibly from the late Tang to the Five Dynasties."
+  },
+  "DZ0994": {
+    "dynasty_note": "Author unknown; probably written in the Tang–Song period."
+  },
+  "DZ0995": {
+    "dynasty_note": "Collected commentary by Li Jingyuan 李景元 of the Song; probably written around the turn of the Northern and Southern Song, or in the Southern Song."
+  },
+  "DZ0999": {
+    "summary": "One of the commentaries on the Zhouyi cantong qi, given as by Yin Changsheng 阴长生 but actually by a Tang author. The Cantong qi, traditionally attributed to Wei Boyang of the Eastern Han, first appeared at the end of the Eastern Han; it discusses alchemy through the hexagrams and lines of the Zhouyi and the najia system, in three parts with the Dingqi ge 鼎器歌 appended, about six thousand characters. Praised as “the king of alchemical scriptures of all time”, it is revered by both external and inner alchemists. This copy has 4 juan on this site with the front matter."
+  },
+  "DZ1001": {
+    "dynasty_note": "By Wei Boyang of the Eastern Han, with textual notes by Zhu Xi 朱熹 of the Southern Song (1197) and an appendix by Huang Ruijie 黄瑞节 of the Yuan (around 1341)."
+  },
+  "DZ1013": {
+    "dynasty_note": "In the Taixuan division of the Zhengtong Daozang, this Hetu 河图 (DZ1013) stands right beside Lei Siqi’s 雷思齐 preface to the Yitu tongbian (DZ1012) and the Yitu tongbian 易图通变 itself (DZ1014) of the Yuan, and is usually taken as the introductory diagrams to the Yitu tongbian or a related work on the diagrams of the Changes."
+  },
+  "DZ1015": {
+    "dynasty_note": "Traditionally given as commentary and preface by Li Chunfeng 李淳风 of the Tang, but not by him; modern scholars show the core took shape in the mid-to-late Tang, perhaps with Song–Yuan additions in transmission."
+  },
+  "DZ1016": {
+    "summary": "Compiled by Tao Hongjing of the Liang on Maoshan. Following Gu Huan’s Zhenji 真迹, Tao searched widely for the manuscripts of revelations received by Yang Xi, Xu Mi and Xu Hui in the Eastern Jin and annotated them, in seven parts: Yunti xiang, Zhenming shou, Xiechang qi, Jishen shu, Chan youwei, Wozhen fu and Yizhen jian (twenty juan in the Daozang, 21 on this site with the front matter). It traces the origins and transmission of the Shangqing scriptures, holds the Shangqing rites to be the highest way, and stresses recitation, visualisation, guarding the One and fasting; it is the most important source for the Shangqing school and Maoshan Daoism."
+  },
+  "DZ1017": {
+    "summary": "Compiled by Zeng Zao 曾慥 at the end of the Northern Song and beginning of the Southern Song, in forty-two juan and 108 chapters (42 juan on this site); the title, from the Zhuangzi’s “pivot of the Way”, means the essentials of the Daoist arts. It gathers pre-Song methods and discussions of inner and external alchemy, visualisation, guarding the One, daoyin and more, chiefly inner alchemy, including summaries of many lost alchemical scriptures; an important source for alchemy before the Song."
+  },
+  "DZ1018": {
+    "summary": "The Huangdi neijing suwen 黄帝内经素问 as rearranged and annotated by Wang Bing 王冰 of the Tang in the first year of Baoying (762), in twenty-four juan and eighty-one chapters, corrected and supplemented by Lin Yi 林亿 and others in the Northern Song; it is the most complete surviving commentary on the Suwen. The Daozang version divides it more finely, 51 juan on this site.",
+    "dynasty_note": "Rearranged and annotated by Wang Bing of the Tang (first year of Baoying, 762); corrected by Lin Yi and others by imperial order in the Northern Song (around the second year of Jiayou, 1057)."
+  },
+  "DZ1021": {
+    "dynasty_note": "Circulated as an appendix to Liu Wenshu’s 刘温舒 Suwen rushi yunqi lun’ao 素问入式运气论奥 of the Northern Song (preface 1100); most scholars think it was written in the Song."
+  },
+  "DZ1025": {
+    "summary": "Traditionally attributed to Guiguzi 鬼谷子 of the Warring States, said to be the teacher of Su Qin and Zhang Yi; its actual date is unknown. It discusses persuasion and strategy, in chapters such as Baihe, Fanying, Neijian, Dixi, Feiqian, Wuhe, Chuai, Mo, Quan, Mou, Jue and Fuyan, with the Benjing yinfu qishu 本经阴符七术 appended. This site holds three juan.",
+    "dynasty_note": "Traditionally attributed to Guiguzi of the Warring States, with commentary by Tao Hongjing of the Liang; not listed in the bibliographic treatise of the Hanshu, and one view holds that the present text was assembled in the Wei–Jin."
+  },
+  "DZ1028": {
+    "summary": "By a recluse of the late Tang whose name, origin and life are unknown, leaving only the sobriquet “Wunengzi” (Master Incapable); according to the preface it was written in the third year of Guangqi (887) while he lived in seclusion in Zuofu. In three juan (4 on this site with the front matter), nearly ten thousand characters, thirty-four chapters survive (the last four are thought by some to be Ming additions). It attacks autocratic rule as contrary to nature and advocates returning to simplicity, drawing also on Confucian benevolence and righteousness and the Buddhist idea of “no-mind”."
+  },
+  "DZ1030": {
+    "dynasty_note": "By Liu Zhou 刘昼 of the Northern Qi, with commentary and preface by Yuan Xiaozheng 袁孝政 of the Tang; the Daozang copy preserves Yuan’s Tang commentary complete."
+  },
+  "DZ1032": {
+    "summary": "Compiled by Zhang Junfang 张君房 of the Northern Song, completed in the Tianxi years (1017–1021). Zhang was ordered to direct the compilation of the Da Song tiangong baozang 大宋天宫宝藏 (4,565 juan, lost), and then selected its essentials for this book, in 122 juan (123 on this site with the front matter), with sections on the Way and its virtue, scriptures and teachings, heaven and earth, cultivation, recipes, hymns, biographies, miracles and more. It preserves a great many early Daoist books and is known as the “little Daozang”.",
+    "dynasty_note": "Compiled by Zhang Junfang of the Northern Song."
+  },
+  "DZ1036": {
+    "summary": "By Sima Chengzhen (647–735) of the Tang, a patriarch of the Shangqing Maoshan school. Blending Daoist, Confucian and Buddhist teachings on cultivating the mind, it divides the attainment of the Way into seven stages — reverent faith, cutting off ties, gathering the mind, simplifying affairs, true observation, great stability and attaining the Way — advocating gathering the mind away from objects and sitting in forgetfulness with a settled mind until “the spirit joins the Way”; it is the representative work of Tang Daoist cultivation of mind and nature. This copy has 2 juan on this site with the front matter."
+  },
+  "DZ1044": {
+    "summary": "By Tan Qiao 谭峭 of the Five Dynasties, also called the Tanzi huashu 谭子化书; Song Qiqiu 宋齐丘 of the Southern Tang is said to have stolen it as his own, so it was for a time attributed to him. In six juan — transformation by the Way, by arts, by virtue, by benevolence, by food and by frugality — with 109 chapters (or 112). Taking “transformation” as its key, it holds that all things transform from emptiness into spirit, from spirit into qi and from qi into form, finally returning to emptiness, and also discusses the society, economy and politics of the day; it is a famous work of Daoist philosophy.",
+    "dynasty_note": "By Tan Qiao of the Five Dynasties."
+  },
+  "DZ1045": {
+    "dynasty_note": "Given as by Li Guangyuan 李光元 (or Li Guangxuan 李光玄) of Bohai, late Tang to Five Dynasties; most scholars incline to date it to the Five Dynasties."
+  },
+  "DZ1047": {
+    "dynasty_note": "Author unknown; scholars and the Daozang tiyao generally think it is probably Song (there are also Song–Yuan datings)."
+  },
+  "DZ1056": {
+    "dynasty_note": "A Quanzhen text; most scholars think it was compiled by Quanzhen Daoists of the Jin (some catalogues give the Southern Song or Yuan)."
+  },
+  "DZ1057": {
+    "dynasty_note": "Teachings of the Jin Quanzhen patriarch Ma Yu 马钰, compiled by his disciple Wang Yizhong 王颐中; probably written between after the twenty-third year of Dading in the Jin (1183) and the end of the Jin."
+  },
+  "DZ1067": {
+    "summary": "By Chen Zhixu 陈致虚 (Shangyangzi) of the Yuan. In the second year of Tianli (1329) Chen met Zhao Youqin 赵友钦 at Hengyang and received the way of the golden elixir; taking the union of the Southern and Northern Quanzhen schools as his aim, this book systematically sets out the theory and stages of inner alchemy and records the lineage charts of the immortals. The Daozang Jindan dayao has sixteen juan (17 on this site with the front matter), with appended juan such as the Tu, Liexian zhi and Xianpai."
+  },
+  "DZ1081": {
+    "summary": "By Zhang Boduan of the Northern Song: twenty five-character poems, four hundred characters in all, summing up the essentials of inner alchemy; later commentators are many (for example Liu Yiming’s 刘一明 Jindan sibaizi jie)."
+  },
+  "DZ1083": {
+    "dynasty_note": "According to the colophon at the end, Qingxiazi conferred it on Dong Shiyuan in the fifth year of Zhenyuan in the Tang (789), and it was passed to Cheng Jun in the fifth year of Kaicheng (840); probably written in the late Tang."
+  },
+  "DZ1101A": {
+    "summary": "One of the earliest surviving Daoist scriptures. According to the Hou Hanshu, Gong Chong 宫崇, a disciple of Yu Ji 于吉, presented the Taiping qingling shu 太平清领书 in 170 juan under Emperor Shun of the Eastern Han, arranged in ten parts from jia to gui of seventeen juan each; this was its forerunner. The Zhengtong Daozang holds a fragmentary text of fifty-seven juan (53 on this site); the Taiping jing chao 太平经钞, a Tang digest, can fill some of the gaps. Views on its date differ: Wang Ming 王明 thought it was compiled under Emperors An and Shun of the Eastern Han by Yu Ji, Gong Chong, Xiang Kai and others; Kristofer Schipper and Franciscus Verellen think the present text was expanded after the Southern Dynasties from the Taiping dongji jing 太平洞极经. It discusses the relation of heaven and humanity through yin–yang and the Five Phases, the way to bring about great peace, the theory of inherited burden (chengfu 承负), and guarding the One and nourishing life."
+  },
+  "DZ1101C": {
+    "dynasty_note": "Author unknown; probably written in the early Tang."
+  },
+  "DZ1111": {
+    "dynasty_note": "First written in five juan by the Sui Daoist Liu Jinxi 刘进喜 and completed in ten juan by the early Tang Daoist Li Zhongqing 李仲卿; written at the Sui–Tang transition."
+  },
+  "DZ1117": {
+    "dynasty_note": "Author unknown; presented as a dialogue between Ge Xuan of the Three Kingdoms and Zheng Siyuan. Already listed in the Yiwen lüe of the Southern Song Tongzhi; most scholars think it was written between the Tang and Song."
+  },
+  "DZ1125": {
+    "summary": "Given as by the Seven Perfected of Jinming 金明七真, probably from the Sui–Tang transition. It sets out the rules for building abbeys, making images, copying scriptures, offerings, fasting rituals, vestments and more; an important source for early Daoist monastic institutions. 6 juan on this site with the front matter."
+  },
+  "DZ1138": {
+    "summary": "A Daoist encyclopedia compiled in 574–578 by the scholars of the Tongdao Abbey by order of Emperor Wu of the Northern Zhou, bringing together the doctrines and the essentials of the scriptures of the time, extracted under headings such as heaven and earth, immortals, cultivation and liturgy. Originally a hundred juan, the Daozang copy keeps some sixty (68 on this site), preserving a great many Six Dynasties scriptures.",
+    "dynasty_note": "Compiled by the scholars of the Tongdao Abbey and others by order of Emperor Wu (Yuwen Yong 宇文邕) of the Northern Zhou (Jiande era, around 574–577)."
+  },
+  "DZ1139": {
+    "summary": "Compiled by Wang Xuanhe 王悬河 of the Tang around the 680s, originally signed “compiled by Wang Xuanhe, feathered guest of land and sea of the Great Tang”. A Daoist encyclopedia, originally thirty juan, of which ten survive in the Taiping division of the Zhengtong Daozang; it quotes early scriptures by topic and preserves many fragments of lost Six Dynasties Daoist books. It is not the same as the seven-juan work of the same name compiled by Wang Yan 王延 of the Northern Zhou (lost)."
+  },
+  "DZ1142": {
+    "dynasty_note": "By the Jin Quanzhen patriarch Ma Yu (Ma Danyang), written while he was preaching as a renunciant under the Jin (some catalogues also list the Southern Song, but it belongs to the Jin)."
+  },
+  "DZ1143": {
+    "dynasty_note": "By Wang Dangui 王丹桂, a Quanzhen Daoist of the late Jin and early Yuan (some catalogues give the Jin, the Yuan or also the Southern Song; all belong to the Jin–Yuan period)."
+  },
+  "DZ1149": {
+    "dynasty_note": "By the Jin Quanzhen patriarch Ma Yu (Ma Danyang), written under the Jin (1167–1183; some catalogues also list the Southern Song, but it belongs to the Jin)."
+  },
+  "DZ1150": {
+    "dynasty_note": "By Ma Yu, head of the Quanzhen teaching in the Jin, with a preface by Ning Shichang 宁师常 dated the fifteenth year of Dading in the Jin (1175)."
+  },
+  "DZ1153": {
+    "summary": "The collected poems and lyrics of Wang Chongyang 王重阳 of the Jin, compiled by his disciples, including poems, lyrics, songs and hymns that urge people to leave home and cultivate the Way and set out Quanzhen’s principle of “true merit and true practice”; an important source for early Quanzhen doctrine. This site holds 14 juan.",
+    "dynasty_note": "By Wang Zhe (Wang Chongyang), founder of Quanzhen in the Jin, compiled by his disciples after his death (1170), with a preface by Fan Yi 范怿 dated the twenty-eighth year of Dading (1188)."
+  },
+  "DZ1159": {
+    "summary": "The collected poems and lyrics of the Quanzhen Perfected Changchun, Qiu Chuji 丘处机 (1148–1227), of the Jin–Yuan period, mostly written while he lived in seclusion at Panxi and Longmen in Shaanxi, hence the title. Its poems, lyrics and songs express Quanzhen cultivation and a resolve to live as a recluse.",
+    "dynasty_note": "By the Jin Quanzhen master Qiu Chuji, compiled and printed by his followers around the end of the Jin (with a preface dated the twenty-sixth year of Dading, 1186)."
+  },
+  "DZ1162": {
+    "dynasty_note": "The original work, the Beiji qianjin yaofang 备急千金要方, is by Sun Simiao of the Tang; this edition was collated and printed by imperial order in the third year of Zhiping (1066) by Lin Yi, Qian Xiangxian 钱象先 and others of the Northern Song Bureau for Revising Medical Books."
+  },
+  "DZ1163": {
+    "summary": "By Sun Simiao of the Tang, completed around 652, originally thirty juan, divided into ninety-three juan when entered in the Daozang. It covers general medicine, women, children and infants, the seven orifices, wind disorders, cold damage, the viscera, detoxification, emergencies, dietary therapy, nourishing life, the pulse, acupuncture and moxibustion, with over five thousand prescriptions; it is China’s first complete medical compendium covering theory, method, prescriptions and drugs.",
+    "dynasty_note": "By Sun Simiao of the Tang (third year of Yonghui, 652); collated by Lin Yi and others by imperial order in the Northern Song (third year of Zhiping, 1066); the Daozang version is divided into 93 juan."
+  },
+  "DZ1167": {
+    "summary": "A Daoist morality book of unknown authorship, presented as conferred by Taishang Laojun, much of its wording taken from Ge Hong’s Baopuzi. It first appears in Li Shi’s 李石 Leshan lu 乐善录 of the Southern Song (1164); Emperor Lizong’s calligraphy “Do no evil, practise all good” heads the text. With the theme of resonance between heaven and humanity and retribution for good and evil, it lists the many good and evil deeds. The Zhengtong Daozang version has thirty juan (31 on this site with the front matter), with exposition by Li Changling 李昌龄 and eulogies by Zheng Qingzhi 郑清之 of the Southern Song. In the Qing it was called, with the Wenchang dijun yinzhi wen 文昌帝君阴骘文 and the Guansheng dijun jueshi zhenjing 关圣帝君觉世真经, the “three sacred scriptures”."
+  },
+  "DZ1168": {
+    "summary": "Also called the Zhugong yuli 珠宫玉历, from around the end of the Han to the Wei–Jin. In fifty-five sections it teaches visualising the gods within the body, breath ingestion and guarding the One, and is representative of early visualisation scriptures. This site holds two juan."
+  },
+  "DZ1171": {
+    "dynasty_note": "Traditionally attributed to Yu Xiong 鬻熊 of the Zhou; the Siku quanshu zongmu and others show the present text is not the old pre-Qin book but a pre-Tang patchwork in his name. In the fourth year of Yonghui in the Tang (653) Feng Xinggui 逢行珪 edited it, wrote a commentary and presented it with a memorial; the present text is Feng’s annotated edition."
+  },
+  "DZ1172": {
+    "dynasty_note": "By Gongsun Long 公孙龙 of the Warring States, with commentary by Xie Jiang 谢绛 (994–1039) of the Northern Song."
+  },
+  "DZ1173": {
+    "dynasty_note": "Traditionally attributed to Yin Wen 尹文 of the Warring States. Some modern scholars once suspected it to be a Wei–Jin forgery; the main current view is that its core really comes from the pre-Qin Warring States (it is already listed in the bibliographic treatise of the Hanshu), perhaps with copying errors by later hands."
+  },
+  "DZ1176": {
+    "summary": "By Mo Di 墨翟 of the Warring States and his later followers. The bibliographic treatise of the Hanshu lists seventy-one chapters, of which fifty-three survive; it advocates universal love, opposition to aggressive war, promoting the worthy, conforming upward, frugality and the will of Heaven, and chapters such as the Canons and their Explanations discuss logic, optics and mechanics. The Zhengtong Daozang copy is the earliest surviving complete printed edition, in fifteen juan."
+  },
+  "DZ1178": {
+    "summary": "Attributed to Huang Shigong 黄石公 of the late Qin and said to have been passed to Zhang Liang 张良; most scholars regard it as a Song forgery. The Daozang copy on this site has the commentary of Wei Lu 魏鲁 of the Northern Song (another widely used commentary is by Zhang Shangying). In six chapters — Origins, the Right Way, the Aims of Seeking People, Rooting in Virtue and Honouring the Way, Following Righteousness, and Ritual for Security — it teaches conduct in the world, self-cultivation and government.",
+    "dynasty_note": "Attributed to Huang Shigong of the Qin–Han, with commentary by Wei Lu of the Northern Song; the Siku quanshu zongmu and most scholars regard it as a Song forgery (perhaps connected with Zhang Shangying of the Northern Song)."
+  },
+  "DZ1181": {
+    "dynasty_note": "By Zheng Youxian 郑友贤 of the Song; probably written around the turn of the Northern and Southern Song."
+  },
+  "DZ1182": {
+    "dynasty_note": "By Bao Yunlong 鲍云龙, a loyalist of the late Southern Song who lived in seclusion and declined office under the Yuan; printed by Zheng Zhaozu 郑昭祖 and others in the first and second years of Yuanzhen in the Yuan (1295–1296), collated and prefaced by Fang Hui 方回 of the Yuan."
+  },
+  "DZ1183": {
+    "dynasty_note": "The classic by Yang Xiong 扬雄 of the Western Han; Sima Guang 司马光 of the Northern Song collected the commentaries of Han, Jin and Tang authors and added his own, completed in the fifth year of Yuanfeng (1082)."
+  },
+  "DZ1184": {
+    "summary": "That is, the Huainanzi 淮南子, compiled by retainers gathered by Liu An 刘安, King of Huainan, in the Western Han; mainly Daoist, drawing also on the yin–yang, Confucian and Legalist schools, it discusses astronomy, geography, the seasonal ordinances and the art of government. This book is given as Xu Shen’s 许慎 Eastern Han commentary, but is mixed with Gao You’s 高诱. 29 juan on this site with the front matter."
+  },
+  "DZ1185": {
+    "summary": "By Ge Hong of the Eastern Jin, who completed the inner and outer chapters in the first year of Jianwu under Emperor Yuan of Jin (317). The inner chapters, in twenty juan (21 on this site with the front matter), set out his thought on immortality: immortal drugs, ghosts and transformations, nourishing life and longevity, warding off evil and misfortune; arguing that immortality can be learned, they describe in detail the golden elixir, making gold and silver, dietetics and breath circulation, and they are the summation of Wei–Jin theory of immortality. The outer chapters, in fifty juan, stand apart and are Confucian."
+  },
+  "DZ1187": {
+    "summary": "By Ge Hong of the Eastern Jin, completed in the first year of Jianwu (317) together with the inner chapters. The outer chapters, in fifty juan, are Confucian, discussing the gains and losses of worldly affairs, the judgement of people and the governing of the people, in contrast to the inner chapters on immortals and drugs. According to Ge Hong’s biography in the Jinshu, the inner and outer chapters originally had 116 sections; over forty are lost from the present text."
+  },
+  "DZ1189": {
+    "dynasty_note": "Author unknown; summaries of Daoist literature and scholars generally think it probably comes from between the Song and Yuan."
+  },
+  "DZ1191": {
+    "summary": "Given as by the Perfected Zhengyang, Zhongli Quan, and transmitted by the Perfected Chunyang, Lü Yan; probably Northern Song, it is one of the foundational alchemical books of the Zhong–Lü golden elixir school. It has three parts — the lesser vehicle of peace, joy and long years, the middle vehicle of long life without death, and the greater vehicle of transcending the ordinary and entering sagehood — in ten gates, treating in turn the matching of yin and yang, gathering and dispersing water and fire, the union of dragon and tiger, refining the elixir, flying the golden essence behind the elbow, the jade-liquid returned elixir, the gold-liquid returned elixir, audience with the origin, inner observation and transcendence; each gate has scripture, explanation and formula."
+  },
+  "DZ1192": {
+    "dynasty_note": "Author unknown; it concerns the cult of the Five Manifestations, the Numinous Officer (Great Emperor Huaguang), and scholars and Daoist bibliographic summaries mostly date it to around the Song–Yuan or Yuan–Ming transition."
+  },
+  "DZ1194": {
+    "dynasty_note": "Author unknown; the text reflects the Song additions to Zhenwu’s titles and the background of the Luotian offering rite, and scholars generally regard it as the work of a Northern Song Daoist."
+  },
+  "DZ1205": {
+    "summary": "By a Celestial Masters follower surnamed Xu 徐 in the Liu Song of the Southern Dynasties. It tells of the origins of Daoism — Laozi’s manifestations through the ages, Zhang Daoling’s mandate to establish the “correct rites of the Three Heavens”, and the relation of the Celestial Masters to Buddhism — and discusses Celestial Masters doctrine; an important source for the Celestial Masters in the Southern Dynasties."
+  },
+  "DZ1220": {
+    "summary": "Compiler unknown, probably completed at the end of the Yuan or beginning of the Ming; in the Zhengyi division of the Zhengtong Daozang. In 268 juan (269 on this site with the front matter): juan 1–55 are Qingwei rites, juan 56–154 Shenxiao rites, and the rest Zhengyi, Tianxin, Donghua, Jingming and other schools. It includes the ritual writings and transmission lineages of Wang Wenqing 王文卿, Bai Yuchan, Huang Shunshen 黄舜申, Sa Shoujian 萨守坚, Mo Yueding 莫月鼎, Zhao Yizhen 赵宜真 and others, and is the great compendium of Song–Yuan thunder rites and talismanic methods."
+  },
+  "DZ1233": {
+    "summary": "By Wang Chongyang (Wang Zhe, 1113–1170), founder of Quanzhen in the Jin, as instruction for his disciples. Its fifteen articles — living in a hermitage, wandering like clouds, studying books, preparing medicines, building, choosing companions on the Way, sitting in meditation, subduing the mind, refining the nature, matching the five qi, merging nature and life, the way of the sage, transcending the three realms, methods of nourishing the body, and leaving the ordinary world — advocate leaving home for pure practice and the unity of the three teachings; it is Quanzhen’s earliest programme of rules.",
+    "dynasty_note": "By Wang Chongyang (Wang Zhe), founder of Quanzhen in the Jin (some catalogues also mark the Southern Song, as a parallel regime)."
+  },
+  "DZ1234": {
+    "dynasty_note": "Teachings of the Jin Quanzhen master Ma Yu (Danyangzi), recorded and edited by his disciples (some catalogues also mark the Southern Song, as a parallel regime)."
+  },
+  "DZ1243": {
+    "summary": "Author unknown, probably from the Northern and Southern Dynasties. One of the fragments of the Zhengyi fawen 正一法文, recording the rituals and rules for conferring and receiving the outer registers."
+  },
+  "DZ1247": {
+    "dynasty_note": "By Xiaying 霞映, the Mountain Man of Dongzhen, of the Southern Song."
+  },
+  "DZ1250": {
+    "dynasty_note": "Oral teachings of Wang Wenqing of the Song, collected by his disciple Yuan Tingzhi 袁庭植."
+  },
+  "DZ1252": {
+    "dynasty_note": "Teachings of Bai Yuchan of the Southern Song, edited by his disciples."
+  },
+  "DZ1253": {
+    "dynasty_note": "By Wang Weiyi 王惟一, a Shenxiao Daoist of the Yuan (styled the Scattered Officer of Thunder, not the Northern Song physician of the same name), in the thirty-first year of Zhiyuan (1294)."
+  },
+  "DZ1254": {
+    "dynasty_note": "By Patriarch Wan 万宗师, around the early Southern Song."
+  },
+  "DZ1259": {
+    "dynasty_note": "By an anonymous author of the Song."
+  },
+  "DZ1267": {
+    "dynasty_note": "By an anonymous author of the Song."
+  },
+  "DZ1268": {
+    "dynasty_note": "Date to be determined; scholars generally date it to between the Tang and Song."
+  },
+  "DZ1275": {
+    "dynasty_note": "By an anonymous author of around the Song (or Song–Yuan)."
+  },
+  "DZ1278": {
+    "dynasty_note": "By Lu Xiujing of the (Liu) Song in the Southern Dynasties (own preface dated the thirtieth year of Yuanjia)."
+  },
+  "DZ1303": {
+    "dynasty_note": "By an anonymous author of around the Song (or Song–Yuan)."
+  },
+  "DZ1307": {
+    "dynasty_note": "Compiled by Peng Si 彭耜 and other disciples of Bai Yuchan of the Southern Song, with a postface dated the eleventh year of Chunyou (1251)."
+  },
+  "DZ1311": {
+    "summary": "The collected prose and poetry of Zhang Yuchu 张宇初, the forty-third Celestial Master in the early Ming, in twelve juan (13 on this site with the front matter). In the Jianwen years Zhang lived in seclusion below Huangruo Peak and built the Xianquan Retreat, after which the collection is named; it includes essays, records, prefaces and poems on the origins of Daoism and the relations of the three teachings, and is an important source for Zhengyi in the early Ming."
+  },
+  "DZ1312": {
+    "dynasty_note": "Probably written in the Northern and Southern Dynasties (or the Sui–Tang; it is already quoted in Daoist books of the Liang and the Northern Zhou; author unknown)."
+  },
+  "DZ1418": {
+    "dynasty_note": "Date to be determined; scholars and the Daozang tiyao mostly date it to between the late Northern and Southern Dynasties and the Sui–Tang."
+  },
+  "DZ1419": {
+    "dynasty_note": "Date to be determined; scholars generally date it to between the late Northern and Southern Dynasties and the Sui–Tang."
+  },
+  "DZ1426": {
+    "dynasty_note": "Traditionally attributed to Sun Simiao of the Tang, and already listed in the bibliographic treatise of the Xin Tangshu (as Youchuan fushou lun 幽传福寿论); but many modern scholars doubt it, since its karmic retribution and exhortation to goodness are unlike Sun’s medical works, and it may have been written later in his name."
+  },
+  "DZ1429": {
+    "summary": "By Li Zhichang 李志常 (1193–1256), a Quanzhen Daoist of the early Yuan. It records how in 1220 his master Qiu Chuji answered the summons of Chinggis Khan and went west from Shandong with eighteen disciples including Zhao Daojian, Yin Zhiping and Li Zhichang, met Chinggis Khan in the Hindu Kush in 1222, preached the Way and urged him to refrain from killing, and in 1224 returned to Yanjing to head the Tianchang Abbey. In two juan, with a preface by Sun Xi 孙锡 and Chinggis Khan’s edicts appended, it is an important source for the geography and customs of thirteenth-century Central Asia. It shares its title with, but is not, the novel Journey to the West.",
+    "dynasty_note": "By Li Zhichang, a Quanzhen Daoist of the early Yuan (or late Jin–early Yuan), around 1228 (the year after Qiu Chuji’s death)."
+  },
+  "DZ1432": {
+    "dynasty_note": "Author unknown; probably from between the late Northern and Southern Dynasties and the Sui–Tang; later included in the Wanli Xu Daozang of the Ming."
+  },
+  "DZ1433": {
+    "dynasty_note": "Author unknown; probably from around the Yuan–Ming transition; included in the Wanli Xu Daozang of the Ming."
+  },
+  "DZ1434": {
+    "dynasty_note": "Author unknown; probably from around the Yuan–Ming transition; the companion announcement ritual for the Kongque mingwang jing 孔雀明王经."
+  },
+  "DZ1435": {
+    "dynasty_note": "Author unknown; probably from around the Yuan–Ming transition; the plain text of the second juan of the Kongque mingwang jing."
+  },
+  "DZ1437": {
+    "summary": "Author unknown, probably from the Wei, Jin and Northern and Southern Dynasties. It tells how Taishang Laojun existed before heaven and earth were opened and through the kalpas served as teacher to rulers, instructing Fuxi and Shennong down to the Zhou; it embodies the idea of Lord Lao’s successive manifestations."
+  },
+  "DZ1442": {
+    "summary": "Known for short as the Sanguan jing 三官经; author unknown, probably Song. It tells of the merits of the Great Emperors of the Three Primes — the Official of Heaven of the Upper Prime who bestows blessings, the Official of Earth of the Middle Prime who pardons sins, and the Official of Water of the Lower Prime who releases from troubles — and teaches recitation to avert disaster and lengthen life; it is often recited on the Three Primes festivals (15th of the first, seventh and tenth months)."
+  },
+  "DZ1448": {
+    "dynasty_note": "Author unknown; probably written in the Song–Yuan period; later included in the Wanli Xu Daozang of the Ming."
+  },
+  "DZ1450": {
+    "dynasty_note": "Probably written in the Ming, author unknown (included in the Wanli Xu Daozang; some catalogues give the Yuan)."
+  },
+  "DZ1451": {
+    "dynasty_note": "Author unknown; not in the Zhengtong Daozang but included in the Wanli Xu Daozang; the Daozang tiyao and other scholarship generally think it probably comes from the Ming."
+  },
+  "DZ1452": {
+    "dynasty_note": "Author unknown; probably written by the Shenxiao school in the Yuan (or around the Song–Yuan transition)."
+  },
+  "DZ1456": {
+    "summary": "Author unknown, probably Tang. It lists the secret names and divine titles of the Nine Sovereigns of the Northern Dipper (the seven stars plus the two stars Fu and Bi), teaching people to visualise and recite them to lengthen life and escape danger."
+  },
+  "DZ1463": {
+    "summary": "The family history of the line of Celestial Masters Zhang of Longhushan, recording the deeds of each Celestial Master from the first, Zhang Daoling, onward. The forty-second Celestial Master Zhang Zhengchang wrote the Tianshi shijia 天师世家 in the early Ming, and the fiftieth, Zhang Guoxiang, continued it in the Wanli era; it is included in the Wanli Xu Daozang, in four juan. It says that after Zhang Lu surrendered to Wei, Zhang Sheng went to Longhushan and inherited the teaching — the orthodox account of the Celestial Master succession."
+  },
+  "DZ1464": {
+    "dynasty_note": "By Shao Jingbang 邵经邦 of the Ming."
+  },
+  "DZ1466": {
+    "dynasty_note": "Compiled by Hong Zicheng 洪自诚 (Hong Yingming 洪应明) of the Ming."
+  },
+  "DZ1467": {
+    "dynasty_note": "Unsigned; most scholars suspect it was compiled by Hong Zicheng (Hong Yingming) of the Ming from Chan recorded sayings."
+  },
+  "DZ1468": {
+    "dynasty_note": "Compiled by Chen Menggen 陈梦根 of the Yuan, completed in the ninth year of Dade (1305); it collects over two hundred poems, essays and inscriptions on the two Perfected Lords Xu of the Southern Tang in the Five Dynasties, and was later included in the Wanli Xu Daozang of the Ming."
+  },
+  "DZ1472": {
+    "summary": "A gazetteer of Mount Tai compiled by Zha Zhilong 查志隆 of the Ming, recording its mountains and waters, shrines and temples, state sacrifices, the cult of Bixia Yuanjun 碧霞元君 and poems on the mountain through the ages; included in the Wanli Xu Daozang."
+  },
+  "DZ1473": {
+    "dynasty_note": "By Li Zhi 李贽 of the Ming. The first draft was completed in the twenty-fifth year of Wanli (1597); revised late in life and renamed Jiuzheng yiyin 九正易因, it was included in the Wanli Xu Daozang of the Ming."
+  },
+  "DZ1475": {
+    "dynasty_note": "Traditionally attributed to Jiao Yanshou 焦延寿 (Jiao Gan) of the Western Han; some modern scholars suspect it was written in his name between the late Western Han and the Eastern Han."
+  },
+  "DZ1476": {
+    "summary": "A collection of lives of gods compiled in the Ming and included in the Wanli Xu Daozang; author unknown. It gathers over 160 entries on the sages of the three teachings and the gods of popular religion, each recording name, titles and miracles; close in content to the illustrated Sanjiao yuanliu soushen daquan 三教源流搜神大全 but with more entries and no illustrations. It shares its title with, but is not, the Soushen ji of Gan Bao 干宝 of the Eastern Jin."
+  },
+  "DZ1477": {
+    "dynasty_note": "By an anonymous author of around the Song."
+  },
+  "DZ1478": {
+    "dynasty_note": "By the Five Dynasties Daoist Tan Qiao 谭峭 (this site’s author field wrongly has 覃峭), probably written in the Five Dynasties and Ten Kingdoms period; Song Qiqiu of the Southern Tang once claimed it as his own (as the Qiqiuzi 齐丘子), and Chen Tuan, Chen Jingyuan and others later restored it to Tan Qiao."
+  },
+  "DZ1482": {
+    "dynasty_note": "Author unknown; included in the Wanli Xu Daozang of the Ming. Its hundred-character sacred title (with Emperor Renzong of Song’s eulogy) and its oracle-slip system mostly go back to the Song."
+  },
+  "DZ1484": {
+    "dynasty_note": "Compiler unknown; probably written in the Jiajing and Wanli eras of the Ming; included in the Wanli Xu Daozang."
+  },
+  "DZ1485": {
+    "dynasty_note": "Probably written in the Ming, author unknown."
+  },
+  "KR5C0057": {
+    "dynasty_note": "The text is the pre-Qin Laozi; this version keeps the character 恒, not avoiding the taboo name of Emperor Wen of Han (Liu Heng), in line with excavated texts such as the Mawangdui silk manuscripts of the Laozi."
+  },
+  "KR5C0124": {
+    "dynasty_note": "Traditionally attributed to Lie Yukou of the Warring States; the original book was lost early, and the present text is mostly thought to have been collected, annotated and fixed by Zhang Zhan of the Eastern Jin — a composite of pre-Qin remnants and Wei–Jin additions."
+  },
+  "KR5C0142": {
+    "dynasty_note": "Traditionally attributed to Gengsang Chu of the Spring and Autumn period; the original was lost early, and the present text was actually compiled and supplemented by Wang Shiyuan of the Tang. In the first year of Tianbao Emperor Xuanzong of Tang enfeoffed Gengsangzi as the Perfected of Dongling, hence the title Dongling zhenjing."
+  },
+  "KR5I0001": {
+    "dynasty_note": "In the di collection of the Qing Daozang jiyao 道藏辑要; the front carries a preface to the reprint attributed to the “Divine Lord Fuyou who Harmonises the Origin and Aids the Cycle” (Lü Dongbin). Its base text, the Dadong xianjing 大洞仙经 (the version transmitted by Wenchang), goes back to Southern Song spirit writing; this reprint was made after the fourth year of Jiaqing in the Qing (1799)."
+  },
+  "KR5I0003": {
+    "dynasty_note": "In the di collection of the Qing Daozang jiyao, with the Chunyang dijun yuanshi dadong yujing xu 纯阳帝君元始大洞玉经序 at the front; an edition edited and printed by a Qing spirit-writing altar (the scripture itself goes back to the Eastern Jin Dadong zhenjing and the Southern Song Wenchang spirit-writing version)."
+  },
+  "KR5I0006": {
+    "dynasty_note": "Chapter and verse by Bai Yuchan of the Song (the Daode baozhang 道德宝章), with exposition by Cheng Yining 程以宁 (Fuguizi, also Fushengzi) of the Ming; later included in the wei collection of the Qing Chongkan Daozang jiyao."
+  },
+  "KR5I0008": {
+    "dynasty_note": "The scripture appeared in the Tang, presented as spoken by Taishang Laojun; this book is a Qing combined commentary attributed to the Immortal Patriarchs of the Eight Caverns, compiled and printed by the Yunshui Dongtian of the Huashan school in the Republican period."
+  },
+  "KR5I0010": {
+    "dynasty_note": "The text is the Huangting neijing jing, a Shangqing scripture of the Wei, Jin and Northern and Southern Dynasties; this Daozang jiyao edition carries at the front a Qing spirit-writing preface signed “Mugong Ni Jing, Lord Shaoyang of the Eastern Flower”."
+  },
+  "KR5I0012": {
+    "dynasty_note": "The text is the Wei–Jin Huangting waijing jing; this edition has the Qing commentary of Jiang Guozuo 蒋国祚 (opening with words from Xu Yuanzhuang’s preface), included in the second wei collection of the Daozang jiyao."
+  },
+  "KR5I0014": {
+    "dynasty_note": "Collected commentary by Qing authors (the book does not name its compiler); in the forty-fifth year of Kangxi (1706) Chen Tingjing 陈廷敬 wrote a preface and paid for its printing together with Zha Sili 查嗣瑮; later included in the Qing Daozang jiyao."
+  },
+  "KR5I0015": {
+    "dynasty_note": "The main text was written around the Southern Song; in this Daozang jiyao edition a Qing spirit-writing altar, in the names of the Divine Lords Wenchang and Fuyou, provided a joint commentary and corrected the text; the preface at the front, Yuhuang benxing jijing xu, is a Qing spirit-written preface."
+  },
+  "KR5I0016": {
+    "dynasty_note": "Author unknown; a work of mid-to-late Qing spirit writing expounding the Yuhuang benxing jijing, presented as ordered by the Jade Emperor and annotated by immortals; included in the ji collection of the Qing Daozang jiyao."
+  },
+  "KR5I0017": {
+    "summary": "Author unknown, probably Song, presented as spoken by the Jade Emperor. In four-character rhymed verse, opening “The superior medicines are three: spirit, qi and essence”, it takes essence, qi and spirit as the three superior medicines and sets out the essentials of inner alchemy; brief yet complete, it is recited in the Quanzhen morning service.",
+    "dynasty_note": "Author unknown; historians of Daoism generally date it between the late Tang and Five Dynasties and the end of the Northern Song, in the line of the Zhong–Lü school of inner alchemy. The Qing Chongkan Daozang jiyao includes this scripture with later commentaries."
+  },
+  "KR5I0019": {
+    "dynasty_note": "The scripture dates from around the Tang–Song; this is the commentary given as by Baozhenzi of Shu (the Daoist of Kongdong); the commentator’s date is unknown."
+  },
+  "KR5I0020": {
+    "summary": "The Yuhuang xinyin jing zhu 玉皇心印经注 written by the Divine Lord Xuangu 玄谷帝君 in the nineteenth year of Chenghua in the Ming (1483) (ji collection 9 of the Chongkan Daozang jiyao). It opens with a preface of that year and the illustrated eulogies Shangyao sanpin tuzan and Yuhuang xinyin tuzan, then explains line by line the essentials of cultivating nature and life in the Gaoshang yuhuang xinyin miaojing; it was widely reprinted in the late Qing and Republican period.",
+    "dynasty_note": "The scripture dates from around the Tang–Song; this edition attributes its commentary and preface to the Divine Lord Xuangu, with Gao Shiming 高时明 of the Ming as reviewer."
+  },
+  "KR5I0021": {
+    "dynasty_note": "Produced by Qing spirit writing, with a preface attributed to the Divine Lord Wenchang; included in the Daozang jiyao."
+  },
+  "KR5I0022": {
+    "dynasty_note": "A repentance rite produced by Qing spirit writing, with a preface attributed to the Holy Emperor Lord Guan; included in the Daozang jiyao."
+  },
+  "KR5I0023": {
+    "dynasty_note": "Produced by Qing spirit writing, presented as proclaimed by order of the Primordial Dipper Emperor; included in the Daozang jiyao."
+  },
+  "KR5I0024": {
+    "dynasty_note": "Produced by Qing spirit writing, presented as preached by Doumu of the Nine Sovereigns, exhorting people to refrain from killing and so lengthen life."
+  },
+  "KR5I0025": {
+    "dynasty_note": "Unsigned, with a preface by Master Qingfu 清夫先生; probably produced by spirit writing around the Ming–Qing transition, using the name of Guanyin to expound the inner alchemy of the unity of the three teachings."
+  },
+  "KR5I0026": {
+    "dynasty_note": "Traditionally given as preached by Lü Yan (Lü Dongbin) of the Tang through spirit writing; in fact a work of Qing spirit writing, included in the Qing Chongkan Daozang jiyao."
+  },
+  "KR5I0027": {
+    "dynasty_note": "Produced by spirit writing in the Qing (or around the Ming–Qing transition), with a preface and teachings attributed to the Divine Lord Fuyou (Lü Dongbin), expounding the inner-alchemical learning of nature and life."
+  },
+  "KR5I0028": {
+    "dynasty_note": "Traditionally given as written by Guangchengzi of high antiquity, with commentary by Ge Xuan of Wu in the Three Kingdoms and a preface by Zhang Boduan of the Northern Song; in fact a later pseudepigraphic work, first listed in late Ming catalogues such as the Jiangyunlou shumu and Xuanshangzhai shumu, and included in the Daozang jiyao in the Qing."
+  },
+  "KR5I0029": {
+    "dynasty_note": "The scripture is attributed to the Yellow Emperor; Wang Ming and other modern scholars show its content is the same as Yang Canwei’s Jindan jinbi qiantong jue 金丹金碧潜通诀 of the Tang. Wang Dao 王道 of the Southern Song wrote the Guwen longhu jing zhushu 古文龙虎经注疏 in the twelfth year of Chunxi (1185); Peng Haogu 彭好古 of the Ming is also said to have written a Xuanjie 玄解."
+  },
+  "KR5I0030": {
+    "summary": "A Qing book of inner alchemy produced by spirit writing, presented as transmitted by the Old Man of Qinghua descending to the altar and compiled by Hequzi 鹤臞子; the preface says the descents went on for nearly three years. Taking refinement of the mind as the root and also discussing refining the elixir and the body, it advocates cultivating nature and life together, quiet contemplation and concentration of spirit, and natural timing of the fire.",
+    "dynasty_note": "Produced by Qing spirit writing, presented as conferred by the Old Man of Qinghua and compiled by Hequzi; five juan."
+  },
+  "KR5I0031": {
+    "dynasty_note": "The text of the Huangdi yinfu jing dates from before the Tang; this is the commentary by Zhang Guo 张果 of the Tang (already in the Zhengtong Daozang, and included again in the Daozang jiyao)."
+  },
+  "KR5I0032": {
+    "dynasty_note": "A Qing commentary on the Huangdi yinfu jing, given as by Mr Cangya 苍厓氏; included in the Daozang jiyao."
+  },
+  "KR5I0034": {
+    "dynasty_note": "Unsigned; a register of Daoist protector deities compiled around the Ming–Qing, found in the Qing Chongkan Daozang jiyao."
+  },
+  "KR5I0036": {
+    "dynasty_note": "Commentary and subcommentary by Cheng Yining (Fuguizi) of the Ming, explaining the Zhuangzi through inner alchemy."
+  },
+  "KR5I0038": {
+    "dynasty_note": "The Zhouyi cantong qi fenzhang zhu 周易参同契分章注 by Chen Zhixu (Shangyangzi) of the Yuan, which divides the text into thirty-five chapters to expound the way of the elixir."
+  },
+  "KR5I0039": {
+    "summary": "By Cui Xifan 崔希范 of the late Tang and Five Dynasties; essential formulas of inner alchemy in three-character rhymed lines, very brief, on gathering prenatal qi, circulating postnatal qi and refining essence, qi and spirit; valued by later inner alchemists. Wang Daoyuan 王道渊 of the Yuan–Ming wrote the Cuigong ruyaojing zhujie 崔公入药镜注解, explaining it line by line."
+  },
+  "KR5I0042": {
+    "dynasty_note": "A Ming commentary on Tan Qiao’s Huashu of the Five Dynasties: the Huashu xinsheng 化书新声 by Wang Yiqing 王一清 of the Ming."
+  },
+  "KR5I0043": {
+    "dynasty_note": "Compiled by Ningyangzi 凝阳子 of the Qing, in the name of Ge Xuan (Immortal Elder Ge) of the Three Kingdoms; it sets out the heart-method of the Ren and Du channels and inner alchemy."
+  },
+  "KR5I0046": {
+    "summary": "A book of inner alchemy attributed to Lü Dongbin (Patriarch Lü), each chapter opening “Patriarch Lü said”; it was in fact produced by spirit writing. Views on its date differ: Joseph Needham thought it written in the Ming and printed in the early Qing, Liu Ts’un-yan 柳存仁 that Jiang Yuanting 蒋元庭 wrote it in the Jiaqing era, and Lai Hsien-tsung 赖贤宗 dates it to around 1668–1692. It teaches “turning the light around” and guarding the centre as the starting practice, cultivating nature and life together. In 1929 Richard Wilhelm translated the Zhanran Huizhenzi edition into German and published it with Carl Jung as The Secret of the Golden Flower, which had great influence in the West. The Daozang jiyao edition on this site has three juan.",
+    "dynasty_note": "Produced by spirit writing in the Kangxi era of the Qing, presented as transmitted by Lü Dongbin, and later edited and printed by Shao Zhilin 邵志琳 and others."
+  },
+  "KR5I0047": {
+    "dynasty_note": "Produced by Qing spirit writing, in the name of Lü Dongbin (the Supreme Emperor Fuyou)."
+  },
+  "KR5I0049": {
+    "dynasty_note": "A collection of Patriarch Lü’s prose produced by Qing spirit writing, in the name of Lü Dongbin."
+  },
+  "KR5I0050": {
+    "dynasty_note": "A collection of Patriarch Lü’s poems produced and gathered by Qing spirit writing, in the name of Lü Dongbin."
+  },
+  "KR5I0051": {
+    "dynasty_note": "Produced by Qing spirit writing in the name of Lü Dongbin; it contains the Xuanzao mizhi 玄藻秘旨, Zhenzhong mizhi 枕中秘旨 and Xinggong mizhi 性功秘旨."
+  },
+  "KR5I0055": {
+    "dynasty_note": "Compiled in the Qing, author unknown; it gathers the legends of Lü Dongbin’s manifestations through the ages."
+  },
+  "KR5I0056": {
+    "dynasty_note": "Traditionally given as written jointly by the Eight Immortals (or annotated jointly by the Immortal Patriarchs of the Eight Caverns); in fact a pseudepigraphic work of Qing inner-alchemical spirit writing, included in the Qing Chongkan Daozang jiyao."
+  },
+  "KR5I0057": {
+    "dynasty_note": "Sayings of a Qing spirit-writing altar in the name of Lü Dongbin (the Divine Lord Fuyou); edited and printed at the request of Chen Ziqing 陈子清, Guo Ziming 郭子铭 and others."
+  },
+  "KR5I0058": {
+    "dynasty_note": "Traditionally attributed to Zhang Boduan of the Northern Song; one view is that it was written in his name by a later author of the Southern Song."
+  },
+  "KR5I0060": {
+    "dynasty_note": "By Bai Yuchan of the Southern Song, later compiled and expanded by Ming and Qing editors."
+  },
+  "KR5I0062": {
+    "dynasty_note": "Transmitted and annotated by Wang Zhe (Wang Chongyang), founder of Quanzhen in the Jin (said to have been secretly taught by extraordinary men in the fourth year of Zhenglong in the Jin, 1159); long transmitted in secret, it was first formally collected and printed in the Daozang jiyao in the Qing."
+  },
+  "KR5I0063": {
+    "dynasty_note": "Traditionally attributed to Sun Bu’er 孙不二 of the Jin; perhaps compiled in her name by later Quanzhen followers; included in the Qing Chongkan Daozang jiyao."
+  },
+  "KR5I0064": {
+    "dynasty_note": "Presented as transmitted by Sun Bu’er of the Jin; in fact a Ming–Qing spirit-writing work or a later forgery; included in the Qing Chongkan Daozang jiyao."
+  },
+  "KR5I0065": {
+    "dynasty_note": "Traditionally given as conferred by Bai Yuchan of the Southern Song and narrated by Longmeizi 龙眉子 of the Southern Song (own preface dated the wuyin year of Jiading in the Song, 1218), with commentary by Hanchanzi 涵蟾子 of the Ming. An early version of the illustrations and text is in the Zhengtong Daozang; the Qing Chongkan Daozang jiyao has the Ming Hanchanzi commentary."
+  },
+  "KR5I0066": {
+    "summary": "By Wu Shouyang 伍守阳 of the late Ming, one of the representative works of Wu–Liu inner alchemy; in the form of recorded dialogues it answers disciples’ questions on inner alchemy, holding that immortals and buddhas share a common source and that nature and life are cultivated together. Later editions print it with the Tianxian zhengli, the Huiming jing and the Jinxian zhenglun as the Wu Liu xianzong 伍柳仙宗."
+  },
+  "KR5I0067": {
+    "summary": "By Wu Shouyang (Chongxuzi, eighth generation of the Quanzhen Longmen lineage) of the late Ming; a representative work of Wu–Liu inner alchemy. Arguing from the common source of immortals and buddhas, it sets out in detail prenatal qi, the original spirit, the medicine, the timing of the fire, refining essence into qi and qi into spirit and the other stages, with very full notes by the author. It is printed with Wu Shouyang’s Xianfo hezong yulu and Liu Huayang’s Huiming jing and Jinxian zhenglun as the Wu Liu xianzong."
+  },
+  "KR5I0068": {
+    "dynasty_note": "By Wu Shouyang of the Ming, relating the teachings of his master Cao Huanyang 曹还阳; his younger brother Wu Shouxu 伍守虚 (Wu Zhenyang) took part in adding notes."
+  },
+  "KR5I0069": {
+    "dynasty_note": "Produced by spirit writing in the Kangxi era of the Qing, in the name of Wu Chongxu (Wu Shouyang), written down by Zhao Zhixin 赵执信."
+  },
+  "KR5I0070": {
+    "dynasty_note": "By Wu Shouyang of the Ming, recording the dialogues and oral formulas by which he taught alchemy to the Prince of Ji."
+  },
+  "KR5I0071": {
+    "dynasty_note": "Attributed to Zhang Sanfeng 张三丰 of the Ming; first compiled by Wang Xiling 汪锡龄 in the first year of Yongzheng, re-edited by Li Xiyue 李西月 in the twenty-fourth year of Daoguang."
+  },
+  "KR5I0072": {
+    "dynasty_note": "Written and annotated by Wang Shiduan 王士端 (the White-Haired Old Man) and others in the Qianlong era of the Qing, in the name of a recluse “Yangzhenzi”."
+  },
+  "KR5I0073": {
+    "dynasty_note": "Produced by spirit writing at the “Jade Altar” in Suzhou in the Kangxi era of the Qing, edited and compiled by Peng Dingqiu 彭定求 and others."
+  },
+  "KR5I0074": {
+    "dynasty_note": "A version transmitted by Yang Daosheng 阳道生 (Baozhenzi) in the mid Ming, re-collated by Peng Dingqiu of the Qing with a short introduction, and later included in the Daozang jiyao."
+  },
+  "KR5I0075": {
+    "dynasty_note": "By Jiang Yuelun 蒋曰纶 of the Qing; first printed by the Jueyuan Altar in the capital in the Jiaqing era, and included in the Daozang jiyao."
+  },
+  "KR5I0076": {
+    "summary": "A Qing compendium of Daoist repentance rites (in the Daozang jiyao, edited by Liu Shouyuan 柳守元 and others: prefaces, general table of contents and six juan of text, eight juan in all), containing thirty-two complete repentance liturgies in general use in temples. Juan 3 (originally 1): the seven repentances of the Mysterious Ancestor of the Purple Palace, Yuqing Tianbao, Shangqing Lingbao, Taiqing Shenbao, Taishang Laojun, Wood Father of the Eastern Flower and Metal Mother of the Western Flower. Juan 4 (originally 2): the three of the Jade Emperor, the Sovereign of the Earth, and the Universal Illumination of the Three Lights. Juan 5 (originally 3): the Heart Repentance of Doumu of the Great Brahma, the repentances of the Compassionate Ship of the Azure Void, Taiyi Who Saves from Suffering, the Official of Heaven who bestows blessings, the Official of Earth who pardons sins and the Official of Water who releases from troubles. Juan 6 (originally 4): the four of the Thunder Patriarch of the Nine Heavens, the Demon-Queller of the North Pole, the Lord of the Year of Utmost Virtue (Taisui) and the Holy Emperor of the Eastern Peak. Juan 7 (originally 5): the six of Wendi Yuanhuang, Lüdi Wuji, Guandi Zhongwu, the Eight Caverns of Great Network, the Four Ministers of the Jade Capital, and the Transmission of the Patriarchs and Perfected. Juan 8 (originally 6): the six of the Leaders of the Great Network, the Three Perfected Lords Mao, Mintian Who Gathers Pestilence, the Water Office Protecting the State, the Water Official Bestowing Blessings, and the Heavenly Physician Saving the World. The original print mostly uses the variant form 懴; the common form has been added for searching."
+  },
+  "KR5I0077": {
+    "dynasty_note": "Marked “reviewed by Wang Shoushang 王守上, Daoist of the Lower Prime”; a Ming–Qing liturgical repentance text, included in the Qing Daozang jiyao."
+  },
+  "KR5I0078": {
+    "dynasty_note": "A collection of the surviving writings of Zhuge Liang 诸葛亮 of the Three Kingdoms and related documents through the ages, compiled by Zhuge Xi 诸葛羲 (Zhuge Xiji) and his brother Zhuge Zhuo 诸葛倬 in the late Ming; included in the Daozang jiyao in the Qing."
+  },
+  "KR5I0079": {
+    "dynasty_note": "By Zhou Dunyi 周敦颐 of the Northern Song, with explanation by Zhu Xi of the Southern Song; later included in the Qing Daozang jiyao."
+  },
+  "KR5I0080": {
+    "dynasty_note": "By Zhou Dunyi of the Northern Song, with commentary by Zhu Xi of the Southern Song; later included in the Qing Daozang jiyao."
+  },
+  "KR5I0081": {
+    "dynasty_note": "By Shao Yong 邵雍 of the Northern Song."
+  },
+  "KR5I0082": {
+    "dynasty_note": "By Shao Yong of the Northern Song."
+  },
+  "KR5I0083": {
+    "dynasty_note": "Compiled by Qing spirit writing or by devotees, signed “compiled by a disciple of Chongde”; included in the Chongkan Daozang jiyao."
+  },
+  "KR5I0085": {
+    "dynasty_note": "A morality scripture produced by Qing spirit writing, respectfully collated by Zhu Gui 朱珪 of Daxing and revised by Jiang Yupu 蒋予蒲 of Suiyang."
+  },
+  "KR5I0087": {
+    "dynasty_note": "A Qing commentary on the Wenchang dijun yinzhi wen, respectfully collated by Zhu Gui of Daxing and revised by Jiang Yupu of Suiyang."
+  },
+  "KR5I0088": {
+    "dynasty_note": "A morality book of Lord Guan circulated and printed in the Jiajing era of the Ming; the Ming Minister of War Yang Bo 杨博 wrote a preface and collated and printed it in the thirty-fifth year of Jiajing (1556); later included in the Qing Daozang jiyao."
+  },
+  "KR5I0089": {
+    "dynasty_note": "Compiled by Qing authors, signed “compiled by a disciple of Chongde”; included in the Chongkan Daozang jiyao."
+  },
+  "KR5I0091": {
+    "summary": "The collection of scriptures and hymns recited every morning and evening in Quanzhen temples, fixed in the Qing. It has two juan, the morning and evening altars: the morning service recites the Qingjing jing, the Yuhuang xinyin miaojing, the Xiaozai huming miaojing and the Rangzai du’e zhenjing; the evening service the Shengtian dedao zhenjing, the Jiuku miaojing and the Jieyuan bazui miaojing, framed by incantations for purifying the mind and mouth, the Golden Light incantation and others, and the precious invocations of the Three Pure Ones and the other Perfected.",
+    "dynasty_note": "The Quanzhen morning and evening service scripture, going back to the mid-to-late Ming, whose standard edition was fixed in the Qing; included in the Daozang jiyao."
+  },
+  "KR5I0092": {
+    "dynasty_note": "A compilation of liturgical documents for fasts and offerings, re-collated in the fifth year of Daoguang (1825) by the Qing Daoist Chen Fuxuan 陈复烜 (Hanpu); included in the Daozang jiyao."
+  },
+  "KR5I0095": {
+    "dynasty_note": "Traditionally given as set out by Lü Yan (Lü Dongbin) of the Tang; in fact inscribed, edited or compiled and printed by the Qing Daoist Liu Shouyuan (circulating around the Jiaqing era); included in the Qing Chongkan Daozang jiyao."
+  },
+  "KR5I0096": {
+    "dynasty_note": "Traditionally given as set out by Lü Yan (Lü Dongbin) of the Tang; in fact by the Qing Daoist Liu Shouyuan, printed in the Jiaqing era; included in the Daozang jiyao."
+  },
+  "KR5I0100": {
+    "dynasty_note": "By Zhao Liangbi 赵良璧, Surveillance Commissioner of Sichuan in the Kangxi era of the Qing; later included in the Chongkan Daozang jiyao."
+  },
+  "KR5I0101": {
+    "dynasty_note": "By Zhang Dedi 张德地 of the Qing (original title Chongxiu Qingyang wanshou gong beiji 重修青羊万寿宫碑记)."
+  },
+  "KR5I0102": {
+    "dynasty_note": "The records inside are taken from the Huashan yiwen zhi 华山艺文志 compiled by Cui Shizhao 崔世召 of the Ming (including Yan Zhenqing’s 颜真卿 Tang inscription and others); the whole scripture is included in the yi collection of the Qing Daozang jiyao."
+  },
+  "KR5I0104": {
+    "dynasty_note": "Author unknown; probably a Qing text (the original title of the scripture is Taishang wuji dadao yanshou jifu xiaojie baochan 太上无极大道延寿集福消劫宝忏)."
+  },
+  "KR5I0105": {
+    "dynasty_note": "Selected by Wu Qiushi 吴秋士 of the Qing, collated by Wang Liming 汪立名."
+  },
+  "KR5I0106": {
+    "dynasty_note": "Collated and compiled by Chen Zhongyuan 陈仲远 of the Qing; part of the Guangcheng yizhi 广成仪制."
+  },
+  "KR5I0107": {
+    "dynasty_note": "Author unknown; probably a Qing text (it is the Taishang wuji dadao sanshiliu bu zunjing qiqing keyi 太上无极大道三十六部尊经启请科仪)."
+  },
+  "KR5I0108": {
+    "dynasty_note": "The original scripture dates from around the end of the Northern and Southern Dynasties; this commentary is attributed to Lü Dongbin and found in late Qing to Republican reprints; its exact date is to be determined."
+  },
+  "KR5I0109": {
+    "dynasty_note": "Compiled by He Longxiang 贺龙骧 of the Qing."
+  },
+  "OT0004": {
+    "dynasty_note": "Author unknown; probably a Qingwei liturgy of the Ming–Qing period; date to be determined."
+  },
+  "OT0012": {
+    "dynasty_note": "Author unknown; date to be determined."
+  },
+  "OT0027": {
+    "dynasty_note": "Compiled and revised by Wu Weiye 吴伟业 and Xiang Qiu 向球 of the Qing, edited by Li Biao 李标."
+  },
+  "OT0028": {
+    "summary": "A ten-juan compendium of the scriptures, repentances, invocations and incantations in common use in temples, compiled by the Perfected Shao 邵真人 of the Chaotian Palace in the eighth year of Chenghua in the Ming and reprinted by Wang Yiyuan 王一元 of the Lord Guan Temple in the northern city of the capital in the Ming–Qing (eleven juan with the table of contents, about 166,000 characters). Juan 1: the Yuhuang benxing jijing and the Yuhuang xinyin miaojing. Juan 2: the Duren jing, the Yushu jing and the Five Dippers scripture. Juan 3: the Chang qingjing jing, the Rangzai du’e jing, the Xiaozai huming jing and invocations of the Perfected. Juan 4: the incantation scripture of the Eleven Luminaries, the Zhenwu scripture, the Three Officials scripture, the scripture of the King of Medicine who saves from calamity, the Doumu heart scripture, the Five Dippers scripture on birth and the Tianxian hongji scripture. Juan 5: the Dragon King scriptures for praying for rain, the scripture of Officer Wang and the Mulang incantation. Juan 6: the Jiutian shengshen zhangjing, the Shengtian jing, the Jiuku jing, the Jieyuan jing, the scripture on the depth of parents’ kindness, and the Zitong scriptures. Juan 7: incantations of the Three Caverns. Juan 8: the repentances of the Hundred Bows to Heaven, the Star Lord Ziwei, the Yushu, the thunder pardon of sins, the Northern Dipper for lengthening life, and Bixia Yuanjun. Juan 9: the repentances of the Three Officials, Zhenwu protecting the world, Wenchang bestowing blessings, the Jasper Terrace adding years, the Dark Office erasing sins, the Eastern Peak and the Demon-Queller. Juan 10: the repentances of the Compassionate Taiyi, the Three Primes water repentance, ascent to the heavenly halls, deliverance from the Blood Lake, and Fengdu."
+  },
+  "OT0035": {
+    "dynasty_note": "The original scripture is said to have been made by Wang Fu 王浮 of the Western Jin; the ten-juan version found at Dunhuang was produced in the Tang."
+  },
+  "OT0036": {
+    "dynasty_note": "The original scripture is said to have been made by Wang Fu of the Western Jin; the ten-juan version found at Dunhuang was produced in the Tang."
+  },
+  "OT0043": {
+    "dynasty_note": "Made by the Sui Daoist Liu Jinxi; completed in ten juan by Li Zhongqing of the Tang."
+  },
+  "OT0114": {
+    "summary": "A morality book presented as revealed by the Holy Emperor Lord Guan (Guan Yu), probably from the early Qing; with the Taishang ganying pian and the Wenchang dijun yinzhi wen it is one of the “three sacred scriptures”, very widely circulated since the Ming–Qing. Over eight hundred characters, opening “The Divine Lord said”, it says that in life what matters is loyalty, filial piety, chastity and righteousness; “the mind is the spirit and the spirit is the mind”, so to deceive one’s mind is to deceive the gods. It then lists the good deeds to do (revering heaven and earth, honouring the gods, serving ancestors, being filial to parents and more) and the evils to avoid, urging people to “practise all good”, for reward and retribution never fail. The copy on this site is a separate plain-text edition."
+  },
+  "OT0115": {
+    "summary": "A morality scripture presented as revealed by Lü Dongbin (the Divine Lord Fuyou), found in the Lüzu quanshu and often printed separately for free distribution by Lü Patriarch halls and spirit-writing halls in the late Qing and Republican period. It opens with the gatha “Fortune and misfortune have no cause; people bring them on themselves”. The text tells how the Supreme Immortal Master (Patriarch Lü), wandering in the sky, saw the lower world veiled in black miasma, with few doing good and many doing evil, and so preached to awaken people’s minds: if selfish desire is not cut off, evil grows daily, so one should reform, be filial, refrain from killing and lust, and accumulate good. The Fuyou dijun jiuku jiunan shenzhou 孚佑帝君救苦救难神咒 is appended. About 3,600 characters."
+  },
+  "OT0116": {
+    "summary": "The common version of the scripture for saving from suffering, always recited in the evening service and in rites for the dead; its title and some passages differ slightly from the Zhengtong Daozang Taishang dongxuan lingbao jiuku miaojing (DZ0374)."
+  },
+  "OT0117": {
+    "summary": "One of the three great morality books of the Ming, Qing and Republican period, setting out the principles of accumulating virtue, doing good and helping those in urgent need; this is a separate plain text for recitation (for commentaries see KR5I0087, ZW0119–0120 and ZW0191)."
+  },
+  "OT0118": {
+    "summary": "The most widely circulated vernacular explanation of the Taishang ganying pian in the Qing, author unknown, reprinted many times in the Republican period, with a preface by the Dharma master Yinguang 印光 and a preface to the reprint at the front. Following the text it has ten chapters — the meaning, warning, inspection, accumulating good, rewards of good, the evils, retribution for evil, the subtle signs, repentance and diligent practice — each line given first in the original and then explained in plain speech, with the readings of hard characters noted. Yinguang’s preface explains the principle of “resonance” through investigating things and removing selfish desire, and urges taking this book as the basis for cultivating oneself and ordering the family. About 36,000 characters."
+  },
+  "OT0119": {
+    "summary": "A verse formula of inner alchemy attributed to Lü Dongbin (Chunyangzi), twenty five-character lines, a hundred characters in all, hence the name “Hundred-Character Stele”. From “Nourish qi, forget words and keep it; subdue the mind, act without acting” it goes on through nourishing qi and subduing the mind, knowing the source of movement and stillness, responding to things without confusion, the nature abiding and qi returning, the elixir forming as qi returns, and the union of kan and li, to “white clouds gather at the crown, sweet dew sprinkles Sumeru”, ending “these twenty lines in all are truly a ladder to heaven”; it is regarded as an outline of the stages of inner alchemy. Commentators since the Ming–Qing are many; Lu Xixing 陆西星 wrote one (also on this site, ZW0017).",
+    "dynasty_note": "Attributed to Lü Dongbin of the Tang; probably from between the Song and Yuan; date to be determined."
+  },
+  "OT0120": {
+    "summary": "A compendium of practical inner alchemy copied among northern Quanzhen Daoists in the late Qing and early Republic. According to the Origins at the front, the recording master Wang Qianyi 王乾一, wandering to the Chongfu Palace on Mount Song, copied the book from the adept Ma Yuxiu 马宇秀, took it to Liaoning, and printed it by lithography with the adept Jingyi 静一. It has a preface by Chen Yuanpu 陈圆普 (Bingchengzi) of the White Cloud Abbey in the capital and a foreword by Yao Zhiguo 姚至果 (Wujinzi) written at the Taiqing monastery in Liaoning in 1929. It gathers key sayings from many alchemical scriptures on the heavenly, earthly and human elixirs, and lists which books each lineage relies on for refining the mind, stopping thoughts, gathering the medicine, passing the gates, forming the embryo and projecting the spirit (such as the Changdao zhenyan, Tianxian zhengli, Huiming jing, Xingming guizhi and Lingbao bifa). Its core is the “twenty-four oral formulas of the great heavenly elixir”: from returning to emptiness, adjusting, producing and refining the medicine, stopping the fire and gathering the great medicine, passing the gates, to projecting the spirit, a body beyond the body, and refining emptiness to unite with the Way — matching the scheme of “a hundred days to lay the foundation, ten months to nurture the embryo, three years of nursing and nine years facing the wall”. It also appends signs of return, secret formulas for the passes and openings, and lineage charts of Daoism."
+  },
+  "OT0121": {
+    "summary": "The most widely circulated Daoist almanac for choosing auspicious days among the people in the late Qing and Republican period, recording the Three Primes and Five La festivals, the birthdays of the gods and of the Ten Kings of the underworld, the twenty-eight lunar lodges, Pengzu’s hundred taboos and many divination formulas (for an early short Ming version see DZ1480B)."
+  },
+  "OT0122": {
+    "summary": "A morality book of journeys through the underworld produced by spirit writing at Eryuan in Yunnan in the early Republic, given as compiled by Weiyizi 惟一子 of Eryuan and first printed in 1925. Its general notes say that Lord Guan issued it for the “last kalpa of the third age”, when people’s hearts are hard to change: an immortal master descends to the altar and guides a “travelling student” night by night through the ten courts and many hells of the underworld, and then through the heavenly realms, using the karmic retribution seen there to urge people to revere heaven and earth, honour the gods, serve their ancestors and reform. Exhortations by the kings of the courts and messages from the Perfected at the altar are woven in. At the front are general notes, questions and answers, and prefaces by the Supreme Emperor Wuzhe Tianhuang, Wenchang, Guanyin, the Divine Lord Fuyou and other sages; the text has ten juan and thirty-eight chapters, 11 juan on this site with the front matter, about 360,000 characters. Since the Republican period it has circulated very widely in the southwest, Hong Kong and Taiwan."
+  },
+  "OT0123": {
+    "summary": "The most widely circulated Daoist novel of immortals of the late Qing and Republican period, in a hundred chapters (on this site grouped ten chapters to a juan, ten juan in all), telling in detail how the Eight Immortals cultivated the Way and were saved, with the principles of inner alchemy woven in."
+  },
+  "OT0124": {
+    "summary": "Inner-alchemy songs attributed to Zhang Sanfeng of the Ming, twenty-four in all, each opening “The rootless tree, its flowers just …” (just hidden, just faint, just lonely …). The “rootless tree” stands for the human body without roots and life as a lodging, urging people to turn back early and cultivate the Way, while images such as grafting trees and matching yin and yang describe inner alchemy. Plain and singable, they were included in the Zhang Sanfeng quanshu in the Qing; Liu Yiming (Wuyuanzi) wrote a commentary, and the text on this site carries small notes on variants in Wuyuan’s annotated edition."
+  },
+  "OT0125": {
+    "summary": "The sixty-four-juan Lüzu quanshu, greatly expanded in the Qianlong era of the Qing by Shao Zhilin (Wanshanzi) from Liu Tishu’s 刘体恕 thirty-two-juan edition (from the Zhonghua Xu Daozang edition; 67 juan with the front matter and postface, about 680,000 characters). Besides the biography, poems and prose, the Zhongxiao gao, the eight-part former and latter scriptures, the three-part Qingwei scriptures, the Cantong jing and the Xingxin zhenjing, it adds texts much used in temples and spirit-writing halls of the late Qing and Republican period, such as the Zhibing xianfang jueyi qianshi 治病仙方决疑签诗, the Cihang wuji baochan 慈航无极宝忏, the Zhengdao chengzhen xinchan 证道成真心忏 and the Lüzu zhugao 吕祖诸诰. Liu Tishu’s complete thirty-two-juan edition is separately on this site as ZW0251."
+  },
+  "OT0126": {
+    "summary": "The daily recitation service held at the mao and you hours by Zhengyi temples and household Daoists, in two juan, morning and evening, including the Chengqing and Buxu melodies, the eight great incantations, the Chang qingjing jing, the Jiuku miaojing, the Shengtian jing, and the precious invocations of the Celestial Master and the Perfected of the Thunder Ministry."
+  },
+  "OT0127": {
+    "summary": "The scripture of the Upright God of Fortune and Virtue (the Earth God, Tudigong) most often recited by village communities and local temples on the new and full moon, at the she festivals and in rites for blessing a house in the late Qing and Republican period, including the incantations of the god of fortune, for purifying the mind, for illuminating the scripture and for communicating with the gods, and a closing gatha."
+  },
+  "OT0128": {
+    "summary": "The standard text of the daily recitation service at the mao and you hours in Quanzhen public monasteries and temples, in the edition reprinted by the Daoist Yiqing 一清道人 in the thirteenth year of Guangxu (1887), in four parts: front matter, morning service, evening service and appendix. The front matter has the preface to the Quanzhen service scripture and the essentials of recitation. The morning service has the Chengqing melody, hanging verses, the eight great incantations, the Chang qingjing jing, the Huming miaojing, the Rangzai du’e zhenjing, the Yuhuang xinyin miaojing, the twelve precious invocations from the Three Pure Ones to Puhua, the prayer for the emperor, the confession, the twelve vows, the Officer Wang incantation, and the great and threefold refuges. The evening service has the Buxu melody, hanging verses, the Xuanyun incantation, the Jiuku baizui miaojing, the Shengtian dedao zhenjing, the Jieyuan bazui miaojing, ten precious invocations from Doumu to the repayment of kindness and Officer Wang, the gatha of the Seven Primordials for averting calamity, the twelve vows and the threefold refuge. The appendix has the four incantations for offerings, setting out and taking food and closing the meal, and the generational name sequence of the Patriarch Qiu’s lineage."
+  },
+  "OT0129": {
+    "summary": "A short scripture of Patriarch Lü on cultivating the mind and doing good, very widely circulated in the late Qing and Republican period. In four-character rhymed lines, with “Heaven gave birth to all things; only humans are most numinous” and “to make oneself good, first govern the mind” as its framework, it sets out at length the essentials of governing the deluded mind with the upright mind and seeing one’s nature by clarifying the mind."
+  },
+  "OT0130": {
+    "summary": "A core scripture of Bixia Yuanjun of Mount Tai, circulating alongside a different version included in the Wanli Xu Daozang, the Bixia yuanjun huguo bimin puji baosheng miaojing (DZ1445). It tells how in the second year of Yongshou Taishang Laojun, in the grotto-heaven of Wangwu, preached to Bixia Yuanjun the method of protecting the world and bringing broad relief; the Bixia yuanjun baogao 碧霞元君宝诰 is appended."
+  },
+  "OT0131": {
+    "summary": "The complete accordion-folded edition of the Blood Lake Repentance in common use in temples of the late Qing and Republican period. The front gives the Chaoli xuehu chanfa 朝礼血湖忏法, the melody for summoning the masters, the repentance hymn, the opening address and the seats of the Perfected; the text is the standard liturgical version of the Taiyi jiuku tianzun shuo badu xuehu baochan 太乙救苦天尊说拔度血湖宝忏 (the Ming print has 血膃之狱, which can fill missing characters in the Zhengtong Daozang version, DZ0538); the end has the dedication gatha, the Earth God incantation and a short hymn for closing the repentance. Its ritual is more complete than that of the single scripture in the Daozang."
+  },
+  "OT0132": {
+    "summary": "The standard liturgical text of the martial god of wealth Zhao Gongming 赵公明, widely circulated in popular Daoism since the late Qing and Republican period. It opens with the Buxu for opening the scripture, the incense hymn and the eight great incantations. The text, the Xuantan Zhao da yuanshuai caishen baojing, tells how at the request of the Golden Messenger of the jiazi of the Lower Prime, Marshal Zhao of the Dark Altar, riding a black tiger and holding a golden whip, leads the gods of wealth of the five directions and five roads on the fifth day of the first month to inspect the world, and speaks verses urging goodness and warning against extravagance and ten verses of protection. Appended are the Gaoshang yuhuang xinyin miaojing, the precious invocations of Marshal Zhao and of the five gods of wealth, an auspicious stanza for completion, the twelve vows, a short hymn, the Earth God incantation and the Cloud Music song."
+  },
+  "OT0133": {
+    "summary": "The famous liturgy for worshipping the Dipper and presenting memorials by Lou Jinyuan 娄近垣, Great Perfected of Longhushan in the Qing (also called the Dafan xiantian zougao keyi 大梵先天奏告科仪), in two juan: the first, the Dafan xiantian zougao yuanke (this site’s OT0022 has only the first juan); the second completes it with the talismans, documents, divination of the talisman basin by the twenty-eight lodges, and the musical score. It was treated as the model for Dipper worship and memorial rites in temples of the late Qing and Republican period."
+  },
+  "OT0134": {
+    "summary": "A morality book presented as spirit-written by Lü Dongbin (the Divine Lord Fuyou), widely printed for free distribution by charitable halls and spirit-writing halls in the late Qing and Republican period. At the front are the Divine Lord’s own preface and the original preface; the own preface, in Patriarch Lü’s voice, tells of his reclusion and cultivation on Mount Zhongnan in the Tang. The text, the Sanshi yinguo shuo, argues that a person’s wealth or poverty, long or short life, fortune and misfortune all come from deeds in past lives, are received in this life and repaid in the next; good and evil arise from thoughts, so one should reform and accumulate good; and becoming an immortal, a buddha, a sage or a worthy is “nothing but transformation from a single thought”, the three teachings all returning to goodness. About 17,000 characters. It shares its title with, but is not, the popular Buddhist Sanshi yinguo jing."
+  },
+  "OT0135": {
+    "summary": "A popular separate edition of the Blood Bowl Scripture blending Daoism and Buddhism, very widely circulated in women’s charitable halls and the “Blood Bowl” rites for the dead of the late Qing and Republican period. It opens with a seven-character song urging filial piety, the hymn of the Blood Bowl scripture to the West and the hymn for opening the scripture; the text tells how the Venerable Mulian saw the Blood Bowl Pool hell in Zhuiyang county of Yuzhou and asked how mothers could be saved from it; a closing hymn is appended. It mirrors the standard temple liturgy of the Blood Lake Repentance (OT0131)."
+  },
+  "OT0136": {
+    "summary": "The scripture of the Star Lord of the Great Yin (the moon god), in common use in temples and among the people of the late Qing and Republican period for the Mid-Autumn moon offering and prayers for peace and averting calamity; not in the Ming Daozang. It opens with the method of recitation, the eight great incantations (for purifying the mind, mouth and body, settling the earth gods, purifying defilement, the Golden Light, blessing the incense and the Xuanyun for opening the scripture) and the opening gatha. The text tells how Taishang Laojun, in the Taiji Palace, preached to the Star Lord Changgeng the way of the moon’s waxing and waning, warned against the sin of exposing oneself to and offending the moon, and conferred the moon’s numinous invocation and hymns; the precious invocation of the Sovereign of the Great Yin and a closing hymn are appended."
+  },
+  "OT0138": {
+    "summary": "The complete chant text of the large rite of feeding the hungry dead in common use in Quanzhen monasteries (the White Cloud Abbey in Beijing and others) since the late Qing and Republican period (popularly “releasing the flaming mouths”, the Patriarch Sa’s iron-pot food offering). It includes the full spoken and sung texts: mounting the platform and praising the seat, the hymn of the Compassionate Lord, the invocation, the three faiths, breaking the boards of Fengdu, the incantation for saving from suffering, the five offerings, the fourteen summonses, the ten talismans of injury, the gold and silver skulls, the great lament, the Wuchu jing, the Shengshen zhang, the explanation of the Three Treasures and the nine precepts, the precious register of rebirth in heaven, the reversal of the eight heavens, and the quick Chengqing melody (different from the Sichuan Guangcheng yizhi versions on this site, ZW0124 juan 16 and KR5I0106, and the Fung Ying Seen Koon edition from Lingnan, OT0014)."
+  },
+  "OT0139": {
+    "summary": "A large compendium of the precious invocations of the Perfected in common use in temples and among devotees since the late Qing and Republican period; with duplicates removed it holds 120 invocations, covering the Three Pure Ones, the Four Sovereigns, the Three Officials, the Five Dippers and the seven stars of the Northern Dipper, the star lords of sun and moon, Doumu and Doufu, the Thunder Patriarch, Taiyi, Xuantian, the Five Patriarchs of the South and North (collective and individual), the Seven Perfected of Quanzhen (collective and individual), the Eight Immortals individually, the Three Sovereigns, the Three Maos, the patriarchs Ge, Xu, Sa and Zhang, the Eastern Peak and the Five Peaks, Wenchang and Lord Guan, the gods of wealth and the King of Medicine, the City God, Earth God and Kitchen God, the Ten Kings of Fengdu and the two immortals of harmony, so that each can be found and recited by the god’s name."
+  },
+  "OT0140": {
+    "summary": "A systematic commentary by Chen Yingning 陈撄宁, the Republican-era master of the learning of immortality, on the fourteen Nügong neidan cidi shi 女功内丹次第诗 of Sun Bu’er, one of the Seven Perfected of Quanzhen. It includes ten general notes, an account of the Immortal Lady Sun Bu’er, the fourteen poems, and line-by-line explanations of the fourteen chapters from gathering the mind to ascension, clearing away the metaphors of alchemical scriptures to set out directly the actual practice of women’s inner alchemy. First published in the Yangshan banyue kan 扬善半月刊 in Republican Shanghai and also as a separate woodblock edition."
+  },
+  "OT0141": {
+    "summary": "A detailed vernacular explanation by Chen Yingning, written in 1938 at the Academy of Immortality in Shanghai, of the 128 lines of the Lingyuan dadao ge 灵源大道歌 by the Northern Song woman Perfected Cao Wenyi 曹文逸. It includes seven notes for readers and a line-by-line explanation of the whole poem, analysing in plain language and with scientific verification its four key lines: “when the spirit does not run outward, qi settles of itself”, “concentrate qi and become soft, and the spirit long remains”, “merge into one, then forget the one”, and “when the primal harmony circulates within, one becomes perfected”; suitable for both men and women."
+  },
+  "OT0142": {
+    "summary": "A famous long letter on the learning of immortality by Chen Yingning (Yuandunzi), published in the Shanghai Yangshan banyue kan. It sets out the scholarly character of the learning of immortality as independent of the three teachings and six reasons why oral formulas are not lightly transmitted; it is the first to classify women’s practice since the Wei–Jin into six schools by alchemical method — the Old Mother of Zhongtiao, Mother Chen of Danyang, Lady Wei of the Southern Peak, Xie Ziran, Cao Wenyi and Sun Bu’er — and discusses in detail the differences of practice across eight ages and circumstances, from maiden to widow."
+  },
+  "OT0143": {
+    "summary": "The complete two-juan traditional Quanzhen liturgy for audience with the Perfected and worship of the Dipper. Juan 1 contains the Buxu and hanging verses, the eight great incantations, summoning the sages, the precious invocation of the Nine Sovereigns, the Taishang xuanling doumu dasheng yuanjun benming yansheng xinjing and hymns; juan 2 the Taishang xuanling beidou benming yansheng zhenjing, audience with the natal star, reading the repentance, the Taishang xuanling beidou benming changsheng miaojing, sending off the sages with dedication, and the closing hymn. Each section carries seven-character rhymed “notes” and oral formulas for the ritual bearing."
+  },
+  "OT0144": {
+    "summary": "The complete core Quanzhen liturgy for presenting memorials in fasts and offerings, covering the whole ritual: opening the altar with the Buxu, hanging verses to the Vast Heaven, passing incense and the Three Treasures hymn, rolling up the curtain for audience, announcing one’s office and three rounds of true incense to summon the heavenly host, reading the memorial, purifying defilement and sprinkling, the pass documents protecting the memorial, opening the gate of heaven, the melody for perfuming the memorial, pacing the stars to present it, the hymn of burning, the great hymn melody, and sending it off on flying clouds before dispersing."
+  },
+  "OT0145": {
+    "summary": "A complete Quanzhen temple liturgy for following the stars and worshipping Taisui, compiled with reference to the tradition of the White Cloud Abbey in Beijing, used at the start of the year to pray for blessings and avert calamity, install the Taisui of the year and worship the natal Dipper star. It covers the Buxu and hanging verses, the high priest’s address, the Taishang xuanling beidou benming yansheng zhenjing, audience with the natal star, reading the petition for following the stars and turning one’s fortune, the precious invocations of Doumu, of following the stars and of Taisui, the Earth God incantation, the hymn for perfuming and burning the memorial, and withdrawal with three kneelings and nine prostrations."
+  },
+  "OT0146": {
+    "summary": "The complete Zhengyi Qingwei liturgy of the yellow register for saving the dead by breaking the hells. It covers the Chengqing melody for purifying the altar, the incantation for purifying heaven and earth, the hymn of saving from suffering, the Taishang dongxuan lingbao jiuku baizui miaojing, the address to the Ten Kings of the underworld and the lords of the hells, lighting the divine lamps and the three summonses; then, in order, breaking open the ten hells — wind and thunder at the east gate, fire and smoke at the south, vajra at the west, dark cold at the north, boiling cauldrons at the northeast, bronze pillars at the southeast, butchery at the southwest, fire carts at the northwest, universal plunder at the centre, and the Avīci hell beyond the gates — and ending with the hymn of the threefold refuge to lead the souls to their seats."
+  },
+  "ZW0022": {
+    "summary": "By Liu Huayang 柳华阳 of the Qing. Originally a Confucian scholar, Liu entered Chan and became a monk at the Shuanglian Temple on the Wan River, then studied inner alchemy in Wu Shouyang’s line, and wrote this book, explaining inner alchemy in Buddhist terms and advocating the common source of immortals and buddhas and pure, quiet practice; it includes diagrams explaining the exhaustion of leakage, the six periods, and the Ren and Du channels. In 1929 Richard Wilhelm translated it into German together with the Taiyi jinhua zongzhi, in The Secret of the Golden Flower."
+  },
+  "ZW0039": {
+    "summary": "By Liu Yiming (1734–1821), a Daoist of the Quanzhen Longmen lineage in the Qing, included in his Daoshu shi’er zhong 道书十二种; it explains alchemy through the images of the Changes, clearing away misreadings of the symbolic language of alchemical scriptures."
+  },
+  "ZW0124": {
+    "summary": "A compendium of Quanzhen fast and offering liturgies collated and compiled by Chen Zhongyuan, a feathered guest of Yunfeng in Wuyang, in the Jiaqing–Daoguang years of the Qing. The 26 juan on this site contain over a hundred separate rituals; the main contents by juan: front juan (announcing the Three Primes, hanging banners, court audience with the Nine Sovereigns, the main audience of the heavenly bureaus, stanzas for purifying defilement, borrowing ground and settling it); juan 1 (main audiences of sun and moon, the Nine Palaces and the Nine Darknesses; celebrating the sage of the Upper Prime); juan 4 (talismans of the Middle and Lower Primes, celebrating the sage of the Middle Prime and the audience for repenting sins); juan 5 (summoning the masters, uniting and receiving the sages for the Dipper offering, the main audience of the Jade Emperor, the Nine Sovereigns’ audience from the first to the ninth night, the main audience of the Southern Dipper); juan 6 (main audience of the Northern Dipper, the Northern Dipper golden memorial, main audience of the Star Lord, eighteen invocations for prayer and exorcism); juan 7 (the great fast of the Ten Kings, repaying the debt of birth); juan 8 (receiving the treasury officers for the birth debt, transmission and conferral of registers, the offering to the Earth Sovereign, settling the dragon); juan 11 (proclaiming the Yushu scripture, the main audiences for sacrifice to thunder, of the Thunder Ministry and of the sun); juans 12–14 (main audiences of the Dragon Kings, the Water Office, the Wind Earl, Guanyin and the Fire Virtue; offering for protecting the crops, the City God, locusts); juan 15 (transmitting the precepts, the great fast of the Three Primes); juan 16 (the ten kinds of repaying kindness, refinement and salvation by the Southern Dipper, consecrating water and sealing the altar, breaking the nine hells, floating lotus lamps, recommending the dead at the six hours, summoning all lonely souls in the great fast of water and land, the Fengdu fast, the great fast of the ninefold birth of the spirit, refinement and salvation of the Nine Heavens, the iron-lock food offering, the Qingxuan iron-pot food offering, summoning the masters and the great fast of the Blood Lake, the five courts of the yellow register); juan 18 (lighting lamps to break the darkness, the pardon of the Blood Lake); juan 19 (untying grievances in fasts for the dead, cutting the rope with a golden knife, the yin offering); juan 20 (comforting the incense fire, main audience for sacrifice to earth, the yang offering of thanks to the earth and settling the nine palaces); juans 21–25 (the great fast of ten rounds of the Duren jing, the morning, noon and evening general audiences of the Duren jing, the main audiences of the Saviour from Suffering, the Northern Emperor and the Dark Emperor, the Lord of Sichuan, Lord Guan, Wenchang and Dongyuan, and the general audience for presenting memorials). Each juan has a table of contents within it for jumping directly."
+  },
+  "ZW0134": {
+    "summary": "The gazetteer of the Jingudong Daoist cloister in Hangzhou, recording its history, buildings, people and literature."
+  },
+  "ZW0164": {
+    "dynasty_note": "Announcements and manifestos of the Central Daoist Association in the first year of the Republic (1912)."
+  },
+  "ZW0176": {
+    "dynasty_note": "Teachings of Huang Yuanji 黄元吉 in the Daoguang and Xianfeng eras of the Qing, recorded by his disciples."
+  },
+  "ZW0250": {
+    "summary": "A famous Ming work of inner alchemy, unsigned; the preface says “it is said to be by a senior disciple of the Perfected Yin”, and the end is dated “yimao of Wanli (1615)”; often reprinted, it is included in the Zangwai daoshu 藏外道书. It has four collections, yuan, heng, li and zhen. The yuan collection has over twenty general essays, from the Great Way, nature and life, death and birth, and the heterodox and orthodox, to the fire dragon and water tiger, the sun crow and moon hare, the great and small cauldrons, the inner and outer medicines, the three passes in forward and reverse, and fulfilling nature and completing life. The heng, li and zhen collections hold the oral formulas of the nine stages of “the jade tablet of ten thousand spirits for cultivating nature and life together”, clearly ordered from nurturing the source, settling the spirit in the ancestral opening and hibernating in the qi cavity, through the union of qian and kun, the elixir entering the cauldron and the infant appearing, to moving the spirit to the inner court and the void of the original body. Blending Confucian, Buddhist and Daoist teachings and richly illustrated, it has been the most widely circulated introduction to cultivating nature and life together since the Ming–Qing. 5 juan on this site with the preface; the original illustrations are not yet included."
+  },
+  "ZW0251": {
+    "summary": "The collection of Patriarch Lü Chunyang’s scriptures and repentances, inner alchemy, biography, poems and morality texts compiled by Liu Tishu (Wuwozi) of Yiling in the seventh year of Qianlong (1742) (thirty-two juan with appended juan, complete). The front juan, juans 1–2, 9–23 and 28–33 and the appended Nine-Part Immortal Scripture follow the collated text on Chinese Wikisource; juans 3–8 (prose, lyrics, Zhixuan pian and Zhongxiao gao) and 24–27 (the Yushu baojing zan, Hutou ji and Hansan zayong) are supplied from the Qianlong 7 print in the Zangwai daoshu (ZWDS0130), so that the whole book is complete."
+  },
+  "ZW0252": {
+    "summary": "By Liu Yiming (Wuyuanzi) of the Quanzhen Longmen lineage in the Qing; the most famous question-and-answer introduction to inner alchemy in the Daoshu shi’er zhong. Juan 1 is the Xiuzhen biannan (first part) and juan 2 the Xiuzhen houbian (second part); they refute heterodox teachings and set out the essentials of cultivating nature and life together."
+  },
+  "ZW0253": {
+    "summary": "By Liu Yiming (Wuyuanzi, 1734–1821) of the Quanzhen Longmen lineage in the Qing, included in the Daoshu shi’er zhong. The preface says that “the Way is non-action but its methods involve action”: to cultivate the Way one must use methods, so as to cultivate nature and life together and advance step by step. Taking the building of a “spirit chamber” as its image, the book discusses eight virtues the practitioner must have — firmness, softness, sincerity, trustworthiness, harmony, stillness, emptiness and numinosity — one chapter each, on its meaning and how to practise it; when all eight are present the spirit chamber is firm and the elixir can be achieved. About six thousand characters."
+  },
+  "ZW0254": {
+    "summary": "By Liu Yiming (Wuyuanzi, 1734–1821) of the Quanzhen Longmen lineage in the Qing, included in the Daoshu shi’er zhong, the companion to the Huixin waiji (also on this site, ZW0048). It sets out alchemy in shi poems, ci lyrics and qu songs: seven-character quatrains (meeting his master on the Han, awakening to the Way, expressing feelings, sixteen poems to open the eyes, twenty-four poems to break delusion and correct the Way, and others) and regulated verse (refining the will, refining away the demon of sleep, seeking the primal pass, seeking prenatal lead, starting practice, gathering the medicine, silently turning the fire, twenty-four poems expounding the Way, and others); ci to tunes such as Jintang chun, Qianqiu sui, Nanxiang zi (investigating principle, cultivating nature, cultivating life), Xijiang yue and Shuangdiao wang jiangnan; and qu such as Zizi shuang, Zhuma ting, Xiaoshun ge, Wang wuxiang, Zhuyun fei and twenty-four Yaojiao ye songs. Many recount his meeting with his master, his awakening, and the stages of inner alchemy. 2 juan on this site."
+  },
+  "ZW0255": {
+    "summary": "A ledger of merits and demerits presented as revealed by the Divine Lord Wenchang; the preface is signed “spirit-written on the second day of the second month of the second year of Yongzheng (1724)”, and the preface and general rules of the Zizhi lu 自知录 by the Ming master Lianchi Zhuhong 莲池袾宏 are appended. Arranged by human relations and daily life, it fixes item by item how many merits a good deed earns and how many demerits a fault: from parents, brothers, wives and concubines, children and nephews, kin, teachers and friends, and servants, to the mind, speech and conduct, serving the gods, temperament, food and clothing, wealth and beauty; to people, creatures, the good and the wicked, writing, teaching, skills and respecting written paper; and to the standards for officials such as inner aides, outer censors, generals and magistrates — over forty sections in all, for example “morning and evening greetings to parents, one merit a day” and “favouring wife and children over parents, a hundred demerits”. It was for people to record their own merits and faults daily, accumulating good and correcting faults, and was widely printed by charitable halls in the late Qing and Republican period."
+  },
+  "ZW0256": {
+    "summary": "The Ming print of the Taishang Laojun qingjing jing tuzhu (roughly collated text from the Zangwai daoshu), explaining the meaning of the Chang qingjing jing section by section, from the first, on the Limitless, to the twenty-fourth, on transcendence, with the plain text of the scripture appended; widely reprinted in the late Qing and Republican period."
+  },
+  "ZW0257": {
+    "summary": "The liturgy for lighting and dividing the lamps and rolling up the curtain to ascend the altar in the golden-register offering, included in the Gushu yinlou cangshu 古书隐楼藏书 printed in the thirtieth year of Guangxu (1904) and also found in the Zangwai daoshu; entered on this site from images of the original. In the lamp-dividing section the high priest announces his ritual rank, addresses the Celestial Worthies Yuanshi and Lingbao and the heavens, and lights the divine lamps, whose light shines up to the heavens and down through the nine earths, breaking the darkness and repenting sins; the curtain section (the rules for rolling up the curtain in the golden-register offering) requests the rolling up of the curtain and audience with the sages. The original has many gaps; illegible characters are marked [缺]."
+  },
+  "ZW0258": {
+    "summary": "A Qing manuscript (in the Zangwai daoshu): the Taiqing ziwei zhongtian beidou jiuhuang qiyuan jiusheng jisi zhizhen miaodao zunjing with a commentary attributed to the Divine Lord Fuyou Chunyang, with the Yuhuang xinyin miaojing and explanations of alchemy appended."
+  },
+  "ZW0259": {
+    "summary": "A compilation of daoyin, nourishing life and breath formulas made by Wang Caishi 王蔡识, magistrate of Jingjiang, in the tenth year of Zhengde in the Ming (1515), recording twenty-four methods such as Patriarch Lü’s method for breaking qi, Chen Tuan’s sleeping practice, Patriarch Lü’s formula for circulating qi and the Lizhan huoren xin (the Zangwai daoshu formerly attributed it to Liu Yiming of the Qing, but the inscription dated Zhengde 10 at the front shows it is an old Ming daoyin book)."
+  },
+  "ZW0260": {
+    "summary": "A manuscript of Qingwei fast and offering liturgy from the Qing, author unknown, included in the Zangwai daoshu and entered on this site from images of the original. It centres on the yin and yang night announcements (the rite of opening the altar on the eve of the main offering), and contains in turn the liturgy for installing the overseers of the scriptures, removing the gate overseers, the joint offering to the Saviour from Suffering, the secret way of breaking the hells, the stepping songs for gathering the spirits, the pattern for the Southern and Northern Dippers meeting the anomalous, the stanza of the Five Emperors and the Yao King, the stanza of the Demon Kings of the Six Heavens, and the formula and incantation for the morning audience, along with altar methods such as the gate directions of the nine palaces. The end of the original notes “this book has seventy-six pages including the cover”. The manuscript has many errors; illegible characters are marked [缺]."
+  },
+  "ZW0261": {
+    "summary": "A representative work on women’s alchemy compiled by Fu Jinquan 傅金铨 (Jiyizi) of the Qing, containing the Shangyao lingjing 上药灵镜, the Taiyin lianxing fa 太阴炼形法, the Xiantian xuanwei 先天玄微, the Zhenyi kunning miaopin jing 真一坤宁妙品经 and oral formulas of women’s alchemy by various authors; it complements the Nüdan hebian (KR5I0109)."
+  },
+  "ZW0262": {
+    "summary": "A joint commentary on thirteen core Daoist scriptures by Li Hanxu 李涵虚, founder of the Western school of inner alchemy, including a commentary on the Daode jing (the Donglai zhengyi), the Laozi zhenchuan, explanations of the Yinfu jing by category, the Huangting waijing jing, explanations of the Qingjing jing, brief explanations of the Yushu, Huming, Riyong, Datong, Chiwen donggu and Dingguan scriptures, explanations of the Wuchu jing, the Mingjing xia jing and the Jingu jing, with a commentary on the Wugen shu songs appended; widely circulated separately in the late Qing and Republican period."
+  },
+  "ZW0263": {
+    "summary": "The three parts of the Yuanqiao neipian 圆峤内篇, the representative work of Li Hanxu, founder of the Western school of inner alchemy, not previously on this site, printed together: juan 1, the Houtian chuanshu wenzhong jing (the nine levels of laying the foundation for beginners); juan 2, the Xuntu lu (the nine levels of refining the mind); juan 3, Daoist songs, poems and miscellaneous writings. With the Daoqiao tan (ZW0187), the Sanche mizhi (ZW0188) and the Taishang shisan jing zhujie (ZW0262) on this site, all six parts are now complete."
+  },
+  "ZW0264": {
+    "summary": "The seven parts not previously on this site of the Zhinan zhen 指南针, the core compilation in Liu Yiming’s (Wuyuanzi’s) Daoshu shi’er zhong of the Quanzhen Longmen lineage in the Qing: juan 1, commentary on the Yinfu jing; juan 2, explanation of the Huangting jing; juan 3, explanation of the Jindan sibaizi; juan 4, direct explanation of the Qiaoyao ge; juan 5, commentary on the Baizi bei; juan 6, explanation of the Wugen shu; juan 7, the Xiuzhen jiuyao. Together with the Zhouyi chanzhen through the Xiuzhen biannan, Shenshi bafa and Huixin neiji already on this site, the practical alchemical system of the Daoshu shi’er zhong is now complete."
+  },
+  "ZW0265": {
+    "summary": "A work on women’s alchemical practice by the Daoist Qingxia Lingyang 青霞灵阳道人 of the Qing; Chen Yingning, the Republican-era master of the learning of immortality, carefully revised and pruned it from Yang Yiyu’s 杨一羽 print of the eighth year of Xianfeng and wrote a long preface assessing the essentials of women’s practice. It is a representative work of the Republican revival of the learning of immortality in editing traditional books on women’s alchemy."
+  },
+  "ZW0266": {
+    "summary": "The classic expanded commentary on the Wenchang dijun yinzhi wen by Zhou Mengyan 周梦颜 (Anshi) of the Qing, in two juan, expounding it line by line by drawing together the classics, histories and stories of retribution of Confucianism, Daoism and Buddhism; very often reprinted and preached in charitable halls in the late Qing and Republican period."
+  },
+  "ZW0267": {
+    "summary": "Oral formulas of inner alchemy revised by Min Yide 闵一得 (Xiaogen) of Jingaishan of the Quanzhen Longmen lineage in the Qing, included in his Gushu yinlou cangshu, with the subtitle “essentials of the passes and openings”. The front reads “transmitted by an anonymous master, recorded by Tianshuizi, revised by Min Yide Xiaogen”; Min’s note explains that “thus” refers to the formulas transmitted, “I” is the anonymous transmitter speaking of himself, and “heard” shows it was received orally. The text often speaks of “my patriarch, Old Master Li of Niwan”, and Min suspects it came from the oral teaching of Old Master Chen of Xichuan. In three parts — on the golden elixir, on opening the passes, and the essentials of the golden elixir — it sets out the key points of opening the passes, guarding the openings and the golden elixir. About four thousand characters."
+  },
+  "ZW0268": {
+    "summary": "A single piece by Lu Shichen 陆世忱 (Gutang Yue’an) of the Qing, printed as an appendix to the Qinggui xuanmiao 清规玄妙 in the twelfth volume of Min Yide’s Gushu yinlou cangshu and not previously on this site; in the form of an exchange of letters it discusses in detail “awareness” in mind and nature and the key points of Quanzhen inner-alchemical practice."
+  },
+  "ZW0275": {
+    "summary": "A compendium of the history and ritual institutions of the White Cloud Abbey and the Temple of the Eastern Peak in Beijing, compiled from fieldwork and rubbings by the Japanese sinologist Oyanagi Shigeta 小柳司气太 (1870–1940) and published in 1934 (Shōwa 9) by the Tokyo Institute of the Academy of Oriental Culture (later included in volume 20 of the Zangwai daoshu). The Chinese text has eight juan, the front juan and juans 1–7. The front juan has the author’s preface and general notes. Juan 1, a short history of the White Cloud Abbey, traces it from the Tianchang Abbey of the Tang to the Qing. Juan 2, records of the White Cloud Abbey, gives the abbots through the ages, short lives of Daoists, seasonal fasts, ordination rules, published monastic rules, officers and staff, and the branches of Daoism. Juan 3, the general register of lineages of the Perfected, records the origins and generation names of eighty-six lineages of Quanzhen, Zhengyi and others. Juan 4, the inscriptions of the White Cloud Abbey, collects thirty-eight surviving steles from the Zhengtong era of the Ming to the seventeenth year of the Republic, with notes. Juan 5, the gazetteer of the Temple of the Eastern Peak, gives its short history, inscriptions, abbots and its differences from the White Cloud Abbey. Juan 6 studies in detail the divine offices of the seventy-six bureaus of the Temple of the Eastern Peak, with their stories of retribution and exhortations. Juan 7, a supplement to the family history of the Han Celestial Masters, continues the line of Celestial Masters Zhang from the fiftieth to the sixty-second. This edition collates the Chinese text item by item from a facsimile of the public-domain first edition, without the Japanese appendix (the survey report on the White Cloud Abbey) or the building plans at the end."
+  }
+}

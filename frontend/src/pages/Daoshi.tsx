@@ -8,6 +8,9 @@ import { api } from '../lib/api';
 import { cnNumber } from '../lib/daoli';
 import type { TextListItem } from '../lib/types';
 import { useTitle } from '../lib/useTitle';
+import { getLang, msg, tn, tp, useT } from '../i18n';
+import { gzTextOf } from '../i18n/calendar';
+import { useItemTr, type ItemTr } from '../i18n/data';
 
 /** 一条大事；字段说明见 data/daoshi.json 的「说明」 */
 interface DaoshiEvent {
@@ -41,7 +44,7 @@ const PERIODS = data.periods as Period[];
 /** 大事表的各栏：[全名, 表头简称] */
 const LINES = data.lines as [string, string][];
 /** 「关于本站」各节的名字（条目里 about 链到的） */
-const ABOUT_TITLE: Record<string, string> = { groups: '三洞四辅与各部' };
+const ABOUT_TITLE: Record<string, string> = { groups: msg('三洞四辅与各部') };
 
 const DIGITS = '〇一二三四五六七八九';
 /** 年份写成汉字数码：364—370 → 三六四—三七〇 */
@@ -53,8 +56,19 @@ function ganzhi(year: string): string | null {
   return '甲乙丙丁戊己庚辛壬癸'[n % 10] + '子丑寅卯辰巳午未申酉戌亥'[n % 12];
 }
 
+/** 道史译本里某条的某字段，没有就用原文（简体界面译本为空） */
+const loc = (tr: ItemTr, id: string, field: string, base: string) => tr[id]?.[field] ?? base;
+/** 一期的名字：英文界面「先秦 Pre-Qin」，繁体为繁体，简体原样 */
+function periodName(tr: ItemTr, p: Period) {
+  const n = tr[`p:${p.id}`]?.name;
+  if (!n) return p.name;
+  return getLang() === 'en' ? `${p.name} ${n}` : n;
+}
+
 export default function DaoshiPage() {
-  useTitle('道史');
+  const t = useT();
+  const ds = useItemTr('daoshi');
+  useTitle(t('道史'));
   // 时期与打开的大事记在网址里（?p=weijin&open=wj-04），可以把某一期、某一条的链接发给别人
   const [params, setParams] = useSearchParams();
   const firstReady = PERIODS.find((p) => p.status !== 'todo')!;
@@ -91,37 +105,41 @@ export default function DaoshiPage() {
     <div>
       <PageHeader
         seal={{ text: '史', color: 'ochre', kind: 'bai' }}
-        title="道史"
+        title={tp('道史')}
         desc={
           <>
-            道教发展的大事年表。点表中事目，展开一页：版心记年，一侧为「史」（学界看法），一侧为「传」（教内所传）。选材与写法见{' '}
-            <Link to="/about#daoshi" className="underline underline-offset-2 hover:text-cinnabar">
-              关于本站
-            </Link>
-            。
+            {tn('道教发展的大事年表。点表中事目，展开一页：版心记年，一侧为「史」（学界看法），一侧为「传」（教内所传）。选材与写法见 {link}。', {
+              link: (
+                <Link to="/about#daoshi" className="underline underline-offset-2 hover:text-cinnabar">
+                  {t('关于本站')}
+                </Link>
+              ),
+            })}
           </>
         }
       />
 
       <TimeRuler current={period.id} onChoose={choose} />
 
-      <section aria-label={period.name} className="mt-10">
-        <FishtailTitle sub={period.span}>{period.name}</FishtailTitle>
-        {period.lead && <p className="mt-4 max-w-3xl leading-[1.9] text-ink/90">{period.lead}</p>}
+      <section aria-label={periodName(ds, period)} className="mt-10">
+        <FishtailTitle sub={loc(ds, `p:${period.id}`, 'span', period.span)}>{periodName(ds, period)}</FishtailTitle>
+        {period.lead && <p className="mt-4 max-w-3xl leading-[1.9] text-ink/90">{loc(ds, `p:${period.id}`, 'lead', period.lead)}</p>}
 
-        <EventTable name={period.name} events={events} active={openId} onOpen={setOpen} />
+        <EventTable name={periodName(ds, period)} events={events} active={openId} onOpen={setOpen} />
 
-        <EraTexts era={period.era} name={period.name} />
+        <EraTexts era={period.era} name={periodName(ds, period)} />
 
         {period.status === 'draft' && (
           <Colophon className="mt-12">
-            <p>本期为初稿：年份与所据之书正在逐条核对，引文附原文的已与本站录文对过。</p>
+            <p>{t('本期为初稿：年份与所据之书正在逐条核对，引文附原文的已与本站录文对过。')}</p>
             <p>
-              勘误、补充请见{' '}
-              <Link to="/about#contact" className="underline underline-offset-2 hover:text-cinnabar">
-                关于本站
-              </Link>
-              。
+              {tn('勘误、补充请见 {link}。', {
+                link: (
+                  <Link to="/about#contact" className="underline underline-offset-2 hover:text-cinnabar">
+                    {t('关于本站')}
+                  </Link>
+                ),
+              })}
             </p>
           </Colophon>
         )}
@@ -141,25 +159,31 @@ export default function DaoshiPage() {
 
 /** 时间尺：各期按年数比例画宽，当前一期朱色；没写的淡写、不能点 */
 function TimeRuler({ current, onChoose }: { current: string; onChoose: (id: string) => void }) {
+  const t = useT();
+  const ds = useItemTr('daoshi');
+  const en = getLang() === 'en';
   return (
-    <nav aria-label="时期" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <nav aria-label={t('时期')} className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <ol className="flex min-w-[36rem] border-y border-ink/40">
         {PERIODS.map((p) => {
           const on = p.id === current;
           const todo = p.status === 'todo';
+          // 英文名长，时间尺上只写英文、写不下截断（悬停看全）；中文名短，照字数留宽
+          const label = loc(ds, `p:${p.id}`, 'name', p.name);
+          const span = loc(ds, `p:${p.id}`, 'span', p.span);
           return (
-            <li key={p.id} className="min-w-0 border-l border-line first:border-l-0" style={{ flexGrow: p.to - p.from, flexBasis: 0, minWidth: `${[...p.name].length + 1.5}em` }}>
+            <li key={p.id} className="min-w-0 border-l border-line first:border-l-0" style={{ flexGrow: p.to - p.from, flexBasis: 0, minWidth: en ? '4.5em' : `${[...p.name].length + 1.5}em` }}>
               <button
                 disabled={todo}
                 onClick={() => onChoose(p.id)}
                 aria-current={on ? 'true' : undefined}
-                title={todo ? `${p.name}：还没有写` : `${p.name}（${p.span}）`}
+                title={todo ? t('{name}：还没有写', { name: periodName(ds, p) }) : `${periodName(ds, p)}${t('（{x}）', { x: span })}`}
                 className={`block w-full px-1 py-2 text-center transition-colors ${
                   on ? 'bg-cinnabar/[0.08] text-cinnabar' : todo ? 'cursor-default text-ink-soft' : 'hover:text-cinnabar'
                 }`}
               >
-                <span className="block truncate font-kai text-sm tracking-widest">{p.name}</span>
-                <span className="block truncate text-[10px] tabular-nums opacity-70">{p.span}</span>
+                <span className={`block truncate text-sm ${en ? '' : 'font-kai tracking-widest'}`}>{label}</span>
+                <span className="block truncate text-[10px] tabular-nums opacity-70">{span}</span>
               </button>
             </li>
           );
@@ -181,6 +205,8 @@ function EventTable({
   active: string | null;
   onOpen: (id: string) => void;
 }) {
+  const t = useT();
+  const ds = useItemTr('daoshi');
   const cols = useMemo(() => LINES.filter(([l]) => events.some((e) => e.lines.includes(l))), [events]);
   // 窄屏表格要左右滑：右边还有没露出来的栏时，表头注一句、右缘加一道渐隐
   const scroller = useRef<HTMLDivElement>(null);
@@ -203,8 +229,8 @@ function EventTable({
     <div className="mt-8 border-[3px] border-double border-ink/55 p-1">
       <div className="border border-ink/30">
         <p className="border-b border-ink/30 py-2 text-center font-kai text-lg tracking-display">
-          {name}大事表
-          {more.right && !more.scrolled && <span className="ml-2 font-sans text-xs tracking-normal text-ink-soft">左右滑动看全表 →</span>}
+          {t('{name}大事表', { name })}
+          {more.right && !more.scrolled && <span className="ml-2 font-sans text-xs tracking-normal text-ink-soft">{t('左右滑动看全表 →')}</span>}
         </p>
         <div className="relative">
           {more.right && (
@@ -219,11 +245,16 @@ function EventTable({
             <thead>
               <tr className="border-b border-ink/30">
                 <th scope="col" className="sticky left-0 w-24 bg-paper px-2 py-1.5 font-kai font-normal text-ink-soft">
-                  年
+                  {t('年')}
                 </th>
                 {cols.map(([l, s]) => (
-                  <th key={l} scope="col" title={l} className="border-l border-line px-1 py-1.5 font-kai text-base font-normal tracking-widest">
-                    {s}
+                  <th
+                    key={l}
+                    scope="col"
+                    title={loc(ds, `line:${l}`, 'full', l)}
+                    className={`border-l border-line px-1 py-1.5 font-normal ${getLang() === 'en' ? 'text-xs whitespace-nowrap' : 'font-kai text-base tracking-widest'}`}
+                  >
+                    {loc(ds, `line:${l}`, 'short', s)}
                   </th>
                 ))}
               </tr>
@@ -234,7 +265,7 @@ function EventTable({
                 return (
                   <tr key={e.id} className="border-b border-line last:border-b-0 hover:bg-cinnabar/[0.04]">
                     <th scope="row" className="sticky left-0 bg-paper px-2 py-1.5 text-left font-normal whitespace-nowrap">
-                      <span className="tabular-nums">{e.year}</span>
+                      <span className="tabular-nums">{loc(ds, e.id, 'year', e.year)}</span>
                       {gz && <span className="ml-1 font-kai text-xs text-ink-soft">{gz}</span>}
                     </th>
                     {cols.map(([l]) => {
@@ -244,13 +275,13 @@ function EventTable({
                           {at >= 0 && (
                             <button
                               onClick={() => onOpen(e.id)}
-                              title={e.title}
+                              title={loc(ds, e.id, 'title', e.title)}
                               aria-haspopup="dialog"
                               className={`rounded-sm px-1 font-kai underline decoration-line decoration-dotted underline-offset-4 hover:text-cinnabar hover:decoration-cinnabar ${
                                 active === e.id ? 'bg-cinnabar/[0.08] text-cinnabar' : at === 0 ? 'text-ink' : 'text-ink-soft'
                               }`}
                             >
-                              {e.short}
+                              {loc(ds, e.id, 'short', e.short)}
                             </button>
                           )}
                         </td>
@@ -273,37 +304,52 @@ function EventLeaf({ e }: { e: DaoshiEvent }) {
   const gz = ganzhi(e.year);
   const nQuote = e.verified?.length ?? 0;
   const nText = e.texts?.length ?? 0;
+  const t = useT();
+  const ds = useItemTr('daoshi');
+  const f = (field: keyof DaoshiEvent) => loc(ds, e.id, field, (e[field] as string | undefined) ?? '');
+  // 英文的年号、年份竖写读不顺：版心横在页首，「史」「传」左右两栏
+  const vert = getLang() !== 'en';
   return (
     <div className="border-[3px] border-double border-ink/55 p-1">
-      <div className="grid border border-ink/30 sm:grid-cols-[1fr_auto_1fr]">
-        {/* 版心：宽屏竖写居中；手机上横在页首 */}
-        <div className="flex items-center justify-center gap-2 border-b border-ink/30 bg-paper-2/60 px-3 py-1.5 sm:order-2 sm:w-14 sm:flex-col sm:justify-start sm:gap-2 sm:border-x sm:border-b-0 sm:px-0 sm:py-3">
-          <Fishtail size={12} dir="right" color="cinnabar" className="sm:hidden" />
-          <Fishtail size={14} dir="down" color="cinnabar" className="hidden sm:block" />
-          <span className="font-kai text-base text-cinnabar sm:[writing-mode:vertical-rl]">{cnYear(e.year)}</span>
-          {gz && <span className="font-kai text-sm sm:[writing-mode:vertical-rl]">{gz}</span>}
-          {e.reign && <span className="text-xs text-ink-soft sm:[writing-mode:vertical-rl]">{e.reign}</span>}
-          <Fishtail size={12} dir="left" color="cinnabar" className="sm:hidden" />
-          <Fishtail size={14} dir="up" color="cinnabar" className="mt-auto hidden sm:block" />
-        </div>
+      <div className={`grid border border-ink/30 ${vert ? 'sm:grid-cols-[1fr_auto_1fr]' : 'sm:grid-cols-2'}`}>
+        {/* 版心：宽屏竖写居中；手机上（与英文界面）横在页首 */}
+        {vert ? (
+          <div className="flex items-center justify-center gap-2 border-b border-ink/30 bg-paper-2/60 px-3 py-1.5 sm:order-2 sm:w-14 sm:flex-col sm:justify-start sm:gap-2 sm:border-x sm:border-b-0 sm:px-0 sm:py-3">
+            <Fishtail size={12} dir="right" color="cinnabar" className="sm:hidden" />
+            <Fishtail size={14} dir="down" color="cinnabar" className="hidden sm:block" />
+            <span className="font-kai text-base text-cinnabar sm:[writing-mode:vertical-rl]">{cnYear(f('year'))}</span>
+            {gz && <span className="font-kai text-sm sm:[writing-mode:vertical-rl]">{gz}</span>}
+            {e.reign && <span className="text-xs text-ink-soft sm:[writing-mode:vertical-rl]">{f('reign')}</span>}
+            <Fishtail size={12} dir="left" color="cinnabar" className="sm:hidden" />
+            <Fishtail size={14} dir="up" color="cinnabar" className="mt-auto hidden sm:block" />
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 border-b border-ink/30 bg-paper-2/60 px-3 py-1.5 text-center sm:col-span-2">
+            <Fishtail size={12} dir="right" color="cinnabar" />
+            <span className="text-base text-cinnabar tabular-nums">{f('year')}</span>
+            {gz && <span className="text-sm">{gzTextOf(gz)}</span>}
+            {e.reign && <span className="text-xs text-ink-soft">{f('reign')}</span>}
+            <Fishtail size={12} dir="left" color="cinnabar" />
+          </div>
+        )}
 
-        <div className="p-4 sm:order-1 sm:p-5">
+        <div className={`p-4 sm:p-5 ${vert ? 'sm:order-1' : ''}`}>
           <div className="flex items-start gap-2.5">
             <Seal text="史" color="cinnabar" kind="zhu" size={22} />
-            <h2 id="daoshi-title" className="font-kai text-xl leading-tight tracking-title">
-              {e.title}
+            <h2 id="daoshi-title" className={`text-xl leading-tight ${vert ? 'font-kai tracking-title' : ''}`}>
+              {f('title')}
             </h2>
           </div>
-          <p className="mt-3 text-sm leading-[1.9]">{e.academic}</p>
-          {e.doubt && <p className="mt-2 text-sm leading-relaxed text-ink-soft">一说：{e.doubt}</p>}
+          <p className="mt-3 text-sm leading-[1.9]">{f('academic')}</p>
+          {e.doubt && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t('一说：')}{f('doubt')}</p>}
         </div>
 
-        <div className="border-t border-ink/30 p-4 sm:order-3 sm:border-t-0 sm:p-5">
-          <Seal text="传" color="ochre" kind="bai" size={22} />
+        <div className={`border-t border-ink/30 p-4 sm:border-t-0 sm:p-5 ${vert ? 'sm:order-3' : 'sm:border-l'}`}>
+          <Seal text={getLang() === 'zh-Hant' ? '傳' : '传'} color="ochre" kind="bai" size={22} />
           {e.tradition ? (
-            <p className="mt-3 font-kai text-[15px] leading-[1.9]">{e.tradition}</p>
+            <p className={`mt-3 leading-[1.9] ${vert ? 'font-kai text-[15px]' : 'text-sm'}`}>{f('tradition')}</p>
           ) : (
-            <p className="mt-3 text-sm text-ink-soft" title="这一条只有学界的说法">
+            <p className="mt-3 text-sm text-ink-soft" title={t('这一条只有学界的说法')}>
               ——
             </p>
           )}
@@ -313,8 +359,10 @@ function EventLeaf({ e }: { e: DaoshiEvent }) {
       {(nQuote || nText || e.sources?.length || e.about) && (
         <details open className="group px-3 pt-1.5 pb-0.5 text-xs text-ink-soft">
           <summary className="flex cursor-pointer list-none items-center gap-1.5 hover:text-cinnabar [&::-webkit-details-marker]:hidden">
-            <span className="font-kai text-sm text-ink">据</span>
-            {[nQuote ? `原文 ${nQuote}` : '', nText ? `本站经 ${nText}` : '', e.sources?.length ? `书 ${e.sources.length}` : ''].filter(Boolean).join(' · ')}
+            <span className="font-kai text-sm text-ink">{t('据')}</span>
+            {[nQuote ? t('原文 {n}', { n: nQuote }) : '', nText ? t('本站经 {n}', { n: nText }) : '', e.sources?.length ? t('书 {n}', { n: e.sources.length }) : '']
+              .filter(Boolean)
+              .join(' · ')}
             <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
           </summary>
           <div className="space-y-1.5 pt-2 pb-1.5 leading-relaxed">
@@ -338,12 +386,18 @@ function EventLeaf({ e }: { e: DaoshiEvent }) {
                 ))}
                 {e.about && (
                   <Link to={`/about#${e.about}`} className="text-cinnabar hover:underline">
-                    关于本站：{ABOUT_TITLE[e.about] ?? e.about}
+                    {t('关于本站：')}
+                    {t(ABOUT_TITLE[e.about] ?? e.about)}
                   </Link>
                 )}
               </p>
             )}
-            {e.sources?.length ? <p>所据：{e.sources.join('；')}</p> : null}
+            {e.sources?.length ? (
+              <p>
+                {t('所据：')}
+                {e.sources.join('；')}
+              </p>
+            ) : null}
           </div>
         </details>
       )}
@@ -370,6 +424,9 @@ function EventModal({
   pos: string;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const t = useT();
+  const ds = useItemTr('daoshi');
+  const short = (x: DaoshiEvent) => loc(ds, x.id, 'short', x.short);
   const bodyRef = useRef<HTMLDivElement>(null);
   // 翻页的目标放进 ref：键盘处理只绑一次，翻页时焦点不跳回关闭钮
   const navRef = useRef({ prev, next });
@@ -421,10 +478,10 @@ function EventModal({
       >
         <div className="flex items-center gap-2 border-b border-line px-4 py-2 text-xs text-ink-soft">
           <Fishtail size={10} dir="right" color="cinnabar" />
-          <span className="font-kai text-sm text-ink">{event.short}</span>
+          <span className="font-kai text-sm text-ink">{short(event)}</span>
           <span className="tabular-nums">{pos}</span>
           <span className="flex-1" />
-          <button ref={closeRef} onClick={onClose} className="rounded-full p-1.5 hover:bg-paper-2 hover:text-cinnabar" aria-label="关闭">
+          <button ref={closeRef} onClick={onClose} className="rounded-full p-1.5 hover:bg-paper-2 hover:text-cinnabar" aria-label={t('关闭')}>
             <X className="size-5" />
           </button>
         </div>
@@ -432,14 +489,14 @@ function EventModal({
           <EventLeaf key={event.id} e={event} />
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-line px-4 py-2 text-sm">
-          <button onClick={() => prev && onGo(prev.id)} disabled={!prev} className="btn btn-sm max-w-[40%]" title="上一条（←）">
+          <button onClick={() => prev && onGo(prev.id)} disabled={!prev} className="btn btn-sm max-w-[40%]" title={t('上一条（←）')}>
             <ChevronLeft className="size-4 shrink-0" />
-            <span className="truncate font-kai">{prev?.short ?? '上一条'}</span>
+            <span className="truncate font-kai">{prev ? short(prev) : t('上一条')}</span>
           </button>
-          <span className="hidden text-xs text-ink-soft sm:inline">← → 翻看</span>
-          <span className="text-xs text-ink-soft sm:hidden">左右滑动翻看</span>
-          <button onClick={() => next && onGo(next.id)} disabled={!next} className="btn btn-sm max-w-[40%]" title="下一条（→）">
-            <span className="truncate font-kai">{next?.short ?? '下一条'}</span>
+          <span className="hidden text-xs text-ink-soft sm:inline">{t('← → 翻看')}</span>
+          <span className="text-xs text-ink-soft sm:hidden">{t('左右滑动翻看')}</span>
+          <button onClick={() => next && onGo(next.id)} disabled={!next} className="btn btn-sm max-w-[40%]" title={t('下一条（→）')}>
+            <span className="truncate font-kai">{next ? short(next) : t('下一条')}</span>
             <ChevronRight className="size-4 shrink-0" />
           </button>
         </div>
@@ -452,6 +509,7 @@ function EventModal({
 function EraTexts({ era, name }: { era: string; name: string }) {
   const [items, setItems] = useState<TextListItem[] | null>(null);
   const [open, setOpen] = useState(false);
+  const tr = useT();
   useEffect(() => {
     let alive = true;
     setItems(null);
@@ -467,7 +525,7 @@ function EraTexts({ era, name }: { era: string; name: string }) {
   return (
     <div className="mt-10 text-center">
       <button onClick={() => setOpen((v) => !v)} aria-expanded={open} className="btn">
-        本站所收{name}成书的经 {items.length} 部
+        {tr('本站所收{name}成书的经 {n} 部', { name, n: items.length })}
         <ChevronDown className={`size-4 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (

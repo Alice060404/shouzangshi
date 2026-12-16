@@ -2,6 +2,7 @@
  * 古籍标志：印章、鱼尾、题签、牌记。全站反复出现的几样东西，都用内联矢量图和 CSS 画，不加字体和图片。
  */
 import { useId, type ReactNode } from 'react';
+import { msg, useT } from '../i18n';
 
 export type Pigment = 'cinnabar' | 'azurite' | 'malachite' | 'ochre' | 'ink';
 const PIGMENT: Record<Pigment, string> = {
@@ -246,13 +247,14 @@ export function TitleSlip({ title, vol, className = '' }: { title: string; vol?:
 }
 
 /** 牌记：卷末双线框，记底本、来源、许可。内容长时左对齐 */
-export function Colophon({ title = '牌记', children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
+export function Colophon({ title = msg('牌记'), children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
+  const t = useT();
   return (
     <div className={`mx-auto w-fit max-w-2xl border-[3px] border-double border-ink/60 p-1 ${className}`}>
       <div className="border border-ink/35 px-4 py-3 sm:px-6">
         <div className="mb-2 flex items-center justify-center gap-2">
           <Fishtail size={11} dir="right" color="cinnabar" />
-          <span className="font-kai text-base tracking-display text-ink">{title}</span>
+          <span className="font-kai text-base tracking-display text-ink">{t(title)}</span>
           <Fishtail size={11} dir="left" color="cinnabar" />
         </div>
         <div className="space-y-0.5 text-xs leading-relaxed text-ink-soft">{children}</div>

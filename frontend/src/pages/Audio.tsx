@@ -11,7 +11,11 @@ import { marksOf } from '../lib/daoli';
 import { formatTime } from '../lib/format';
 import { useMedia } from '../lib/useMedia';
 import { useTitle } from '../lib/useTitle';
-import { sections } from '../data/sections.json';
+import sectionsData from '../data/sections.json';
+import { useItemTr, useLocalized, type ItemTr } from '../i18n/data';
+import { markText } from '../i18n/calendar';
+import { zhName } from '../i18n/names';
+import { msg, t, tp, useT } from '../i18n';
 
 const PLACES = facet('place');
 const YUNS = facet('yun');
@@ -19,9 +23,9 @@ const CAT_ORDER = new Map(BILI_CATEGORIES.map((c, i) => [c, i]));
 
 /** 时长筛选：念诵一段的短曲、一坛功课、整部经 */
 const LENS: [value: string, label: string, test: (sec: number) => boolean][] = [
-  ['short', '15 分钟以内', (s) => s <= 15 * 60],
-  ['mid', '15–45 分钟', (s) => s > 15 * 60 && s <= 45 * 60],
-  ['long', '45 分钟以上', (s) => s > 45 * 60],
+  ['short', msg('15 分钟以内'), (s) => s <= 15 * 60],
+  ['mid', msg('15–45 分钟'), (s) => s > 15 * 60 && s <= 45 * 60],
+  ['long', msg('45 分钟以上'), (s) => s > 45 * 60],
 ];
 
 /** 筛选写进网址（可转发），也存在本浏览器里，下次直接进道韵页时照旧 */
@@ -29,26 +33,30 @@ const FILTER_KEYS = ['cat', 'place', 'yun', 'len', 'fav'] as const;
 const FILTER_STORE = 'dao.audio.filters';
 
 /** 今日一曲：今天是神仙圣诞、道韵里有这位的宝诰，就推它；否则按日子在全部曲目里轮换 */
-function todayPick(): { item: BiliAudioItem; why: string } {
+function todayPick(sd: ItemTr): { item: BiliAudioItem; why: string } {
   const n = today();
   for (const m of marksOf(n)) {
     if (m.kind !== 'shengdan' || !m.item) continue;
     const hits = BILI_AUDIOS.filter((x) => x.shengdan?.includes(m.item!.id));
-    if (hits.length) return { item: hits[((n % hits.length) + hits.length) % hits.length], why: `今日${m.label}` };
+    if (hits.length) return { item: hits[((n % hits.length) + hits.length) % hits.length], why: t('今日{x}', { x: markText(m, sd) }) };
   }
   return { item: BILI_AUDIOS[((n % BILI_AUDIOS.length) + BILI_AUDIOS.length) % BILI_AUDIOS.length], why: '' };
 }
 
 /** 一行小字：宫观 · 韵腔 · 投稿者；手机上只留宫观、韵腔（没有才写投稿者），分段显示时不重复分类 */
 function metaOf(x: BiliAudioItem, wide: boolean, grouped: boolean) {
-  if (!wide) return [x.place, x.yun].filter(Boolean).join(' · ') || x.uploader;
-  return [grouped ? null : x.category, x.place, x.yun, x.uploader].filter(Boolean).join(' · ');
+  const place = x.place && zhName(x.place);
+  const yun = x.yun && zhName(x.yun);
+  if (!wide) return [place, yun].filter(Boolean).join(' · ') || x.uploader;
+  return [grouped ? null : t(x.category), place, yun, x.uploader].filter(Boolean).join(' · ');
 }
 
 /** 展开的曲目：宽屏留一个 16:9 占位框给播放器（播放器本身在 BiliPlayer 里，换页不断），下面是出处、同组对照与原经 */
 /** 占位框卸载时（收起、离开道韵页）ref 回调传 null，播放器就缩到角落 */
 function Panel({ item, wide, queue }: { item: BiliAudioItem; wide: boolean; queue: BiliAudioItem[] }) {
   const { setSlot, prev, next, step, play, current } = useBiliPlayer();
+  const t = useT();
+  const atr = useItemTr('bili-audio');
   // 同一种功课（如早课）在别的宫观、韵腔的录音，可换着听、对照
   const peers = useMemo(
     () => (item.compare?.length ? BILI_AUDIOS.filter((x) => x.id !== item.id && x.compare?.some((g) => item.compare!.includes(g))) : []),
@@ -64,30 +72,32 @@ function Panel({ item, wide, queue }: { item: BiliAudioItem; wide: boolean; queu
             <div className="flex items-center justify-between gap-2">
               <button onClick={() => step(-1)} disabled={!prev} className={stepBtn} title={prev?.title}>
                 <SkipBack className="size-3.5" />
-                上一首{prev && <span className="max-w-48 truncate font-kai">：{prev.title}</span>}
+                {t('上一首')}
+                {prev && <span className="max-w-48 truncate font-kai">{t('：')}{prev.title}</span>}
               </button>
               <button onClick={() => step(1)} disabled={!next} className={stepBtn} title={next?.title}>
-                下一首{next && <span className="max-w-48 truncate font-kai">：{next.title}</span>}
+                {t('下一首')}
+                {next && <span className="max-w-48 truncate font-kai">{t('：')}{next.title}</span>}
                 <SkipForward className="size-3.5" />
               </button>
             </div>
           )}
         </>
       ) : (
-        <p className="text-xs text-ink-soft">正在页面底部的小窗播放，翻到别的页面也不会停。</p>
+        <p className="text-xs text-ink-soft">{t('正在页面底部的小窗播放，翻到别的页面也不会停。')}</p>
       )}
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded border border-line/80 bg-paper-2/60 px-3 py-2 text-xs text-ink-soft">
         <span>
-          投稿出处：
+          {t('投稿出处：')}
           <a href={item.uploaderUrl} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 hover:text-cinnabar">
             {item.uploader}
           </a>
-          <span className="ml-1">（{item.uploaderTag}）</span>
+          <span className="ml-1">{t('（{x}）', { x: t(item.uploaderTag) })}</span>
         </span>
         {item.origin && (
           <span>
-            最初出处：
+            {t('最初出处：')}
             {item.origin.url ? (
               <a href={item.origin.url} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 hover:text-cinnabar">
                 {item.origin.name}
@@ -98,16 +108,17 @@ function Panel({ item, wide, queue }: { item: BiliAudioItem; wide: boolean; queu
           </span>
         )}
         <a href={videoUrl(item)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-cinnabar">
-          原视频：{item.biliTitle}
+          {t('原视频：')}
+          {item.biliTitle}
           <ExternalLink className="size-3.5 shrink-0" />
         </a>
       </div>
 
-      <p className="text-sm text-ink-soft">{item.intro}</p>
+      <p className="text-sm text-ink-soft">{atr[item.id]?.intro ?? item.intro}</p>
 
       {peers.length > 0 && (
         <div>
-          <p className="mb-1.5 text-xs text-ink-soft">同是{item.compare!.join('、')}，别的宫观、韵腔：</p>
+          <p className="mb-1.5 text-xs text-ink-soft">{t('同是{x}，别的宫观、韵腔：', { x: item.compare!.map((c) => t(c)).join(t('、')) })}</p>
           <div className="flex flex-wrap gap-2">
             {peers.map((x) => (
               <button
@@ -115,9 +126,9 @@ function Panel({ item, wide, queue }: { item: BiliAudioItem; wide: boolean; queu
                 onClick={() => play(x, queue)}
                 className="rounded border border-line px-2.5 py-1 text-left text-xs hover:border-malachite hover:text-malachite"
               >
-                <span className="font-kai text-sm">{x.place || x.title}</span>
+                <span className="font-kai text-sm">{x.place ? zhName(x.place) : x.title}</span>
                 <span className="ml-1.5 text-ink-soft">
-                  {[x.yun, formatTime(x.duration)].filter(Boolean).join(' · ')}
+                  {[x.yun && zhName(x.yun), formatTime(x.duration)].filter(Boolean).join(' · ')}
                 </span>
               </button>
             ))}
@@ -129,10 +140,10 @@ function Panel({ item, wide, queue }: { item: BiliAudioItem; wide: boolean; queu
         <Link
           to={item.sourceText.to}
           className="inline-flex items-center gap-1.5 text-sm text-ink-soft underline underline-offset-4 hover:text-cinnabar"
-          title="打开经文，播放器缩到角落继续播放"
+          title={t('打开经文，播放器缩到角落继续播放')}
         >
           <BookOpen className="size-4" />
-          读原经《{item.sourceText.title}》{item.sourceText.juan}（边听边读）
+          {t('读原经《{title}》{juan}（边听边读）', { title: item.sourceText.title, juan: item.sourceText.juan ?? '' })}
         </Link>
       )}
     </div>
@@ -140,7 +151,9 @@ function Panel({ item, wide, queue }: { item: BiliAudioItem; wide: boolean; queu
 }
 
 export default function AudioPage() {
-  useTitle('道韵');
+  const t = useT();
+  const { sections } = useLocalized('sections', sectionsData);
+  useTitle(t('道韵'));
   const player = useBiliPlayer();
   const wide = useMedia('(min-width: 640px)');
   const { heard, fav } = useAudioPrefs();
@@ -155,7 +168,8 @@ export default function AudioPage() {
   const [query, setQuery] = useState('');
   const [moreOpen, setMoreOpen] = useState(false);
   const active = player.current?.id ?? null;
-  const pick = useMemo(todayPick, []);
+  const sd = useItemTr('shengdan');
+  const pick = useMemo(() => todayPick(sd), [t, sd]); // 换语言时「今日某某圣诞」跟着换
 
   const setParam = (key: string, value: string | null) =>
     setParams(
@@ -298,29 +312,29 @@ export default function AudioPage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader seal={{ text: '韵', kind: 'zhu', color: 'malachite' }} title="道韵" desc={sections.audio.desc} />
+      <PageHeader seal={{ text: '韵', kind: 'zhu', color: 'malachite' }} title={tp('道韵')} desc={sections.audio.desc} />
 
       {/* 今日一曲 · 最近听过 */}
       <div className={`mb-8 grid grid-cols-1 gap-3 ${recent.length ? 'sm:grid-cols-2' : ''}`}>
         <div className="card flex min-w-0 items-center gap-3 px-4 py-3">
           <Sparkles className="size-5 shrink-0 text-malachite" aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="text-xs text-ink-soft">今日一曲{pick.why && <span className="ml-1.5 text-malachite">{pick.why}</span>}</p>
+            <p className="text-xs text-ink-soft">{t('今日一曲')}{pick.why && <span className="ml-1.5 text-malachite">{pick.why}</span>}</p>
             <p className="truncate font-kai text-lg">{pick.item.title}</p>
             <p className="truncate text-xs text-ink-soft">
-              {[pick.item.category, pick.item.place, formatTime(pick.item.duration)].filter(Boolean).join(' · ')}
+              {[t(pick.item.category), pick.item.place && zhName(pick.item.place), formatTime(pick.item.duration)].filter(Boolean).join(' · ')}
             </p>
           </div>
-          <button onClick={() => toggle(pick.item)} className="btn btn-sm shrink-0" aria-label={`${active === pick.item.id ? '收起' : '收听'} ${pick.item.title}`}>
+          <button onClick={() => toggle(pick.item)} className="btn btn-sm shrink-0" aria-label={`${active === pick.item.id ? t('收起') : t('收听')} ${pick.item.title}`}>
             {active === pick.item.id ? <AudioLines className="size-4" /> : <Play className="size-4" />}
-            {active === pick.item.id ? '正在播放' : '收听'}
+            {active === pick.item.id ? t('正在播放') : t('收听')}
           </button>
         </div>
         {recent.length > 0 && (
           <div className="card min-w-0 px-4 py-3">
             <p className="mb-1.5 flex items-center gap-1 text-xs text-ink-soft">
               <History className="size-3.5" aria-hidden />
-              最近听过
+              {t('最近听过')}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {recent.map((x) => (
@@ -341,24 +355,24 @@ export default function AudioPage() {
       </div>
 
       <section className="mb-12">
-        <FishtailTitle color="malachite" sub={`${BILI_AUDIOS.length} 选 · 哔哩哔哩`} className="mb-4">
-          道韵选辑
+        <FishtailTitle color="malachite" sub={`${t('{n} 选', { n: BILI_AUDIOS.length })} · ${t('哔哩哔哩')}`} className="mb-4">
+          {t('道韵选辑')}
         </FishtailTitle>
 
         {textParam && (
           <p className="mb-3 flex flex-wrap items-center gap-2 text-sm">
-            <span>只看《{textTitle ?? textParam}》的录音</span>
+            <span>{t('只看《{title}》的录音', { title: textTitle ?? textParam })}</span>
             <button onClick={() => setParam('text', null)} className="inline-flex items-center gap-0.5 text-ink-soft underline underline-offset-2 hover:text-cinnabar">
               <X className="size-3.5" />
-              看全部
+              {t('看全部')}
             </button>
           </p>
         )}
 
         {/* 分类：手机上一行横滑 */}
-        <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="按类筛选">
+        <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label={t('按类筛选')}>
           <button onClick={() => setParam('cat', null)} aria-pressed={category === '全部'} className={chip(category === '全部')}>
-            全部 {base.length}
+            {t('全部')} {base.length}
           </button>
           {BILI_CATEGORIES.map((cat) => (
             <button
@@ -368,7 +382,7 @@ export default function AudioPage() {
               className={chip(category === cat)}
               disabled={!counts.get(cat) && category !== cat}
             >
-              {cat} {counts.get(cat) ?? 0}
+              {t(cat)} {counts.get(cat) ?? 0}
             </button>
           ))}
         </div>
@@ -376,33 +390,33 @@ export default function AudioPage() {
         <div className="mb-4 flex flex-wrap items-center gap-2">
           {showMore && (
             <>
-              <select value={place} onChange={(e) => setParam('place', e.target.value)} aria-label="按宫观筛选" className={select}>
-                <option value="">宫观：不限</option>
+              <select value={place} onChange={(e) => setParam('place', e.target.value)} aria-label={t('按宫观筛选')} className={select}>
+                <option value="">{t('宫观：不限')}</option>
                 {PLACES.map(([v, n]) => (
                   <option key={v} value={v}>
-                    {v}（{n}）
+                    {zhName(v)}{t('（{x}）', { x: n })}
                   </option>
                 ))}
               </select>
-              <select value={yun} onChange={(e) => setParam('yun', e.target.value)} aria-label="按韵腔筛选" className={select}>
-                <option value="">韵腔：不限</option>
+              <select value={yun} onChange={(e) => setParam('yun', e.target.value)} aria-label={t('按韵腔筛选')} className={select}>
+                <option value="">{t('韵腔：不限')}</option>
                 {YUNS.map(([v, n]) => (
                   <option key={v} value={v}>
-                    {v}（{n}）
+                    {zhName(v)}{t('（{x}）', { x: n })}
                   </option>
                 ))}
               </select>
-              <select value={len} onChange={(e) => setParam('len', e.target.value)} aria-label="按时长筛选" className={select}>
-                <option value="">时长：不限</option>
+              <select value={len} onChange={(e) => setParam('len', e.target.value)} aria-label={t('按时长筛选')} className={select}>
+                <option value="">{t('时长：不限')}</option>
                 {LENS.map(([v, label]) => (
                   <option key={v} value={v}>
-                    {label}
+                    {t(label)}
                   </option>
                 ))}
               </select>
               <button onClick={() => setParam('fav', onlyFav ? null : '1')} aria-pressed={onlyFav} className={`${chip(onlyFav)} inline-flex items-center gap-1`}>
                 <Star className={`size-3.5 ${onlyFav ? 'fill-current' : ''}`} />
-                收藏 {fav.length}
+                {t('收藏')} {fav.length}
               </button>
             </>
           )}
@@ -412,15 +426,16 @@ export default function AudioPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="筛选曲目、宫观或流派…"
-              aria-label="筛选道韵曲目"
+              placeholder={t('筛选曲目、宫观或流派…')}
+              aria-label={t('筛选道韵曲目')}
               className="field w-full py-1.5 pr-3 pl-9 text-sm"
             />
           </label>
           {!wide && (
             <button onClick={() => setMoreOpen(!moreOpen)} aria-expanded={moreOpen} className={`${chip(moreCount > 0)} inline-flex items-center gap-1`}>
               <SlidersHorizontal className="size-3.5" />
-              筛选{moreCount > 0 && ` ${moreCount}`}
+              {t('筛选')}
+              {moreCount > 0 && ` ${moreCount}`}
             </button>
           )}
         </div>
@@ -428,10 +443,10 @@ export default function AudioPage() {
         <ul className="divide-y divide-line overflow-hidden card">
           {filtered.length === 0 && (
             <li className="px-4 py-8 text-center text-sm text-ink-soft">
-              {onlyFav && !fav.length ? '还没有收藏的曲目。点曲目右边的星号收藏。' : '没有符合条件的曲目。'}
+              {onlyFav && !fav.length ? t('还没有收藏的曲目。点曲目右边的星号收藏。') : t('没有符合条件的曲目。')}
               {anyFilter && (
                 <button onClick={clearAll} className="ml-2 underline underline-offset-2 hover:text-cinnabar">
-                  清除筛选
+                  {t('清除筛选')}
                 </button>
               )}
             </li>
@@ -445,7 +460,7 @@ export default function AudioPage() {
               <Fragment key={item.id}>
                 {head && (
                   <li className="bg-paper-2/60 px-4 py-1.5 font-kai text-sm tracking-widest text-malachite" role="presentation">
-                    {item.category}
+                    {t(item.category)}
                     <span className="ml-2 text-xs text-ink-soft">{counts.get(item.category)}</span>
                   </li>
                 )}
@@ -468,7 +483,7 @@ export default function AudioPage() {
                         </span>
                         <span className="block truncate text-xs text-ink-soft">
                           {metaOf(item, wide, grouped)}
-                          {wasHeard && !isOpen && <span className="ml-2 text-malachite">听过</span>}
+                          {wasHeard && !isOpen && <span className="ml-2 text-malachite">{t('听过')}</span>}
                         </span>
                       </span>
                       <span className="text-xs text-ink-soft tabular-nums">{formatTime(item.duration)}</span>
@@ -477,8 +492,8 @@ export default function AudioPage() {
                     <button
                       onClick={() => toggleFav(item.id)}
                       aria-pressed={isFav}
-                      aria-label={isFav ? `取消收藏 ${item.title}` : `收藏 ${item.title}`}
-                      title={isFav ? '取消收藏' : '收藏（只存在本浏览器里）'}
+                      aria-label={`${isFav ? t('取消收藏') : t('收藏')} ${item.title}`}
+                      title={isFav ? t('取消收藏') : t('收藏（只存在本浏览器里）')}
                       className="mr-2 grid size-9 shrink-0 place-items-center rounded-full text-ink-soft hover:text-gold"
                     >
                       <Star className={`size-4 ${isFav ? 'fill-gold text-gold' : ''}`} />
@@ -491,9 +506,9 @@ export default function AudioPage() {
           })}
         </ul>
         <p className="mt-2 text-xs text-ink-soft">
-          「听过」与收藏只存在本浏览器里。
+          {t('「听过」与收藏只存在本浏览器里。')}
           <Link to="/about#audio" className="underline underline-offset-2 hover:text-cinnabar">
-            选曲与出处说明
+            {t('选曲与出处说明')}
           </Link>
         </p>
       </section>

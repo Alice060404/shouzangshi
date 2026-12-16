@@ -1,0 +1,461 @@
+{
+  "intro": {
+    "name": "Shoucang Shi 守藏室",
+    "origin": "The name, “Archive Room”, comes from the biography of Laozi in the _Shiji_ 史记: “he was a scribe of the Zhou archive room” — Laozi once kept the books of the Zhou royal house.",
+    "lead": "Shoucang Shi is a digital archive of the Daoist Canon and Daoist culture. It edits Daoist scriptures and offers them for full-text reading and search: simplified or traditional characters, vertical layout like a printed book, three punctuation styles (modern punctuation, traditional pause marks, or plain unpunctuated text), and character-by-character search across every text."
+  },
+  "groups": [
+    {
+      "title": "The site and its texts",
+      "sections": [
+        {
+          "id": "sources",
+          "title": "Where the texts come from",
+          "blocks": [
+            {"p": "The texts on this site come mainly from three places:"},
+            {"h": "Kanseki Repository 漢籍リポジトリ"},
+            {"p": "About 1,650 texts, from the _Daozang_ 道藏, the _Daozang jiyao_ 道藏辑要 and other collections, come from the [Kanseki Repository 漢籍リポジトリ](https://www.kanripo.org/) under the CC BY-SA 4.0 license. The base editions are almost all the Hanfenlou photographic reprint of the _Zhengtong Daozang_ 正统道藏 (including the _Wanli xu Daozang_ 万历续道藏) and the _Chongkan Daozang jiyao_ 重刊道藏辑要."},
+            {"h": "Entered by this site"},
+            {"p": "About 380 texts were transcribed, punctuated and proofread by the site’s maintainer from images of the original books: the 8 texts of the _Daozang_ for which the Kanseki Repository has no full text (such as the _Tianyinzi_ 天隐子), the texts in the _Zangwai daoshu_ 藏外道书 (numbers beginning with ZW), and texts from the _Zhonghua xu Daozang_ 中华续道藏, Dunhuang manuscripts, ritual manuals from the Qing dynasty onward and others (numbers beginning with OT)."},
+            {"h": "Other sources"},
+            {"p": "About 45 more come from the [Chinese Wikisource](https://zh.wikisource.org/), public-domain scans on the Internet Archive and texts circulating online, edited and proofread by this site."},
+            {"p": "For the base edition of each text and how it was entered, see “Source” on its text information page and “Base edition” at the end of each juan."}
+          ]
+        },
+        {
+          "id": "groups",
+          "title": "The Three Caverns, Four Supplements and their divisions",
+          "blocks": [
+            {"p": "The catalogue follows the seven divisions of the _Zhengtong Daozang_ 正统道藏, the “Three Caverns and Four Supplements” 三洞四辅. The Three Caverns are three scriptural lineages: the Cavern of Perfection 洞真部 holds the Shangqing 上清 scriptures, the Cavern of Mystery 洞玄部 the Lingbao 灵宝 scriptures, and the Cavern of Spirit 洞神部 the Sanhuang 三皇 scriptures. Each of the Four Supplements supports one Cavern: the Great Mystery 太玄部 supports Perfection and is based on the _Daodejing_ 道德经; the Great Peace 太平部 supports Mystery and is based on the _Taiping jing_ 太平经; the Great Purity 太清部 supports Spirit and is based on the scriptures of the golden elixir; the Orthodox Unity 正一部 runs through all three Caverns and is based on the Zhengyi covenant registers 正一盟威经箓."},
+            {"p": "This framework had already taken shape in the Northern and Southern Dynasties. By the time the _Zhengtong Daozang_ was compiled in the Ming dynasty, the books in each division no longer quite matched the original idea (the Lingbao scripture _Duren jing_ 度人经, for example, heads the Cavern of Perfection), so the notes on each division below describe what this site actually holds. After the seven divisions, the _Wanli xu Daozang_ 万历续道藏 and books outside the _Zhengtong Daozang_ form groups of their own."},
+            {"widget": "groups"},
+            {"h": "The twelve classes of the Three Caverns"},
+            {"p": "Within each of the Three Caverns, books are further sorted into twelve classes by their nature; open a division in the catalogue to see them:"},
+            {
+              "ul": [
+                "Original texts 本文类: the scriptures themselves",
+                "Divine talismans 神符类: talismans and diagrams",
+                "Jade instructions 玉诀类: commentaries and explanations of scriptures",
+                "Numinous diagrams 灵图类: images and illustrated explanations",
+                "Genealogies and registers 谱录类: lineages and titles of deities",
+                "Precepts 戒律类: precepts and codes",
+                "Rituals 威仪类: rites of fasting and offering, liturgical rules",
+                "Methods 方法类: methods of self-cultivation",
+                "Various arts 众术类: outer alchemy, numerology and other arts",
+                "Biographies 记传类: biographies, inscriptions, temple gazetteers",
+                "Hymns 赞颂类: hymns, eulogies and songs",
+                "Memorials 表奏类: memorials and petitions to the deities"
+              ],
+              "cols": 2
+            },
+            {"p": "The Four Supplements, the Supplementary Canon, the _Zangwai daoshu_ and the other groups are not divided into classes and are listed by number."}
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes made by this site",
+          "blocks": [
+            {"p": "The source data are texts transcribed line by line from the base editions. This site converts them into a form easier to read and search (CC BY-SA 4.0 requires changes to be indicated):"},
+            {
+              "ul": [
+                "the repeated title, author line, case number and table of contents at the start and end of each juan are removed;",
+                "paragraphs are inferred from the layout of the base edition; small-character notes marked in the source data are shown as interlinear notes, and indented commentary as whole commentary paragraphs;",
+                "characters given as component formulas are shown as glyph images (search still uses the formulas), and characters that cannot be represented at all are shown as 缺 (“missing”); the folio numbers of the base edition are kept and can be shown with “Folios” in the toolbar;",
+                "the traditional characters are the original text; the simplified version is converted by program;",
+                "the wording of the texts is not emended, and variant, vulgar and taboo-avoiding forms are kept as they are; for texts entered by this site, errors corrected against the original book are listed one by one under “Source” on the text information page."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "known-issues",
+          "title": "Known issues",
+          "blocks": [
+            {
+              "ul": [
+                "the double-line small characters of the woodblock editions are **almost all marked** in the source data and shown here in small type; the few that are not (mostly in tables, captions to talismans and lists of deity names) appear at the same size as the main text;",
+                "paragraphs are inferred, so a break is wrong here and there; the Siku and Sibu congkan editions often run a whole chapter as one paragraph;",
+                "texts entered by this site are proofread to different degrees; some have not yet been checked closely and contain more errors, so please read them against the original book; their division into juan follows chapter headings automatically and may differ from the original;",
+                "缺 marks a character that could not be transcribed; □ marks a character that is damaged or illegible in the original book itself."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Citing and contact",
+      "sections": [
+        {
+          "id": "license",
+          "title": "License and citation",
+          "blocks": [
+            {"p": "All texts on this site are offered under the [CC BY-SA 4.0 (Attribution-ShareAlike)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) license: when reposting or reusing, please credit the source, and release adapted works under the same license. The few texts edited from public-domain scans or texts circulating online follow the license listed under “Source” on their text information page."},
+            {"p": "For texts from the Kanseki Repository you may write:"},
+            {"cite": "Text transcribed by the Kanseki Repository 漢籍リポジトリ (https://www.kanripo.org/), edited by Shoucang Shi 守藏室 (dao.litcheng.com), released under CC BY-SA 4.0."},
+            {"p": "For texts entered by this site you may write:"},
+            {"cite": "Text transcribed and edited by Shoucang Shi 守藏室 (dao.litcheng.com) from images of the original book, released under CC BY-SA 4.0."},
+            {"p": "When citing a particular text, you may also give its title, juan and the base edition listed at the end of the juan."},
+            {"p": "The glyph images used for the Cloud Seal 云篆 comparison come from the open-source font [Yunzhuan Duren jing 云篆度人经](https://github.com/Lawrence-of-AnKing/yunzhuan-duren), released under the [SIL Open Font License 1.1](/yunzhuan/OFL.txt) and not covered by the CC BY-SA license above."},
+            {"p": "The site's source code and the scriptures entered and edited by this site are public in the GitHub repository [shouzangshi](https://github.com/Alice060404/shouzangshi): the code is released under the MIT license, the scriptures remain under CC BY-SA 4.0."}
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Corrections, additions and contact",
+          "blocks": [
+            {"p": "If you find a wrong character, a bad sentence break, or an error in classification or source, if you can supply missing text, a base edition or images, or if you have suggestions about the site, please let us know — with sincere thanks."},
+            {"h": "Report an error online (no sign-in)"},
+            {"p": "Click “Report error” in the reading toolbar, select a passage and click “Report error here”, or click “Report error” on a text information page; the title, juan and context are filled in automatically. Your name and contact details are optional and never published; if you would like to be listed among the “[Contributors](#contributors)” once a report is accepted, leave the name to be credited."},
+            {"p": "Reports pass a human check; to prevent abuse, each network may send at most 10 reports in 10 minutes, and the server does not store the original IP address. If there are many errors, combine them into one report or send them by email."},
+            {"p": "Every report is checked against the base edition; confirmed errors are corrected directly and noted in the “[Changelog](#changelog)”."},
+            {"h": "Contact by email"},
+            {"p": "For longer additions, images of original books or other collaboration, please write to [{email}](mailto:{email}); you may copy one of the templates below:"},
+            {"widget": "templates"}
+          ]
+        },
+        {
+          "id": "contributors",
+          "title": "Contributors",
+          "blocks": [
+            {"p": "Everyone who has helped transcribe and proofread texts, filled gaps, pointed out errors, supplied base editions or images, or made suggestions that were adopted, and who has agreed to be named, is listed here with sincere thanks."},
+            {"widget": "contributors"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Features",
+      "sections": [
+        {
+          "id": "search",
+          "title": "Searching",
+          "blocks": [
+            {
+              "ul": [
+                "every text is indexed character by character, so single characters and long sentences can both be searched; separate several keywords with spaces to find passages containing all of them;",
+                "traditional, simplified and common variant forms (such as 𤣥 / 玄 and 寳 / 宝) count as the same character; this affects only searching, not the text;",
+                "by default 炁 is not treated as the same character as 气; tick “Match 炁 and 气” to search both spellings together;",
+                "results are sorted by relevance, or by canon order, number of juan or length; click “This text only”, or search from a text information page, to search within one text;",
+                "results marked “Commentary” are matches in the commentary; tick “Main text only” to leave them out."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scans",
+          "title": "Scans",
+          "blocks": [
+            {"p": "For texts with images of the original book, “Scans” appears in the reading toolbar, so you can read alongside the original."},
+            {
+              "ul": [
+                "the 8 texts entered by this site use the images of the books they were transcribed from; the texts of the _Zhengtong Daozang_ use scans of the Sanjiaben _Daozang_ 三家本道藏 (a reduced reprint of the Hanfenlou edition), matched leaf by leaf to the folio numbers of the text;",
+                "the scans turn with your reading position; select a sentence and click “View scan” to turn to the side it is on; the link button above the scans copies the address of that leaf;",
+                "click an image for full screen: zoom with the wheel, two fingers or a double-click, and drag to move; on the keyboard ← is the next page and → the previous (old books turn from right to left), and Esc closes;",
+                "some juan have no scans yet (the position could not be matched, or the scan is missing or damaged); page numbers for texts entered by this site are estimates, marked ≈; scans are not saved for offline reading and cannot be seen without a connection."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yunzhuan",
+          "title": "Cloud Seal comparison",
+          "blocks": [
+            {"p": "When reading the _Yunzhuan Duren miaojing_ 云篆度人妙经, click “Cloud Seal” in the toolbar to show beside each character the Cloud Seal 云篆 script of the original at that place (above in horizontal layout, to the right in vertical layout); click again to hide it."},
+            {
+              "ul": [
+                "the glyph images come from the open-source font [Yunzhuan Duren jing 云篆度人经](https://github.com/Lawrence-of-AnKing/yunzhuan-duren) compiled by Zhibi zhi long 执笔之龙, cut character by character from the _Zhengtong Daozang_ edition, so the same character may have different Cloud Seal forms in different places;",
+                "copying and searching use only the transcription, without the Cloud Seal; the Cloud Seal is not shown offline;",
+                "the glyph images are released under the SIL Open Font License 1.1; see “[License and citation](#license)”."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "huizi",
+          "title": "Taboo glyphs",
+          "blocks": [
+            {
+              "ul": [
+                "names and glyph forms follow the core table of taboo glyphs compiled by the site’s maintainer and the _Daojiao changyong huizi tupu_ 道教常用讳字图谱; meanings and uses follow the core table, and all have been checked by the maintainer; where the two differ, the _Tupu_ is followed;",
+                "glyphs already in Unicode use the standard form; those not in Unicode are composed from GlyphWiki components according to their structure;",
+                "a taboo glyph with several written forms is listed with all of them; taboo glyphs that share one form each have their own entry, with cross-references;",
+                "for now the common major taboo glyphs come first; “Found in this site’s texts” is found character by character in the transcriptions, so not every occurrence is used as a taboo glyph."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "daoshi",
+          "title": "History",
+          "blocks": [
+            {
+              "ul": [
+                "divided by period, with a table of events for each period, one event per row, in columns by school and topic; click an event to open its details and page left and right; each period ends with the texts in this collection written in that period;",
+                "each event has a “History” side giving the scholarly view, based mainly on _Zhongguo daojiao shi_ 中国道教史 edited by Qing Xitai 卿希泰, _The Taoist Canon_ edited by Schipper and Verellen, and the dynastic histories, and a “Tradition” side giving the account handed down within Daoism, without judgement; where scholars differ, the other view is marked “Another account”;",
+                "quotations that can be found in this site’s texts are given in the original wording and linked to the juan; page references to the works relied on are being checked, and until that is done each period is marked “draft”."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "daoli",
+          "title": "Calendar",
+          "blocks": [
+            {
+              "ul": [
+                "each deity’s birthday has been checked by this site: where a text here records the date, the original wording is given and linked to the juan; books not in this collection (such as the _Zengbu yuxia ji_ 增补玉匣记) are listed under “Also”;",
+                "the Three Primes 三元, Five La 五腊, Three Assemblies 三会, Four Beginnings 四始 and birthdays fall only in the regular months 1–12, not in leap months; the Ten Fasting Days 十直斋日 do count in leap months;",
+                "lunar dates follow the almanac of the Purple Mountain Observatory 紫金山天文台 (1900–2100); solar terms are computed from the sun’s apparent longitude and dated in UTC+8;",
+                "the Daoist era is the common era plus 2697 years; it follows the lunar year and changes at the Spring Festival."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "offline",
+          "title": "Offline reading",
+          "blocks": [
+            {
+              "ul": [
+                "juan you read while online are cached in this browser automatically (about the last 400 juan) and can still be opened offline; on a text information page you can save a whole text for offline reading, and it will not be cleared automatically;",
+                "the home page, the Canon and text information pages open offline too; other pages must be opened once online before they work offline; search is unavailable offline;",
+                "in a mobile browser you can “Add to Home Screen” and open the site like an app;",
+                "reading progress and bookmarks are stored only in this browser and are lost if you change devices or clear browser data; use the buttons below to export them and import them on the new device."
+              ]
+            },
+            {"widget": "readingBackup"}
+          ]
+        },
+        {
+          "id": "language",
+          "title": "Interface language",
+          "blocks": [
+            {"p": "The language button at the top right of the header (marked 简, 繁 or EN) switches the interface to Simplified Chinese, Traditional Chinese (Taiwan usage) or English. Your choice is remembered in this browser; on your first visit it follows the browser’s language."},
+            {"ul": [
+              "Only the interface changes: sections, buttons, hints and explanatory text. Scriptures, titles, juan names, taboo glyphs and quoted original text are not translated and stay as in the original books.",
+              "Whether a scripture is shown in simplified or traditional characters is switched separately, with the “Simp. / Trad.” button in the reading toolbar, and has nothing to do with the interface language.",
+              "In the English interface, section names are translated with pinyin added, as in Canon (Daozang); names of people, books and dynasties are given in pinyin with the Chinese characters; lunar dates, the sexagenary cycle, solar terms and deities’ birthdays in the Calendar stay in Chinese with English beside them.",
+              "The explanations on every page are available in all three languages, including History and the summaries and “dating notes” on catalogue pages (the books they are based on, the titles of texts on this site and quotations stay in the original). The dynasty before an author’s name follows the original catalogue and is in Simplified Chinese only."
+            ]}
+          ]
+        },
+        {
+          "id": "fonts",
+          "title": "Fonts",
+          "blocks": [
+            {"p": "Scripture text uses the Song and Kai fonts of the reader’s own device. The interface, headings and rare characters use the following self-hosted fonts (all as subsets loaded on demand):"},
+            {
+              "ul": [
+                "[LXGW WenKai 霞鹜文楷](https://github.com/lxgw/LxgwWenKai) (headings, interface): SIL Open Font License 1.1",
+                "[Noto Serif SC 思源宋体](https://github.com/notofonts/noto-cjk) (headings, interface): SIL Open Font License 1.1",
+                "[Jigmo 字雲](https://kamichikoichi.github.io/jigmo/) (rare characters missing from system fonts): CC0 1.0, glyphs from GlyphWiki"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "audio",
+          "title": "Chants",
+          "blocks": [
+            {
+              "ul": [
+                "the scripture chants, spirit incantations, precious invocations and Daoist guqin music are all public uploads on Bilibili, played in its official player; this site does not download or rehost them, and copyright stays with the platform and the uploaders;",
+                "each piece names its uploader and links to the original video; reposted ones also name the first source;",
+                "listen while you read: on other pages the player shrinks to a corner of the screen and keeps playing; when reading a text, the chants count at the head of the juan opens and plays directly; each piece has its own address that you can share;",
+                "the mini player can skip to the previous or next piece (among the pieces filtered at the time, or the recordings of that text); Bilibili’s player does not tell this site when a piece ends, so the next one does not start automatically;",
+                "“Today’s piece” changes daily, and on a deity’s birthday it offers that deity’s precious invocation; where several temples’ recordings exist of the same liturgy, such as the morning or evening service, they are listed together when expanded so you can switch between them;",
+                "“Played”, “Recently played”, favorites and filters are stored only in this browser; if a piece will not play, please let us know."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Questions and updates",
+      "sections": [
+        {
+          "id": "faq",
+          "title": "Frequently asked questions",
+          "blocks": [
+            {"note": "The answers are all in the sections of this page; click “See” to go there."},
+            {"widget": "faq"}
+          ]
+        },
+        {
+          "id": "changelog",
+          "title": "Changelog",
+          "blocks": [
+            {"widget": "changelog"}
+          ]
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "title": "Error report template",
+      "text": "Subject: [Correction] Title, juan · short description of the problem\n\nHello,\n\nWhile reading Shoucang Shi I found a place that may need correcting:\n\n1. Location\n   Title:\n   Juan:\n   Address (URL):\n\n2. Kind of problem (tick any)\n   □ wrong / missing character   □ sentence or paragraph breaks   □ commentary mixed with main text   □ catalogue, classification or source   □ taboo glyph   □ other\n\n3. Passage (mark the error with【】)\n\n\n4. Should read\n\n\n5. Basis (optional: edition, book title, volume and page, or another address)\n\n\n6. Other notes (optional)\n\n\nDate:"
+    },
+    {
+      "title": "Addition template",
+      "text": "Subject: [Addition] Title or name of the material · short description\n\nHello,\n\nI would like to add some material to Shoucang Shi:\n\n1. What it is (tick any)\n   □ missing characters or text   □ a text or juan not on the site   □ a better base edition or images of the original   □ taboo glyph   □ deity birthday and source   □ other\n\n2. Where it belongs on the site (if any)\n   Title:\n   Juan:\n   Address (URL):\n\n3. Content\n(transcription, glyph images, notes, etc.; files may be attached)\n\n\n4. Source (book title, edition, volume and page, or address)\n\n\n5. May it be used on this site?\n   □ I transcribed or edited it myself and agree to release it under CC BY-SA 4.0   □ it comes from elsewhere (please give the source and license)\n   Name to credit (optional):\n\n\nDate:"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why are some characters shown as 缺?",
+      "a": "These characters cannot yet be represented with a glyph image, or could not be transcribed; they will be filled in from the original books later.",
+      "to": "changes"
+    },
+    {
+      "q": "What is the difference between 缺 and □?",
+      "a": "缺 is a character that could not be transcribed; □ is a character damaged or illegible in the original book itself.",
+      "to": "known-issues"
+    },
+    {
+      "q": "Which base edition is a text from?",
+      "a": "See “Source” on its text information page and “Base edition” at the end of each juan.",
+      "to": "sources"
+    },
+    {
+      "q": "How do I cite or repost a juan?",
+      "a": "Credit the source and release adapted works under CC BY-SA 4.0; the credit line can be copied with one click.",
+      "to": "license"
+    },
+    {
+      "q": "Why does searching 元气 not find 元炁?",
+      "a": "By default 炁 is not treated as the same character as 气; tick “Match 炁 and 气”.",
+      "to": "search"
+    },
+    {
+      "q": "How do I read offline on my phone?",
+      "a": "Juan you have read are cached automatically, and you can save a whole text for offline reading on its text information page.",
+      "to": "offline"
+    },
+    {
+      "q": "What should I do if I find a wrong or missing character?",
+      "a": "Click “Report error” on the reading page or text information page to report it without signing in, or send an email.",
+      "to": "contact"
+    }
+  ],
+  "changelog": [
+    ["2026-12-15", [
+        "The interface can be switched between Simplified Chinese, Traditional Chinese and English with the language button at the top right of the header (marked 简, 繁 or EN); scriptures, titles and taboo glyphs stay in the original",
+        "“About” and the section introductions on the home page are now in Traditional Chinese and English too",
+        "The calendar rules and birthday notes, the notes on the divisions of the Three Caverns and Four Supplements, and the introductions to the chants are now in Traditional Chinese and English; in the English interface, lunar dates, the sexagenary cycle, solar terms and festival names stay in Chinese with English beside them",
+        "The 119 events of History across its nine periods are now in Traditional Chinese and English; the period names in the catalogue follow the interface language too",
+        "The summaries and dating notes on catalogue pages are now in Traditional Chinese and English",
+        "The site’s source code and the scriptures it has entered and edited are now public on GitHub; see “About · License and citation”"
+    ]],
+    ["2026-12-14", [
+        "The _Yunzhuan Duren miaojing_ 云篆度人妙经 can be compared with the Cloud Seal script of the original: click “Cloud Seal” in the toolbar to show the original’s Cloud Seal beside each character (glyph images from the open-source font Yunzhuan Duren jing 云篆度人经 compiled by Zhibi zhi long 执笔之龙)",
+        "Nine transcription errors in the _Yunzhuan Duren miaojing_ corrected, such as 盲者回明 to 盲者目明",
+        "Search can be limited to one text (click “This text only” on a result, or search from the text information page), and results can be sorted by canon order, number of juan or length",
+        "At the first or last juan of a text, the page turn continues to the previous or next text (in _Daozang_ number order)",
+        "Text information pages have a new “Related” section listing the deities’ birthdays, historical events and chants connected with the text; a birthday opens on the nearest such day in the Calendar",
+        "Related texts listed in the Calendar and History open first on the text’s juan list and introduction",
+        "While a page loads, its text appears first instead of grey placeholder bars",
+        "Authors corrected for several texts: the _Jindan sibai zi_ 金丹四百字 is by Zhang Boduan 张伯端, the _Taishang dongyuan shenzhou jing_ 太上洞渊神咒经 was compiled by Du Guangting 杜光庭, and the _Huangshigong sushu_ 黄石公素书 was annotated by Wei Lu 魏鲁; the _Shangqing dadong zhenjing_ 上清大洞真经 and _Wenchang dadong xianjing_ 文昌大洞仙经 no longer list preface writers or the deities they are attributed to as authors",
+        "One hundred and four widely read texts — the _Daodejing_ 道德经, _Qingjing jing_ 清静经, _Duren jing_ 度人经, _Huangting jing_ 黄庭经, _Yinfu jing_ 阴符经, _Cantong qi_ 参同契, _Wuzhen pian_ 悟真篇, _Baopuzi_ 抱朴子, _Yunji qiqian_ 云笈七签, _Taishang ganying pian_ 太上感应篇 and others — have introductions on their information pages: date, author, main ideas and structure, with their common short and popular names added, which can also be searched",
+        "Fifteen texts that had only a one-line introduction, such as the _Xingming guizhi_ 性命圭旨, _Dacheng jieyao_ 大成捷要, _Dongming baoji_ 洞冥宝记, _Wugen shu_ 无根树 and _Shenshi bafa_ 神室八法, now have full introductions",
+        "Text information page titles include the text’s common short name, e.g. the _Taishang Laojun shuo chang qingjing miaojing_ 太上老君说常清静妙经 is marked “also 《清静经》”",
+        "The contact email is now dao@litcheng.com",
+        "Pages that do not exist or fail to load now show the contact email; missing pages also list the sections so you can find your way back",
+        "The site opens faster: the script each page downloads first is about three quarters smaller, and error reports, taboo-glyph cards and scans load only when opened",
+        "Links to the site show a title card when shared",
+        "When browsing by keyboard, pressing Tab once offers “Skip to content”; the mobile menu closes with Esc",
+        "Faint event and period names in the History tables are darker and easier to read; when switching between light and dark, the address bar colour of mobile browsers follows",
+        "Taboo glyph pages include glyph images for image search",
+        "The sections of “About” were shortened to what readers need",
+        "The chants mini player can skip to the previous or next piece",
+        "The Chants page has a new “Today’s piece”, which on a deity’s birthday offers that deity’s precious invocation",
+        "The Chants page has a new “Recently played”",
+        "Morning and evening services, when expanded, list the recordings of different temples to switch between",
+        "Chants are grouped by kind and can be filtered by length, and your filters are kept for next time",
+        "On phones, the Chants filters are gathered under one button"
+    ]],
+    ["2026-12-13", [
+        "Chants now plays 52 scripture chants, spirit incantations, precious invocations and Daoist guqin pieces from Bilibili, filterable by kind, each with its source and linked to texts on this site",
+        "The former demo tracks on the Chants page were removed",
+        "Listen while reading: when you open a text or another page, the player shrinks to a corner and keeps playing; the head of each juan shows how many recordings the text has, and opens them with a click",
+        "Chants can be filtered by temple and chant style, saved as favorites and marked as played, and each piece has its own address to share"
+    ]],
+    ["2026-12-12", [
+        "1,468 texts of the _Zhengtong Daozang_ can be compared on the reading page with images of the Sanjiaben _Daozang_ (scans), leaf by leaf; in portrait full screen on phones, one side is shown at a time and you can swipe to turn",
+        "Full-screen scans can be zoomed with the wheel, two fingers or a double-click and dragged; “Width” and “Height” fit options added; buttons hidden at the top in wide full screen fixed",
+        "The scans panel can be dragged wider, the contents close while scans are open, a magnifier was added, and the thumbnails can be hidden",
+        "Scans show the leaf number within the juan and the total for the text, you can type a leaf number to jump, and pages no longer flash white when turning",
+        "On _Zhengtong Daozang_ reading pages, the text matching the current side of the scan is highlighted and moved to the middle of the screen; select a sentence and click “View scan” to turn to its side",
+        "Scans can copy a link to “this leaf” that opens directly at that leaf",
+        "On phones the scan now sits above the text and turns as you read (image above, text below), and the full-screen view is remembered",
+        "In dark mode scans are dimmed, and can be switched to inverted or original colours",
+        "Where the original Sanjiaben scan is clearer, a sharper large image is used when zoomed"
+    ]],
+    ["2026-12-11", [
+        "Reading pages can show the folio numbers of the original, to compare with the photographic reprint",
+        "The 8 texts entered by this site can be compared on the reading page with images of the original books (scans)"
+    ]],
+    ["2026-12-10", [
+        "Page fonts load faster",
+        "On phones the reading toolbar fits on one line, with script, vertical layout, text size and more under “More”",
+        "On phones the “Back to top” button appears only after scrolling down one screen and no longer covers the text",
+        "Reading progress and bookmarks can be exported and imported, so they are not lost when changing devices",
+        "Select a passage to copy a link that opens straight to it",
+        "Search results load more automatically when you reach the bottom",
+        "“About” added to the top navigation, and History moved before Calendar",
+        "Online error reports added: report from the reading toolbar, a selected passage or the text information page, without signing in",
+        "Dates of texts: nearly three hundred texts checked one by one, their dates corrected and explained",
+        "Verse such as incantations, praises and hymns is now set one line per verse",
+        "Search: variant forms in newly added texts (such as 𪸓 for 炁 and 𬋕 for 醮) can also be found",
+        "Taboo glyphs can be browsed by text, and the text information page lists the taboo glyphs in that text"
+    ]],
+    ["2026-12-09", [
+        "New “History”: a chronology of Daoism setting the scholarly view beside the tradition within Daoism",
+        "Taboo glyph forms revised following the _Daojiao changyong huizi tupu_ 道教常用讳字图谱 and expanded to 118; each now has a meaning and links to the original passages"
+    ]],
+    ["2026-12-08", [
+        "The site was renamed Shoucang Shi 守藏室 and restyled after old printed books",
+        "The Canon’s front page became a bookshelf, with notes on each division",
+        "The Calendar gained a solar-term dial, upcoming festivals and benming-year hints",
+        "The taboo glyph list is grouped, and glyph pages have structure diagrams",
+        "This page gained frequently asked questions and the changelog"
+    ]],
+    ["2026-12-07", [
+        "Added the _Baiyunguan zhi_ 白云观志",
+        "The Canon catalogue, reading page and search results were redesigned and can be printed"
+    ]],
+    ["2026-12-06", [
+        "Added scriptures, precious invocations, ritual manuals and alchemical texts popular since the late Qing and Republican periods",
+        "Texts can be found by their alternative titles"
+    ]],
+    ["2026-12-05", [
+        "The site officially launched",
+        "Added 362 texts from the _Zangwai daoshu_ 藏外道书, the _Zhonghua xu Daozang_ 中华续道藏 and others"
+    ]],
+    ["2026-12-04", [
+        "New “Taboo Glyphs”",
+        "New “Calendar”: lunar dates, fasting days and deities’ birthdays",
+        "Daily passage added to the home page; corrections and contact added to this page"
+    ]],
+    ["2026-12-03", [
+        "Added 8 texts of the _Daozang_",
+        "Dates added to the catalogue"
+    ]],
+    ["2026-12-02", [
+        "New text information pages and offline reading",
+        "Search merges common variant characters, with an option to search 炁 and 气 together",
+        "Rare characters are shown as glyph images",
+        "Vertical layout can be paged with the keyboard and mouse wheel"
+    ]],
+    ["2026-12-01", [
+        "Added the full texts of the _Daozang_ 道藏, the _Daozang jiyao_ 道藏辑要 and other collections",
+        "Full-text search, filterable by division and dynasty",
+        "Vertical layout with double-line notes, reading progress and bookmarks"
+    ]],
+    ["2026-11-30", [
+        "The site was started"
+    ]]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "daozang": { "title": "Canon", "desc": "Read the texts arranged by the Three Caverns and Four Supplements, search the full text character by character, and switch between simplified and traditional characters, vertical layout and punctuation styles." },
+    "huizi": { "title": "Taboo Glyphs", "desc": "Taboo glyphs of the Three Pure Ones, the Four Sovereigns, the Four Saints of the Northern Pole, the Thunder Department and other deities, with glyph forms, meanings and sources; open them directly while reading." },
+    "daoshi": { "title": "History", "desc": "A chronology of Daoism that sets the scholarly view beside the tradition handed down within Daoism, each entry linked to texts in this collection." },
+    "daoli": { "title": "Calendar", "desc": "Lunar dates, solar terms and the sexagenary cycle, the Daoist era, the Three Primes and Five La festivals, the Ten Fasting Days and the birthdays of deities, each with its source in the texts." },
+    "audio": {
+      "title": "Chants",
+      "desc": "Morning and evening liturgies of various temples, scripture chants, spirit incantations, precious invocations and Daoist guqin music, played through Bilibili’s official player.",
+      "more": "Each piece names its temple, chant style and source; listen while reading the text on this site."
+    }
+  }
+}

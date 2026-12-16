@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useT } from '../i18n';
 
 /** 先加速、后减速 */
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -13,6 +14,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 /** lift：底部被道韵小窗占去的高度（像素），按钮挪到它上面 */
 export function ScrollButtons({ lift = 0 }: { lift?: number }) {
   const frame = useRef(0);
+  const t = useT();
   const [pos, setPos] = useState({ top: true, bottom: false, shown: false });
 
   useEffect(() => {
@@ -73,10 +75,10 @@ export function ScrollButtons({ lift = 0 }: { lift?: number }) {
       }`}
       style={{ bottom: 20 + lift }}
     >
-      <button onClick={() => go(false)} disabled={pos.top} className={btn} aria-label="回到顶部" title="回到顶部">
+      <button onClick={() => go(false)} disabled={pos.top} className={btn} aria-label={t('回到顶部')} title={t('回到顶部')}>
         <ArrowUp className="size-5" />
       </button>
-      <button onClick={() => go(true)} disabled={pos.bottom} className={`${btn} max-sm:hidden`} aria-label="到底部" title="到底部">
+      <button onClick={() => go(true)} disabled={pos.bottom} className={`${btn} max-sm:hidden`} aria-label={t('到底部')} title={t('到底部')}>
         <ArrowDown className="size-5" />
       </button>
     </div>

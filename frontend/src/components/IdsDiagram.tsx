@@ -2,22 +2,23 @@
  * 讳字结构图解：把 IDS（如 ⿱雨泓）画成「上：雨 ＋ 下：泓」。嵌套的部件在虚线框里再拆一层。
  */
 import type { ReactNode } from 'react';
+import { msg, useT } from '../i18n';
 
 type Node = { ch: string } | { op: string; kids: Node[] };
 
 const NAME: Record<string, string> = {
-  '⿰': '左右',
-  '⿱': '上下',
-  '⿲': '左中右',
-  '⿳': '上中下',
-  '⿴': '全包围',
-  '⿵': '上三包围',
-  '⿶': '下三包围',
-  '⿷': '左三包围',
-  '⿸': '左上包围',
-  '⿹': '右上包围',
-  '⿺': '左下包围',
-  '⿻': '交叠',
+  '⿰': msg('左右'),
+  '⿱': msg('上下'),
+  '⿲': msg('左中右'),
+  '⿳': msg('上中下'),
+  '⿴': msg('全包围'),
+  '⿵': msg('上三包围'),
+  '⿶': msg('下三包围'),
+  '⿷': msg('左三包围'),
+  '⿸': msg('左上包围'),
+  '⿹': msg('右上包围'),
+  '⿺': msg('左下包围'),
+  '⿻': msg('交叠'),
 };
 const VERTICAL = new Set(['⿱', '⿳']);
 
@@ -36,6 +37,7 @@ function parse(cs: string[], i = { v: 0 }): Node | null {
 }
 
 function View({ node, depth }: { node: Node; depth: number }): ReactNode {
+  const t = useT();
   if ('ch' in node) {
     return <span className={`font-kai leading-none text-ink ${depth === 0 ? 'text-5xl' : depth === 1 ? 'text-4xl' : 'text-2xl'}`}>{node.ch}</span>;
   }
@@ -54,7 +56,7 @@ function View({ node, depth }: { node: Node; depth: number }): ReactNode {
   // 嵌套的一层：虚线框，角上注结构名
   return (
     <span className="relative inline-flex border border-dashed border-line px-3 pt-4 pb-2">
-      <span className="absolute top-0.5 left-1.5 text-[10px] text-ink-soft">{NAME[node.op]}</span>
+      <span className="absolute top-0.5 left-1.5 text-[10px] text-ink-soft">{t(NAME[node.op])}</span>
       {body}
     </span>
   );
@@ -62,6 +64,7 @@ function View({ node, depth }: { node: Node; depth: number }): ReactNode {
 
 export function IdsDiagram({ ids }: { ids: string }) {
   const node = parse([...ids]);
+  const t = useT();
   if (!node || 'ch' in node) return <span>{ids}</span>;
   return (
     <figure className="my-1">
@@ -69,8 +72,8 @@ export function IdsDiagram({ ids }: { ids: string }) {
         <View node={node} depth={0} />
       </div>
       {/* 结构描述符（⿱⿰ 等）多数字体没有字形，会显示成方框，只放在提示里供复制 */}
-      <figcaption className="mt-1 text-xs text-ink-soft" title={`结构描述：${ids}`}>
-        {NAME[node.op]}结构
+      <figcaption className="mt-1 text-xs text-ink-soft" title={t('结构描述：{ids}', { ids })}>
+        {t('{name}结构', { name: t(NAME[node.op]) })}
       </figcaption>
     </figure>
   );

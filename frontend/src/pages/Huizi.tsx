@@ -11,9 +11,11 @@ import type { Huizi, HuiziCategory, HuiziText } from '../lib/types';
 import { useDebounced } from '../lib/usePersistentState';
 import { useScrollMemory } from '../lib/useScrollMemory';
 import { useTitle } from '../lib/useTitle';
+import { tn, tp, useT } from '../i18n';
 
 export default function HuiziPage() {
-  useTitle('讳字');
+  const tr = useT();
+  useTitle(tr('讳字'));
   const [cats, setCats] = useState<HuiziCategory[]>([]);
   // 分类与搜索词放在网址里（?category=雷部天罡&q=鬼）：从讳字信息页返回时还在原处，也能把某一类的链接发给别人
   const [params, setParams] = useSearchParams();
@@ -179,25 +181,27 @@ export default function HuiziPage() {
     <div ref={root}>
       <PageHeader
         seal={{ text: '讳', kind: 'zhu' }}
-        title="讳字"
+        title={tp('讳字')}
         desc={
           <>
-            讳字是道门符箓、科仪中代表神真的秘字。字形取法见{' '}
-            <Link to="/about#huizi" className="underline underline-offset-2 hover:text-cinnabar">
-              关于本站
-            </Link>
-            。
+            {tn('讳字是道门符箓、科仪中代表神真的秘字。字形取法见 {link}。', {
+              link: (
+                <Link to="/about#huizi" className="underline underline-offset-2 hover:text-cinnabar">
+                  {tr('关于本站')}
+                </Link>
+              ),
+            })}
           </>
         }
       >
         <a href="/api/huizi/svg.zip" download className="btn btn-sm">
           <Download className="size-3.5" />
-          下载全部字形（SVG 压缩包）
+          {tr('下载全部字形（SVG 压缩包）')}
         </a>
       </PageHeader>
 
       <div className="mb-6 flex flex-wrap items-center gap-3">
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="分类筛选">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={tr('分类筛选')}>
           {tabs.map(({ category: t, count }) => (
             <button
               key={t}
@@ -211,7 +215,7 @@ export default function HuiziPage() {
                   : `border-line outline-line/70 hover:border-cinnabar hover:text-cinnabar ${count ? '' : 'text-ink-soft'}`
               }`}
             >
-              {t}
+              {t === '全部' ? tr('全部') : t}
               <span className={`ml-1 font-sans text-xs tracking-normal tabular-nums ${tag === t ? 'text-cinnabar/80' : 'text-ink-soft'}`}>{count ?? '…'}</span>
             </button>
           ))}
@@ -223,22 +227,22 @@ export default function HuiziPage() {
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="按讳名、神名、字或部件搜索"
+            placeholder={tr('按讳名、神名、字或部件搜索')}
             className="field w-full py-1.5 pr-3 pl-9 text-sm"
-            aria-label="搜索讳字"
+            aria-label={tr('搜索讳字')}
           />
         </div>
       </div>
 
       {parts.length > 0 && (
-        <div className="-mt-3 mb-5 flex flex-wrap items-center gap-1.5 text-sm" role="group" aria-label="按部件筛选">
-          <span className="mr-1 text-xs text-ink-soft">按部件：</span>
+        <div className="-mt-3 mb-5 flex flex-wrap items-center gap-1.5 text-sm" role="group" aria-label={tr('按部件筛选')}>
+          <span className="mr-1 text-xs text-ink-soft">{tr('按部件：')}</span>
           {parts.map(([c, n]) => (
             <button
               key={c}
               onClick={() => setPart(part === c ? null : c)}
               aria-pressed={part === c}
-              title={`结构里含「${c}」的讳，${n} 个`}
+              title={tr('结构里含「{c}」的讳，{n} 个', { c, n })}
               className={`chip font-kai text-base ${part === c ? 'border-cinnabar text-cinnabar' : 'hover:border-cinnabar hover:text-cinnabar'}`}
             >
               {c}
@@ -247,7 +251,7 @@ export default function HuiziPage() {
           ))}
           {part && (
             <button onClick={() => setPart(null)} className="ml-1 text-xs text-ink-soft underline underline-offset-2 hover:text-cinnabar">
-              清除
+              {tr('清除')}
             </button>
           )}
         </div>
@@ -255,17 +259,18 @@ export default function HuiziPage() {
 
       {text && (
         <div className="-mt-3 mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-md border border-line bg-paper px-4 py-2.5 text-sm">
-          <span className="text-ink-soft">出处经</span>
+          <span className="text-ink-soft">{tr('出处经')}</span>
           <Link to={`/daozang/${text.toLowerCase()}/info`} className="font-kai text-base hover:text-cinnabar">
             《{textMeta?.title ?? text}》
           </Link>
           <span className="text-xs text-ink-soft">
             {text}
-            {textMeta && ` · ${textMeta.count} 个讳${textMeta.n ? `，经文中 ${textMeta.n} 处` : ''}`}
+            {textMeta &&
+              ` · ${tr('{n} 个讳', { n: textMeta.count })}${textMeta.n ? tr('，经文中 {n} 处', { n: textMeta.n }) : ''}`}
           </span>
           <button onClick={() => setText(null)} className="ml-auto inline-flex items-center gap-0.5 text-xs text-ink-soft hover:text-cinnabar">
             <X className="size-3.5" />
-            不限经
+            {tr('不限经')}
           </button>
         </div>
       )}
@@ -275,7 +280,7 @@ export default function HuiziPage() {
       {shown === null ? (
         <GlyphGridSkeleton />
       ) : shown.length === 0 ? (
-        <p className="rounded-md border border-dashed border-line py-12 text-center text-ink-soft">{dq || part || text ? '暂无符合条件的讳字' : '这一类还没有收字'}</p>
+        <p className="rounded-md border border-dashed border-line py-12 text-center text-ink-soft">{dq || part || text ? tr('暂无符合条件的讳字') : tr('这一类还没有收字')}</p>
       ) : (
         // 「全部」且没有搜索时按分类分段，每段一个鱼尾标题与分类说明；选了某一类或在搜索时平铺
         grouped ? (
@@ -284,7 +289,7 @@ export default function HuiziPage() {
               .filter((c) => shown.some((h) => h.category === c.category))
               .map((c) => (
                 <section key={c.category} aria-label={c.category}>
-                  <FishtailTitle className="mb-1" sub={`${shown.filter((h) => h.category === c.category).length} 字`}>
+                  <FishtailTitle className="mb-1" sub={tr('{n} 字', { n: shown.filter((h) => h.category === c.category).length })}>
                     {c.category}
                   </FishtailTitle>
                   {c.note && <p className="mb-3 max-w-2xl text-sm leading-relaxed text-ink-soft">{c.note}</p>}
@@ -346,6 +351,7 @@ const JUAN_FIRST = 6;
 
 function JuanLinks({ textId, huiziId, juans }: { textId: string; huiziId: string; juans: { juan: number; n: number; cited: boolean }[] }) {
   const [all, setAll] = useState(false);
+  const t = useT();
   const shown = all ? juans : juans.slice(0, JUAN_FIRST);
   return (
     <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5 px-1 text-xs">
@@ -354,16 +360,20 @@ function JuanLinks({ textId, huiziId, juans }: { textId: string; huiziId: string
           key={j.juan}
           to={`/daozang/${textId.toLowerCase()}/${j.juan}?hz=${huiziId}`}
           className="text-cinnabar hover:underline"
-          title={j.n ? `这一卷经文中 ${j.n} 处${j.cited ? '，亦为出处所引' : ''}` : '出处引到这一卷，录文里未见此字（或无雨头、或原书隐去）'}
+          title={
+            j.n
+              ? t('这一卷经文中 {n} 处', { n: j.n }) + (j.cited ? t('，亦为出处所引') : '')
+              : t('出处引到这一卷，录文里未见此字（或无雨头、或原书隐去）')
+          }
         >
-          {j.juan === 0 ? '卷首' : `卷${j.juan}`}
+          {j.juan === 0 ? t('卷首') : t('卷{n}', { n: j.juan })}
           {j.n > 1 && `（${j.n}）`}
-          {!j.n && <span className="text-ink-soft">（出处）</span>}
+          {!j.n && <span className="text-ink-soft">{t('（出处）')}</span>}
         </Link>
       ))}
       {juans.length > JUAN_FIRST && (
         <button onClick={() => setAll(!all)} className="text-ink-soft hover:text-cinnabar">
-          {all ? '收起' : `等 ${juans.length} 卷`}
+          {all ? t('收起') : t('等 {n} 卷', { n: juans.length })}
         </button>
       )}
     </div>
@@ -384,6 +394,7 @@ function TextPicker({
 }) {
   const [open, setOpen] = useState(false);
   const [f, setF] = useState('');
+  const tr = useT();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -411,7 +422,7 @@ function TextPicker({
         className={`btn btn-sm max-w-[16em] ${value ? 'border-cinnabar text-cinnabar' : ''}`}
       >
         <BookOpenText className="size-3.5 shrink-0" />
-        <span className="truncate">{value ? `《${cur?.title ?? value}》` : '按出处经'}</span>
+        <span className="truncate">{value ? `《${cur?.title ?? value}》` : tr('按出处经')}</span>
         <ChevronDown className="size-3.5 shrink-0" />
       </button>
       {open && (
@@ -421,14 +432,16 @@ function TextPicker({
             autoFocus
             value={f}
             onChange={(e) => setF(e.target.value)}
-            placeholder="按经名或编号筛，如：道法会元、DZ0219"
-            aria-label="筛选出处经"
+            placeholder={tr('按经名或编号筛，如：道法会元、DZ0219')}
+            aria-label={tr('筛选出处经')}
             className="field mb-1.5 w-full py-1 px-2 text-sm"
           />
           <p className="px-1 pb-1 text-xs text-ink-soft">
-            {texts ? `有讳字的经 ${texts.length} 部${q ? `，符合的 ${list.length} 部` : ''}；按讳数排` : '载入中…'}
+            {texts
+              ? tr('有讳字的经 {n} 部', { n: texts.length }) + (q ? tr('，符合的 {n} 部', { n: list.length }) : '') + tr('；按讳数排')
+              : tr('载入中…')}
           </p>
-          <ul role="listbox" aria-label="出处经" className="max-h-80 overflow-y-auto text-sm">
+          <ul role="listbox" aria-label={tr('出处经')} className="max-h-80 overflow-y-auto text-sm">
             {list.map((t) => (
               <li key={t.text_id} role="option" aria-selected={t.text_id === value}>
                 <button
@@ -443,7 +456,7 @@ function TextPicker({
                 >
                   <span className="min-w-0 truncate">{t.title}</span>
                   <span className="ml-auto shrink-0 text-xs text-ink-soft tabular-nums">
-                    {t.text_id} · {t.count} 讳
+                    {t.text_id} · {tr('{n} 讳', { n: t.count })}
                   </span>
                 </button>
               </li>

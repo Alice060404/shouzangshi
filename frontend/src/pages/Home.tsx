@@ -5,17 +5,21 @@ import { GlobalSearch } from '../components/Header';
 import { ReadingBackup } from '../components/ReadingBackup';
 import { BookCover, FishtailTitle, Seal, toneOf, type Pigment } from '../components/Marks';
 import daily from '../data/daily.json';
-import { sections } from '../data/sections.json';
-import { cnYear, dayGzIndex, daoYear, ganzhi, lunarDayName, lunarMonthName, lunarOf, today } from '../lib/calendar';
+import sectionsData from '../data/sections.json';
+import { useLocalized } from '../i18n/data';
+import { cnYear, dayGzIndex, daoYear, lunarOf, today } from '../lib/calendar';
 import { isFeast, marksOf } from '../lib/daoli';
 import { readingLink, removeBookmark, removeProgress, useBookmarks, useProgress, whereIn } from '../lib/reading';
 import { useTitle } from '../lib/useTitle';
+import { getLang, useLang, useT } from '../i18n';
+import { gzText, lunarText, markText, zhName } from '../i18n/calendar';
+import { useItemTr } from '../i18n/data';
 
 /** 每日一段：由 npm run daily 据 data/daily/passages.txt 生成，每条都在本站经文里核过，按日序轮流 */
 const DAILY = daily.items;
 
-/** 各栏入口：标题与简介读 data/sections.json（与服务器写给搜索引擎的描述共用） */
-const ENTRIES: { to: string; seal: string; color: Pigment; kind: 'zhu' | 'bai'; title: string; desc: string }[] = (
+/** 各栏入口：标题与简介读 data/sections.json（与服务器写给搜索引擎的描述共用；其他语言读译本） */
+const ENTRIES = (
   [
     ['daozang', '藏', 'cinnabar', 'bai'],
     ['huizi', '讳', 'cinnabar', 'zhu'],
@@ -23,10 +27,14 @@ const ENTRIES: { to: string; seal: string; color: Pigment; kind: 'zhu' | 'bai'; 
     ['daoli', '历', 'azurite', 'bai'],
     ['audio', '韵', 'malachite', 'zhu'],
   ] as const
-).map(([key, seal, color, kind]) => ({ to: `/${key}`, seal, color, kind, ...sections[key] }));
+).map(([key, seal, color, kind]) => ({ key, to: `/${key}`, seal, color: color as Pigment, kind }));
 
 export default function Home() {
+  const t = useT();
+  const { sections } = useLocalized('sections', sectionsData);
   useTitle();
+  // 英文副题不竖排（横文竖写要侧着读），挪到检索框上方
+  const vertical = useLang().lang !== 'en';
   const d = useMemo(() => DAILY[((today() % DAILY.length) + DAILY.length) % DAILY.length], []);
   return (
     <div className="animate-fade-in">
@@ -42,10 +50,14 @@ export default function Home() {
               </h1>
               <Seal text="藏" size={44} />
             </div>
-            <div className="hidden self-stretch border-l border-line sm:block" />
-            <p className="hidden pt-1 font-kai text-base tracking-[0.2em] text-ink-soft sm:block" style={{ writingMode: 'vertical-rl' }}>
-              道藏与道教文化数字典藏
-            </p>
+            {vertical && (
+              <>
+                <div className="hidden self-stretch border-l border-line sm:block" />
+                <p className="hidden pt-1 font-kai text-base tracking-[0.2em] text-ink-soft sm:block" style={{ writingMode: 'vertical-rl' }}>
+                  {t('道藏与道教文化数字典藏')}
+                </p>
+              </>
+            )}
           </div>
           <figure className="flex items-start gap-3 [grid-area:slip]">
             <blockquote
@@ -57,7 +69,7 @@ export default function Home() {
             <figcaption className="pt-1 text-xs text-ink-soft" style={{ writingMode: 'vertical-rl' }}>
               <Link
                 to={`/daozang/${d.tid.toLowerCase()}/${d.juan}?q=${encodeURIComponent(d.q)}`}
-                title="到经中读这一段"
+                title={t('到经中读这一段')}
                 className="hover:text-cinnabar"
               >
                 {d.title}
@@ -66,6 +78,7 @@ export default function Home() {
             </figcaption>
           </figure>
           <div className="flex flex-col items-center gap-4 [grid-area:mid]">
+            {!vertical && <p className="text-center font-kai text-lg text-ink-soft">{t('道藏与道教文化数字典藏')}</p>}
             <GlobalSearch large className="w-full max-w-xl" />
             <TodayLine />
           </div>
@@ -74,20 +87,23 @@ export default function Home() {
 
       <ReadingShelf />
 
-      <section className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5" aria-label="栏目">
-        {ENTRIES.map(({ to, seal, color, kind, title, desc }) => (
-          <Link
-            key={to}
-            to={to}
-            className="group card card-link flex gap-4 p-4 sm:block sm:p-6"
-          >
-            <Seal text={seal} color={color} kind={kind} size={44} />
-            <div>
-              <h2 className="font-kai text-xl tracking-title group-hover:text-cinnabar sm:mt-4 sm:text-2xl">{title}</h2>
-              <p className="mt-1 text-sm text-ink-soft sm:mt-2">{desc}</p>
-            </div>
-          </Link>
-        ))}
+      <section className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5" aria-label={t('栏目')}>
+        {ENTRIES.map(({ key, to, seal, color, kind }) => {
+          const { title, desc } = sections[key];
+          return (
+            <Link
+              key={to}
+              to={to}
+              className="group card card-link flex gap-4 p-4 sm:block sm:p-6"
+            >
+              <Seal text={seal} color={color} kind={kind} size={44} />
+              <div>
+                <h2 className="font-kai text-xl tracking-title group-hover:text-cinnabar sm:mt-4 sm:text-2xl">{t(title)}</h2>
+                <p className="mt-1 text-sm text-ink-soft sm:mt-2">{desc}</p>
+              </div>
+            </Link>
+          );
+        })}
       </section>
     </div>
   );
@@ -95,10 +111,12 @@ export default function Home() {
 
 /** 今日道历：农历、日干支与当天的斋日、节日，链到道历页 */
 function TodayLine() {
+  const t = useT();
+  const sd = useItemTr('shengdan');
   const n = today();
   const l = lunarOf(n);
   const marks = marksOf(n);
-  const feasts = marks.filter(isFeast).map((m) => m.label);
+  const feasts = marks.filter(isFeast).map((m) => markText(m, sd));
   const zhi = marks.some((m) => m.kind === 'zhi');
   return (
     <Link
@@ -106,16 +124,20 @@ function TodayLine() {
       className="inline-flex flex-wrap items-baseline justify-center gap-x-2 rounded border border-line bg-paper/60 px-4 py-1.5 text-sm text-ink-soft hover:border-cinnabar hover:text-cinnabar"
     >
       <span>
-        道历{cnYear(daoYear(l.year))}年 {lunarMonthName(l)}
-        {lunarDayName(l.day)} · {ganzhi(dayGzIndex(n))}日
+        {t('道历{y}年 {date} · {gd}日', {
+          y: getLang() === 'en' ? daoYear(l.year) : cnYear(daoYear(l.year)),
+          date: lunarText(l),
+          gd: gzText(dayGzIndex(n)),
+        })}
       </span>
-      {(feasts.length > 0 || zhi) && <span className="text-cinnabar">{[...feasts, ...(zhi ? ['十直斋日'] : [])].join('、')}</span>}
+      {(feasts.length > 0 || zhi) && <span className="text-cinnabar">{[...feasts, ...(zhi ? [zhName('十直斋日')] : [])].join(t('、'))}</span>}
     </Link>
   );
 }
 
 /** 继续阅读与书签（只存在本浏览器中，见 lib/reading.ts） */
 function ReadingShelf() {
+  const t = useT();
   const progress = useProgress();
   const bookmarks = useBookmarks();
   const recent = useMemo(() => Object.values(progress).sort((a, b) => b.at - a.at).slice(0, 6), [progress]);
@@ -129,7 +151,7 @@ function ReadingShelf() {
     <section className={`mt-10 grid gap-6 md:gap-8 ${both ? 'md:grid-cols-2' : ''}`}>
       {recent.length > 0 && (
         <div>
-          <FishtailTitle className="mb-4">继续阅读</FishtailTitle>
+          <FishtailTitle className="mb-4">{t('继续阅读')}</FishtailTitle>
           <ul className="thin-scroll flex gap-3 overflow-x-auto pt-2 pr-2 pb-2">
             {recent.map((p) => {
               const l = readingLink(p);
@@ -143,8 +165,8 @@ function ReadingShelf() {
                   <button
                     onClick={() => removeProgress(p.tid)}
                     className="absolute -top-1.5 -right-1.5 rounded-full border border-line bg-paper p-0.5 text-ink-soft opacity-80 hover:text-cinnabar sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
-                    aria-label={`从继续阅读中移除《${p.title}》`}
-                    title="移除"
+                    aria-label={t('从继续阅读中移除《{title}》', { title: p.title })}
+                    title={t('移除')}
                   >
                     <X className="size-3.5" />
                   </button>
@@ -156,8 +178,8 @@ function ReadingShelf() {
       )}
       {bookmarks.length > 0 && (
         <div>
-          <FishtailTitle className="mb-4" sub={`${bookmarks.length} 条`}>
-            书签
+          <FishtailTitle className="mb-4" sub={t('{n} 条', { n: bookmarks.length })}>
+            {t('书签')}
           </FishtailTitle>
           <ul className={`thin-scroll max-h-96 overflow-y-auto ${list}`}>
             {bookmarks.map((b) => {
@@ -169,9 +191,9 @@ function ReadingShelf() {
                       <span className="font-kai text-base group-hover:text-cinnabar">{b.title}</span>
                       <span className="ml-2 text-xs text-ink-soft">{b.volTitle}</span>
                     </span>
-                    <span className="block truncate font-text text-sm text-ink/80">{b.excerpt || '（卷首）'}</span>
+                    <span className="block truncate font-text text-sm text-ink/80">{b.excerpt || t('（卷首）')}</span>
                   </Link>
-                  <button onClick={() => removeBookmark(b.id)} className={del} aria-label="删除书签" title="删除书签">
+                  <button onClick={() => removeBookmark(b.id)} className={del} aria-label={t('删除书签')} title={t('删除书签')}>
                     <X className="size-4" />
                   </button>
                 </li>

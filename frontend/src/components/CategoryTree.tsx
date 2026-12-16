@@ -4,11 +4,14 @@ import { api } from '../lib/api';
 import { Link } from 'react-router-dom';
 import { BU_NOTE, BU_ORDER, GROUP_INFO } from '../lib/format';
 import type { CatalogGroup, TextListItem } from '../lib/types';
+import { msg, useT } from '../i18n';
+import { useItemTr } from '../i18n/data';
+import { enGloss, zhOnly } from '../i18n/names';
 
 /** 三洞有十二类；四辅、续道藏、藏外直接列经 */
 const SANDONG = new Set(['洞真部', '洞玄部', '洞神部']);
 /** 三洞四辅之外的分组：有经时才显示 */
-const EXTRA_NOTE: Record<string, string> = { 续道藏: '万历续道藏', 藏外道书: '藏外文献', 其他: '其他文献' };
+const EXTRA_NOTE: Record<string, string> = { 续道藏: msg('万历续道藏'), 藏外道书: msg('藏外文献'), 其他: msg('其他文献') };
 
 /** 分组次序：三洞四辅（无经也显示「待收录」），再续道藏、藏外、其他，最后是其余分组 */
 export function orderGroups(groups: CatalogGroup[]): (CatalogGroup & { note: string })[] {
@@ -40,9 +43,10 @@ function centerInScroller(el: HTMLElement) {
 
 /** 目录里经名右侧的小字：DZ 编号（道藏）与卷数 */
 export function TextTail({ dz, vols, active }: { dz: number | null; vols: number; active?: boolean }) {
+  const t = useT();
   return (
     <span className={`ml-auto flex shrink-0 items-baseline gap-1.5 pl-1 text-xs tabular-nums ${active ? 'text-cinnabar' : 'text-ink-soft'}`}>
-      {vols > 1 && <span>{vols}卷</span>}
+      {vols > 1 && <span>{t('{n}卷', { n: vols })}</span>}
       {dz != null && <span>DZ{dz}</span>}
     </span>
   );
@@ -98,6 +102,7 @@ function GroupItems({
 }) {
   const [items, setItems] = useState<TextListItem[] | null>(null);
   const [error, setError] = useState('');
+  const tr = useT();
   useEffect(() => {
     let alive = true;
     api
@@ -128,7 +133,10 @@ function GroupItems({
         <li key={lei || '_'}>
           {lei && (
             <div className={`sticky ${LEI_TOP} z-[5] flex items-baseline gap-2 border-b border-line bg-paper-2 px-2 pt-2 pb-1`}>
-              <span className="font-kai text-[0.95rem] tracking-widest">{lei}</span>
+              <span className="min-w-0 truncate font-kai text-[0.95rem] tracking-widest" title={enGloss(lei) || undefined}>
+                {lei === '未分类' ? tr('未分类') : zhOnly(lei)}
+                {enGloss(lei) && <span className="ml-1.5 font-sans text-xs tracking-normal text-ink-soft">{enGloss(lei)}</span>}
+              </span>
               <span className="text-xs text-ink-soft tabular-nums">{ts.length}</span>
             </div>
           )}
@@ -168,6 +176,8 @@ export function CategoryTree({
   const ordered = orderGroups(groups);
   // 默认全部收起，只展开正在读的经所在的组
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const t = useT();
+  const gtr = useItemTr('groups');
   const isOpen = (g: CatalogGroup) => open[g.key] ?? (g.count > 0 && g.key === activeGroup);
   const flip = (g: CatalogGroup) => setOpen((o) => ({ ...o, [g.key]: !isOpen(g) }));
   // 换读另一部经、或按了「定位」时，即使它的组先前被收起，也重新展开
@@ -195,7 +205,7 @@ export function CategoryTree({
   }, [collapseAll]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <nav aria-label="三洞四辅目录" className="text-sm">
+    <nav aria-label={t('三洞四辅目录')} className="text-sm">
       <ul>
         {ordered.map((g) => {
           const gOpen = isOpen(g);
@@ -215,24 +225,29 @@ export function CategoryTree({
                 aria-expanded={gOpen}
               >
                 <ChevronRight className={`size-3.5 shrink-0 text-ink-soft transition-transform ${gOpen ? 'rotate-90' : ''}`} />
-                <span className={`font-kai text-base tracking-widest ${g.count ? '' : 'text-ink-soft'} ${g.key === activeGroup ? 'text-cinnabar' : ''}`}>
-                  {g.key}
+                {/* 目录栏窄：英文释名写不下时截断，悬停看全 */}
+                <span
+                  className={`min-w-0 truncate font-kai text-base tracking-widest ${g.count ? '' : 'text-ink-soft'} ${g.key === activeGroup ? 'text-cinnabar' : ''}`}
+                  title={enGloss(g.key) || undefined}
+                >
+                  {zhOnly(g.key)}
+                  {enGloss(g.key) && <span className="ml-1.5 font-sans text-xs tracking-normal text-ink-soft">{enGloss(g.key)}</span>}
                 </span>
-                <span className="ml-auto text-xs text-ink-soft">{g.count ? `${g.count} 部` : g.note}</span>
+                <span className="ml-auto shrink-0 whitespace-nowrap text-xs text-ink-soft">{g.count ? t('{n} 部', { n: g.count }) : t(g.note)}</span>
               </button>
 
               {gOpen && GROUP_INFO[g.key] && (
                 <p className="border-b border-line/60 px-2.5 py-2 text-xs leading-relaxed text-ink-soft">
-                  {GROUP_INFO[g.key].short}
+                  {gtr[g.key]?.short ?? GROUP_INFO[g.key].short}
                   <Link to="/about#groups" className="ml-1 whitespace-nowrap text-cinnabar hover:underline">
-                    详
+                    {t('详')}
                   </Link>
                 </p>
               )}
               {gOpen && (
                 <ul className="pb-2">
                   {g.count === 0 ? (
-                    <li className="px-2 py-1 text-xs text-ink-soft">待收录</li>
+                    <li className="px-2 py-1 text-xs text-ink-soft">{t('待收录')}</li>
                   ) : (
                     <GroupItems group={g.key} active={active} locate={locate} onSelect={onSelect} />
                   )}

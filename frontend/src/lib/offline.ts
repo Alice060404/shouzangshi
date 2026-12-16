@@ -4,6 +4,7 @@
  * - 经目信息页可「离线保存」整部经：逐卷取下存入 dao-saved-v1，不自动清理。
  */
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { msg, t } from '../i18n';
 
 const DATA = 'dao-data-v1';
 const SAVED = 'dao-saved-v1';
@@ -59,7 +60,7 @@ export async function saveText(tid: string, juans: number[], trad: boolean, onPr
   const c = await caches.open(SAVED);
   const put = async (url: string) => {
     const res = await fetch(url, { headers: { [SAVE_HEADER]: '1' } });
-    if (!res.ok) throw new Error(`保存失败（${res.status}）`);
+    if (!res.ok) throw new Error(t('保存失败（{s}）', { s: res.status }));
     await c.put(url, res);
   };
   let done = 0;
@@ -91,3 +92,13 @@ export function useStorageEstimate(deps: unknown[]) {
   }, deps); // eslint-disable-line react-hooks/exhaustive-deps
   return used;
 }
+
+/**
+ * sw.js 断网时在接口响应里返回的说明（页面上经 t() 显示）。sw.js 不在 src 里，列在这里以便收进词表翻译；
+ * 改了 sw.js 里的这几句，这里要一起改（测试会核对）。
+ */
+export const SW_MESSAGES = [
+  msg('当前离线，检索暂不可用；已缓存的经卷仍可阅读。'),
+  msg('当前离线：这一卷还没有缓存。联网时打开过的卷，或在经目信息页「离线保存」过的经，才能离线阅读。'),
+  msg('当前离线，这部分内容还没有缓存。'),
+];

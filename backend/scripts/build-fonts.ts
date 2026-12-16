@@ -83,14 +83,14 @@ function siteText(): { chrome: string; body: string } {
   } else {
     console.warn(`[fonts] 未找到数据库 ${DB_FILE}，仅统计前端文字（先启动一次后端可自动建库）`);
   }
-  // 前端界面文字及其繁体形；检索归一用的字表（繁→简 4000 余字、异体表）不是界面文字，不计入
+  // 前端界面文字（含说明数据与界面语言表 src/i18n/*.json）及其繁体形；检索归一用的字表（繁→简 4000 余字、异体表）不是界面文字，不计入
   const NOT_UI = new Set(['t2s.ts', 'variants.ts']);
   const ui: string[] = [];
   const walk = (dir: string) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) walk(p);
-      else if (/\.(tsx?|html)$/.test(e.name) && !NOT_UI.has(e.name)) ui.push(fs.readFileSync(p, 'utf8'));
+      else if (/\.(tsx?|html|json)$/.test(e.name) && !NOT_UI.has(e.name)) ui.push(fs.readFileSync(p, 'utf8'));
     }
   };
   walk(path.join(ROOT, 'frontend/src'));

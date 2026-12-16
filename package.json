@@ -16,6 +16,7 @@
     "db:reset": "npm run db:reset -w backend",
     "fonts": "npm run fonts -w backend",
     "gaps": "npm run gaps -w backend",
+    "i18n": "npm run i18n -w backend --",
     "audio:check": "npm run audio:check -w backend --",
     "daily": "npm run daily -w backend",
     "huizi:import": "npm run huizi:import -w backend",

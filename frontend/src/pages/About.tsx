@@ -12,10 +12,14 @@ import { orderGroups } from '../components/CategoryTree';
 import type { Catalog } from '../lib/types';
 import { useTitle } from '../lib/useTitle';
 import aboutData from '../data/about.json';
+import { getLang, msg, t, tn, useT } from '../i18n';
+import { useItemTr, useLocalized } from '../i18n/data';
+import { zhName } from '../i18n/names';
 
 /**
  * 关于本站：正文全在 data/about.json（服务器写给搜索引擎的 /about 正文也读它），这里只管排版。
  * 新加一节：在 about.json 的 groups 里加，页面目录随之更新；写法见该文件的「说明」。
+ * 繁体、英文版在 src/i18n/data/about.*.json（npm run i18n），组件里用 useAbout() 取当前语言的一份。
  */
 
 type Block =
@@ -31,7 +35,7 @@ interface AboutSection {
   title: string;
   blocks: Block[];
 }
-const ABOUT = aboutData as unknown as {
+type AboutData = {
   intro: { name: string; origin: string; lead: string };
   groups: { title: string; sections: AboutSection[] }[];
   templates: { title: string; text: string }[];
@@ -39,9 +43,10 @@ const ABOUT = aboutData as unknown as {
   changelog: [date: string, items: string[]][];
 };
 
-const SECTIONS = ABOUT.groups.flatMap((g) => g.sections);
-const SECTION_IDS = SECTIONS.map((x) => x.id);
-const TITLE_OF = Object.fromEntries(SECTIONS.map((x) => [x.id, x.title]));
+const ABOUT_ZH = aboutData as unknown as AboutData;
+/** 各节 id 不分语言 */
+const SECTION_IDS = ABOUT_ZH.groups.flatMap((g) => g.sections.map((x) => x.id));
+const useAbout = () => useLocalized('about', ABOUT_ZH);
 
 const LINK_CLASS = 'underline underline-offset-2 hover:text-cinnabar';
 
@@ -90,13 +95,14 @@ function Inline({ text }: { text: string }) {
 }
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  const t = useT();
   return (
     <section id={id} className="scroll-mt-20">
       <div className="flex items-center gap-3">
         <FishtailTitle className="flex-1">{title}</FishtailTitle>
         {/* 手机上目录在页首，每节给一个回去的链接；宽屏目录常在左侧，不用 */}
         <a href="#toc" className="shrink-0 text-xs text-ink-soft hover:text-cinnabar lg:hidden">
-          目录
+          {t('目录')}
         </a>
       </div>
       <div className="mt-4 space-y-3 leading-[1.85] text-ink/90">{children}</div>
@@ -135,6 +141,7 @@ const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
 
 function CopyButton({ text, label, small = false }: { text: string; label: string; small?: boolean }) {
   const [copied, setCopied] = useState(false);
+  const t = useT();
   const done = () => {
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
@@ -157,7 +164,7 @@ function CopyButton({ text, label, small = false }: { text: string; label: strin
   return (
     <button onClick={copy} className={small ? 'btn btn-sm shrink-0 whitespace-nowrap' : 'btn'} aria-live="polite">
       {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-      {copied ? '已复制' : label}
+      {copied ? t('已复制') : t(label)}
     </button>
   );
 }
@@ -168,7 +175,7 @@ function Citation({ text }: { text: string }) {
     <blockquote className="card flex flex-col gap-2 px-4 py-2 text-sm sm:flex-row sm:items-start sm:justify-between sm:gap-4">
       <span>{text}</span>
       <span className="self-end sm:self-start">
-        <CopyButton text={text} label="复制" small />
+        <CopyButton text={text} label={msg('复制')} small />
       </span>
     </blockquote>
   );
@@ -177,6 +184,7 @@ function Citation({ text }: { text: string }) {
 /** 来信模板：可展开预览，也可直接复制 */
 function TemplateCard({ title, text }: { title: string; text: string }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   return (
     <div className="card">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
@@ -187,9 +195,9 @@ function TemplateCard({ title, text }: { title: string; text: string }) {
         >
           <ChevronRight className={`size-4 transition-transform ${open ? 'rotate-90' : ''}`} />
           {title}
-          <span className="text-ink-soft">（{open ? '收起' : '展开看看'}）</span>
+          <span className="text-ink-soft">{t('（{x}）', { x: open ? t('收起') : t('展开看看') })}</span>
         </button>
-        <CopyButton text={text} label="复制" small />
+        <CopyButton text={text} label={msg('复制')} small />
       </div>
       {open && (
         <pre className="whitespace-pre-wrap border-t border-line px-4 py-3 font-[inherit] text-sm leading-relaxed">{text}</pre>
@@ -202,6 +210,7 @@ function TemplateCard({ title, text }: { title: string; text: string }) {
 /** 折叠的一段：链到本节时（含常见问题里的「详见」）自动展开 */
 function Fold({ sectionId, label, children }: { sectionId: string; label: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   useEffect(() => {
     const check = () => {
       if (window.location.hash === `#${sectionId}`) setOpen(true);
@@ -214,7 +223,7 @@ function Fold({ sectionId, label, children }: { sectionId: string; label: string
     <>
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="btn btn-sm">
         <ChevronRight className={`size-4 transition-transform ${open ? 'rotate-90' : ''}`} />
-        {open ? '收起' : label}
+        {open ? t('收起') : t(label)}
       </button>
       <div hidden={!open} className="space-y-3">
         {children}
@@ -225,6 +234,8 @@ function Fold({ sectionId, label, children }: { sectionId: string; label: string
 
 /** 三洞四辅各部：有目录数据时按目录次序并写部数 */
 function GroupList({ catalog }: { catalog: Catalog | null }) {
+  const t = useT();
+  const gtr = useItemTr('groups');
   return (
     <dl className="space-y-4 pt-1">
       {(catalog ? orderGroups(catalog.groups) : Object.keys(GROUP_INFO).map((key) => ({ key, count: 0, note: '' }))).map((g) => {
@@ -233,23 +244,24 @@ function GroupList({ catalog }: { catalog: Catalog | null }) {
         return (
           <div key={g.key}>
             <dt className="font-kai text-lg">
-              {g.key}
-              {g.note && <span className="ml-2 text-sm text-ink-soft">{g.note}</span>}
-              {g.count > 0 && <span className="ml-2 font-sans text-sm text-ink-soft">本站 {g.count} 部</span>}
+              {zhName(g.key)}
+              {g.note && <span className="ml-2 text-sm text-ink-soft">{t(g.note)}</span>}
+              {g.count > 0 && <span className="ml-2 font-sans text-sm text-ink-soft">{t('本站 {n} 部', { n: g.count })}</span>}
             </dt>
             <dd className="mt-1">
-              {info.short}
+              {gtr[g.key]?.short ?? info.short}
               <span className="text-ink-soft">
-                {' '}如
+                {' '}
+                {t('如')}
                 {info.picks.map(([id, title], i) => (
                   <span key={id}>
-                    {i > 0 && '、'}
+                    {i > 0 && t('、')}
                     <Link to={`/daozang/${id.toLowerCase()}/info`} className={LINK_CLASS}>
                       《{title}》
                     </Link>
                   </span>
                 ))}
-                。
+                {t('。')}
               </span>
             </dd>
           </div>
@@ -260,14 +272,17 @@ function GroupList({ catalog }: { catalog: Catalog | null }) {
 }
 
 function Contributors() {
+  const t = useT();
   if (CONTRIBUTORS.length === 0) {
     return (
       <p className="rounded-md border border-dashed border-line bg-paper-2/30 px-4 py-4 text-sm text-ink-soft">
-        暂虚以待。欢迎通过「
-        <a href="#contact" className={LINK_CLASS}>
-          勘误、补充与联系
-        </a>
-        」或在读经时点击「勘误」参与完善本站；凡经采纳且本人同意署名者，将陆续补录于此。
+        {tn('暂虚以待。欢迎通过「{link}」或在读经时点击「勘误」参与完善本站；凡经采纳且本人同意署名者，将陆续补录于此。', {
+          link: (
+            <a href="#contact" className={LINK_CLASS}>
+              {t('勘误、补充与联系')}
+            </a>
+          ),
+        })}
       </p>
     );
   }
@@ -296,6 +311,9 @@ function Contributors() {
 }
 
 function Faq() {
+  const t = useT();
+  const ABOUT = useAbout();
+  const titleOf = Object.fromEntries(ABOUT.groups.flatMap((g) => g.sections).map((x) => [x.id, x.title]));
   return (
     <dl className="space-y-4">
       {ABOUT.faq.map(({ q, a, to }) => (
@@ -307,7 +325,7 @@ function Faq() {
           <dd className="mt-1 pl-4">
             {a}
             <a href={`#${to}`} className="ml-1 whitespace-nowrap text-sm text-ink-soft underline underline-offset-2 hover:text-cinnabar">
-              详见「{TITLE_OF[to] ?? to}」
+              {t('详见「{x}」', { x: titleOf[to] ?? to })}
             </a>
           </dd>
         </div>
@@ -319,7 +337,8 @@ function Faq() {
 /** 更新记录：默认只显示最新一条，更早的折叠 */
 function Changelog() {
   const [open, setOpen] = useState(false);
-  const log = ABOUT.changelog;
+  const log = useAbout().changelog;
+  const t = useT();
   return (
     <>
       <ol className="divide-y divide-line border-y border-line">
@@ -339,7 +358,7 @@ function Changelog() {
       {log.length > 1 && (
         <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="btn btn-sm">
           <ChevronRight className={`size-4 transition-transform ${open ? 'rotate-90' : ''}`} />
-          {open ? '收起' : `展开更早的记录（${log.length - 1} 条）`}
+          {open ? t('收起') : t('展开更早的记录（{n} 条）', { n: log.length - 1 })}
         </button>
       )}
     </>
@@ -348,6 +367,7 @@ function Changelog() {
 
 /** 一节的正文：按 about.json 的 blocks 依次排 */
 function Blocks({ sectionId, blocks, catalog }: { sectionId: string; blocks: Block[]; catalog: Catalog | null }) {
+  const ABOUT = useAbout();
   return (
     <>
       {blocks.map((b, i) => {
@@ -397,10 +417,20 @@ function Blocks({ sectionId, blocks, catalog }: { sectionId: string; blocks: Blo
   );
 }
 
-const wan = (n: number) => (n >= 10000 ? `约 ${Math.round(n / 10000).toLocaleString()} 万` : n.toLocaleString());
+/** 全文字数：中文写「约 N 万」，英文写成整数（约到千） */
+const wan = (n: number) =>
+  n < 10000
+    ? n.toLocaleString()
+    : getLang() === 'en'
+      ? (Math.round(n / 1000) * 1000).toLocaleString('en')
+      : t('约 {n} 万', { n: Math.round(n / 10000).toLocaleString() });
+/** 分组序号：一二三…；英文 1 2 3 */
+const groupNo = (i: number) => (getLang() === 'en' ? String(i + 1) : '一二三四五六'[i]);
 
 export default function About() {
-  useTitle('关于本站');
+  const ABOUT = useAbout();
+  const tr = useT();
+  useTitle(tr('关于本站'));
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const { hash } = useLocation();
 
@@ -432,19 +462,21 @@ export default function About() {
 
   return (
     <div className="mx-auto max-w-5xl animate-fade-in pb-10">
-      <PageHeader seal={{ text: '藏', kind: 'zhu', color: 'ochre' }} title="关于本站" desc="经文来源、已知问题、许可与引用、勘误与补充、各功能的说明，以及常见问题与更新记录" />
+      <PageHeader seal={{ text: '藏', kind: 'zhu', color: 'ochre' }} title={tr('关于本站')}
+        desc={tr('经文来源、已知问题、许可与引用、勘误与补充、各功能的说明，以及常见问题与更新记录')}
+      />
 
       <div className="lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-12">
         {/* 目录：手机在页首，分组；宽屏常在左侧，随滚动点亮当前一节 */}
         <nav
           id="toc"
-          aria-label="本页目录"
+          aria-label={tr('本页目录')}
           className="mb-10 grid scroll-mt-20 gap-4 rounded-md border border-line bg-paper-2/40 px-5 py-4 text-sm sm:grid-cols-2 lg:sticky lg:top-20 lg:mb-0 lg:grid-cols-1 lg:gap-5 lg:self-start lg:border-0 lg:bg-transparent lg:p-0"
         >
           {ABOUT.groups.map((g, gi) => (
             <div key={g.title}>
               <p className="mb-1 font-kai text-xs tracking-widest text-gold">
-                {'一二三四五六'[gi]}　{g.title}
+                {groupNo(gi)}　{g.title}
               </p>
               <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5 sm:grid-cols-1">
                 {g.sections.map(({ id, title }) => {
@@ -471,32 +503,37 @@ export default function About() {
           {/* 扉页：站名与来历，收经三数 */}
           <header className="rounded-md border border-line bg-paper px-5 py-7 text-center sm:px-8">
             <p className="font-kai text-3xl tracking-display">{ABOUT.intro.name}</p>
-            <p className="mt-2 font-kai text-ink-soft">{ABOUT.intro.origin}</p>
+            <p className="mt-2 font-kai text-ink-soft">
+              <Inline text={ABOUT.intro.origin} />
+            </p>
             {t && (
               <dl className="mx-auto mt-6 grid max-w-md grid-cols-3 divide-x divide-line">
                 {(
                   [
-                    ['收经', t.texts.toLocaleString(), '部'],
-                    ['分卷', t.volumes.toLocaleString(), '卷'],
-                    [t.chars >= 10000 ? '全文约' : '全文', wan(t.chars).replace(/^约 /, ''), '字'],
+                    [tr('收经'), t.texts.toLocaleString(), tr('部')],
+                    [tr('分卷'), t.volumes.toLocaleString(), tr('卷')],
+                    [t.chars >= 10000 ? tr('全文约') : tr('全文'), wan(t.chars).replace(/^约 /, ''), tr('字')],
                   ] as const
                 ).map(([k, v, u]) => (
                   <div key={k} className="px-2">
                     <dt className="text-xs tracking-widest text-ink-soft">{k}</dt>
                     <dd className="mt-1 font-kai text-2xl text-cinnabar tabular-nums sm:text-3xl">
                       {v}
-                      <span className="ml-0.5 text-sm text-ink-soft">{u}</span>
+                      {/* 英文的量词已在上面的标题里（Texts、Juan），不再重复 */}
+                      {getLang() !== 'en' && <span className="ml-0.5 text-sm text-ink-soft">{u}</span>}
                     </dd>
                   </div>
                 ))}
               </dl>
             )}
-            <p className="mx-auto mt-6 max-w-2xl text-left leading-relaxed text-ink/90 sm:text-center">{ABOUT.intro.lead}</p>
+            <p className="mx-auto mt-6 max-w-2xl text-left leading-relaxed text-ink/90 sm:text-center">
+              <Inline text={ABOUT.intro.lead} />
+            </p>
           </header>
 
           {ABOUT.groups.map((g, gi) => (
             <div key={g.title} className="space-y-10">
-              <GroupRule n={'一二三四五六'[gi]} title={g.title} />
+              <GroupRule n={groupNo(gi)} title={g.title} />
               {g.sections.map((x) => (
                 <Section key={x.id} id={x.id} title={x.title}>
                   <Blocks sectionId={x.id} blocks={x.blocks} catalog={catalog} />
@@ -507,7 +544,7 @@ export default function About() {
 
           <p className="border-t border-line pt-6 text-center text-sm">
             <Link to="/daozang" className="underline underline-offset-4 hover:text-cinnabar">
-              进入道藏
+              {tr('进入道藏')}
             </Link>
           </p>
         </article>

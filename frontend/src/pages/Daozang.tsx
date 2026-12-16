@@ -16,6 +16,9 @@ import { usePersistentState } from '../lib/usePersistentState';
 import { readingLink, useProgress, whereIn } from '../lib/reading';
 import { loadT2S, qiVariants } from '../lib/variants';
 import { useTitle } from '../lib/useTitle';
+import { msg, tn, tp, useT } from '../i18n';
+import { useItemTr } from '../i18n/data';
+import { zhName } from '../i18n/names';
 
 /** 与后端 MAX_OFFSET(500) + 每页 20 对应：最多翻到第 520 卷 */
 const MAX_RESULTS = 520;
@@ -27,6 +30,7 @@ const HUIZI_FIRST = 8;
 export default function Daozang() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
+  const tr = useT();
   const q = params.get('q') ?? '';
   /** 网址 ?scope=body：只搜正文（不含已标记的注文） */
   const bodyOnly = !!q && params.get('scope') === 'body';
@@ -181,7 +185,7 @@ export default function Daozang() {
   const activeJuan = tid ? (Number.isInteger(juanParam) ? (juanParam as number) : (savedJuan ?? metaFor?.first)) : undefined;
   const active = activeTid && activeJuan !== undefined ? { tid: activeTid, juan: activeJuan } : undefined;
   // 打开了某卷时标题由阅读器设（经名、卷名）
-  useTitle(active ? null : q ? `检索「${q}」 · 道藏` : '道藏');
+  useTitle(active ? null : q ? `${tr('检索「{q}」', { q })} · ${tr('道藏')}` : tr('道藏'));
   // 繁→简单字表只在有检索词时加载；加载完再高亮，繁体检索词才能对上简体底稿
   const [t2sReady, setT2sReady] = useState(false);
   useEffect(() => {
@@ -270,7 +274,7 @@ export default function Daozang() {
     <>
       <div className="space-y-2 border-b border-line p-2">
         <div className="flex items-center gap-1 px-1">
-          <span className="mr-auto font-kai tracking-widest">三洞四辅目录</span>
+          <span className="mr-auto font-kai tracking-widest">{tr('三洞四辅目录')}</span>
           <button
             onClick={() => {
               setFinderQ('');
@@ -278,12 +282,12 @@ export default function Daozang() {
             }}
             disabled={!active}
             className={iconBtn}
-            aria-label="定位到当前经"
-            title="定位到当前经"
+            aria-label={tr('定位到当前经')}
+            title={tr('定位到当前经')}
           >
             <LocateFixed className="size-4" />
           </button>
-          <button onClick={() => setCollapseAll((n) => n + 1)} className={iconBtn} aria-label="收起全部分类" title="收起全部分类">
+          <button onClick={() => setCollapseAll((n) => n + 1)} className={iconBtn} aria-label={tr('收起全部分类')} title={tr('收起全部分类')}>
             <ChevronsDownUp className="size-4" />
           </button>
           {close}
@@ -315,7 +319,7 @@ export default function Daozang() {
           className="sticky top-20 hidden h-[calc(100vh-7rem)] w-72 shrink-0 flex-col overflow-hidden rounded-md border border-line bg-paper-2 md:flex"
         >
           {sidebar(
-            <button onClick={() => setTreeOpen(false)} className={iconBtn} aria-label="收起目录" title="收起目录">
+            <button onClick={() => setTreeOpen(false)} className={iconBtn} aria-label={tr('收起目录')} title={tr('收起目录')}>
               <PanelLeftClose className="size-4" />
             </button>
           )}
@@ -325,11 +329,11 @@ export default function Daozang() {
           data-focus-hide
           onClick={() => setTreeOpen(true)}
           className="sticky top-20 hidden w-9 shrink-0 flex-col items-center gap-2 self-start rounded-md border border-line bg-paper-2 py-3 text-ink-soft hover:border-cinnabar hover:text-cinnabar md:flex"
-          aria-label="展开目录"
-          title="展开目录"
+          aria-label={tr('展开目录')}
+          title={tr('展开目录')}
         >
           <PanelLeftOpen className="size-4" />
-          <span className="font-kai tracking-widest [writing-mode:vertical-rl]">三洞四辅目录</span>
+          <span className="font-kai tracking-widest [writing-mode:vertical-rl]">{tr('三洞四辅目录')}</span>
         </button>
       )}
 
@@ -339,7 +343,7 @@ export default function Daozang() {
           <div className="absolute inset-0 bg-black/40" onClick={() => setMobileTree(false)} />
           <aside className="absolute inset-y-0 left-0 flex w-[min(20rem,88vw)] flex-col bg-paper-2 shadow-xl">
             {sidebar(
-              <button onClick={() => setMobileTree(false)} className={iconBtn} aria-label="关闭目录">
+              <button onClick={() => setMobileTree(false)} className={iconBtn} aria-label={tr('关闭目录')}>
                 <X className="size-5" />
               </button>
             )}
@@ -350,9 +354,9 @@ export default function Daozang() {
       <section className="min-w-0 flex-1">
         {/* 检索栏 */}
         <div data-focus-hide className="mb-5 flex items-center gap-2">
-          <button onClick={() => setMobileTree(true)} className="btn shrink-0 px-2.5 py-1.5 md:hidden" aria-label="打开目录">
+          <button onClick={() => setMobileTree(true)} className="btn shrink-0 px-2.5 py-1.5 md:hidden" aria-label={tr('打开目录')}>
             <ListTree className="size-4" />
-            目录
+            {tr('目录')}
           </button>
           <form onSubmit={submit} className="relative flex-1" role="search">
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-soft" />
@@ -360,16 +364,16 @@ export default function Daozang() {
               ref={searchRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="全文检索道藏经文（多个关键词以空格分隔，按 / 跳到这里）"
+              placeholder={tr('全文检索道藏经文（多个关键词以空格分隔，按 / 跳到这里）')}
               className="field w-full py-2 pr-20 pl-9"
-              aria-label="道藏全文检索"
+              aria-label={tr('道藏全文检索')}
             />
             {q && (
               <button
                 type="button"
                 onClick={() => update({ tid, juan: active?.juan })}
                 className="absolute top-1/2 right-16 -translate-y-1/2 text-ink-soft hover:text-cinnabar"
-                aria-label="清除检索"
+                aria-label={tr('清除检索')}
               >
                 <X className="size-4" />
               </button>
@@ -378,7 +382,7 @@ export default function Daozang() {
               type="submit"
               className="absolute top-1 right-1 bottom-1 rounded bg-cinnabar px-3 text-sm tracking-widest text-paper hover:opacity-90"
             >
-              检索
+              {tr('检索')}
             </button>
           </form>
         </div>
@@ -394,21 +398,21 @@ export default function Daozang() {
                   <span>
                     {search.text && (
                       <span className="mr-1 inline-flex items-center gap-1 rounded border border-cinnabar px-1.5 text-cinnabar">
-                        只在《{search.textTitle ?? search.text}》里
-                        <button onClick={() => update({ q, text: null })} aria-label="不限经，检索全部" title="不限经，检索全部" className="hover:opacity-70">
+                        {tr('只在《{title}》里', { title: search.textTitle ?? search.text })}
+                        <button onClick={() => update({ q, text: null })} aria-label={tr('不限经，检索全部')} title={tr('不限经，检索全部')} className="hover:opacity-70">
                           <X className="size-3.5" />
                         </button>
                       </span>
                     )}
-                    「<span className="text-cinnabar">{q}</span>」共 {search.total} 卷命中
-                    {search.total > search.results.length && `，已显示 ${search.results.length} 卷`}
+                    {tn('「{q}」共 {n} 卷命中', { q: <span className="text-cinnabar">{q}</span>, n: search.total })}
+                    {search.total > search.results.length && tr('，已显示 {n} 卷', { n: search.results.length })}
                     {(group || era) && !search.text && search.all > search.total && (
                       <>
-                        （全部 {search.all} 卷，
+                        {tr('（全部 {n} 卷，', { n: search.all })}
                         <button onClick={() => update({ q, group: null, era: null })} className="underline underline-offset-2 hover:text-cinnabar">
-                          清除筛选
+                          {tr('清除筛选')}
                         </button>
-                        ）
+                        {tr('）')}
                       </>
                     )}
                   </span>
@@ -420,14 +424,14 @@ export default function Daozang() {
                   <select
                     value={sort}
                     onChange={(e) => update({ q, sort: e.target.value as SearchSort })}
-                    aria-label="结果排法"
+                    aria-label={tr('结果排法')}
                     className={`rounded border bg-paper-2/50 px-1.5 py-0.5 text-sm outline-none focus:border-cinnabar ${
                       sort !== 'rel' ? 'border-cinnabar text-cinnabar' : 'border-line text-ink-soft'
                     }`}
                   >
                     {SORT_KEYS.map((k) => (
                       <option key={k} value={k}>
-                        {SORT_NAME[k]}
+                        {tr(SORT_NAME[k])}
                       </option>
                     ))}
                   </select>
@@ -435,17 +439,17 @@ export default function Daozang() {
                 {search && !search.text && (
                   <>
                     <FilterSelect
-                      label="部类"
+                      label={msg('部类')}
                       value={group}
                       options={orderGroupKeys(search.facets.groups)}
                       onChange={(v) => update({ q, group: v })}
                     />
-                    <FilterSelect label="朝代" value={era} options={search.facets.eras} onChange={(v) => update({ q, era: v })} />
+                    <FilterSelect label={msg('朝代')} value={era} options={search.facets.eras} onChange={(v) => update({ q, era: v })} />
                   </>
                 )}
                 <label
                   className="inline-flex cursor-pointer items-center gap-1.5 select-none hover:text-cinnabar"
-                  title="不搜注文（小字夹注与整段注）"
+                  title={tr('不搜注文（小字夹注与整段注）')}
                 >
                   <input
                     type="checkbox"
@@ -453,11 +457,11 @@ export default function Daozang() {
                     onChange={(e) => update({ q, body: e.target.checked })}
                     className="accent-cinnabar"
                   />
-                  只搜正文
+                  {tr('只搜正文')}
                 </label>
                 <label
                   className="inline-flex cursor-pointer items-center gap-1.5 select-none hover:text-cinnabar"
-                  title="「炁」是道教专用字，默认与「气」分开检索；勾选后两种写法一起搜，如搜「元气」也能找到「元炁」"
+                  title={tr('「炁」是道教专用字，默认与「气」分开检索；勾选后两种写法一起搜，如搜「元气」也能找到「元炁」')}
                 >
                   <input
                     type="checkbox"
@@ -465,17 +469,17 @@ export default function Daozang() {
                     onChange={(e) => update({ q, qi: e.target.checked })}
                     className="accent-cinnabar"
                   />
-                  炁、气同搜
+                  {tr('炁、气同搜')}
                 </label>
               </span>
             </div>
             {huizi.length > 0 && (
               <div className="mb-4 card px-4 py-3">
                 <p className="mb-2 text-sm text-ink-soft">
-                  「讳字」中相关的讳 {huizi.length} 个
+                  {tr('「讳字」中相关的讳 {n} 个', { n: huizi.length })}
                   {huizi.length > HUIZI_FIRST && (
                     <Link to={`/huizi?q=${encodeURIComponent(q)}`} className="ml-2 text-cinnabar hover:underline">
-                      全部
+                      {tr('全部')}
                     </Link>
                   )}
                 </p>
@@ -496,13 +500,13 @@ export default function Daozang() {
             )}
             {searchError && (
               <p className="mb-3 rounded-md border border-cinnabar/40 bg-cinnabar/5 px-4 py-3 text-sm text-cinnabar" role="alert">
-                {searchError}
+                {tr(searchError)}
               </p>
             )}
             {searching && !search?.results.length && <ResultsSkeleton />}
             {!searching && search?.results.length === 0 && (
               <p className="rounded-md border border-dashed border-line py-12 text-center text-ink-soft">
-                未检索到相关经文，换个关键词试试，如「清静」「众妙之门」「元始」。
+                {tr('未检索到相关经文，换个关键词试试，如「清静」「众妙之门」「元始」。')}
               </p>
             )}
             <ul className="hit-list space-y-3">
@@ -514,17 +518,17 @@ export default function Daozang() {
                       <button
                         onClick={() => update({ q, text: r.text_id })}
                         className="text-ink-soft underline underline-offset-2 hover:text-cinnabar"
-                        title="只在这部经里检索"
+                        title={tr('只在这部经里检索')}
                       >
-                        只看此经
+                        {tr('只看此经')}
                       </button>
                     )}
                     <Link
                       to={`/daozang/${r.text_id.toLowerCase()}/info`}
                       className="text-ink-soft underline underline-offset-2 hover:text-cinnabar"
-                      title="经目信息：卷目、字数、出处与引用格式"
+                      title={tr('经目信息：卷目、字数、出处与引用格式')}
                     >
-                      经目信息
+                      {tr('经目信息')}
                     </Link>
                   </span>
                   <button
@@ -538,11 +542,11 @@ export default function Daozang() {
                       <span className="text-sm text-ink-soft">{r.volume_title}</span>
                     </div>
                     <div className="mt-1 flex flex-wrap gap-1.5">
-                      <span className="chip">{[r.bu ?? r.collection, r.lei].filter(Boolean).join(' · ')}</span>
+                      <span className="chip">{[r.bu ?? r.collection, r.lei].filter((x): x is string => !!x).map(zhName).join(' · ')}</span>
                       {r.dz_no != null && <span className="chip tabular-nums">DZ {r.dz_no}</span>}
                       {r.in_notes && (
-                        <span className="chip border-cinnabar/50 text-cinnabar" title="命中在小字夹注或整段注里">
-                          注文
+                        <span className="chip border-cinnabar/50 text-cinnabar" title={tr('命中在小字夹注或整段注里')}>
+                          {tr('注文')}
                         </span>
                       )}
                     </div>
@@ -561,12 +565,12 @@ export default function Daozang() {
                   className="btn px-5 tracking-widest"
                 >
                   {loadingMore && <Loader2 className="size-4 animate-spin" />}
-                  加载更多
+                  {tr('加载更多')}
                 </button>
               </div>
             )}
             {search && search.total > MAX_RESULTS && search.results.length >= MAX_RESULTS && (
-              <p className="mt-4 text-center text-xs text-ink-soft">最多显示前 {MAX_RESULTS} 卷，请增加关键词缩小范围</p>
+              <p className="mt-4 text-center text-xs text-ink-soft">{tr('最多显示前 {n} 卷，请增加关键词缩小范围', { n: MAX_RESULTS })}</p>
             )}
           </div>
         )}
@@ -593,7 +597,7 @@ export default function Daozang() {
                 className="mb-3 inline-flex items-center gap-1 text-sm text-ink-soft hover:text-cinnabar"
               >
                 <ArrowLeft className="size-4" />
-                返回「{q}」的检索结果
+                {tr('返回「{q}」的检索结果', { q })}
               </button>
             )}
             <ScriptureReader
@@ -614,7 +618,7 @@ export default function Daozang() {
 
 /** 检索结果的排法（网址 ?sort=）；卷数指那部经共几卷，字数指命中那一卷的字数 */
 const SORT_KEYS: SearchSort[] = ['rel', 'canon', 'vols', 'chars'];
-const SORT_NAME: Record<SearchSort, string> = { rel: '按相关度', canon: '按经序', vols: '卷数少的在前', chars: '字数少的在前' };
+const SORT_NAME: Record<SearchSort, string> = { rel: msg('按相关度'), canon: msg('按经序'), vols: msg('卷数少的在前'), chars: msg('字数少的在前') };
 
 /** 筛选项的部类次序：三洞四辅、续道藏、藏外、其他，其余在后 */
 const GROUP_ORDER: string[] = [...BU_ORDER, '续道藏', '藏外道书', '其他'];
@@ -635,20 +639,21 @@ function FilterSelect({
   options: { key: string; count: number }[];
   onChange: (v: string | null) => void;
 }) {
+  const t = useT();
   const shown = value && !options.some((o) => o.key === value) ? [...options, { key: value, count: 0 }] : options;
   return (
     <select
       value={value ?? ''}
       onChange={(e) => onChange(e.target.value || null)}
-      aria-label={`按${label}筛选`}
-      className={`rounded border bg-paper-2/50 px-1.5 py-0.5 text-sm outline-none focus:border-cinnabar ${
+      aria-label={t('按{label}筛选', { label: t(label) })}
+      className={`max-w-full min-w-0 truncate rounded border bg-paper-2/50 px-1.5 py-0.5 text-sm outline-none focus:border-cinnabar ${
         value ? 'border-cinnabar text-cinnabar' : 'border-line text-ink-soft'
       }`}
     >
-      <option value="">全部{label}</option>
+      <option value="">{t('全部{label}', { label: t(label) })}</option>
       {shown.map((o) => (
         <option key={o.key} value={o.key}>
-          {o.key}（{o.count}）
+          {zhName(o.key)}{t('（{x}）', { x: o.count })}
         </option>
       ))}
     </select>
@@ -674,6 +679,8 @@ const POPULAR: [string, string][] = [
 /** 道藏首页（未选经、未检索）：继续阅读、三洞四辅各部入口、常读经目 */
 function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (group: string) => void }) {
   const [picked, setPicked] = useState<string | null>(null);
+  const t = useT();
+  const gtr = useItemTr('groups');
   const progress = useProgress();
   const recent = useMemo(() => Object.values(progress).sort((a, b) => b.at - a.at).slice(0, 4), [progress]);
   const groups = catalog ? orderGroups(catalog.groups) : [];
@@ -682,22 +689,22 @@ function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (gr
       <header>
         <div className="flex items-center gap-3">
           <Seal text="藏" size={40} />
-          <h1 className="font-kai text-3xl tracking-display">道藏</h1>
+          <h1 className="font-kai text-3xl tracking-display">{tp('道藏')}</h1>
         </div>
         <p className="mt-2 text-sm text-ink-soft">
           {catalog && catalog.totals.texts > 0 && (
             <>
-              共收经 {catalog.totals.texts.toLocaleString()} 部、{catalog.totals.volumes.toLocaleString()} 卷。
+              {t('共收经 {a} 部、{b} 卷。', { a: catalog.totals.texts.toLocaleString(), b: catalog.totals.volumes.toLocaleString() })}{' '}
             </>
           )}
-          从三洞四辅目录选经，或在上方检索全文；按经名找经，用目录栏顶上的查找框。
+          {t('从三洞四辅目录选经，或在上方检索全文；按经名找经，用目录栏顶上的查找框。')}
         </p>
         <FishtailRule className="mt-5" />
       </header>
 
       {recent.length > 0 && (
         <section>
-          <FishtailTitle className="mb-4">继续阅读</FishtailTitle>
+          <FishtailTitle className="mb-4">{t('继续阅读')}</FishtailTitle>
           <ul className="thin-scroll flex gap-3 overflow-x-auto pb-2">
             {recent.map((p) => {
               const l = readingLink(p);
@@ -717,8 +724,8 @@ function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (gr
 
       {groups.length > 0 && (
         <section>
-          <FishtailTitle className="mb-2" sub="书脊宽窄按收经多少">
-            三洞四辅
+          <FishtailTitle className="mb-2" sub={t('书脊宽窄按收经多少')}>
+            {t('三洞四辅')}
           </FishtailTitle>
           <Bookshelf
             groups={groups}
@@ -731,17 +738,17 @@ function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (gr
           {picked && GROUP_INFO[picked] && (
             <div className="card mt-3 px-4 py-3 animate-fade-in" aria-live="polite">
               <p className="flex items-baseline gap-2">
-                <span className="font-kai text-lg tracking-title text-cinnabar">{picked}</span>
-                <span className="text-xs text-ink-soft">{groups.find((g) => g.key === picked)?.count} 部 · 已在左侧目录展开</span>
+                <span className="font-kai text-lg tracking-title text-cinnabar">{zhName(picked)}</span>
+                <span className="text-xs text-ink-soft">{t('{n} 部', { n: groups.find((g) => g.key === picked)?.count ?? 0 })} · {t('已在左侧目录展开')}</span>
               </p>
               <p className="mt-1 text-sm text-ink/90">
-                {GROUP_INFO[picked].short}
+                {gtr[picked]?.short ?? GROUP_INFO[picked].short}
                 <Link to="/about#groups" className="ml-1 text-xs whitespace-nowrap text-cinnabar hover:underline">
-                  详见关于本站
+                  {t('详见关于本站')}
                 </Link>
               </p>
               <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                <span className="text-ink-soft">代表：</span>
+                <span className="text-ink-soft">{t('代表：')}</span>
                 {GROUP_INFO[picked].picks.map(([id, title]) => (
                   <Link key={id} to={`/daozang/${id.toLowerCase()}`} className="font-kai hover:text-cinnabar">
                     《{title}》
@@ -754,7 +761,7 @@ function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (gr
       )}
 
       <section>
-        <FishtailTitle className="mb-4">常读经目</FishtailTitle>
+        <FishtailTitle className="mb-4">{t('常读经目')}</FishtailTitle>
         <ul className="flex flex-wrap items-start gap-2.5">
           {POPULAR.map(([id, title]) => (
             <li key={id}>

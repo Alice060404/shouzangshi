@@ -1,0 +1,923 @@
+{
+  "line:天师道": {
+    "full": "Way of the Celestial Masters",
+    "short": "Tianshi"
+  },
+  "line:太平道": {
+    "full": "Way of Great Peace",
+    "short": "Taiping"
+  },
+  "line:上清": {
+    "full": "Shangqing (Highest Clarity)",
+    "short": "Shangqing"
+  },
+  "line:灵宝": {
+    "full": "Lingbao (Numinous Treasure)",
+    "short": "Lingbao"
+  },
+  "line:净明": {
+    "full": "Jingming (Pure Brightness)",
+    "short": "Jingming"
+  },
+  "line:全真": {
+    "full": "Quanzhen (Complete Perfection)",
+    "short": "Quanzhen"
+  },
+  "line:太一与大道": {
+    "full": "Taiyi, Dadao and other schools",
+    "short": "Other schools"
+  },
+  "line:神祇信仰": {
+    "full": "Cults of deities",
+    "short": "Deities"
+  },
+  "line:符箓雷法": {
+    "full": "Talismans, registers and thunder rites",
+    "short": "Thunder rites"
+  },
+  "line:义理": {
+    "full": "Doctrine and philosophy",
+    "short": "Doctrine"
+  },
+  "line:劝善": {
+    "full": "Morality books",
+    "short": "Morality"
+  },
+  "line:神仙方术": {
+    "full": "Immortality and the occult arts",
+    "short": "Immortality"
+  },
+  "line:经书编纂": {
+    "full": "Compiling the scriptures",
+    "short": "Scriptures"
+  },
+  "line:宫观与教团": {
+    "full": "Temples and religious orders",
+    "short": "Institutions"
+  },
+  "line:朝廷崇道": {
+    "full": "Imperial patronage",
+    "short": "Court"
+  },
+  "line:佛道关系": {
+    "full": "Buddhism and Daoism",
+    "short": "Buddhism"
+  },
+  "line:道教研究": {
+    "full": "Daoist studies",
+    "short": "Scholarship"
+  },
+  "p:xianqin": {
+    "name": "Pre-Qin",
+    "span": "to 221 BCE",
+    "lead": "There was no “Daoism” before the Qin, but several of its sources were already there: the Daoist thought of Laozi 老子 and Zhuangzi 庄子, whose books and persons were later revered as scripture and as the founder of the religion; the Huang–Lao 黄老 learning of the Warring States and longevity practices such as circulating the breath and daoyin 导引 gymnastics; the immortality lore of the fangshi 方士 (masters of techniques) of Yan and Qi; and gods such as Taiyi 太一 and Siming 司命 from the shamanic cults of Chu. In this period the “tradition” column is mostly what later Daoism told about Laozi, the Yellow Emperor and others, and it lies furthest from “history”; please read the two side by side."
+  },
+  "p:qinhan": {
+    "name": "Qin–Han",
+    "span": "221 BCE – 220 CE",
+    "lead": "Qin and Han were the gestation of Daoism. The fangshi’s talk of immortals was eagerly taken up by the First Emperor of Qin and Emperor Wu of Han; the early Han governed by Huang–Lao principles, and Laozi was gradually deified as a god one with the Dao. In the late Eastern Han the Way of Great Peace and the Way of the Five Pecks of Rice appeared one after the other, with scriptures, communities and an organisation for governing their members; scholars generally take this as the point at which Daoism took shape as a religion. Buddhism also arrived at this time and was worshipped alongside Huang–Lao."
+  },
+  "p:weijin": {
+    "name": "Wei, Jin, Northern & Southern Dynasties",
+    "lead": "When Zhang Lu 张鲁 surrendered to Cao Cao at the end of the Eastern Han, the followers of the Five Pecks of Rice were moved north, and the community spread across north and south. From the Wei and Jin onwards, the fangshi and immortality arts of the south merged with the Celestial Masters tradition brought from the north, giving rise in turn to the two great scriptural corpora of Shangqing and Lingbao. In the Northern and Southern Dynasties, Kou Qianzhi 寇谦之, Lu Xiujing 陆修静 and Tao Hongjing 陶弘景 reformed the codes and rules and put the scriptures in order; the division into the Three Caverns began here, and Daoism became steadily more complete in its scriptures, ritual and organisation. The disputes between Buddhists and Daoists also began in this period."
+  },
+  "p:suitang": {
+    "name": "Sui, Tang & Five Dynasties",
+    "lead": "The three-odd centuries of Sui and Tang were the high point of Daoism. The Tang house claimed Laozi as its remote ancestor and honoured him as Taishang Xuanyuan Huangdi 太上玄元皇帝: it founded schools of Daoist learning, set up examinations on Daoist texts, raised the Zhuangzi and other books to the rank of “perfected scriptures”, and compiled a Daoist canon. The Shangqing line of Maoshan moved in and out of the court; Cheng Xuanying 成玄英 and others used Buddhist dialectic to develop the teaching of “twofold mystery” (chongxuan 重玄). External alchemy flourished and then declined after several emperors died from elixirs, and inner alchemy rose in its place. In the late Tang and Five Dynasties, Du Guangting 杜光庭 set the liturgy and the lives of immortals in order, and the teachings of Zhong–Lü and Chen Tuan 陈抟 heralded the Daoism of the Song."
+  },
+  "p:song": {
+    "name": "Song",
+    "lead": "Song Daoism no longer enjoyed the courtly honours of the Tang, but it reached deeper into society. Zhenzong fabricated “heavenly texts” and Huizong styled himself the Daoist Lord who is Sovereign of the Teaching: imperial patronage reached two peaks, the canon was compiled twice, and in the Zhenghe era the whole canon was printed from blocks for the first time. New talismanic schools appeared one after another — Tianxin zhengfa, Shenxiao, Qingwei and Donghua, each known for thunder rites or rites of salvation through refinement — and the Celestial Master of Longhushan gradually came to head the Three Mountains. Zhang Boduan’s 张伯端 Wuzhen pian 悟真篇 opened the Southern School of inner alchemy, which became a lineage with Bai Yuchan 白玉蟾; morality books such as the Taishang ganying pian 太上感应篇 spread among the people, and Daoism blended ever more deeply with Confucianism and Buddhism."
+  },
+  "p:jinyuan": {
+    "name": "Jin–Yuan",
+    "lead": "Under the Jin and Yuan new Daoist movements arose one after another in the north: after the Taiyi and Dadao teachings, Wang Chongyang 王重阳 founded Quanzhen, which called for monastic practice and the unity of the three teachings. Qiu Chuji 丘处机 travelled west to meet Chinggis Khan, and Quanzhen flourished for a time; it twice printed the canon, but lost its debates with the Buddhists and saw its scriptures burned. After the Yuan conquered the Southern Song, the court put the Celestial Master of Longhushan in charge of Daoism south of the Yangzi and gave him the title Master of the Zhengyi Teaching; the talismanic schools of the south were thereby gathered under Zhengyi, which stood alongside Quanzhen in the north, and the pattern of Daoism’s two great branches was fixed. The Jingming Way of Loyalty and Filial Piety and the inner alchemy that joined the Northern and Southern Schools also took shape at this time."
+  },
+  "p:ming": {
+    "name": "Ming",
+    "lead": "Ming Daoism operated under the court’s control and support: the founding emperor set up the Daoist Registry and changed the Celestial Master’s title to “Perfected”, Chengzu rebuilt Wudang and compiled the canon, the Jiajing emperor’s devotion to Daoism went to extremes, and from the Longqing reign it was again curbed. Few new major schools arose, the pattern of Zhengyi and Quanzhen being already settled; Daoism’s influence flowed instead into popular life — cults of deities such as Zhenwu and the Heavenly Consort, ledgers of merit and demerit and morality books, the fashion for uniting the three teachings, and novels of gods and demons drawing on Daoism. The Daozang we have today is the Ming canon of the Zhengtong and Wanli eras."
+  },
+  "p:qing": {
+    "name": "Qing",
+    "lead": "The Qing court favoured Buddhism and kept Daoism down, and from the Qianlong reign the standing of Zhengyi fell again and again; Quanzhen, however, revived when Wang Changyue 王常月 began conferring the precepts in public, the Longmen lineage spread north and south, and the system of the Great Precepts of the Three Platforms is still in use today. Inner alchemy now turned popular, with Liu Yiming 刘一明, Liu Huayang 柳华阳, Min Yide 闵一得, Li Xiyue 李西月 and Huang Yuanji 黄元吉 each founding a school of their own; spirit writing and morality books were everywhere, and the Lüzu quanshu 吕祖全书 and the morality books of Wenchang and Lord Guan spread among the people. Among Daoist books, the Daozang jiyao 道藏辑要 was compiled and printed."
+  },
+  "p:jindai": {
+    "name": "Modern era",
+    "lead": "After 1912 Daoism lost the court’s protection and suffered from campaigns such as turning temple property into schools and the standards for keeping or abolishing shrines, and its temples declined. Daoists began to form associations on the model of modern societies, and Chen Yingning 陈撄宁 and others presented inner alchemy as a “learning of immortality” (xianxue 仙学). The Hanfenlou photographic reprint of the Daozang let Daoist scriptures circulate widely for the first time, and scholars in China and abroad began to study Daoism by modern methods. From the mid-twentieth century Daoism went through interruption and recovery; precept and register ordinations were held again, and the canon received punctuated editions."
+  },
+  "xq-01": {
+    "year": "High antiquity (legend)",
+    "short": "Huangdi asks the Way",
+    "title": "The Yellow Emperor asks Guangchengzi 广成子 about the Way",
+    "academic": "The Yellow Emperor (Huangdi 黄帝) is a legendary ruler of high antiquity. In the Warring States many schools set out their teachings in his name; the “words of the Yellow Emperor” on government and nourishing life merged with the learning of Laozi, and later ages called this “Huang–Lao”. The Zhuangzi’s parable of the Yellow Emperor asking Guangchengzi about “the essence of the utmost Way” later became a basis for Daoist teaching on self-cultivation.",
+    "tradition": "The Yellow Emperor asked Guangchengzi about the Way on Mount Kongtong and received the secret of long life; later he cast a cauldron at Dinghu and ascended to heaven riding a dragon. Daoism reveres Guangchengzi as one of the transformation bodies of Lord Lao, and the Yellow Emperor as a ruler who attained the Way and became an immortal."
+  },
+  "xq-02": {
+    "year": "c. 6th c. BCE",
+    "reign": "late Spring and Autumn",
+    "short": "Laozi",
+    "title": "Laozi, archivist of the Zhou",
+    "academic": "According to the Shiji 史记, Laozi’s surname was Li 李 and his name Er 耳, styled Dan 聃; he came from Ku county in Chu, served as “archivist” (shou zangshi zhi shi 守藏室之史, the official in charge of records) at the Zhou court, and Confucius once asked him about ritual. But Sima Qian himself could not be sure who Laozi was, and also recorded the alternatives Lao Laizi and the Grand Historian Dan. Laozi’s life is still debated.",
+    "tradition": "Daoism reveres Laozi as Taishang Laojun 太上老君, the embodiment of the Dao, who in age after age appeared as teacher to rulers; he was born to the Mother Li after eighty-one years in her womb, white-haired at birth, and so was called “the Old Child” (Laozi).",
+    "doubt": "Whether Laozi came before or after Confucius, and whether the Laozi was written by Lao Dan alone, have been argued over since the Song."
+  },
+  "xq-03": {
+    "year": "late 6th c. BCE",
+    "reign": "reign of King Jing of Zhou (legend)",
+    "short": "The book at Hangu",
+    "title": "Laozi leaves through the pass and writes five thousand words",
+    "academic": "The Shiji says that Laozi, seeing the decline of the Zhou, went west through the Hangu Pass, and at the request of the pass-keeper Yin Xi 尹喜 wrote a book in two parts of some five thousand words, after which “no one knows where he ended”. The received Daode jing 道德经 has eighty-one chapters in two parts, the Dao jing and the De jing, and is the most fundamental scripture of Daoism.",
+    "tradition": "Yin Xi saw a purple vapour coming from the east and, knowing a sage was approaching, waited at the pass; Laozi arrived riding a black ox and wrote the Daode jing for him, and the two later went west together. Daoism reveres Yin Xi as the Perfected Wenshi 文始真人; the Hunyuan shengji 混元圣纪 dates the departure through the pass to the 23rd year of King Zhao of Zhou.",
+    "doubt": "Most scholars regard the departure through the pass and the writing of the book as a legend formed between the Warring States and the Qin–Han."
+  },
+  "xq-04": {
+    "year": "c. 400 BCE",
+    "reign": "early Warring States",
+    "short": "Liezi",
+    "title": "Liezi and “valuing emptiness”",
+    "academic": "Lie Yukou 列御寇 was a recluse of Zheng in the early Warring States; the Zhuangzi several times mentions him “riding the wind”, and the Lüshi chunqiu 吕氏春秋 says “Master Lie valued emptiness”. The received Liezi in eight chapters speaks of emptiness and stillness, fate, and parables; in the Tang it was honoured as the Chongxu zhenjing 冲虚真经.",
+    "tradition": "Daoism honours Liezi as the Perfected Chongxu 冲虚真人, who studied the Way with Guan Yinzi and Huqiuzi and could ride the wind.",
+    "doubt": "Most scholars think the received Liezi was put together by people of the Wei–Jin period from older material."
+  },
+  "xq-05": {
+    "year": "c. 380 BCE",
+    "reign": "early Warring States",
+    "short": "Breath inscription",
+    "title": "The Xingqi yupei ming 行气玉佩铭 (jade inscription on circulating the breath)",
+    "academic": "A twelve-sided jade object bears an inscription (36 characters without repetition marks, 45 with them) on the steps of circulating the breath, read by Guo Moruo as “In circulating the breath, go deep and it gathers; gathered, it extends …”. It is the earliest surviving text on daoyin and breath circulation, showing that complete regimens for nourishing life already existed in the Warring States; they were later absorbed into Daoist breath ingestion and inner alchemy.",
+    "doubt": "Guo Moruo dated the object to the early Warring States (c. 380 BCE); other scholars place it in the middle or late Warring States, and most think it was the head of a staff rather than a jade pendant. Readings of the inscription differ; Chen Banghuai and others transcribe several characters differently."
+  },
+  "xq-06": {
+    "year": "c. 4th c. BCE",
+    "reign": "mid Warring States",
+    "short": "Zhuangzi",
+    "title": "Zhuangzi and the Zhuangzi 庄子",
+    "academic": "Zhuang Zhou 庄周 of Meng in Song served as a lacquer-garden official and refused the King of Chu’s offer to make him minister. The Zhuangzi survives in thirty-three chapters, divided into inner, outer and miscellaneous chapters; the inner chapters are generally thought to be by Zhuangzi himself and the rest by later followers. Its notions of “fasting of the heart”, “sitting in forgetfulness”, the “perfected person” and the “divine person” became sources of Daoist thought on cultivation.",
+    "tradition": "Emperor Xuanzong of Tang honoured Zhuangzi as the Perfected of Nanhua 南华真人 and his book as the Nanhua zhenjing 南华真经."
+  },
+  "xq-07": {
+    "year": "c. 300 BCE",
+    "reign": "mid Warring States",
+    "short": "Guodian Laozi",
+    "title": "The Laozi on the Guodian bamboo slips",
+    "academic": "In 1993 Chu tomb no. 1 at Guodian, Jingmen, Hubei, yielded bamboo slips of the Laozi in three groups (A, B and C), about two fifths of the received text; the tomb dates to about 300 BCE, making these the earliest surviving manuscripts of the Laozi. In 1973 the Han tombs at Mawangdui in Changsha had yielded two silk manuscripts of the Laozi, A and B, with the De part before the Dao part. The excavated texts show that the Laozi was already circulating in the mid Warring States and that its text kept changing afterwards."
+  },
+  "xq-08": {
+    "year": "4th–3rd c. BCE",
+    "reign": "mid–late Warring States",
+    "short": "Jixia Huang–Lao",
+    "title": "Huang–Lao at Jixia and the Neiye 内业",
+    "academic": "The state of Qi set up an academy at Jixia in Linzi and gathered scholars from everywhere; Tian Pian, Shen Dao, Jiezi and others “studied the arts of the Way and its Virtue of Huang–Lao”. Chapters of the Guanzi 管子 such as Neiye and Xinshu speak of “essential qi”: when the heart is still and the qi settled, the essence stays and body and mind are whole — turning Laozi’s Dao into an art of nourishing life and governing the self. The silk manuscript Huangdi sijing 黄帝四经 found at Mawangdui belongs to the same line."
+  },
+  "xq-09": {
+    "year": "4th–3rd c. BCE",
+    "reign": "Warring States",
+    "short": "Nine Songs",
+    "title": "Shamanic cults of Chu and the Nine Songs (Jiuge 九歌)",
+    "academic": "Shamanic practice was strong in Chu. The Nine Songs, composed or reworked by Qu Yuan 屈原, are sacrifices to gods such as the Eastern Sovereign Taiyi, the Lord in the Clouds, and the Greater and Lesser Siming; Taiyi and Siming later entered the Daoist pantheon, Taiyi as one of the supreme gods and Siming as the god in charge of lifespans."
+  },
+  "xq-10": {
+    "year": "4th–3rd c. BCE",
+    "reign": "mid–late Warring States",
+    "short": "Fangshi of Yan, Qi",
+    "title": "Zou Yan 邹衍 and the fangshi of Yan and Qi",
+    "academic": "Zou Yan of Qi taught yin–yang, the Five Phases and the cycle of the Five Virtues; the fangshi of the Yan and Qi coast drew on this for their talk of immortals, “practising the way of the immortals, being released from the body and transformed”. Kings Wei and Xuan of Qi and King Zhao of Yan all sent men out to sea in search of the three divine mountains Penglai, Fangzhang and Yingzhou, a fashion that led straight on to the quests for immortality of the First Emperor of Qin and Emperor Wu of Han."
+  },
+  "qh-01": {
+    "year": "219–210 BCE",
+    "reign": "28th–37th years of the First Emperor of Qin",
+    "short": "Qin quests for immortals",
+    "title": "The First Emperor sends Xu Fu 徐福 to sea in search of immortals",
+    "academic": "Since the Warring States the fangshi of Yan and Qi had proclaimed that out at sea lay the three divine mountains of Penglai, Fangzhang and Yingzhou, with immortals and the drug of deathlessness. After unifying the realm, the First Emperor made several tours to the east, sent Xu Fu to sea with several thousand boys and girls to look for the drug, and sent Lu Sheng, Han Zhong and others in search of immortals, all without result. From then on the arts of immortality were bound up with emperors.",
+    "tradition": "The Liexian zhuan 列仙传 says that on his eastern tour the First Emperor summoned Anqi Sheng 安期生, the “thousand-year-old man” who sold drugs by the Eastern Sea, and talked with him for three days and nights."
+  },
+  "qh-02": {
+    "year": "180–141 BCE",
+    "reign": "reigns of Emperors Wen and Jing of Han",
+    "short": "Huang–Lao rule",
+    "title": "Huang–Lao government in the early Han",
+    "academic": "After years of war, the early Han court governed by Huang–Lao learning, advocating clarity, stillness and non-action, and letting the people recover. The chancellor Cao Can, Emperors Wen and Jing and Empress Dowager Dou all esteemed Huang–Lao, and the Empress Dowager made all the Dou clan read the Laozi. Huang–Lao learning laid the ground for later Daoism’s veneration of Laozi and its use of the Daode jing as scripture."
+  },
+  "qh-03": {
+    "year": "139 BCE",
+    "reign": "2nd year of Jianyuan 建元, Emperor Wu of Han",
+    "short": "Huainanzi",
+    "title": "Liu An 刘安 presents the Huainanzi 淮南子",
+    "academic": "Liu An, King of Huainan, gathered retainers to compile the Huainan honglie 淮南鸿烈 (Huainanzi), mainly Daoist while drawing on the yin–yang, Confucian and Legalist schools, and presented it to Emperor Wu in the second year of Jianyuan. It discusses the origin of the cosmos, nourishing life and immortals, and is the summation of Han Huang–Lao Daoism. In the Eastern Han Xu Shen and Gao You wrote commentaries on it.",
+    "tradition": "Later legend says Liu An attained the Way and rose to heaven in broad daylight with the Eight Gentlemen; the saying “even the chickens and dogs rose to heaven” comes from this story."
+  },
+  "qh-04": {
+    "year": "133–87 BCE",
+    "reign": "2nd year of Yuanguang 元光 to 2nd year of Houyuan 后元, Emperor Wu of Han",
+    "short": "Wudi seeks immortals",
+    "title": "Emperor Wu of Han seeks immortals",
+    "academic": "Emperor Wu trusted fangshi. In the second year of Yuanguang, Li Shaojun 李少君 won favour with the arts of sacrificing to the stove and warding off old age; after him the fangshi Shaoweng, Luan Da, Gongsun Qing and others were favoured in turn. The emperor performed the feng and shan sacrifices at Mount Tai and toured the coast seeking the immortals of Penglai. Most of the fangshi’s claims came to nothing, Luan Da and others were executed, and in his last years the emperor regretted it: “How could there be immortals under heaven?”"
+  },
+  "qh-05": {
+    "year": "c. 50–6 BCE",
+    "reign": "late Western Han",
+    "short": "Laozi commentaries",
+    "title": "Yan Zun’s 严遵 Laozi zhigui 老子指归 and the Liexian zhuan 列仙传",
+    "academic": "Yan Zun (Junping) of Shu in the late Western Han told fortunes in Chengdu, taught people the Laozi, and wrote the Laozi zhigui, explaining it in terms of Daoist philosophy. Liu Xiang 刘向 (77–6 BCE) compiled the Liexian zhuan with some seventy figures, the earliest surviving collection of lives of immortals. The Laozi zhangju 老子章句 attributed to Heshang Gong 河上公 explains the Laozi in terms of nourishing life and governing the body; it was written around the Eastern Han.",
+    "tradition": "Daoist tradition says Heshang Gong was a divine man living in seclusion by the river in the time of Emperor Wen of Han; the emperor came in person to ask for teaching, and Heshang Gong gave him the Laozi zhangju and vanished.",
+    "doubt": "Whether the Liexian zhuan is by Liu Xiang, and when Heshang Gong’s commentary was written, are both disputed."
+  },
+  "qh-06": {
+    "year": "c. 20 BCE",
+    "reign": "reign of Emperor Cheng of Han",
+    "short": "Baoyuan taiping",
+    "title": "Gan Zhongke 甘忠可 produces the Tianguan li baoyuan taiping jing 天官历包元太平经",
+    "academic": "In Emperor Cheng’s reign Gan Zhongke of Qi produced the Tianguan li baoyuan taiping jing in twelve juan, saying that the Han house should receive Heaven’s mandate anew and that the envoy of the Heavenly Emperor, Chijingzi, had come down to transmit this way. Gan was imprisoned and died for “deceiving the throne and misleading the people with false ghosts and spirits”; under Emperor Ai his disciple Xia Heliang and others presented the book again, the reign title was briefly changed, and soon they too were executed. This is the earliest record of the name “Taiping jing”."
+  },
+  "qh-07": {
+    "reign": "8th year of Yongping 永平, Eastern Han",
+    "short": "Huang–Lao and Buddha",
+    "title": "Liu Ying 刘英, King of Chu, “honours the humane shrines of the Buddha” alongside Huang–Lao",
+    "academic": "Buddhism reached China around the turn of the Western and Eastern Han, and was at first seen as a way of sacrifice of the same kind as the Huang–Lao arts. An edict of Emperor Ming says Liu Ying, King of Chu, “recites the subtle words of Huang–Lao and honours the humane shrines of the Buddha”, worshipping Laozi and the Buddha together. Later Emperor Huan also sacrificed to Laozi and the Buddha together in the palace."
+  },
+  "qh-08": {
+    "reign": "1st year of Han’an 汉安, Eastern Han",
+    "short": "Zhengyi mengwei",
+    "title": "Zhang Ling 张陵 founds the Way of the Covenant with the Powers of Orthodox Unity",
+    "academic": "Under Emperor Shun of the Eastern Han, Zhang Ling of Feng in the state of Pei went to Shu and composed Daoist writings on Mount Heming (Huming); he healed the sick with talisman water and had them reflect on their faults, and those who joined gave five pecks of rice, so people called it the “Way of the Five Pecks of Rice”. He set up twenty-four parishes (zhi 治) to govern the followers and passed the leadership to his son Zhang Heng and grandson Zhang Lu; this was the beginning of the early Celestial Masters.",
+    "tradition": "On the first day of the fifth month of the first year of Han’an, Taishang Laojun descended in Shu commandery, conferred on Zhang Daoling the “Way of the Covenant with the Powers of Orthodox Unity” (Zhengyi mengwei zhi dao 正一盟威之道), appointed him Celestial Master, and charged him with sweeping away the stale qi of the Six Heavens and establishing the twenty-four parishes. Later ages honour him as the Ancestral Celestial Master."
+  },
+  "qh-09": {
+    "reign": "9th year of Yanxi 延熹, Eastern Han",
+    "short": "Huandi worships Laozi",
+    "title": "Emperor Huan sacrifices to Laozi; Xiang Kai 襄楷 presents the Taiping qingling shu 太平清领书",
+    "academic": "In the eighth year of Yanxi Emperor Huan sent officials to sacrifice at Laozi’s home in Ku county, and the next year he sacrificed to Laozi in person in the Zhuolong palace; Bian Shao wrote the Laozi ming 老子铭, by which time Laozi had been deified as a supreme god one with the Dao. In the same year Xiang Kai submitted a memorial presenting the Taiping qingling shu in 170 juan, which Gong Chong had presented under Emperor Shun and had obtained from Yu Ji 于吉; he also wrote “some say Laozi went among the barbarians and became the Buddha”, the earliest record of the story of Laozi converting the barbarians. The received Taiping jing 太平经 descends from this book.",
+    "tradition": "The Taiping jing presents itself as a heavenly book transmitted by the Celestial Master (the Perfected) to bring great peace to the world."
+  },
+  "qh-10": {
+    "reign": "1st year of Zhongping 中平, Eastern Han",
+    "short": "Yellow Turbans",
+    "title": "Zhang Jue 张角 rises up with the Way of Great Peace",
+    "academic": "Zhang Jue of Julu served the Way of Huang–Lao, called himself “Great Worthy and Good Teacher”, and healed the sick with talisman water and incantations; within some ten years he had several hundred thousand followers, organised into thirty-six divisions. In the first year of Zhongping they rose under the slogan “The Azure Heaven is dead, the Yellow Heaven shall rise; in the jiazi year all under heaven will have great fortune”, wearing yellow turbans — the Yellow Turban rebellion. It was soon put down but dealt the Eastern Han a heavy blow; the Way of Great Peace disappeared as an organisation, and parts of its scriptures and teachings were absorbed into later Daoism."
+  },
+  "qh-11": {
+    "year": "c. 191–215",
+    "reign": "2nd year of Chuping 初平 to 20th year of Jian’an 建安, Eastern Han",
+    "short": "Zhang Lu in Hanzhong",
+    "title": "Zhang Lu’s 张鲁 theocracy in Hanzhong",
+    "academic": "In the second year of Chuping (191) Liu Yan, governor of Yi province, sent Zhang Lu and Zhang Xiu to take Hanzhong; after Liu Yan died in the first year of Xingping (194) Zhang Lu made himself independent. He held Hanzhong for over twenty years and governed by the Way of the Five Pecks of Rice: libationers (jijiu 祭酒) looked after the followers, charity lodges offered rice and meat free to travellers, offenders were pardoned three times before being punished, and those with small faults atoned by repairing a hundred paces of road. In the twentieth year of Jian’an he surrendered to Cao Cao and was made General Who Guards the South; the followers were moved north, and the Celestial Masters spread to northern China. The Laozi Xiang’er zhu 老子想尔注 found at Dunhuang is generally thought to be by Zhang Lu or his grandfather Zhang Ling.",
+    "tradition": "Daoist tradition calls Zhang Heng the Inheriting Master and Zhang Lu the Successor Master; with Zhang Ling they are known as the “Three Zhangs”."
+  },
+  "qh-12": {
+    "year": "Late Eastern Han",
+    "short": "Cantong qi",
+    "title": "Wei Boyang’s 魏伯阳 Zhouyi cantong qi 周易参同契",
+    "academic": "The Zhouyi cantong qi is traditionally attributed to Wei Boyang of Shangyu in Kuaiji in the Eastern Han. It speaks of making elixirs through the hexagrams and lines of the Zhouyi, Huang–Lao and the lore of furnace and fire, and later ages revered it as “the king of alchemical scriptures of all time”. Before the Tang it was mainly read as a work of external alchemy; from the Song it was mostly interpreted as inner alchemy.",
+    "tradition": "The preface to the edition with the commentary attributed to Yin Changsheng says the book was originally the ancient Longhu shangjing 龙虎上经, which came from Xu Congshi; Wei Boyang wrote the Wu xianglei 五相类 to explain it, and Chunyu Shutong added a supplement, making three juan.",
+    "doubt": "Scholars disagree on its date and authorship; some think the received text took shape after the Han."
+  },
+  "wj-01": {
+    "reign": "2nd year of Zhengyuan 正元, Cao Wei",
+    "short": "Commands and Precepts",
+    "title": "The Dadao jialing jie 大道家令戒",
+    "academic": "The Dadao jialing jie, preserved in the Zhengyi fawen tianshi jiaojie kejing 正一法文天师教戒科经, admonishes, in the voice of the Celestial Master, the “new and old households” scattered across the land after Zhang Lu surrendered to Cao Cao; it contains the words “from the seventh day of the first month of the second year of Zhengyuan onwards”. Most scholars therefore take it as a Celestial Masters document of the Cao Wei period, showing the state of the community after its move north.",
+    "doubt": "Scholars differ on whether the date is reliable and who wrote it."
+  },
+  "wj-02": {
+    "short": "Wei Huacun",
+    "title": "Wei Huacun 魏华存",
+    "academic": "Wei Huacun, daughter of the Jin Minister of Education Wei Shu, married Liu Wen of Nanyang and is said to have been a libationer of the Celestial Masters. The later Shangqing scriptures revere her as the ancestor of their transmission, but her story is known mainly from Shangqing hagiographies, and scholars generally think it was traced back after the Shangqing scriptures appeared.",
+    "tradition": "The Shangqing school honours her as its first Grand Master, Primordial Lady of Purple Vacuity and Lady of the Southern Peak; legend says that in the ninth year of Xianhe under Emperor Cheng of Jin (334) she left her body behind by means of a sword, and later descended with the other Perfected to confer the true Shangqing scriptures on Yang Xi."
+  },
+  "wj-03": {
+    "reign": "around the 1st year of Jianwu 建武, Eastern Jin",
+    "short": "Baopuzi completed",
+    "title": "Ge Hong 葛洪 completes the Baopuzi neipian 抱朴子内篇",
+    "academic": "Ge Hong, of Jurong in Danyang, received the scriptures of gold elixirs from Zheng Yin 郑隐. The twenty juan of the Baopuzi neipian sum up the immortality arts since the Warring States, argue that immortality can be learned and that the gold elixir is supreme, and in the chapter Xialan list the Daoist books he had seen — the main source for early Daoist arts in the south. The Waipian discusses gains and losses in the human world.",
+    "tradition": "Daoist tradition calls Ge Hong the “Lesser Immortal Elder” (as against his great-uncle Ge Xuan, the “Immortal Elder Ge”), and says he was released from his corpse on Mount Luofu.",
+    "doubt": "Ge Hong was born in 283; his death is given as 343 or 363.",
+    "year": "c. 317"
+  },
+  "wj-04": {
+    "reign": "2nd year of Xingning 兴宁 to 5th year of Taihe 太和, Eastern Jin",
+    "short": "Revelations to Yang and Xu",
+    "title": "The Shangqing scriptures appear",
+    "academic": "From the Xingning years of the Eastern Jin, Yang Xi 杨羲 recorded around Jurong the revelations of the Perfected for Xu Mi 许谧 and his son Xu Hui 许翙, producing a body of scriptures, biographies and revealed words, which the Xus copied and passed on. Later people expanded on them, forming the Shangqing corpus headed by the Shangqing dadong zhenjing 上清大洞真经, centred on Maoshan and stressing visualisation, breath ingestion and scripture recitation. These manuscripts were later collected by Tao Hongjing and edited as the Zhen’gao 真诰.",
+    "tradition": "Lady Wei of the Southern Peak, Lady Wang of Ziwei, the Perfected of Pure Vacuity Wang Bao and other Perfected descended and conferred thirty-one juan of true Shangqing scriptures on Yang Xi. The Shangqing school counts Yang Xi, Xu Mi and Xu Hui as its second to fourth patriarchs."
+  },
+  "wj-05": {
+    "reign": "2nd year of Ningkang 宁康, Eastern Jin",
+    "short": "Xu Xun",
+    "title": "Xu Xun 许逊",
+    "academic": "Xu Xun is said to have been magistrate of Jingyang under the Jin, and later to have slain flood dragons and tamed the waters around Yuzhang. His story appears in records from the Southern Dynasties on, his cult grew in the Tang, and in the Northern Song he was enfeoffed as the Perfected Lord of Divine Merit and Wondrous Salvation; the Jingming Way, which reveres him as founder, became a school only around the turn of the Song and Yuan.",
+    "tradition": "Daoists call him Perfected Lord Xu or Xu Jingyang, and the Jingming Way honours him as its founder; legend says that on the first day of the eighth month of the second year of Ningkang under the Eastern Jin he rose up with his whole household of forty-two, house and all."
+  },
+  "wj-06": {
+    "year": "c. 397–401",
+    "reign": "Long’an 隆安 era, Eastern Jin",
+    "short": "Lingbao produced",
+    "title": "Ge Chaofu 葛巢甫 produces the Lingbao scriptures",
+    "academic": "In his account of the Zhen’gao, Tao Hongjing says Ge Chaofu “fabricated the Lingbao scriptures, and their teaching spread widely”. On this basis, and with reference to the list of scriptures drawn up by Lu Xiujing, scholars think most of the ancient Lingbao scriptures came from the Ge family between the end of the Eastern Jin and the beginning of the Liu Song. They absorbed elements of the Shangqing scriptures and Buddhist sutras, stressed fasts, offerings and liturgy and the salvation of all, and were headed by the Duren jing 度人经.",
+    "tradition": "The Lingbao scriptures were spoken by Yuanshi Tianzun; in the Three Kingdoms they were received by Ge Xuan 葛玄, Immortal Duke of the Left of the Great Ultimate, and passed through Zheng Yin and Ge Hong to Ge Chaofu. The Lingbao school honours Ge Xuan as its founder, calling him Immortal Elder Ge."
+  },
+  "wj-07": {
+    "reign": "3rd year of Long’an 隆安 to 7th year of Yixi 义熙, Eastern Jin",
+    "short": "Sun En’s rising",
+    "title": "The risings of Sun En 孙恩 and Lu Xun 卢循",
+    "academic": "Sun En’s family had long served the Way of the Five Pecks of Rice. After his uncle Sun Tai was killed, he raised troops in Kuaiji in the third year of Long’an, calling his followers “people of long life”, and eight commanderies of eastern Zhejiang rose with him; after Sun En was defeated and died, his brother-in-law Lu Xun took over, until his final defeat in the seventh year of Yixi. It was the largest rising of Celestial Masters followers, and it also prompted the later reform of Daoism in the south."
+  },
+  "wj-08": {
+    "reign": "2nd year of Shenrui 神瑞, Northern Wei",
+    "short": "Kou’s new code",
+    "title": "Kou Qianzhi 寇谦之 claims to receive a new code from Lord Lao",
+    "academic": "According to the Treatise on Buddhism and Daoism in the Weishu 魏书, Kou Qianzhi claimed that he met Taishang Laojun on Mount Song and was given the rank of Celestial Master and the Yunzhong yinsong xinke zhi jie 云中音诵新科之诫 in twenty juan, with orders to “purify and reorder the Daoist teaching, doing away with the false methods of the Three Zhangs, the rice and money levies and the arts of joining qi between men and women”. The Laojun yinsong jiejing 老君音诵戒经 in today’s Daozang is thought to be what remains of this new code.",
+    "tradition": "Taishang Laojun descended on the Central Peak riding clouds and dragons, conferred on Kou Qianzhi the rank of Celestial Master, and ordered him to proclaim the new code and purify the Daoist teaching."
+  },
+  "wj-09": {
+    "reign": "1st year of Shiguang 始光 to 9th year of Taiping zhenjun 太平真君, Northern Wei",
+    "short": "Northern Wei Daoism",
+    "title": "The Northern Wei honours the Celestial Masters",
+    "academic": "Early in the Shiguang era Kou Qianzhi presented his writings to Emperor Taiwu of the Northern Wei and, with the support of Cui Hao 崔浩, set up a Celestial Master altar south-east of Pingcheng. The change of reign title to Taiping zhenjun (“Perfected Lord of Great Peace”) in its first year (440) followed Lord Lao’s instructions; in the third year (442) the emperor went to the altar in person to receive talismans and registers, and most later Northern Wei emperors received them on accession. In the seventh year (446), on Cui Hao’s advice, Emperor Taiwu persecuted Buddhism; the histories record that Kou Qianzhi argued with Cui Hao about it. Kou died in the ninth year of Taiping zhenjun."
+  },
+  "wj-10": {
+    "reign": "14th year of Yuanjia 元嘉, Liu Song",
+    "short": "Lingbao catalogue",
+    "title": "Lu Xiujing 陆修静 writes the Lingbao jingmu xu 灵宝经目序",
+    "academic": "Lu Xiujing (406–477) sorted out the Lingbao scriptures then in circulation and distinguished genuine from spurious; in the fourteenth year of Yuanjia he wrote the Lingbao jingmu xu (preserved in juan 4 of the Yunji qiqian 云笈七签). He also set out fasting rituals based on the Lingbao scriptures, surviving in works such as the Taishang dongxuan lingbao shoudu yi 太上洞玄灵宝授度仪 and the Dongxuan lingbao wugan wen 洞玄灵宝五感文, which laid down the pattern of later fasts and offerings; his Lu xiansheng daomen kelüe 陆先生道门科略 criticises the decay of Celestial Masters organisation in his day.",
+    "tradition": "After his death the court gave him the posthumous title Master of Simple Quietude (Jianji xiansheng 简寂先生); Daoists revere him as a patriarch of the Lingbao line, and the Shangqing school also lists him as its seventh patriarch."
+  },
+  "wj-11": {
+    "year": "c. 467",
+    "reign": "Taishi 泰始 era, Liu Song",
+    "short": "Yi Xia lun",
+    "title": "Gu Huan 顾欢 writes the Yi Xia lun 夷夏论 (On Barbarians and Chinese)",
+    "academic": "Gu Huan wrote the Yi Xia lun, judging the merits of Buddhism and Daoism by the distinction between Chinese and barbarians; it drew many rebuttals from the Buddhist side, collected in the Hongming ji 弘明集 and elsewhere. Buddhist–Daoist debates continued throughout the Northern and Southern Dynasties, and both sides’ doctrines became more systematic through them."
+  },
+  "wj-12": {
+    "reign": "7th year of Taishi 泰始, Liu Song",
+    "short": "Catalogue of the Three Caverns",
+    "title": "Lu Xiujing presents the Sandong jingshu mulu 三洞经书目录",
+    "academic": "In the third year of Taishi (467) Emperor Ming of Song summoned Lu Xiujing to Jiankang and built the Chongxu Abbey for him. In the seventh year of Taishi Lu presented the Sandong jingshu mulu, listing scriptures, recipes and talismanic diagrams in 1,228 juan in all. Grouping the scriptures under Dongzhen (Shangqing), Dongxuan (Lingbao) and Dongshen (Sanhuang), it marks the beginning of the later division into the Three Caverns and Four Supplements. The catalogue itself is lost; its number of juan is known from quotations in Zhen Luan’s Xiaodao lun and elsewhere."
+  },
+  "wj-13": {
+    "reign": "10th year of Yongming 永明, Southern Qi",
+    "short": "Tao enters Maoshan",
+    "title": "Tao Hongjing 陶弘景 retires to Maoshan",
+    "academic": "Tao Hongjing (456–536) resigned his office, hung his court robes on the Shenwu Gate, and went into seclusion on Maoshan in Jurong. He sought out the manuscripts of Yang Xi and the Xus, edited them as the Zhen’gao and the Dengzhen yinjue 登真隐诀, and put the Shangqing corpus in order; he also wrote the Bencao jing jizhu 本草经集注, and is said to have ranked the divine hierarchy of the Zhenling weiye tu 真灵位业图. Emperor Wu of Liang treated him with great respect and often sent envoys to consult him on affairs of state, so that people called him “the Chancellor in the Mountains”. From the fourteenth year of Tianjian (515) his disciple Zhou Ziliang told of his secret communications with spirits, which Tao recorded as the Zhoushi mingtong ji 周氏冥通记.",
+    "tradition": "Daoists honour him as the ninth Shangqing patriarch, under whom the Maoshan line flourished greatly; his posthumous title is Master of Chaste Whiteness (Zhenbai xiansheng 贞白先生).",
+    "doubt": "Scholars differ on whether the Zhenling weiye tu is by Tao Hongjing; this site’s catalogue gives its date as unknown."
+  },
+  "wj-14": {
+    "year": "early 5th c.",
+    "reign": "late Eastern Jin to early Liu Song",
+    "short": "Dongyuan shenzhou jing",
+    "title": "The Dongyuan shenzhou jing 洞渊神咒经 and the idea of cosmic kalpas",
+    "academic": "The first ten juan of the Taishang dongyuan shenzhou jing date from about the end of the Eastern Jin to the beginning of the Liu Song. They proclaim that a great kalpa is at hand and plague demons are running wild, that only those who serve the Way will be saved, and that the Perfected Lord Li Hong is about to appear. Such end-of-the-world ideas spread widely in the Northern and Southern Dynasties and were repeatedly used by rebels. The last ten juan were added in the Tang."
+  },
+  "wj-15": {
+    "reign": "5th year of Tianhe 天和, Northern Zhou",
+    "short": "Xiaodao lun",
+    "title": "Zhen Luan 甄鸾 presents the Xiaodao lun 笑道论 (Laughing at the Dao)",
+    "academic": "Emperor Wu of the Northern Zhou ordered his ministers to debate the precedence of the three teachings, and the Commandant Zhen Luan presented the Xiaodao lun in three juan, mocking the Daoist scriptures; the emperor, holding that it would wound the Daoists, burned it in the hall. The text survives in juan 9 of the Guang hongming ji 广弘明集 and preserves many fragments of Daoist scriptures now lost."
+  },
+  "wj-16": {
+    "reign": "3rd year of Jiande 建德, Northern Zhou",
+    "short": "Zhou bans both",
+    "title": "The Northern Zhou bans Buddhism and Daoism and compiles the Wushang biyao 无上秘要",
+    "academic": "In the third year of Jiande Emperor Wu of the Northern Zhou banned both Buddhism and Daoism: scriptures and images were destroyed and monks and Daoists were ordered back to lay life; soon after he set up the Tongdao Abbey and chose eminent men of both teachings as its scholars. He also ordered the compilation of the Wushang biyao in a hundred juan, classified extracts from the scriptures and the earliest surviving Daoist encyclopedia; the Daozang copy today lacks many juan, and many of the scriptures it quotes are lost."
+  },
+  "st-01": {
+    "reign": "1st year of Kaihuang 开皇, Sui",
+    "short": "The Kaihuang era",
+    "title": "Emperor Wen of Sui names his era “Kaihuang”",
+    "academic": "On his accession Emperor Wen of Sui changed the reign title to Kaihuang. Kaihuang, like Yankang, Chiming and Longhan, is a name of a cosmic kalpa in the Lingbao scriptures, and the bibliographic treatise of the Suishu, describing the Daoist scriptures, also cites these names; most scholars think the reign title was taken from the scriptures. Emperor Wen founded the Xuandu Abbey in his new capital of Daxing, though he himself favoured Buddhism more."
+  },
+  "st-02": {
+    "reign": "13th year of Daye 大业, Sui, to 11th year of Zhenguan 贞观, Tang",
+    "short": "Laozi, Tang ancestor",
+    "title": "The Tang house reveres Laozi as its remote ancestor",
+    "academic": "Around the time Li Yuan 李渊 raised his army, many Daoists produced prophecies for him. The Tang house regarded itself as descended from Laozi (Li Er) and honoured him as its remote ancestor. In the eighth year of Wude (625) Gaozu ranked the three teachings with Daoism first, Confucianism second and Buddhism last; in the eleventh year of Zhenguan (637) Taizong decreed that Daoist priests and priestesses should stand before Buddhist monks and nuns. Honouring Daoism and curbing Buddhism came from faith, but also used Laozi to raise the standing of the Li clan.",
+    "tradition": "At the end of the Sui the god of Mount Huo announced, on the orders of Taishang Laojun, that the Duke of Tang would surely win the empire; early in the Tang Lord Lao appeared again on Mount Yangjiao in Fushan county, Jinzhou, in white robes and a gold cap, riding a white horse, and told Ji Shanxing to report to Gaozu that he was the ancestor of the Tang emperors.",
+    "doubt": "The Lidai chongdao ji 历代崇道记 dates the appearance on Mount Yangjiao to the first year of Wude, the Hunyuan shengji to the second."
+  },
+  "st-03": {
+    "reign": "5th year of Zhenguan 贞观, Tang",
+    "short": "Cheng Xuanying",
+    "title": "Cheng Xuanying 成玄英 and the learning of twofold mystery",
+    "academic": "Cheng Xuanying, styled Zishi, from Shaanzhou, was summoned to the capital in the fifth year of Zhenguan and given the title Dharma Master of Xihua; in the Yonghui years he was exiled to Yuzhou. His subcommentaries on the Laozi and Zhuangzi borrow the Buddhist Madhyamaka method of “double negation” to expound the way of “twofold mystery” (chongxuan), “negating and negating again” — the representative of Tang Daoist doctrinal learning. Meng Anpai’s 孟安排 Daojiao yishu 道教义枢 and Wang Xuanlan’s 王玄览 Xuanzhu lu 玄珠录 of the same period are likewise known for their philosophy."
+  },
+  "st-04": {
+    "reign": "3rd year of Yonghui 永徽, Tang",
+    "short": "Qianjin yaofang",
+    "title": "Sun Simiao 孙思邈 writes the Qianjin yaofang 千金要方",
+    "academic": "Sun Simiao of Huayuan in the capital region lived in seclusion on Mount Taibai and was versed in both Daoism and medicine. In the third year of Yonghui he completed the Beiji qianjin yaofang 备急千金要方 in thirty juan, and in his late years wrote the Qianjin yifang 千金翼方; both include many methods of nourishing life, taking drugs and daoyin.",
+    "tradition": "Popular religion reveres him as the King of Medicine, and Daoism as the Perfected Sun; in the Song he was enfeoffed as the Perfected of Wondrous Response.",
+    "doubt": "His birth is given as 541, 581 and other dates; he died in the first year of Yongchun (682)."
+  },
+  "st-05": {
+    "reign": "1st year of Qianfeng 乾封, Tang",
+    "short": "Xuanyuan Huangdi",
+    "title": "Gaozong honours Laozi as Taishang Xuanyuan Huangdi",
+    "academic": "After performing the feng and shan sacrifices at Mount Tai, Emperor Gaozong visited the temple of Lord Lao at Bozhou on his way back and conferred on Laozi the title Taishang Xuanyuan Huangdi (Supreme Emperor of Mysterious Origin). Xuanzong added further titles several times in the Tianbao era."
+  },
+  "st-06": {
+    "reign": "9th year of Kaiyuan 开元, Tang",
+    "short": "Sima Chengzhen",
+    "title": "Sima Chengzhen 司马承祯 confers registers on Xuanzong",
+    "academic": "Sima Chengzhen (647–735) studied under Pan Shizheng 潘师正 and lived in seclusion on Mount Tiantai. Ruizong and Xuanzong summoned him many times; in the ninth year of Kaiyuan Xuanzong sent envoys to bring him into the palace and received the registers from him in person, and later built the Yangtai Abbey for him on Mount Wangwu. His Zuowang lun 坐忘论 has seven sections — reverent faith, cutting off ties, gathering the mind, simplifying affairs, true observation, great stability and attaining the Way — teaching that the Way is attained by gathering the mind in quiet sitting, and it opened the way for the inner-alchemical learning of mind and nature.",
+    "tradition": "The Shangqing school honours him as its twelfth patriarch (after Wang Yuanzhi and Pan Shizheng); his posthumous title is Master of Chaste Unity (Zhenyi xiansheng 贞一先生)."
+  },
+  "st-07": {
+    "reign": "29th year of Kaiyuan 开元 to 1st year of Tianbao 天宝, Tang",
+    "short": "Chongxuan schools",
+    "title": "Schools of mysterious learning; the Zhuangzi, Liezi and others become “perfected scriptures”",
+    "academic": "Xuanzong wrote his own commentary on the Daode jing and issued it throughout the empire, and in the twenty-first year of Kaiyuan (733) ordered every household to keep a copy of the Laozi. In the twenty-ninth year of Kaiyuan temples to the Emperor of Mysterious Origin and schools of mysterious learning (chongxuan xue 崇玄学) were set up in the two capitals and all prefectures; students studied the Laozi, Zhuangzi, Wenzi and Liezi and were examined on the model of the classics examination, called the Daoist examination (daoju 道举). In the first year of Tianbao Zhuangzi was enfeoffed as the Perfected of Nanhua, Wenzi as the Perfected of Tongxuan, Liezi as the Perfected of Chongxu and Gengsangzi as the Perfected of Dongling, and their books were called the Nanhua zhenjing, Tongxuan zhenjing, Chongxu zhenjing and Dongling zhenjing."
+  },
+  "st-08": {
+    "year": "c. 748",
+    "reign": "around the 7th year of Tianbao 天宝, Tang",
+    "short": "Sandong qionggang",
+    "title": "The Sandong qionggang 三洞琼纲 is compiled",
+    "academic": "In the Kaiyuan era Xuanzong sent envoys to search out Daoist scriptures and had them compiled into a canon whose catalogue was called the Sandong qionggang — the first Daoist canon compiled by the court, later known as the “Kaiyuan Daozang”. In the Tianbao era it was ordered to be copied and sent to the circuits. Most of the original canon was lost in the An Lushan rebellion and the wars at the end of the Tang.",
+    "doubt": "The number of juan of the Sandong qionggang is given as 3,744, 5,700 and so on."
+  },
+  "st-09": {
+    "year": "c. 7th–10th c.",
+    "reign": "Tang to Five Dynasties",
+    "short": "Dunhuang scriptures",
+    "title": "Daoist scriptures among the Dunhuang manuscripts",
+    "academic": "The manuscripts from the Dunhuang library cave include several hundred Daoist scriptures, mostly Tang copies, some made officially and sent to the prefectures. They preserve scriptures and early forms lost from the Zhengtong Daozang, such as the Benji jing 本际经, the Dadao tongxuan yao 大道通玄要, Li Rong’s commentary on the Laozi, and the Laozi huahu jing 老子化胡经, repeatedly banned and destroyed after the Tang. This site holds 46 Daoist manuscripts acquired by Pelliot and kept in the Bibliothèque nationale de France."
+  },
+  "st-10": {
+    "year": "9th c.",
+    "reign": "Xianzong to Xuanzong",
+    "short": "Emperors take elixirs",
+    "title": "The height of external alchemy and emperors taking elixirs",
+    "academic": "External alchemy flourished in the Tang, and the toxicity of mineral elixirs is often recorded in the histories. Xianzong, Muzong, Wuzong and Xuanzong all liked taking elixirs, and the histories mostly put the deaths of Xianzong, Wuzong and Xuanzong down to elixir poisoning. The Qing scholar Zhao Yi listed the cases from the histories under the heading “Many Tang emperors took elixirs”. These disasters were one reason why inner alchemy gradually replaced external alchemy."
+  },
+  "st-11": {
+    "reign": "5th year of Huichang 会昌, Tang",
+    "short": "Huichang persecution",
+    "title": "The Huichang persecution of Buddhism",
+    "academic": "Emperor Wuzong trusted Daoists such as Zhao Guizhen 赵归真. In the fifth year of Huichang he persecuted Buddhism on a large scale, demolishing over 4,600 monasteries and over 40,000 shrines and hermitages and returning over 260,000 monks and nuns to lay life. The next year Wuzong died from an elixir; Xuanzong came to the throne, executed Zhao Guizhen, and Buddhism gradually recovered."
+  },
+  "st-12": {
+    "reign": "4th year of Zhonghe 中和, Tang",
+    "short": "Du Guangting",
+    "title": "Du Guangting 杜光庭 orders the liturgy and the lives of immortals",
+    "academic": "Du Guangting (850–933) was a Daoist in Chang’an in the late Tang; during Huang Chao’s rebellion he followed Xizong to Shu, later served the Former Shu, and spent his last years on Mount Qingcheng. He edited the Lingbao rituals of fasts and offerings into works such as the Taishang huanglu zhaiyi 太上黄箓斋仪, on which liturgy was largely based for the next thousand years; he also wrote the Lidai chongdao ji (fourth year of Zhonghe), the Daojiao lingyan ji 道教灵验记 and the Yongcheng jixian lu 墉城集仙录, and a commentary on the Daode jing, the Daode zhenjing guangshengyi 道德真经广圣义.",
+    "tradition": "The Former Shu gave him the titles Master Guangcheng and Celestial Master Who Transmits the Truth; Daoists call him Celestial Master Du."
+  },
+  "st-13": {
+    "year": "Late Tang – Five Dynasties",
+    "short": "Way of Zhong and Lü",
+    "title": "Zhongli Quan 钟离权, Lü Dongbin 吕洞宾 and inner alchemy",
+    "academic": "Zhongli Quan and Lü Dongbin are said to have lived in the late Tang and Five Dynasties, but their stories mostly come from Song records. The Zhong Lü chuandao ji 钟吕传道集 and Lingbao bifa 灵宝毕法 attributed to them set out the stages of inner-alchemical practice in question-and-answer form; scholars generally date them between the late Tang and the Northern Song, and see them as the common source of the Song schools of inner alchemy.",
+    "tradition": "In a wine shop in Chang’an Zhongli Quan enlightened Lü Dongbin with the dream of the yellow millet and passed on to him the way of the elixir. Lü Dongbin, styled Master Chunyang, is with Zhongli one of the Five Northern Patriarchs revered by Quanzhen; popular religion calls him Patriarch Lü."
+  },
+  "st-14": {
+    "reign": "10th year of Guangzheng 广政, Later Shu",
+    "short": "Cantong qi commentary",
+    "title": "Peng Xiao 彭晓 comments on the Zhouyi cantong qi",
+    "academic": "Peng Xiao of the Later Shu divided the Zhouyi cantong qi into ninety chapters and wrote the Zhouyi cantong qi fenzhang tongzhenyi 周易参同契分章通真义. It is one of the earlier surviving commentaries on the Cantong qi, explaining alchemical terms by the principles of inner alchemy, and shows the turn from external to inner alchemy in the Five Dynasties."
+  },
+  "st-15": {
+    "reign": "3rd year of Xiande 显德, Later Zhou",
+    "short": "Chen Tuan",
+    "title": "Chen Tuan 陈抟",
+    "academic": "Chen Tuan lived from the Five Dynasties into the early Song, in seclusion on Wudang and Huashan. Emperor Shizong of the Later Zhou summoned him and asked about the art of making gold and silver; he replied that the Son of Heaven should devote himself to governing the realm. Under Emperor Taizong of Song he came to court and received the title Master Xiyi; he died in the second year of Duangong (989). The Wuji tu 无极图 and Xiantian tu 先天图 are said to come from him and, passed on through Zhong Fang and others to Song Confucians, influenced the cosmology of Neo-Confucianism.",
+    "tradition": "Later ages call him Old Patriarch Chen Tuan and the Sleeping Immortal; legend says he once slept for over a hundred days without waking."
+  },
+  "so-01": {
+    "reign": "5th year of Chunhua 淳化, Northern Song",
+    "short": "Tianxin zhengfa",
+    "title": "The Correct Rites of the Heart of Heaven (Tianxin zhengfa 天心正法) appear",
+    "academic": "Tianxin zhengfa, which arose in the early Northern Song, took the name of the Office for Expelling Evil of the North Pole and used the Talisman of the Three Lights, the Black Killer talisman and others to drive out demons and heal illness; it was one of the earlier of the new talismanic schools of the Song. In the Zhenghe era Yuan Miaozong compiled the Taishang zhuguo jiumin zongzhen biyao 太上助国救民总真秘要, which includes much Tianxin material.",
+    "tradition": "In the fifth year of Chunhua Rao Dongtian 饶洞天 of Linchuan dug up the secret formulas of the Heart of Heaven on Mount Huagai and, instructed by a divine man, transmitted the Tianxin zhengfa; the Tianxin school honours him as its first patriarch."
+  },
+  "so-02": {
+    "reign": "1st–5th years of Dazhong xiangfu 大中祥符, Northern Song",
+    "short": "Heavenly texts",
+    "title": "Zhenzong’s heavenly texts and feng and shan sacrifices",
+    "academic": "After the Treaty of Chanyuan, Zhenzong and Wang Qinruo 王钦若 and others fabricated “heavenly texts”: in the first year of Dazhong xiangfu a heavenly text was said to have descended on the Chengtian Gate, and the feng and shan sacrifices at Mount Tai followed at once. Afterwards the Yuqing zhaoying Palace was built in the capital and every prefecture was ordered to build a Tianqing Abbey; in the fifth year the first ancestor of the Zhao clan was said to have descended and was honoured as the Sage Ancestor. This was the high point of the Song house’s use of Daoist gods to establish its rule."
+  },
+  "so-03": {
+    "reign": "3rd year of Tianxi 天禧 to the Tiansheng 天圣 era, Northern Song",
+    "short": "Yunji qiqian",
+    "title": "The Da Song tiangong baozang 大宋天宫宝藏 and the Yunji qiqian 云笈七签",
+    "academic": "Zhenzong ordered Wang Qinruo, Zhang Junfang 张君房 and others to collate the Daoist books, and in the third year of Tianxi the Da Song tiangong baozang was completed in 4,565 juan. Zhang Junfang then selected its essentials as the Yunji qiqian in 122 juan, presented in the Tiansheng era; arranged by topic — scriptures and teachings, fasts and precepts, dietetics, inner alchemy, biographies and more — it is known as the “little Daozang” and preserves a great many Daoist books now lost."
+  },
+  "so-04": {
+    "reign": "8th year of Xining 熙宁, Northern Song",
+    "short": "Wuzhen pian",
+    "title": "Zhang Boduan 张伯端 writes the Wuzhen pian 悟真篇",
+    "academic": "Zhang Boduan says that in the second year of Xining (1069) he went to Chengdu with Lu Shen, where a Perfected gave him the method of the elixir; in the eighth year of Xining he completed the Wuzhen pian, which teaches inner alchemy in verse and advocates cultivating life before nature, nature and life together. Later ages rank it with the Cantong qi as the ancestor of alchemical scriptures.",
+    "tradition": "The Southern School honours Zhang Boduan as its first patriarch, the Perfected Ziyang; legend says the man he met in Chengdu was Liu Haichan 刘海蟾. The Five Southern Patriarchs are Zhang Boduan, Shi Tai, Xue Daoguang, Chen Nan and Bai Yuchan.",
+    "doubt": "His birth is given as 984, 987 and other dates; he died in the fifth year of Yuanfeng (1082)."
+  },
+  "so-05": {
+    "reign": "2nd year of Chongning 崇宁, Northern Song",
+    "short": "Zhang Jixian",
+    "title": "The thirtieth Celestial Master Zhang Jixian 张继先 is summoned",
+    "academic": "The thirtieth Celestial Master Zhang Jixian succeeded to the office at the age of nine. In the second year of Chongning, when Xiezhou reported that the salt lake had flooded, he was summoned to court, treated with honour by Huizong and given the title Master Xujing. From then on the standing of the Celestial Master of Longhushan at court rose greatly at the end of the Northern Song, and the Song house repeatedly conferred titles and gifts.",
+    "tradition": "Daoist tradition says Zhang Jixian threw an iron talisman into the salt lake and slew the flood dragon causing the trouble, and the flooding stopped at once; it also says he did not speak until he was five, when one day, hearing a cock crow, he suddenly laughed and composed a poem.",
+    "doubt": "His dates are given as 1092–1127, 1093–1127 and so on."
+  },
+  "so-06": {
+    "reign": "Zhenghe 政和 era, Northern Song",
+    "short": "Wanshou Daozang",
+    "title": "The Zhenghe Wanshou Daozang 政和万寿道藏 is printed",
+    "academic": "Huizong ordered a search for Daoist books and had the blocks cut in Min county, Fuzhou, producing the Zhenghe Wanshou Daozang in 5,481 juan — the first Daoist canon printed in its entirety from woodblocks. After the fall of the Northern Song the blocks fell to the Jurchen and became the basis of the Jin compilation of the Da Jin xuandu baozang."
+  },
+  "so-07": {
+    "reign": "7th year of Zhenghe 政和, Northern Song",
+    "short": "The Daoist Lord Emperor",
+    "title": "Huizong styles himself Lord of the Teaching, Daoist Sovereign Emperor",
+    "academic": "Huizong favoured Lin Lingsu 林灵素. Lin said that Heaven had nine empyreans, of which Shenxiao (Divine Empyrean) was the highest, and that Huizong was the descended eldest son of the Supreme Emperor, the King of Shenxiao Yuqing; in the seventh year of Zhenghe Huizong was invested as Lord of the Teaching, Daoist Sovereign Emperor. Shenxiao Yuqing Wanshou palaces were set up everywhere, along with Daoist schools, Daoist officials and Daoist ranks. In the first year of Xuanhe (1119) the Buddha’s title was changed to Golden Immortal of Great Awakening, monks were called “virtuous scholars” and monasteries became Daoist abbeys; this was reversed the next year.",
+    "tradition": "The Shenxiao school says its rites come from the Perfected King of Shenxiao Yuqing (the Great Emperor of Long Life of the South Pole), passed by the Fire Master Perfected Lord Wang to Wang Wenqing 王文卿; Wang Wenqing and Lin Lingsu are the patriarchs of the Shenxiao school."
+  },
+  "so-08": {
+    "year": "12th c.",
+    "reign": "late Northern Song to Southern Song",
+    "short": "Ganying pian",
+    "title": "The Taishang ganying pian 太上感应篇 spreads",
+    "academic": "The Taishang ganying pian was written around the end of the Northern Song or the beginning of the Southern Song; in the voice of the Most High it teaches retribution for good and evil and becoming an immortal by accumulating good deeds. In the Southern Song Li Changling wrote an exposition and Zheng Qingzhi eulogies, Emperor Lizong inscribed it, and it was printed widely. It was reprinted and annotated without end in later ages, and is the most widely circulated Daoist morality book."
+  },
+  "so-09": {
+    "reign": "1st year of Shaoxing 绍兴, Southern Song",
+    "short": "Jingming rites",
+    "title": "He Zhengong 何真公 transmits the Jingming rites",
+    "academic": "Early in the Southern Song He Shouzheng (He Zhengong) of the Western Hills in Nanchang, with the cult of Xu Xun at its centre, transmitted the Lingbao Jingming rites and promoted loyalty and filial piety; this was the forerunner of the Jingming Way. Early in the Yuan, Liu Yu (Master Yuzhen) reorganised it and called it the Jingming Way of Loyalty and Filial Piety.",
+    "tradition": "In the first year of Shaoxing Xu Xun (the Capital Immortal) descended on the Western Hills and gave scriptures to He Zhengong."
+  },
+  "so-10": {
+    "year": "12th–13th c.",
+    "reign": "Southern Song",
+    "short": "Lingbao dafa",
+    "title": "The Great Rites of Lingbao in the Southern Song",
+    "academic": "Lingbao rites of fasting flourished in the Southern Song. The Great Rites of Lingbao transmitted by Ning Quanzhen 宁全真 were edited by Wang Qizhen as the Shangqing lingbao dafa 上清灵宝大法; Jin Yunzhong, dissatisfied with that account, compiled another book of the same name, claiming to have received the true transmission of the ancient rites. Both join refinement and salvation, fasts and offerings and visualisation and inner refinement into a single whole, and they are the main body of Song liturgy.",
+    "tradition": "Daoists call the tradition passed down by Ning Quanzhen the Donghua school.",
+    "doubt": "Ning Quanzhen’s dates are generally given as 1101–1181."
+  },
+  "so-11": {
+    "year": "early 13th c.",
+    "reign": "Jiading 嘉定 era, Southern Song",
+    "short": "Bai Yuchan",
+    "title": "Bai Yuchan 白玉蟾 and the Southern School of the Golden Elixir",
+    "academic": "Bai Yuchan, originally named Ge Changgeng, from Qiongzhou, travelled through Jiangxi, Fujian and the Liangzhe in the Jiading years of the Southern Song, transmitting both inner alchemy and Shenxiao thunder rites; he took many disciples and organised them in units called jing 靖, and with him the Southern School of the Golden Elixir first became a lineage. Most of his writings are collected in the Xiuzhen shishu 修真十书 and the Haiqiong Bai zhenren yulu 海琼白真人语录.",
+    "tradition": "The Southern School honours him as its fifth patriarch, the Perfected Ziqing, Master Haiqiong.",
+    "doubt": "His dates are given as 1134–1229, 1194–1229 and so on."
+  },
+  "so-12": {
+    "reign": "3rd year of Jiaxi 嘉熙, Southern Song",
+    "short": "Registers of three mountains",
+    "title": "Zhang Keda 张可大 is put in charge of the registers of the Three Mountains",
+    "academic": "In the Southern Song, Longhushan (Zhengyi), Maoshan (Shangqing) and Gezaoshan (Lingbao) each had the right to confer registers, together called the talismans and registers of the Three Mountains. In the third year of Jiaxi Lizong put the thirty-fifth Celestial Master Zhang Keda in charge of the registers of the Three Mountains; Longhushan gradually came to head the mountains, laying the ground for Zhengyi’s leadership of Daoism south of the Yangzi under the Yuan.",
+    "tradition": "Daoist tradition says Zhang Keda threw an iron talisman into a pool and the Qiantang tidal bore receded; he also prayed for rain and drove off locusts, and Lizong summoned him and gave him the title Master Guanmiao."
+  },
+  "so-13": {
+    "year": "Late Southern Song",
+    "short": "Qingwei",
+    "title": "The Qingwei school",
+    "academic": "The Qingwei school is known for combining thunder rites with inner refinement. Scholars generally think it took shape in the Southern Song and was brought to completion by Huang Shunshen 黄舜申 at the end of the Southern Song; it spread in Fujian and Jiangxi, and under the Yuan through the south and to Wudangshan. Most of its rites are collected in the Daofa huiyuan 道法会元 compiled in the Ming.",
+    "tradition": "The Qingwei school says its rites come from Yuanshi Tianzun; under Emperor Zhaozong of Tang, Zu Shu 祖舒 of Lingling in Guangxi (the Primordial Lady, Ancestor of Qingwei) attained the Way and transmitted the rites, which passed down several generations to Huang Shunshen."
+  },
+  "jy-01": {
+    "reign": "Tianjuan 天眷 era, Jin",
+    "short": "Taiyi teaching",
+    "title": "Xiao Baozhen 萧抱珍 founds the Taiyi teaching",
+    "academic": "In the Tianjuan years of Emperor Xizong of Jin, Xiao Baozhen of Weizhou founded the Taiyi teaching, which used the “talismanic registers of Taiyi and the Three Primes” to heal illness and avert disaster; each successor had to take the surname Xiao. The community was treated with honour by the court under the Jin and Yuan and declined at the end of the Yuan."
+  },
+  "jy-02": {
+    "reign": "2nd year of Huangtong 皇统, Jin",
+    "short": "Dadao teaching",
+    "title": "Liu Deren 刘德仁 founds the Dadao (Great Way) teaching",
+    "academic": "Liu Deren of Cangzhou founded the Dadao teaching, which set no store by talismans or ascension, but taught guarding the qi and nourishing the spirit, few selfish desires, and self-support by farming. Early in the Yuan it was renamed the True Great Way; it split for a time and declined at the end of the Yuan.",
+    "tradition": "Legend says that in the second year of Huangtong an old man arrived in a cart drawn by a black calf and gave Liu Deren the essential words of the Daode jing, from which he founded the teaching."
+  },
+  "jy-03": {
+    "reign": "4th year of Zhenglong 正隆 to 10th year of Dading 大定, Jin",
+    "short": "Wang Chongyang",
+    "title": "Wang Chongyang 王重阳 founds Quanzhen",
+    "academic": "Wang Zhe (Chongyang, 1113–1170) of Xianyang gave up his post and his family in the fourth year of Zhenglong and practised in a “tomb of the living dead” he dug on Zhongnanshan. In the seventh year of Dading (1167) he went east to Ninghai in Shandong, where he took as disciples in turn Ma Yu, Tan Chuduan, Qiu Chuji, Wang Chuyi, Hao Datong, Sun Bu’er (who left home in the ninth year of Dading) and Liu Chuxuan; in several prefectures he founded the Three Teachings Seven Treasures Association, the Golden Lotus Association, the Equality Association and others, promoted the unity of the three teachings, urged people to recite the Daode jing, the Heart Sutra and the Classic of Filial Piety, and called for leaving home to cultivate nature and life, setting no store by talismans. He died in Bianliang in the tenth year of Dading.",
+    "tradition": "In the fourth year of Zhenglong Wang Chongyang met two extraordinary men at Ganhe (later said to be Zhongli Quan and Lü Dongbin), who gave him the true secrets of cultivation, and from then on he left home. Quanzhen honours him as its founder; with Donghua Dijun, Zhongli Quan, Lü Dongbin and Liu Haichan he is one of the Five Northern Patriarchs, and his seven disciples are the Seven Northern Perfected."
+  },
+  "jy-04": {
+    "reign": "27th year of Dading 大定 to 1st year of Mingchang 明昌, Jin",
+    "short": "Jin court and Quanzhen",
+    "title": "The Jin court summons, then bans, Quanzhen",
+    "academic": "Quanzhen spread rapidly in Shandong and Shaanxi. Emperor Shizong of Jin summoned Wang Chuyi and Qiu Chuji in turn to Zhongdu to ask about the Way. Emperor Zhangzong, on his accession, grew suspicious, and in the first year of Mingchang banned Quanzhen and other teachings for “misleading and disturbing the people”, but soon turned to winning them over."
+  },
+  "jy-05": {
+    "reign": "1st–3rd years of Mingchang 明昌, Jin",
+    "short": "Da Jin xuandu",
+    "title": "The Da Jin xuandu baozang 大金玄都宝藏 is completed",
+    "academic": "Emperor Shizong of Jin moved the blocks of the Northern Song Zhenghe Wanshou Daozang to the Tianchang Abbey in Zhongdu (near the later Baiyun Guan). In the first year of Mingchang Zhangzong ordered Sun Mingdao and others to search out and add more texts, and in the third year of Mingchang the Da Jin xuandu baozang was completed in 6,455 juan. In the second year of Taihe (1202) the Tianchang Abbey burned and the blocks were destroyed."
+  },
+  "jy-06": {
+    "reign": "17th year of Taizu (Chinggis Khan), Yuan",
+    "short": "Debate at the Snowy Mts",
+    "title": "Qiu Chuji 丘处机 travels west to meet Chinggis Khan",
+    "academic": "Chinggis Khan sent envoys to summon Qiu Chuji. Though over seventy, Qiu went west with eighteen disciples including Yin Zhiping and Li Zhichang, and in 1222 met Chinggis Khan at his camp in the Great Snowy Mountains (the Hindu Kush), speaking of revering Heaven and loving the people, purifying the heart and lessening desires. He returned east the next year; Chinggis Khan decreed that he should have charge of all who had left home in the empire and that Quanzhen Daoists be exempt from corvée, and Quanzhen flourished greatly. Li Zhichang recorded the journey as the Changchun zhenren xiyou ji 长春真人西游记.",
+    "tradition": "Daoist tradition speaks of “stopping the killing with a single word”: Qiu Chuji urged Chinggis Khan to make not delighting in killing his foundation, saving countless people. The Quanzhen Longmen lineage honours him as its founder, the Perfected Changchun or Patriarch Qiu."
+  },
+  "jy-07": {
+    "reign": "22nd year of Taizu to the regency of Ruizong, Yuan",
+    "short": "Baiyun Guan",
+    "title": "Qiu Chuji dies at the Changchun Palace; the Baiyun Guan is built",
+    "academic": "After returning east Qiu Chuji lived in the Taiji Palace in Yanjing (the Jin Tianchang Abbey), renamed the Changchun Palace, and died there in 1227. The next year his disciple Yin Zhiping built an abbey east of the palace and the Chushun Hall to bury his remains, naming it the Baiyun Guan (White Cloud Abbey); since the Ming and Qing it has been the foremost public monastery of the Quanzhen Longmen lineage.",
+    "tradition": "The nineteenth day of the first month is held to be Patriarch Qiu’s birthday, called the Yanjiu festival, when the Baiyun Guan holds a temple fair for “meeting the immortals”."
+  },
+  "jy-08": {
+    "reign": "9th year of Ögedei Khan to 3rd year of the regency of Töregene, Mongol empire",
+    "short": "Yuan Xuandu canon",
+    "title": "Song Defang 宋德方 prints the Xuandu baozang 玄都宝藏",
+    "academic": "Qiu Chuji’s disciple Song Defang directed the reprinting of the Daoist canon at the Xuandu Abbey in Pingyang; work began in 1237 and was finished in 1244, with over 7,800 juan, still under the name Xuandu baozang. It was the only Daoist canon of the Yuan."
+  },
+  "jy-09": {
+    "reign": "8th year of Möngke Khan to 18th year of Zhiyuan 至元, Yuan",
+    "short": "Debates; texts burned",
+    "title": "Buddhist–Daoist debates and the burning of Daoist scriptures",
+    "academic": "As the Quanzhen community expanded it occupied Buddhist monasteries and printed the Laozi huahu jing and the Laozi bashiyi hua tu 老子八十一化图, provoking a Buddhist backlash. Several Buddhist–Daoist debates were held under Möngke Khan; in the debate presided over by Khubilai in 1258 the Daoists lost, and seventeen Daoists were forced to shave their heads and become monks. In the eighteenth year of Zhiyuan Shizu ordered all Daoist scriptures other than the Daode jing to be burned and their blocks destroyed, and much of the Xuandu baozang was lost as a result."
+  },
+  "jy-10": {
+    "reign": "13th year of Zhiyuan 至元, Yuan",
+    "short": "Celestial Master at court",
+    "title": "Khubilai summons the thirty-sixth Celestial Master",
+    "academic": "When the Yuan conquered the Southern Song, Shizu (Khubilai) summoned the thirty-sixth Celestial Master Zhang Zongyan to court and put him in charge of Daoism in the south. Zhang Liusun 张留孙, who came with him, stayed in Dadu and later became Grand Patriarch of the Mysterious Teaching (Xuanjiao 玄教), in charge of Daoist affairs at the Academy of Worthies; the Xuanjiao, based on Longhushan, was prominent under the Yuan.",
+    "tradition": "At the end of the Song the thirty-fifth Celestial Master Zhang Keda told a secret envoy of Khubilai: “Serve your master well; in twenty years he will unite the realm.” In the thirteenth year of Zhiyuan this came true."
+  },
+  "jy-11": {
+    "reign": "19th year of Zhiyuan 至元 to 1st year of Zhida 至大, Yuan",
+    "short": "Loyalty and Filial Piety",
+    "title": "Liu Yu 刘玉 establishes the Jingming Way of Loyalty and Filial Piety",
+    "academic": "Early in the Yuan Liu Yu (1257–1308) of the Western Hills in Nanchang reorganised the Jingming rites handed down since He Zhengong, cutting away complexity and taking “loyalty and filial piety” as the root; it was called the Jingming Way of Loyalty and Filial Piety, and his followers compiled his words and deeds as the Jingming zhongxiao quanshu 净明忠孝全书.",
+    "tradition": "In the renwu year of Zhiyuan (1282) a sandbar formed in the river at Yuzhang, fulfilling Xu Xun’s “dragon sand” prophecy; afterwards Xu Xun descended on the Western Hills several times and taught Liu Yu the Jingming Way of Loyalty and Filial Piety.",
+    "doubt": "The Jingming zhongxiao quanshu dates Liu Yu’s meeting with the Perfected Lord to “jiwei of Yuanzhen”, but the Yuanzhen era had only the years yiwei (1295) and bingshen, so it should be “yiwei”. The Quanshu was compiled by the Yuan Huang Yuanji 黄元吉, who shares his name with, but is not, the Huang Yuanji of the Qing Leyu Hall."
+  },
+  "jy-12": {
+    "reign": "8th year of Dade 大德, Yuan",
+    "short": "Master of Zhengyi",
+    "title": "Zhang Yucai 张与材 is made Master of the Zhengyi Teaching",
+    "academic": "Chengzong made the thirty-eighth Celestial Master Zhang Yucai Master of the Zhengyi Teaching, in charge of the registers of the Three Mountains. From then on the talismanic schools of the south (Longhu, Gezao, Maoshan, along with Shenxiao, Qingwei and others) all came under the name Zhengyi, which with Quanzhen in the north formed the two great branches of Daoism — a pattern that continues today."
+  },
+  "jy-13": {
+    "reign": "2nd year of Taiding 泰定, Yuan",
+    "short": "Yongle Gong",
+    "title": "The Chaoyuan tu 朝元图 murals of the Yongle Gong",
+    "academic": "The Yongle Gong, or Great Chunyang Wanshou Palace, is the ancestral temple built by Quanzhen for Lü Dongbin at Ruicheng in Shanxi, completed over more than a century under the Yuan. The mural Chaoyuan tu in its Hall of the Three Pure Ones shows the gods paying court to the Three Pure Ones; its inscription is dated the second year of Taiding and names the Luoyang painter Ma Junxiang and others. It is the largest surviving Yuan Daoist mural.",
+    "tradition": "The site is held to be Lü Dongbin’s home village, and Patriarch Lü is its principal deity."
+  },
+  "jy-14": {
+    "reign": "3rd year of Yuantong 元统, Yuan (the era became Zhiyuan 至元 in the 11th month)",
+    "short": "Jindan dayao",
+    "title": "Chen Zhixu 陈致虚 and the joining of the Southern and Northern Schools",
+    "academic": "In the Yuan the Southern School of the Golden Elixir in the south gradually drew closer to Quanzhen. Chen Zhixu (Master Shangyang) wrote the Shangyangzi jindan dayao 上阳子金丹大要, taking Quanzhen as his lineage and attaching Zhang Boduan’s line to the Quanzhen genealogy, so that the two schools merged and the Southern School thereafter also came under Quanzhen. At the same time Li Daochun’s 李道纯 Zhonghe ji 中和集 used “centrality and harmony” to blend the three teachings and teach the dual cultivation of nature and life."
+  },
+  "mi-01": {
+    "reign": "Hongwu 洪武 era, Ming",
+    "short": "Hongwu reforms",
+    "title": "The Ming founder reorganises Daoism",
+    "academic": "The Ming founder both honoured Daoism and restrained it. In the first year of Hongwu, holding that “Heaven can have no master”, he took the title Celestial Master from Zhang Zhengchang and gave him instead the title “Perfected Who Inherits the Teaching of Orthodox Unity”; thereafter the Celestial Masters were called only “Perfected” in court documents. In the seventh year of Hongwu he issued the Da Ming xuanjiao licheng zhaijiao yi 大明玄教立成斋醮仪 to standardise the liturgy; in the fifteenth year he set up the Daoist Registry to manage Daoism throughout the empire, limited the number of clergy and held regular examinations for ordination certificates. From then on Ming Daoism operated under government control.",
+    "tradition": "Within the religion the Zhang heirs were still called Celestial Masters, and the forty-second Celestial Master Zhang Zhengchang still had charge of Daoist affairs throughout the realm."
+  },
+  "mi-02": {
+    "reign": "24th year of Hongwu 洪武 to 21st year of Yongle 永乐, Ming",
+    "short": "Zhang Sanfeng",
+    "title": "The court searches for Zhang Sanfeng 张三丰",
+    "academic": "Zhang Sanfeng was a wandering Daoist of the late Yuan and early Ming, most often seen around Wudangshan. The Ming founder sent envoys to look for him in the twenty-fourth year of Hongwu without success; in the fifth year of Yongle Chengzu sent Hu Ying round the country, ostensibly to search for him, and Hu did not report back until the twenty-first year of Yongle, still without having met him; meanwhile Wudang was massively rebuilt. Zhang Sanfeng’s fame kept growing, alchemical texts and writings attributed to him from the Qing on were gathered into the Zhang Sanfeng xiansheng quanji 张三丰先生全集, and taijiquan came to be revered as his creation.",
+    "tradition": "The Wudang school reveres Zhang Sanfeng as its founder, saying he lived beyond a hundred years, appeared and vanished unpredictably and several times died and came back to life; the Sanfeng and Yinxian schools also honour him as their founder.",
+    "doubt": "Accounts of Zhang Sanfeng’s dates and origins vary enormously, and some think there was one Zhang Sanfeng in the Song and another in the Yuan; most scholars regard the attribution of taijiquan to him as a fabrication of the Qing or later."
+  },
+  "mi-03": {
+    "year": "c. 1406",
+    "reign": "early Yongle 永乐, Ming",
+    "short": "Ten Rules",
+    "title": "Zhang Yuchu 张宇初 writes the Daomen shigui 道门十规 (Ten Rules for Daoists)",
+    "academic": "The forty-third Celestial Master Zhang Yuchu was learned and a fine writer. Early in the Yongle era he wrote and presented the Daomen shigui, setting out the origins of Daoism, the difference between Zhengyi and Quanzhen, and rules for Daoists’ practice, rituals and the management of temples — the programme for the reform of Ming Daoism. His prose and poetry were collected as the Xianquan ji 岘泉集."
+  },
+  "mi-04": {
+    "reign": "4th year of Yongle 永乐 to 10th year of Zhengtong 正统, Ming",
+    "short": "Zhengtong Daozang",
+    "title": "The Zhengtong Daozang 正统道藏 is completed",
+    "academic": "In the fourth year of Yongle Chengzu put Zhang Yuchu in charge of compiling the Daoist canon; after his death Zhang Yuqing and Shao Yizheng carried on, and the printing was finished in the tenth year of Zhengtong (1445): 5,305 juan in 480 cases, arranged by the Three Caverns, Four Supplements and twelve classes, and numbered by the characters of the Thousand Character Classic. It is the only ancient Daoist canon to survive complete today, and the “DZ” texts on this site come from it."
+  },
+  "mi-05": {
+    "reign": "5th–7th years of Yongle 永乐, Ming",
+    "short": "Heavenly Consort",
+    "title": "Yongle honours the Heavenly Consort (Tianfei 天妃)",
+    "academic": "The cult of Mazu 妈祖 (Lin Mo) began in Putian, Fujian, in the Song, and she was enfeoffed as Heavenly Consort under the Yuan. Zheng He’s fleets on their voyages to the Western Ocean worshipped her for safe passage; in the fifth year of Yongle the Ming court built a Tianfei Palace in Nanjing, and in the seventh year added a long honorific title and granted the palace a name plaque. The Taishang Laojun shuo tianfei jiuku lingyan jing 太上老君说天妃救苦灵验经 in the Daozang brings the Heavenly Consort into the Daoist pantheon.",
+    "tradition": "The scripture says the Heavenly Consort was originally the Jade Maiden of Wondrous Conduct in the Northern Dipper, born into the human world on Lord Lao’s orders to save seafarers."
+  },
+  "mi-06": {
+    "reign": "10th–16th years of Yongle 永乐, Ming",
+    "short": "Wudang",
+    "title": "Chengzu rebuilds Wudangshan",
+    "academic": "Chengzu regarded Zhenwu 真武 as the protector of the state; from the tenth year of Yongle he put two to three hundred thousand soldiers and civilians to work rebuilding Wudangshan, creating a complex of eight palaces, two abbeys and more, naming it “Great Peak Mount Taihe”, appointing officials to manage it and sending Daoists to run it. Wudang thus became an “imperial family temple”, and the cult of Zhenwu spread throughout the country. The Da Ming xuantian shangdi ruiying tulu 大明玄天上帝瑞应图录 records the many auspicious signs during the building.",
+    "tradition": "Legend says that during the Jingnan campaign Zhenwu repeatedly appeared to help, and that Chengzu rebuilt Wudang after taking the throne to repay the god’s kindness."
+  },
+  "mi-07": {
+    "reign": "3rd–45th years of Jiajing 嘉靖, Ming",
+    "short": "Jiajing’s devotion",
+    "title": "The Jiajing emperor’s devotion to Daoism",
+    "academic": "Emperor Shizong of Ming was a devout believer in Daoism. For years he held offerings in the palace and summoned the Longhushan Daoists Shao Yuanjie 邵元节 and Tao Zhongwen 陶仲文, who were made Perfected and rose to be Minister of Rites; Tao Zhongwen was further made Junior Preceptor, Junior Tutor and Junior Guardian. Ministers sought favour by writing the “green memorials” (qingci 青词) offered to the gods at the altar, and were called “green-memorial chancellors”. In his late years the emperor took elixirs and did not hold court for over twenty years.",
+    "tradition": "Shao Yuanjie won favour by praying for rain and snow and for an heir; Daoist records describe what they practised as Zhengyi thunder rites."
+  },
+  "mi-08": {
+    "year": "c. 1551",
+    "reign": "Jiajing 嘉靖 era, Ming",
+    "short": "Three-in-One",
+    "title": "Lin Zhao’en 林兆恩 founds the Three-in-One Teaching",
+    "academic": "The Confucian scholar Lin Zhao’en of Putian in Fujian advocated the “unity of the three teachings”, with Confucianism as the root drawing on Buddhism and Daoism, and taught self-cultivation through a nine-stage method of the heart beginning with the “method of the back” (genbei fa 艮背法); his followers honoured him as “Master of the Three Teachings”. The Three-in-One Teaching survives in Fujian and Taiwan today. The fashion for uniting the three teachings was strong in the late Ming, and Daoist books on inner alchemy often borrowed the language of Chan and Neo-Confucianism."
+  },
+  "mi-09": {
+    "reign": "2nd year of Longqing 隆庆 to 5th year of Wanli 万历, Ming",
+    "short": "Title revoked",
+    "title": "Longqing strips the Celestial Master’s title",
+    "academic": "After Shizong’s death the Longqing emperor settled accounts with the Jiajing court’s Daoism, posthumously revoking the titles of Shao Yuanjie and Tao Zhongwen; in the second year of Longqing he also abolished the title Perfected of Orthodox Unity and made the fiftieth heir Zhang Guoxiang merely Superintendent of the Shangqing Abbey, of the fifth rank. The title Perfected was restored in the fifth year of Wanli."
+  },
+  "mi-10": {
+    "year": "c. 1592",
+    "reign": "20th year of Wanli 万历, Ming",
+    "short": "Journey to the West",
+    "title": "Novels of gods and demons become popular",
+    "academic": "In the Wanli era the Shidetang edition of the Xiyou ji 西游记 (Journey to the West, 1592) was printed, followed by novels of gods and demons such as the Fengshen yanyi 封神演义, the Beiyou ji 北游记 (on Zhenwu) and the Nanyou ji 南游记 (on Huaguang). The novels drew on the Daoist pantheon, magic and alchemical language, and in turn shaped popular images of gods such as the Jade Emperor, Taishang Laojun, Nezha and Erlang Shen."
+  },
+  "mi-11": {
+    "year": "c. 1601",
+    "reign": "29th year of Wanli 万历, Ming",
+    "short": "Ledgers of merit",
+    "title": "Yuan Huang 袁黄 and the ledgers of merit and demerit",
+    "academic": "Yuan Huang (Liaofan) told how he recorded his good and bad deeds in a ledger of merit and demerit and so changed his fate, in the Liming pian 立命篇, later combined with three other essays as the Liaofan sixun 了凡四训. The ledgers go back to the Song Taiwei xianjun gongguo ge 太微仙君功过格; from the late Ming they were used widely by gentry and commoners, and flourished into the Qing together with morality books such as the Ganying pian and the Yinzhi wen."
+  },
+  "mi-12": {
+    "reign": "35th year of Wanli 万历, Ming",
+    "short": "Supplementary canon",
+    "title": "The Wanli Xu Daozang 万历续道藏 is printed",
+    "academic": "In the thirty-fifth year of Wanli Shenzong ordered the fiftieth Celestial Master Zhang Guoxiang to print a supplement to the canon, adding 180 juan in 32 cases of scriptures that had appeared since the Zhengtong Daozang; called the Wanli Xu Daozang, it forms with the Zhengtong canon today’s Daozang."
+  },
+  "mi-13": {
+    "reign": "43rd year of Wanli 万历, Ming",
+    "short": "Xingming guizhi",
+    "title": "The Xingming guizhi 性命圭旨 is printed",
+    "academic": "The Xingming shuangxiu wanshen guizhi 性命双修万神圭旨 names no author and is said to come from a disciple of the Perfected Yin; it was printed in the forty-third year of Wanli. With many illustrations set against the text, it explains the stages of inner alchemy as the dual cultivation of nature and life, blending Confucian, Buddhist and Daoist teachings; its images circulated very widely.",
+    "tradition": "Daoists hold it to be the heart-method of the line of Yin Xi (the Perfected Yin), written down by his disciples.",
+    "doubt": "Who the “Perfected Yin” was is disputed."
+  },
+  "mi-14": {
+    "reign": "2nd year of Tianqi 天启 to 12th year of Chongzhen 崇祯, Ming",
+    "short": "Wu Shouyang",
+    "title": "Wu Shouyang 伍守阳 and the Wu–Liu school",
+    "academic": "Wu Shouyang (Master Chongxu) wrote the Tianxian zhengli zhilun 天仙正理直论, completed in the second year of Tianqi and printed with added notes in the twelfth year of Chongzhen, as well as the Xianfo hezong yulu 仙佛合宗语录. Taking “the common source of immortals and buddhas” as his theme, he explained inner alchemy plainly and in order; Liu Huayang continued his work in the Qing, and later ages call them together the Wu–Liu school.",
+    "tradition": "Wu Shouyang signed himself “eighth branch of the school of the Perfected Qiu”, that is, the eighth generation of the Quanzhen Longmen lineage, and received the method from Cao Huanyang."
+  },
+  "qi-01": {
+    "reign": "13th year of Shunzhi 顺治, Qing",
+    "short": "Wang Changyue’s precepts",
+    "title": "Wang Changyue 王常月 confers the precepts at the Baiyun Guan",
+    "academic": "Quanzhen had been in the doldrums in the Ming. In the Shunzhi era Wang Changyue (Master Kunyang, ?–1680) lived at the Baiyun Guan in Beijing and from the thirteenth year of Shunzhi mounted the altar to confer the precepts in public, ordaining over a thousand disciples; he fixed the hitherto secret precepts as the Great Precepts of the Three Platforms — Initial Perfection, Middle Ultimate and Celestial Immortal — and compiled the Chuzhen jielü 初真戒律 and other books. The Quanzhen Longmen lineage revived from then on, the Baiyun Guan became the centre of Longmen ordinations, and the system of the Three Platforms is still in use today.",
+    "tradition": "The Longmen lineage honours Wang Changyue as its seventh Precept Master, saying he received the precepts from Zhao Fuyang and then practised austerities on Wangwushan and elsewhere.",
+    "doubt": "Most scholars think the succession of the first seven Longmen generations was traced back in the Qing and is hard to verify."
+  },
+  "qi-02": {
+    "reign": "2nd year of Kangxi 康熙, Qing",
+    "short": "Biyuan tanjing",
+    "title": "Wang Changyue confers the precepts in the south",
+    "academic": "In the second year of Kangxi Wang Changyue went south with his disciples and conferred the precepts at Biyuan in Nanjing, Hangzhou, Huzhou, Wudang and elsewhere, and the Longmen lineage spread throughout the south. His sermons on the precepts were edited by his disciples as the Longmen xinfa 龙门心法 (also called the Biyuan tanjing 碧苑坛经); they teach entering the Way through the precepts, in the sequence of precepts, concentration and wisdom, often in the vocabulary of Chan."
+  },
+  "qi-03": {
+    "reign": "9th–13th years of Yongzheng 雍正, Qing",
+    "short": "Lou Jinyuan",
+    "title": "The Yongzheng emperor favours Lou Jinyuan 娄近垣",
+    "academic": "The Yongzheng emperor believed in Daoism. The Longhushan Daoist Lou Jinyuan won his favour around the eighth and ninth years of Yongzheng by treating his illness; in the eleventh year he was made the Perfected Miaozheng, put in charge of the Hall of Great Light in Beijing, and ordered to rebuild the Shangqing Palace on Longhushan. This was the last time a Qing emperor treated Zhengyi generously."
+  },
+  "qi-04": {
+    "reign": "4th–17th years of Qianlong 乾隆, Qing",
+    "short": "Zhengyi curbed",
+    "title": "Qianlong curbs Zhengyi",
+    "academic": "The Qianlong emperor favoured Buddhism and kept Daoism down: in the fourth year of Qianlong he forbade the Celestial Master to hold ordinations around the country; in the seventeenth year he lowered the rank of the Perfected of Orthodox Unity from second to fifth and forbade the Celestial Master to come to court. Thereafter the Qing court gave Daoism no further support, and Zhengyi’s standing steadily fell."
+  },
+  "qi-05": {
+    "year": "c. 1740–1744",
+    "reign": "early Qianlong 乾隆, Qing",
+    "short": "Lüzu quanshu",
+    "title": "Liu Tishu 刘体恕 compiles the Lüzu quanshu 吕祖全书",
+    "academic": "Spirit writing (fuji 扶乩, fuluan 扶鸾) flourished in the Ming and Qing; altars everywhere produced great numbers of scriptures and morality books in the names of Lü Dongbin, Wenchang, Lord Guan and other immortals. Early in the Qianlong era Liu Tishu of Hubei gathered the spirit-written texts attributed to Patriarch Lü into the Lüzu quanshu, with a preface by Chen Huirong in the ninth year of Qianlong; several expanded editions followed.",
+    "tradition": "Disciples of the spirit-writing altars hold that these scriptures were all conferred by Patriarch Lü in person."
+  },
+  "qi-07": {
+    "reign": "55th year of Qianlong 乾隆, Qing",
+    "short": "Liu Huayang",
+    "title": "Liu Huayang 柳华阳 writes the Jinxian zhenglun 金仙证论",
+    "academic": "Liu Huayang was originally a Buddhist monk who later learned alchemy from the line of Wu Shouyang; he wrote the Jinxian zhenglun and the Huiming jing 慧命经, explaining inner alchemy in Buddhist terms and advocating “cultivating immortality and buddhahood together”, and is named with Wu Shouyang as the Wu–Liu school. The Jinxian zhenglun was printed in the fifty-fifth year of Qianlong.",
+    "tradition": "Liu Huayang said that on Mount Kuanglu he met the Perfected Wu Chongxu, who taught him in person."
+  },
+  "qi-06": {
+    "reign": "3rd year of Jiaqing 嘉庆, Qing",
+    "short": "Liu Yiming",
+    "title": "Liu Yiming 刘一明 and the Daoshu shi’er zhong 道书十二种",
+    "academic": "Liu Yiming (Master Wuyuan, 1734–1821), eleventh generation of the Longmen lineage, lived for many years on Qiyunshan in Gansu; his writings were collected as the Daoshu shi’er zhong, explaining alchemy through the principles of the Changes, with commentaries on the Wuzhen pian, the Cantong qi and others. The Xiuzhen biannan 修真辩难, written as dialogue between master and disciple, opens on the mid-autumn night of the forty-seventh year of Qianlong (renyin), and was finalised with his own preface in the third year of Jiaqing. His books circulated very widely from the Qing on."
+  },
+  "qi-08": {
+    "reign": "6th year of Jiaqing 嘉庆 to 6th year of Xianfeng 咸丰, Qing",
+    "short": "Wenchang and Guandi",
+    "title": "Wenchang and Lord Guan are raised in the state sacrifices",
+    "academic": "In the sixth year of Jiaqing the Divine Lord Wenchang was entered in the state sacrifices; in the third year of Xianfeng Lord Guan was raised from the lesser to the middle sacrifices, and in the sixth year of Xianfeng Wenchang was also raised to the middle sacrifices, ranking with Confucius. The two gods’ morality books, the Wenchang dijun yinzhi wen 文昌帝君阴骘文 and the Guansheng dijun jueshi zhenjing 关圣帝君觉世真经, together with the Taishang ganying pian were called the “three sacred scriptures” and circulated very widely among the people in the Qing."
+  },
+  "qi-09": {
+    "year": "c. 1804",
+    "reign": "Jiaqing 嘉庆 era, Qing",
+    "short": "Daozang jiyao",
+    "title": "The Daozang jiyao 道藏辑要 is compiled",
+    "academic": "In the Jiaqing era Jiang Yupu 蒋予蒲 and others selected important books from the Ming Daozang, added scriptures that had appeared in the Ming and Qing, and compiled the Daozang jiyao of about two hundred titles; the Erxian’an in Chengdu reprinted it in the thirty-second year of Guangxu (1906), enlarged to nearly three hundred. It is the most important collection of Daoist books since the Ming, and some of the Qing texts on this site are connected with it."
+  },
+  "qi-10": {
+    "reign": "16th year of Jiaqing 嘉庆 to 3rd year of Daoguang 道光, Qing",
+    "short": "Min Yide",
+    "title": "Min Yide 闵一得 and Jingaishan",
+    "academic": "Min Yide (1758–1836), eleventh generation of the Longmen lineage, headed the Chunyang Palace on Jingaishan in Huzhou. He compiled the Gushu yinlou cangshu 古书隐楼藏书, edited the books of Wang Changyue, Liu Yiming and others, and wrote the Jingai xindeng 金盖心灯 on Longmen figures (preface by Bao Tingbo in the sixteenth year of Jiaqing, with a history of the Chunyang Palace added in the third year of Daoguang), forming the Jingaishan branch of the Longmen lineage.",
+    "tradition": "Jingaishan is revered as an ancestral altar of Patriarch Lü; Min Yide said he had received the “Western Indian heart lineage” from the Daoist of Jizu in Yunnan."
+  },
+  "qi-11": {
+    "reign": "24th year of Daoguang 道光, Qing",
+    "short": "Sanfeng quanji",
+    "title": "Li Xiyue 李西月 re-edits the Zhang Sanfeng quanji 张三丰全集",
+    "academic": "In the first year of Yongzheng (1723) Wang Xiling (Mengjiu) had already compiled Zhang Sanfeng’s writings with a preface. In the Daoguang era Li Xiyue (Hanxu, 1806–1856) of Leshan in Sichuan re-edited them as the Zhang Sanfeng xiansheng quanji, printed in the twenty-fourth year of Daoguang. Li Xiyue founded his own Western School of inner alchemy, paired with the Eastern School of Lu Xixing 陆西星.",
+    "tradition": "Li Xiyue said that on Emeishan he met Zhang Sanfeng and Lü Dongbin, who taught him the method of the elixir in person."
+  },
+  "qi-12": {
+    "year": "c. 1850",
+    "reign": "Daoguang 道光 and Xianfeng 咸丰 eras, Qing",
+    "short": "Leyu Hall",
+    "title": "Huang Yuanji 黄元吉 teaches at the Leyu Hall",
+    "academic": "In the Daoguang and Xianfeng eras Huang Yuanji gathered disciples at the Leyu Hall in Fushun, Sichuan, to teach the way of the elixir; his followers recorded his talks as the Leyutang yulu 乐育堂语录, plain and practical in style, which many later students of inner alchemy have read.",
+    "tradition": "Its postface says Huang Yuanji was born in the Yuan and appears in Zhang Sanfeng’s writings as well, having lived in the world for nearly a thousand years."
+  },
+  "jd-01": {
+    "reign": "1st year of the Republic",
+    "short": "Daoist Association",
+    "title": "The Central Daoist Association is founded",
+    "academic": "When the Republic was founded, religions everywhere organised associations to protect themselves. In 1912 Chen Yukun, abbot of the Baiyun Guan in Beijing, brought together the major Quanzhen monasteries of the north to found the Central Daoist Association and sought registration with the Beiyang government; in the same year the sixty-second Celestial Master Zhang Yuanxu founded the General Daoist Association of the Republic of China in Shanghai. Limited by funds and the times, neither had much influence, but this was the first time Daoism appeared in the form of a modern association."
+  },
+  "jd-02": {
+    "reign": "12th–15th years of the Republic",
+    "short": "Hanfenlou reprint",
+    "title": "The Hanfenlou photographic reprint of the Daozang",
+    "academic": "By the end of the Qing the Ming printing of the Daozang had become rare. From 1923 the Hanfenlou of the Commercial Press in Shanghai, at the initiative of Xu Shichang, Fu Zengxiang and others, photographically reprinted the Ming Zhengtong and Wanli Daozang held at the Baiyun Guan in Beijing, completing 1,120 volumes in 1926. From then on the Daozang circulated widely; modern Daoist studies all use it as their base text, and most later reprints derive from it."
+  },
+  "jd-03": {
+    "reign": "17th year of the Republic",
+    "short": "Shrines to abolish",
+    "title": "The Standards for Keeping or Abolishing Shrines and temple property for schools",
+    "academic": "Since the late Qing there had been repeated proposals to “use temple property to build schools”, funding new schools with the assets of monasteries and temples. In 1928 the Ministry of the Interior of the Nationalist government in Nanjing issued the Shenci cunfei biaozhun 神祠存废标准 (Standards for Keeping or Abolishing Shrines), putting many popular shrines on the list to be abolished, and temples everywhere were demolished or taken over on that pretext. Lacking a strong national organisation, Daoism was hit especially hard."
+  },
+  "jd-04": {
+    "reign": "20th–23rd years of the Republic",
+    "short": "Baiyun Guan gazetteer",
+    "title": "Oyanagi Shigeta 小柳司气太 studies the Baiyun Guan",
+    "academic": "The Japanese scholar Oyanagi Shigeta went to the Baiyun Guan in Beiping in 1931 for fieldwork, copying inscriptions and interviewing Daoists, and compiled the Hakuunkan shi 白云观志 (with a gazetteer of the Dongyue Temple), published in 1934 — a pioneering study of a Daoist temple by field methods. By this time Japanese and French scholars had begun to study Daoism by modern academic methods."
+  },
+  "jd-05": {
+    "reign": "22nd–30th years of the Republic",
+    "short": "Chen Yingning",
+    "title": "Chen Yingning 陈撄宁 promotes the learning of immortality",
+    "academic": "Chen Yingning (1880–1969) ran the Yangshan banyuekan 扬善半月刊 (1933–1937) and the Xiandao yuebao 仙道月报 (1939–1941) in Shanghai, promoting “the learning of immortality” (xianxue): he argued that immortality practice should be studied and tested as an independent discipline, with no need to depend on religion. He wrote commentaries on Sun Bu’er’s poems on the stages of women’s inner alchemy, the Lingyuan dadao ge 灵源大道歌 and others, and guided students’ practice by letter. In 1961 he became president of the Chinese Daoist Association."
+  },
+  "jd-06": {
+    "reign": "30th year of the Republic",
+    "short": "Chen Yuan",
+    "title": "Chen Yuan’s 陈垣 study of the new Daoist teachings of Hebei in the early Southern Song",
+    "academic": "The historian Chen Yuan used inscriptions and collected works to study the rise of the Quanzhen, Dadao and Taiyi teachings under the Jin and Yuan, seeing them as a refuge for northern loyalists who would not serve a foreign dynasty; the book, Nan Song chu Hebei xin daojiao kao 南宋初河北新道教考, was written in occupied Beiping during the war against Japan and carries a message of national integrity. It is a representative work of Chinese scholarship applying modern historical method to the history of Daoism."
+  },
+  "jd-07": {
+    "short": "Celestial Master to Taiwan",
+    "title": "The sixty-third Celestial Master Zhang Enpu 张恩溥 goes to Taiwan",
+    "academic": "In 1949 the sixty-third Celestial Master Zhang Enpu left Longhushan for Taiwan; in 1950 he set up the Taiwan office of the Celestial Master’s Residence in Taipei and began organising the Taiwan Provincial Daoist Association, formally founded in 1951, which carried on the Zhengyi tradition in Taiwan. The Celestial Master’s Residence on Longhushan on the mainland ceased its activities for a time.",
+    "tradition": "Daoists in Taiwan continue to regard Zhang Enpu’s line as the orthodox Celestial Masters; after his death the succession became a matter of dispute in Taiwan."
+  },
+  "jd-08": {
+    "short": "Daoist Association founded",
+    "title": "The Chinese Daoist Association is founded",
+    "academic": "In 1957 the Chinese Daoist Association was founded in Beijing with its seat at the Baiyun Guan; Yue Chongdai 岳崇岱 of the Taiqing Gong in Shenyang was its first president, succeeded by Chen Yingning in 1961. Under government leadership the Association managed Daoist affairs throughout the country and set up a research office to edit Daoist texts."
+  },
+  "jd-09": {
+    "short": "Ten years of turmoil",
+    "title": "Daoist activity is interrupted",
+    "academic": "During the “Cultural Revolution” most temples were closed, occupied or demolished, Daoists were forced back to lay life, scriptures and relics were lost in great numbers, the Daoist Association ceased work, and religious activity stopped altogether."
+  },
+  "jd-10": {
+    "short": "The Taoist Canon",
+    "title": "International Daoist studies take off",
+    "academic": "In 1968 the first international conference on Daoist studies was held at Bellagio in Italy, and research by European, American and Japanese scholars grew rapidly thereafter. The “Daozang Project” led by Kristofer Schipper ran for thirty years and in 2004 published The Taoist Canon (Daozang tongkao 道藏通考), dating and describing every scripture in the canon; this site’s dates and DZ numbers are largely based on it."
+  },
+  "jd-11": {
+    "short": "Ordinations resume",
+    "title": "Temples restored; ordination at the Baiyun Guan",
+    "academic": "In 1980 the Chinese Daoist Association resumed work; temples everywhere reopened and were restored, and a new generation of Daoists was trained. In 1989 the Baiyun Guan in Beijing held the Quanzhen ordination of the Great Precepts of the Three Platforms, the first Quanzhen ordination in forty years; Quanzhen monasteries elsewhere followed."
+  },
+  "jd-12": {
+    "short": "Registers at Longhushan",
+    "title": "Register ordination resumes at Longhushan",
+    "academic": "In 1991 the Celestial Master’s Residence on Longhushan resumed conferring registers on Zhengyi Daoists from Hong Kong, Macau, Taiwan and overseas, and in 1995 held its first register ordination for Zhengyi Daoists of the mainland; since then it has been a regular event, organised by the Chinese Daoist Association. Receiving a register is the mark of a Zhengyi Daoist’s entry into the Way, and the system thus continued."
+  },
+  "jd-13": {
+    "short": "Zhonghua Daozang",
+    "title": "The Zhonghua Daozang 中华道藏 is published",
+    "academic": "The Chinese Daoist Association, working with the Chinese Academy of Social Sciences and others, took the Ming Daozang as its base text and reclassified, punctuated and collated it; in 2004 Huaxia Publishing House published the Zhonghua Daozang in forty-nine volumes, the first punctuated and typeset Daoist canon. The volume and page numbers cited in this site’s “to be checked” lists refer to it."
+  }
+}

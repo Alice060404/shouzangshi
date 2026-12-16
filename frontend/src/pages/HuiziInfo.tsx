@@ -12,6 +12,7 @@ import { api } from '../lib/api';
 import { IdsChar } from '../components/Glyph';
 import type { HuiziDetail, HuiziOccurrence } from '../lib/types';
 import { useTitle } from '../lib/useTitle';
+import { msg, tn, useT } from '../i18n';
 
 /**
  * 讳字信息页 /huizi/{id}：版式同经目信息页。上面是字、讳名，下接释义与用途，
@@ -23,7 +24,8 @@ export default function HuiziInfo() {
   const back = (useLocation().state as { back?: number } | null)?.back ?? 0;
   const navigate = useNavigate();
   const [h, setH] = useState<HuiziDetail | null>(null);
-  useTitle(h && h.id === id ? `${h.name}：字形、释义与出处 · 讳字` : null);
+  const t = useT();
+  useTitle(h && h.id === id ? `${t('{name}：字形、释义与出处', { name: h.name })} · ${t('讳字')}` : null);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState('');
 
@@ -40,7 +42,7 @@ export default function HuiziInfo() {
     };
   }, [id]);
 
-  if (error) return <LoadError message={error} back={{ to: '/huizi', label: '回讳字' }} />;
+  if (error) return <LoadError message={error} back={{ to: '/huizi', label: msg('回讳字') }} />;
   if (!h || h.id !== id) return <InfoSkeleton />;
 
   const url = `${location.origin}/huizi/${h.id}`;
@@ -48,7 +50,10 @@ export default function HuiziInfo() {
   const forms = huiziForms(h);
   const many = forms.length > 1;
   const cite = (f: (typeof forms)[number]) => (f.char ? `「${f.char}」（${f.codepoint}）` : f.ids ? `（${f.ids}）` : '');
-  const citation = `${h.name}${many ? `（${forms.map((f) => `${f.label}${cite(f).replace(/^（(.*)）$/, ' $1')}`).join('；')}）` : cite(forms[0])}，「守藏室」讳字，${url}。`;
+  const citation = t('{name}，「守藏室」讳字，{url}。', {
+    name: `${h.name}${many ? `（${forms.map((f) => `${f.label}${cite(f).replace(/^（(.*)）$/, ' $1')}`).join('；')}）` : cite(forms[0])}`,
+    url,
+  });
   const copy = (what: string, text: string) => {
     navigator.clipboard?.writeText(text).then(
       () => {
@@ -61,14 +66,14 @@ export default function HuiziInfo() {
 
   // 有几种写法的（如真武讳的玄讳、武讳），每种写法各列字、码位、结构、字形来源
   const facts: [string, ReactNode][] = [
-    ['分类', h.category],
-    ['所属', h.deity],
+    [t('分类'), h.category],
+    [t('所属'), h.deity],
     ...forms.flatMap((f): [string, ReactNode][] => [
-      ...(many ? ([['写法', <span className="font-kai text-base tracking-widest">{f.label}</span>]] as [string, ReactNode][]) : []),
-      ['字', f.char ? <span className="text-base">{f.char}</span> : 'Unicode 未收'],
-      ...(f.codepoint ? ([['码位', <span className="font-mono">{f.codepoint}</span>]] as [string, ReactNode][]) : []),
-      ...(f.ids ? ([['结构', <IdsDiagram ids={f.ids} />]] as [string, ReactNode][]) : []),
-      ['字形', glyphSourceShown(f.glyph_source)],
+      ...(many ? ([[t('写法'), <span className="font-kai text-base tracking-widest">{f.label}</span>]] as [string, ReactNode][]) : []),
+      [t('字'), f.char ? <span className="text-base">{f.char}</span> : t('Unicode 未收')],
+      ...(f.codepoint ? ([[t('码位'), <span className="font-mono">{f.codepoint}</span>]] as [string, ReactNode][]) : []),
+      ...(f.ids ? ([[t('结构'), <IdsDiagram ids={f.ids} />]] as [string, ReactNode][]) : []),
+      [t('字形'), glyphSourceShown(f.glyph_source)],
     ]),
   ];
   const btn = 'inline-flex items-center gap-1 btn btn-sm';
@@ -86,7 +91,7 @@ export default function HuiziInfo() {
           className="inline-flex items-center gap-1 hover:text-cinnabar"
         >
           <ArrowLeft className="size-4" />
-          讳字
+          {t('讳字')}
         </Link>
         <span>›</span>
         <Link to={`/huizi?category=${encodeURIComponent(h.category)}`} className="hover:text-cinnabar">
@@ -101,7 +106,7 @@ export default function HuiziInfo() {
         <div className="min-w-0 text-center sm:text-left">
           <div className="mb-1 flex items-center justify-center gap-2 text-xs tracking-widest text-gold sm:justify-start">
             <Seal text="讳" kind="zhu" size={22} />
-            讳字信息
+            {t('讳字信息')}
           </div>
           <h1 className="font-kai text-2xl tracking-title sm:text-3xl">{h.name}</h1>
           <div className="mt-1 text-sm text-ink-soft">{h.deity}</div>
@@ -111,12 +116,12 @@ export default function HuiziInfo() {
                 {f.char && (
                   <button onClick={() => copy(`char${f.label}`, f.char)} className={btn}>
                     {copied === `char${f.label}` ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-                    {copied === `char${f.label}` ? '已复制' : `复制${many ? f.label : '字'}`}
+                    {copied === `char${f.label}` ? t('已复制') : many ? t('复制{label}', { label: t(f.label) }) : t('复制字')}
                   </button>
                 )}
                 <button onClick={() => downloadHuiziSvg(h, f)} className={btn}>
                   <Download className="size-3.5" />
-                  {many ? `${f.label} SVG` : '下载 SVG'}
+                  {many ? `${t(f.label)} SVG` : t('下载 SVG')}
                 </button>
               </span>
             ))}
@@ -136,7 +141,7 @@ export default function HuiziInfo() {
         <HuiziMeaning item={h} className="mt-5 text-sm" />
       </section>
 
-      <Section title={`出处（${h.sources.length + (h.origin ? 1 : 0)}）`}>
+      <Section title={t('出处（{n}）', { n: h.sources.length + (h.origin ? 1 : 0) })}>
         <ul className="space-y-3 text-sm leading-relaxed">
           {h.origin && (
             <li>
@@ -149,7 +154,7 @@ export default function HuiziInfo() {
                   <span key={i}>{p.text}</span>
                 )
               )}
-              {meaningSourceShown(h.meaning_source) && <span className="block text-ink-soft">据{h.meaning_source}</span>}
+              {meaningSourceShown(h.meaning_source) && <span className="block text-ink-soft">{t('据{src}', { src: h.meaning_source })}</span>}
             </li>
           )}
           {h.sources.map((s, i) =>
@@ -161,7 +166,7 @@ export default function HuiziInfo() {
                   </Link>
                 ) : (
                   <span>
-                    {s.text_id} 卷 {s.juan}
+                    {s.text_id} {t('卷 {n}', { n: s.juan })}
                   </span>
                 )}
                 <span className="ml-1 font-text">「{s.quote}」</span>
@@ -187,24 +192,24 @@ export default function HuiziInfo() {
       {h.occurrences.length > 0 && <Occurrences id={h.id} list={h.occurrences} />}
 
       {h.note && (
-        <Section title="说明">
+        <Section title={t('说明')}>
           <p className="text-sm leading-relaxed whitespace-pre-line">{h.note}</p>
         </Section>
       )}
 
-      <Section title="引用格式">
+      <Section title={t('引用格式')}>
         <div className="flex items-start gap-2 card px-3 py-2">
           <p className="min-w-0 flex-1 text-sm leading-relaxed [overflow-wrap:anywhere]">{citation}</p>
           <button onClick={() => copy('cite', citation)} className={`${btn} shrink-0`}>
             {copied === 'cite' ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-            {copied === 'cite' ? '已复制' : '复制'}
+            {copied === 'cite' ? t('已复制') : t('复制')}
           </button>
         </div>
       </Section>
 
       {/* 同一类里翻页 */}
       {(h.prev || h.next) && (
-        <nav className="mt-8 flex items-center gap-3 border-t border-line pt-5 text-sm" aria-label={`${h.category}里的上一个、下一个`}>
+        <nav className="mt-8 flex items-center gap-3 border-t border-line pt-5 text-sm" aria-label={t('{cat}里的上一个、下一个', { cat: h.category })}>
           {h.prev && (
             <Link to={`/huizi/${h.prev.id}`} state={back ? { back: back + 1 } : undefined} className="inline-flex items-center gap-1 hover:text-cinnabar">
               <ChevronLeft className="size-4" />
@@ -242,16 +247,19 @@ const OCC_FIRST = 10;
 /** 本站经文中所见：按经列出，每卷链接到阅读页并跳到这个字（?hz=） */
 function Occurrences({ id, list }: { id: string; list: HuiziOccurrence[] }) {
   const [all, setAll] = useState(false);
+  const tr = useT();
   const juans = list.reduce((a, t) => a + t.juans.length, 0);
   const shown = all ? list : list.slice(0, OCC_FIRST);
   return (
-    <Section title={`本站经文中所见（${list.length} 部经，${juans} 卷）`}>
+    <Section title={tr('本站经文中所见（{n} 部经，{m} 卷）', { n: list.length, m: juans })}>
       <p className="mb-3 text-xs text-ink-soft">
-        点卷次到阅读页，那个字在正文中标为朱色。怎么查得的见{' '}
-        <Link to="/about#huizi" className="underline underline-offset-2 hover:text-cinnabar">
-          关于本站
-        </Link>
-        。
+        {tn('点卷次到阅读页，那个字在正文中标为朱色。怎么查得的见 {link}。', {
+          link: (
+            <Link to="/about#huizi" className="underline underline-offset-2 hover:text-cinnabar">
+              {tr('关于本站')}
+            </Link>
+          ),
+        })}
       </p>
       <ul className="space-y-3 text-sm leading-relaxed">
         {shown.map((t) => (
@@ -263,8 +271,8 @@ function Occurrences({ id, list }: { id: string; list: HuiziOccurrence[] }) {
             <span className="ml-2 inline-flex flex-wrap gap-x-2 text-xs">
               {t.juans.map((j) => (
                 <Link key={j.juan} to={`/daozang/${t.text_id.toLowerCase()}/${j.juan}?hz=${id}`} className="text-cinnabar hover:underline">
-                  {j.juan === 0 ? '卷首' : `卷${j.juan}`}
-                  {j.n > 1 && `（${j.n} 处）`}
+                  {j.juan === 0 ? tr('卷首') : tr('卷{n}', { n: j.juan })}
+                  {j.n > 1 && tr('（{n} 处）', { n: j.n })}
                 </Link>
               ))}
             </span>
@@ -276,7 +284,7 @@ function Occurrences({ id, list }: { id: string; list: HuiziOccurrence[] }) {
       </ul>
       {list.length > OCC_FIRST && (
         <button onClick={() => setAll(!all)} className="mt-3 text-xs text-cinnabar hover:underline">
-          {all ? '收起' : `显示全部 ${list.length} 部`}
+          {all ? tr('收起') : tr('显示全部 {n} 部', { n: list.length })}
         </button>
       )}
     </Section>

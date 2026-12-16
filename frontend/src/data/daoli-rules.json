@@ -1,5 +1,5 @@
 {
-  "说明": "道历页「说明与出处」的各类斋日、节日规则与经文出处（顺序即页面顺序）。前端 lib/daoli.ts 与服务器写给搜索引擎的 /daoli 正文都读这份。srcs：[本站编号, 卷序, 经名, 引文]。",
+  "说明": "道历页「说明与出处」的各类斋日、节日规则与经文出处（顺序即页面顺序）。前端 lib/daoli.ts 与服务器写给搜索引擎的 /daoli 正文都读这份。srcs：[本站编号, 卷序, 经名, 引文]。繁体、英文译本在 frontend/src/i18n/data/daoli-rules.*.json（要译的字段见 frontend/scripts/i18n-data.ts 的 ITEM_DATA）：加条目或改了这些字段，要同步改英文版，再跑 npm run i18n。",
   "rules": [
     {
       "kind": "yuan",

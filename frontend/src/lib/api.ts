@@ -1,11 +1,12 @@
 import type { Catalog, Huizi, HuiziCategory, HuiziDetail, HuiziText, Related, SearchResponse, SearchSort, TextDetail, TextListItem, TitleItem, VolumeDoc } from './types';
+import { t } from '../i18n';
 
 const cache = new Map<string, Promise<unknown>>();
 
 async function get<T>(url: string, useCache = true): Promise<T> {
   if (useCache && cache.has(url)) return cache.get(url) as Promise<T>;
   const p = fetch(url).then(async (r) => {
-    if (!r.ok) throw new Error((await r.json().catch(() => null))?.error ?? `请求失败（${r.status}）`);
+    if (!r.ok) throw new Error((await r.json().catch(() => null))?.error ?? t('请求失败（{s}）', { s: r.status }));
     return r.json() as Promise<T>;
   });
   if (useCache) {
@@ -90,7 +91,7 @@ export const api = {
       body: JSON.stringify(payload),
     });
     const data = (await r.json().catch(() => null)) as { ok?: boolean; id?: number; error?: string } | null;
-    if (!r.ok) throw new Error(data?.error ?? `提交失败（${r.status}）`);
+    if (!r.ok) throw new Error(data?.error ?? t('提交失败（{s}）', { s: r.status }));
     return { ok: true, id: data?.id };
   },
 };

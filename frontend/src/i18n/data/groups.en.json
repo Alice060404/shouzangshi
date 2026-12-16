@@ -1,0 +1,12 @@
+{
+  "洞真部": { "short": "The Shangqing 上清 scriptural lineage, first of the Three Caverns, mostly Shangqing texts on visualization and self-cultivation. The divisions of the Zhengtong Daozang do not strictly follow the lineages: the Lingbao scripture Duren jing 度人经 heads this division." },
+  "洞玄部": { "short": "The Lingbao 灵宝 scriptural lineage, centred on rites of fasting and offering and on saving humankind. On this site, the Rituals class (ritual manuals) is the largest in this division." },
+  "洞神部": { "short": "The Sanhuang 三皇 scriptural lineage; it later took in the works of Laozi, Zhuangzi and Liezi with their commentaries through the ages, as well as talismans, incantations and arts. The Daode zhenjing 道德真经 is here." },
+  "太玄部": { "short": "Supports the Cavern of Perfection. Mostly commentaries on the Daodejing 道德经 and Cantong qi 参同契, inner-alchemy books, recorded sayings and collected works, plus large compilations such as the Zhen’gao 真诰 and Yunji qiqian 云笈七签." },
+  "太平部": { "short": "Supports the Cavern of Mystery and is based on the Taiping jing 太平经. It also holds Jingming 净明 scriptures, encyclopedias such as the Sandong zhunang 三洞珠囊, collected works of Quanzhen masters, and medical books such as the Qianjin yaofang 千金要方." },
+  "太清部": { "short": "Supports the Cavern of Spirit. In the Zhengtong Daozang it actually holds mostly the philosophers: Mozi, Han Feizi, Heguanzi, Huainanzi, Baopuzi; the Taishang ganying pian 太上感应篇 is here too." },
+  "正一部": { "short": "Runs through all three Caverns; originally it held the Zhengyi covenant registers. The most miscellaneous division: registers and rituals, collected works of the Celestial Masters, thunder rites, and many Shangqing scriptures added later." },
+  "续道藏": { "short": "Compiled in 1607 (Wanli 35) by Zhang Guoxiang 张国祥, the 50th Celestial Master: mostly Ming-dynasty scriptures, scriptures of deities and mountain gazetteers, plus works such as the Soushen ji 搜神记 and Zhuangzi yi 庄子翼; not divided into Caverns and Supplements." },
+  "藏外道书": { "short": "Ming and Qing Daoist books collected in the Zangwai daoshu 藏外道书, such as the works of Liu Yiming 刘一明 and Min Yide 闵一得, temple gazetteers and morality books." },
+  "其他": { "short": "Texts outside the collections above: the Daozang jiyao 道藏辑要, Dunhuang manuscripts, the Zhonghua xu Daozang 中华续道藏, and ritual manuscripts, prints and temple copies from the Qing dynasty onward." }
+}

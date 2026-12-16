@@ -10,6 +10,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { usePersistentState } from '../lib/usePersistentState';
 import { hasHd, pageName, scanUrl, volRange, type Face, type ScanManifest, type ScanPage } from '../lib/scans';
+import { msg, useT } from '../i18n';
 
 interface Props {
   m: ScanManifest;
@@ -69,9 +70,9 @@ function useDark() {
 /** 夜间模式下书影的显示：原色、调暗、反白（白字黑底） */
 type Tone = 'normal' | 'dim' | 'invert';
 const TONES: Record<Tone, { name: string; filter?: string }> = {
-  normal: { name: '原色' },
-  dim: { name: '调暗', filter: 'brightness(0.72) sepia(0.12)' },
-  invert: { name: '反白', filter: 'invert(0.88)' },
+  normal: { name: msg('原色') },
+  dim: { name: msg('调暗'), filter: 'brightness(0.72) sepia(0.12)' },
+  invert: { name: msg('反白'), filter: 'invert(0.88)' },
 };
 const NEXT_TONE: Record<Tone, Tone> = { dim: 'invert', invert: 'normal', normal: 'dim' };
 function useTone() {
@@ -79,12 +80,17 @@ function useTone() {
   const [tone, setTone] = useSharedPref<Tone>('dao-reader-scan-tone', 'dim');
   return { dark, tone, setTone, filter: dark ? TONES[tone].filter : undefined };
 }
-function ToneBtn({ t, dark: onDark = false }: { t: ReturnType<typeof useTone>; dark?: boolean }) {
-  if (!t.dark) return null;
+function ToneBtn({ tone: tn, dark: onDark = false }: { tone: ReturnType<typeof useTone>; dark?: boolean }) {
+  const t = useT();
+  if (!tn.dark) return null;
   return (
-    <NavBtn dark={onDark} onClick={() => t.setTone(NEXT_TONE[t.tone])} label={`夜间书影：${TONES[t.tone].name}（点击换成${TONES[NEXT_TONE[t.tone]].name}）`}>
+    <NavBtn
+      dark={onDark}
+      onClick={() => tn.setTone(NEXT_TONE[tn.tone])}
+      label={t('夜间书影：{a}（点击换成{b}）', { a: t(TONES[tn.tone].name), b: t(TONES[NEXT_TONE[tn.tone]].name) })}
+    >
       <Moon className="size-4" />
-      <span className="text-xs">{TONES[t.tone].name}</span>
+      <span className="text-xs">{t(TONES[tn.tone].name)}</span>
     </NavBtn>
   );
 }
@@ -92,6 +98,7 @@ function ToneBtn({ t, dark: onDark = false }: { t: ReturnType<typeof useTone>; d
 /** 复制此叶链接 */
 function ShareBtn({ url, dark = false }: { url: () => string; dark?: boolean }) {
   const [done, setDone] = useState(false);
+  const t = useT();
   return (
     <NavBtn
       dark={dark}
@@ -102,17 +109,17 @@ function ShareBtn({ url, dark = false }: { url: () => string; dark?: boolean }) 
           setDone(true);
           setTimeout(() => setDone(false), 1200);
         } catch {
-          window.prompt('复制这个链接：', u);
+          window.prompt(t('复制这个链接：'), u);
         }
       }}
-      label={done ? '已复制' : '复制此叶链接（打开即到这一叶）'}
+      label={done ? t('已复制') : t('复制此叶链接（打开即到这一叶）')}
     >
       {done ? <Check className="size-4" /> : <Link2 className="size-4" />}
     </NavBtn>
   );
 }
 
-const unitOf = (m: ScanManifest) => (m.faces ? '叶' : '页');
+const unitOf = (m: ScanManifest) => (m.faces ? msg('叶') : msg('页'));
 
 /** 前后几页先下载好，翻页不闪白 */
 function usePrefetch(m: ScanManifest, idx: number) {
@@ -129,24 +136,27 @@ function usePrefetch(m: ScanManifest, idx: number) {
 
 /** 「约」：按字数估出的页 */
 function Approx() {
+  const t = useT();
   return (
     <Link
       to="/about#scans"
-      title="正文这里没有记页码，此页按字数比例估出，前后可能差一页。点此看说明"
+      title={t('正文这里没有记页码，此页按字数比例估出，前后可能差一页。点此看说明')}
       className="mr-1 inline-block rounded-sm border border-current px-1 align-[0.1em] font-sans text-[10px] leading-[1.4] opacity-80 hover:opacity-100"
     >
-      约
+      {t('约')}
     </Link>
   );
 }
 
 /** 本卷第几叶 / 共几叶，全经共几叶 */
 function Count({ m, idx, range }: { m: ScanManifest; idx: number; range: [number, number] }) {
-  const u = unitOf(m);
+  const t = useT();
+  const u = t(unitOf(m));
   const inVol = idx >= range[0] && idx < range[1];
   return (
     <span className="text-xs whitespace-nowrap opacity-60">
-      {inVol && `本卷 ${idx - range[0] + 1}/${range[1] - range[0]} ${u} · `}全经 {m.pages.length} {u}
+      {inVol && `${t('本卷 {a}/{b} {u}', { a: idx - range[0] + 1, b: range[1] - range[0], u })} · `}
+      {t('全经 {n} {u}', { n: m.pages.length, u })}
     </span>
   );
 }
@@ -154,6 +164,7 @@ function Count({ m, idx, range }: { m: ScanManifest; idx: number; range: [number
 /** 跳到本卷第 N 叶 */
 function JumpBox({ m, range, onPick, dark }: { m: ScanManifest; range: [number, number]; onPick: (i: number, f?: Face) => void; dark?: boolean }) {
   const [v, setV] = useState('');
+  const t = useT();
   const n = range[1] - range[0];
   return (
     <form
@@ -169,9 +180,9 @@ function JumpBox({ m, range, onPick, dark }: { m: ScanManifest; range: [number, 
         value={v}
         onChange={(e) => setV(e.target.value.replace(/\D/g, ''))}
         inputMode="numeric"
-        placeholder={`第…${unitOf(m)}`}
-        aria-label={`跳到本卷第几${unitOf(m)}（共 ${n}）`}
-        title={`跳到本卷第几${unitOf(m)}（共 ${n}），回车`}
+        placeholder={t('第…{u}', { u: t(unitOf(m)) })}
+        aria-label={t('跳到本卷第几{u}（共 {n}）', { u: t(unitOf(m)), n })}
+        title={t('跳到本卷第几{u}（共 {n}），回车', { u: t(unitOf(m)), n })}
         className={`w-16 rounded border px-1.5 py-0.5 text-xs outline-none ${dark ? 'border-paper/30 bg-transparent text-paper placeholder:text-paper/50 focus:border-paper' : 'border-line bg-paper focus:border-cinnabar'}`}
       />
     </form>
@@ -194,8 +205,9 @@ function useThumbScroll(idx: number, open: boolean) {
 function Thumbs({ m, range, idx, onPick, dark = false, filter }: Pick<Props, 'm' | 'range' | 'idx' | 'onPick'> & { dark?: boolean; filter?: string }) {
   const strip = useThumbScroll(idx, true);
   const list = m.pages.slice(range[0], range[1]);
+  const t = useT();
   return (
-    <div ref={strip} className="thin-scroll flex gap-1.5 overflow-x-auto pb-1" role="list" aria-label="本卷书影缩略图">
+    <div ref={strip} className="thin-scroll flex gap-1.5 overflow-x-auto pb-1" role="list" aria-label={t('本卷书影缩略图')}>
       {list.map((p, k) => {
         const i = range[0] + k;
         const cur = i === idx;
@@ -363,12 +375,13 @@ export function ScanOverlay({ m, range, idx, approx, face = 'a', onPick, onJump,
   const z = useZoom(cw, p.h);
   const { v, vp } = z;
   usePrefetch(m, idx);
+  const t = useT();
 
   const next = () => (half && face === 'a' ? onPick(idx, 'b') : onPick(Math.min(last, idx + 1), m.faces ? 'a' : undefined));
   const prev = () => (half && face === 'b' ? onPick(idx, 'a') : onPick(Math.max(0, idx - 1), half ? 'b' : m.faces ? 'a' : undefined));
   const atEnd = idx >= last && (!half || face === 'b');
   const atStart = idx <= 0 && (!half || face === 'a');
-  const name = pageName(m, p) + (half ? ` ${face}面` : '');
+  const name = pageName(m, p) + (half ? ` ${t('{face}面', { face })}` : '');
 
   // 翻页、切单面整叶：放大着就保持倍数、回到右上角，否则全图
   const zoomed = v.s > 1.001;
@@ -548,10 +561,10 @@ export function ScanOverlay({ m, range, idx, approx, face = 'a', onPick, onJump,
   // 显示出来的像素超过原图 1.15 倍才换高清
   const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
   const wantHd = hasHd(m, p) && z.bw * v.s * dpr > cw * 1.15;
-  const unit = half ? '面' : unitOf(m);
+  const unit = t(half ? msg('面') : unitOf(m));
 
   return createPortal(
-    <div data-print-hide role="dialog" aria-modal="true" aria-label="书影" className="fixed inset-0 z-[60] flex flex-col bg-[#1b1712] text-paper">
+    <div data-print-hide role="dialog" aria-modal="true" aria-label={t('书影')} className="fixed inset-0 z-[60] flex flex-col bg-[#1b1712] text-paper">
       <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5 border-b border-paper/10 px-2 py-1.5 text-sm">
         <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 px-1.5">
           <span className="font-kai">
@@ -561,49 +574,49 @@ export function ScanOverlay({ m, range, idx, approx, face = 'a', onPick, onJump,
           <Count m={m} idx={idx} range={shown} />
         </span>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-0.5">
-          <NavBtn dark onClick={next} disabled={atEnd} label={`下一${unit}（←）`}>
+          <NavBtn dark onClick={next} disabled={atEnd} label={t('下一{u}（←）', { u: unit })}>
             <ChevronLeft className="size-5" />
           </NavBtn>
-          <NavBtn dark onClick={prev} disabled={atStart} label={`上一${unit}（→）`}>
+          <NavBtn dark onClick={prev} disabled={atStart} label={t('上一{u}（→）', { u: unit })}>
             <ChevronRight className="size-5" />
           </NavBtn>
           <JumpBox m={m} range={shown} onPick={onPick} dark />
           {m.faces && (
-            <NavBtn dark onClick={() => setSingleFace(!singleFace)} label={singleFace ? '显示整叶' : '只看单面（放得更大）'}>
-              <span className="px-0.5 text-xs">{singleFace ? '整叶' : '单面'}</span>
+            <NavBtn dark onClick={() => setSingleFace(!singleFace)} label={singleFace ? t('显示整叶') : t('只看单面（放得更大）')}>
+              <span className="px-0.5 text-xs">{singleFace ? t('整叶') : t('单面')}</span>
             </NavBtn>
           )}
           <span className="mx-0.5 inline-flex items-center rounded border border-paper/20">
             {(
               [
-                ['all', '全图', '整张放进屏幕（0）'],
-                ['w', '适宽', '宽度占满，从右上角读起'],
-                ['h', '适高', '高度占满，从右边读起'],
+                ['all', msg('全图'), msg('整张放进屏幕（0）')],
+                ['w', msg('适宽'), msg('宽度占满，从右上角读起')],
+                ['h', msg('适高'), msg('高度占满，从右边读起')],
               ] as const
-            ).map(([k, t, tip]) => (
+            ).map(([k, label, tip]) => (
               <button
                 key={k}
                 onClick={() => fit(k)}
-                title={tip}
+                title={t(tip)}
                 aria-pressed={mode === k}
                 className={`px-1.5 py-0.5 text-xs ${mode === k ? 'bg-paper/20' : 'hover:bg-paper/10'}`}
               >
-                {t}
+                {t(label)}
               </button>
             ))}
           </span>
-          <NavBtn dark onClick={zoomOut} disabled={!zoomed} label="缩小（−）">
+          <NavBtn dark onClick={zoomOut} disabled={!zoomed} label={t('缩小（−）')}>
             <Minus className="size-4" />
           </NavBtn>
-          <span className="w-10 text-center text-xs tabular-nums opacity-70" title="相对全图的倍数">
+          <span className="w-10 text-center text-xs tabular-nums opacity-70" title={t('相对全图的倍数')}>
             {Math.round(v.s * 100)}%
           </span>
-          <NavBtn dark onClick={zoomIn} label="放大（+）">
+          <NavBtn dark onClick={zoomIn} label={t('放大（+）')}>
             <Plus className="size-4" />
           </NavBtn>
-          <ToneBtn t={tone} dark />
+          <ToneBtn tone={tone} dark />
           {shareUrl && <ShareBtn dark url={() => shareUrl(idx, half ? face : m.faces ? 'a' : undefined)} />}
-          <NavBtn dark onClick={() => setThumbs(!thumbs)} active={thumbs} label={thumbs ? '收起缩略图' : '显示缩略图'}>
+          <NavBtn dark onClick={() => setThumbs(!thumbs)} active={thumbs} label={thumbs ? t('收起缩略图') : t('显示缩略图')}>
             <GalleryHorizontal className="size-4" />
           </NavBtn>
           {onJump && (
@@ -613,13 +626,13 @@ export function ScanOverlay({ m, range, idx, approx, face = 'a', onPick, onJump,
                 onJump(idx, half ? face : undefined);
                 onClose();
               }}
-              label="正文跳到此页"
+              label={t('正文跳到此页')}
             >
               <ScanSearch className="size-5" />
-              <span className="hidden sm:inline">正文跳到此页</span>
+              <span className="hidden sm:inline">{t('正文跳到此页')}</span>
             </NavBtn>
           )}
-          <NavBtn dark onClick={onClose} label="关闭（Esc）">
+          <NavBtn dark onClick={onClose} label={t('关闭（Esc）')}>
             <X className="size-5" />
           </NavBtn>
         </div>
@@ -631,11 +644,11 @@ export function ScanOverlay({ m, range, idx, approx, face = 'a', onPick, onJump,
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         className={`relative min-h-0 flex-1 touch-none overflow-hidden select-none ${zoomed ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`}
-        title={zoomed ? '拖动平移，双击复原' : '双击或滚轮放大，左右滑动翻页'}
+        title={zoomed ? t('拖动平移，双击复原') : t('双击或滚轮放大，左右滑动翻页')}
       >
         {z.bw > 0 && (
           <div className="absolute top-0 left-0" style={{ width: z.bw * v.s, height: z.bh * v.s, transform: `translate(${v.x}px, ${v.y}px)` }}>
-            <Leaf m={m} p={p} half={half} face={face} src={scanUrl(m, p)} hdSrc={wantHd ? scanUrl(m, p, 'hd') : undefined} alt={`书影 ${name}`} filter={tone.filter} />
+            <Leaf m={m} p={p} half={half} face={face} src={scanUrl(m, p)} hdSrc={wantHd ? scanUrl(m, p, 'hd') : undefined} alt={t('书影 {name}', { name })} filter={tone.filter} />
           </div>
         )}
       </div>
@@ -654,6 +667,7 @@ function PanelImage({ m, p, half, face, lens, name, onOpen, filter }: { m: ScanM
   const cw = half ? p.w / 2 : p.w;
   const { box, vp, bw, bh } = useFit(cw, p.h);
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  const t = useT();
   const R = 90; // 放大镜半径
   const Z = 3; // 放大倍数
   const lensSrc = hasHd(m, p) ? scanUrl(m, p, 'hd') : scanUrl(m, p);
@@ -669,12 +683,12 @@ function PanelImage({ m, p, half, face, lens, name, onOpen, filter }: { m: ScanM
             setAt({ x: e.clientX - r.left, y: e.clientY - r.top });
           }}
           onPointerLeave={() => setAt(null)}
-          title="看大图"
-          aria-label={`看大图：${name}`}
+          title={t('看大图')}
+          aria-label={t('看大图：{name}', { name })}
           className={`absolute ${lens ? 'cursor-none' : 'cursor-zoom-in'}`}
           style={{ width: bw, height: bh, left: (vp.w - bw) / 2, top: (vp.h - bh) / 2 }}
         >
-          <Leaf m={m} p={p} half={half} face={face} src={scanUrl(m, p)} alt={`书影 ${name}`} filter={filter} />
+          <Leaf m={m} p={p} half={half} face={face} src={scanUrl(m, p)} alt={t('书影 {name}', { name })} filter={filter} />
           {lens && at && (
             <span
               aria-hidden
@@ -719,6 +733,7 @@ export function ScanPanel({
 }: Props & { compact?: boolean; mark?: boolean; onMark?: (v: boolean) => void }) {
   const [zoom, setZoom] = useState(false);
   const tone = useTone();
+  const t = useT();
   const [thumbs, setThumbs] = usePersistentState('dao-reader-scan-thumbs', false);
   const [lens, setLens] = usePersistentState('dao-reader-scan-lens', true);
   usePrefetch(m, idx);
@@ -732,32 +747,32 @@ export function ScanPanel({
   const prev = () => (half && face === 'b' ? onPick(idx, 'a') : onPick(Math.max(0, idx - 1), half ? 'b' : undefined));
   const atEnd = idx >= last && (!half || face === 'b');
   const atStart = idx <= 0 && (!half || face === 'a');
-  const name = pageName(m, p) + (half ? ` ${face}面` : '');
-  const unit = half ? '面' : '页';
+  const name = pageName(m, p) + (half ? ` ${t('{face}面', { face })}` : '');
+  const unit = t(half ? msg('面') : msg('页'));
   return (
-    <aside data-print-hide aria-label="书影" className="flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper-2/60">
+    <aside data-print-hide aria-label={t('书影')} className="flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper-2/60">
       <div className="flex items-center gap-1 border-b border-line px-2 py-1">
         <span className="min-w-0 truncate px-1 text-xs text-ink-soft" title={m.edition_name}>
-          {compact ? <Count m={m} idx={idx} range={shown} /> : `书影 · ${m.edition_name}`}
+          {compact ? <Count m={m} idx={idx} range={shown} /> : `${t('书影')} · ${m.edition_name}`}
         </span>
         <span className="ml-auto flex shrink-0 items-center gap-0.5">
           <JumpBox m={m} range={shown} onPick={onPick} />
           {onMark && (
-            <NavBtn onClick={() => onMark(!mark)} active={mark} label={mark ? '不在正文里标出' : '在正文里标出这一面对应的文字'}>
+            <NavBtn onClick={() => onMark(!mark)} active={mark} label={mark ? t('不在正文里标出') : t('在正文里标出这一面对应的文字')}>
               <Highlighter className="size-4" />
             </NavBtn>
           )}
           {!compact && (
-            <NavBtn onClick={() => setLens(!lens)} active={lens} label={lens ? '关闭放大镜' : '放大镜：鼠标移到图上看局部'}>
+            <NavBtn onClick={() => setLens(!lens)} active={lens} label={lens ? t('关闭放大镜') : t('放大镜：鼠标移到图上看局部')}>
               <Search className="size-4" />
             </NavBtn>
           )}
-          <ToneBtn t={tone} />
+          <ToneBtn tone={tone} />
           {shareUrl && <ShareBtn url={() => shareUrl(idx, half ? face : undefined)} />}
-          <NavBtn onClick={() => setThumbs(!thumbs)} active={thumbs} label={thumbs ? '收起缩略图' : '显示本卷缩略图'}>
+          <NavBtn onClick={() => setThumbs(!thumbs)} active={thumbs} label={thumbs ? t('收起缩略图') : t('显示本卷缩略图')}>
             <GalleryHorizontal className="size-4" />
           </NavBtn>
-          <NavBtn onClick={onClose} label="收起书影">
+          <NavBtn onClick={onClose} label={t('收起书影')}>
             <X className="size-4" />
           </NavBtn>
         </span>
@@ -765,7 +780,7 @@ export function ScanPanel({
       <PanelImage m={m} p={p} half={half} face={face} lens={lens && !compact} name={name} onOpen={() => setZoom(true)} filter={tone.filter} />
       <div className="flex flex-col gap-0.5 border-t border-line px-1 py-1">
         <div className="flex items-center gap-0.5">
-          <NavBtn onClick={next} disabled={atEnd} label={`下一${unit}`}>
+          <NavBtn onClick={next} disabled={atEnd} label={t('下一{u}', { u: unit })}>
             <ChevronLeft className="size-4" />
           </NavBtn>
           <span className="min-w-0 flex-1 truncate text-center text-sm">
@@ -777,17 +792,17 @@ export function ScanPanel({
               <button
                 onClick={onFollow}
                 className="ml-1.5 text-xs text-ink-soft underline underline-offset-2 hover:text-cinnabar"
-                title="书影回到正文读到的地方，并随正文翻页"
+                title={t('书影回到正文读到的地方，并随正文翻页')}
               >
-                回到正文处
+                {t('回到正文处')}
               </button>
             )}
           </span>
-          <NavBtn onClick={prev} disabled={atStart} label={`上一${unit}`}>
+          <NavBtn onClick={prev} disabled={atStart} label={t('上一{u}', { u: unit })}>
             <ChevronRight className="size-4" />
           </NavBtn>
           {onJump && (
-            <NavBtn onClick={() => onJump(idx, half ? face : undefined)} label="正文跳到此页">
+            <NavBtn onClick={() => onJump(idx, half ? face : undefined)} label={t('正文跳到此页')}>
               <ScanSearch className="size-4" />
             </NavBtn>
           )}

@@ -3,6 +3,8 @@
  */
 import { useMemo } from 'react';
 import { TERMS, termsOfYear, ymdOf } from '../lib/calendar';
+import { useT } from '../i18n';
+import { zhName, zhOnly } from '../i18n/names';
 
 /** 太阳黄经 → 盘上坐标 */
 const pt = (lam: number, r: number, c = 150) => {
@@ -43,12 +45,13 @@ const SEASONS: [number, number, string, string][] = [
 export function TermDial({ n, className = '' }: { n: number; className?: string }) {
   const { lam, cur, next, left } = useMemo(() => sunAt(n), [n]);
   const [nx, ny] = pt(lam, 104);
+  const t = useT();
   return (
     <svg
       viewBox="0 0 300 300"
       className={className}
       role="img"
-      aria-label={`二十四节气盘：时在${cur}，距${next}还有${left}日`}
+      aria-label={t('二十四节气盘：时在{cur}，距{next}还有{n}日', { cur: zhName(cur), next: zhName(next), n: left })}
     >
       <circle cx="150" cy="150" r="146" fill="none" stroke="var(--c-line)" />
       <circle cx="150" cy="150" r="120" fill="none" stroke="var(--c-line)" />
@@ -82,7 +85,7 @@ export function TermDial({ n, className = '' }: { n: number; className?: string 
               fill={on ? 'var(--c-cinnabar)' : 'var(--c-ink-soft)'}
               fontWeight={on ? 700 : 400}
             >
-              {t}
+              {zhOnly(t)}
             </text>
           </g>
         );

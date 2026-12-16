@@ -7,6 +7,7 @@ import { BiliPlayerProvider } from './contexts/BiliPlayer';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { CONTACT_EMAIL, mailto } from './lib/contact';
 import { useTitle } from './lib/useTitle';
+import { LangProvider, tn, useT } from './i18n';
 
 // 各页面按路由拆包（首页也拆：每日一段、历日与圣诞的数据只有首页用，不压在每页都要下的主包里）
 const Home = lazy(() => import('./pages/Home'));
@@ -20,32 +21,36 @@ const TextInfo = lazy(() => import('./pages/TextInfo'));
 const HuiziInfo = lazy(() => import('./pages/HuiziInfo'));
 
 function NotFound() {
-  useTitle('页面不存在');
+  const t = useT();
+  useTitle(t('页面不存在'));
   return (
     <div className="mx-auto max-w-xl py-16 text-center sm:py-24">
-      <p className="font-kai text-6xl text-cinnabar">无</p>
-      <h1 className="mt-5 font-kai text-2xl tracking-title">此页不存在</h1>
-      <p className="mt-2 text-sm text-ink-soft">网址可能有误，或者这一页已经移走。可以检索经文，或从下面回到常用的地方。</p>
+      <p className="font-kai text-6xl text-cinnabar">{t('无')}</p>
+      <h1 className="mt-5 font-kai text-2xl tracking-title">{t('此页不存在')}</h1>
+      <p className="mt-2 text-sm text-ink-soft">{t('网址可能有误，或者这一页已经移走。可以检索经文，或从下面回到常用的地方。')}</p>
       <GlobalSearch className="mx-auto mt-6 max-w-sm" />
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         <Link to="/" className="btn btn-accent">
-          返回首页
+          {t('返回首页')}
         </Link>
         <Link to="/daozang" className="btn">
-          道藏
+          {t('道藏')}
         </Link>
         <Link to="/huizi" className="btn">
-          讳字
+          {t('讳字')}
         </Link>
         <Link to="/about" className="btn">
-          关于本站
+          {t('关于本站')}
         </Link>
       </div>
       <p className="mt-8 text-xs text-ink-soft">
-        若是从本站某处点进来的，烦请来信告知：
-        <a href={mailto(`【页面不存在】${location.pathname}`)} className="underline underline-offset-2 hover:text-cinnabar">
-          {CONTACT_EMAIL}
-        </a>
+        {tn('若是从本站某处点进来的，烦请来信告知：{mail}', {
+          mail: (
+            <a href={mailto(`【页面不存在】${location.pathname}`)} className="underline underline-offset-2 hover:text-cinnabar">
+              {CONTACT_EMAIL}
+            </a>
+          ),
+        })}
       </p>
     </div>
   );
@@ -53,6 +58,7 @@ function NotFound() {
 
 export default function App() {
   return (
+    <LangProvider>
     <ThemeProvider>
       <BrowserRouter>
         {/* 道韵播放器在路由外层：换页时不卸载，边听边读 */}
@@ -81,5 +87,6 @@ export default function App() {
         </BiliPlayerProvider>
       </BrowserRouter>
     </ThemeProvider>
+    </LangProvider>
   );
 }
