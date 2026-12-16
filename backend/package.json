@@ -28,7 +28,9 @@
     "kanripo:convert": "tsx scripts/kanripo/convert.ts",
     "kanripo:composites": "tsx scripts/kanripo/build-composites.ts",
     "kanripo:line-review": "tsx scripts/kanripo/line-review.ts",
-    "daily": "tsx scripts/daily.ts"
+    "daily": "tsx scripts/daily.ts",
+    "proof:build": "tsx scripts/proof/build.ts",
+    "proof:apply": "tsx scripts/proof/apply.ts"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.0",

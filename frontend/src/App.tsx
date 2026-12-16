@@ -19,6 +19,8 @@ const Daoshi = lazy(() => import('./pages/Daoshi'));
 const About = lazy(() => import('./pages/About'));
 const TextInfo = lazy(() => import('./pages/TextInfo'));
 const HuiziInfo = lazy(() => import('./pages/HuiziInfo'));
+// 书影校字：只在开发服务器上有（读写 docs/gaps 的清单），生产构建里整个去掉
+const Proof = import.meta.env.DEV ? lazy(() => import('./pages/Proof')) : null;
 
 function NotFound() {
   const t = useT();
@@ -80,6 +82,7 @@ export default function App() {
                 <Route path="daoshi" element={<Daoshi />} />
                 <Route path="audio" element={<Audio />} />
                 <Route path="about" element={<About />} />
+                {Proof && <Route path="proof" element={<Proof />} />}
                 <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>

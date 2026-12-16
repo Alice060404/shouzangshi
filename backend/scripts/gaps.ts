@@ -21,6 +21,7 @@
  *   26-无叶码经.csv    正文里没有底本叶码 [页:] 的经（书影无法按叶自动对上）
  *   18-识典经分卷.csv  （由 npm run books:convert 生成，这里只登记）按识典编号整理的书的自动分卷
  *   27-三家本书影待对.csv （由 npm run scans:build 生成，这里只登记）三家本书影对不上、不出书影的卷
+ *   32-书影校字.csv     （由 npm run proof:build 生成，这里只登记）有三家本书影的缺字 ⬤、[缺]、□，每处一行，供校字页 /proof 对照书影认字
  *   28-道韵曲目待补.csv  （人工整理，只登记）道韵页曲目清单
  *   29-道韵失效.csv、30-道韵最初出处待补.csv （由 npm run audio:check 生成，只登记）
  *   31-名经简介草稿.csv （人工整理，只登记）名经的简介与异名草稿，核定后由 npm run catalog:drafts 写进 data/title-alts.json
@@ -1094,6 +1095,18 @@ const sjbRow = (() => {
   const filled = sjbRecs.rows.filter((r) => r[col('实际起始（填）')]?.trim()).length;
   return `| [${SJB_FILE}](${SJB_FILE}) | ${open.length} 卷（${new Set(open.map((r) => r[0])).size} 部；已填起始的 ${filled}） | 书影（三家本《道藏》）每栏一叶，按漢籍リポジトリ的三家本锚点与各卷叶数排出每卷从哪一栏起，再拿影像的墨量与原文每叶字数比对核实；这里是排不出、比对也分不清，因而不出书影的卷（由 \`npm run scans:build\` 生成）。「推算起始」是最可能的位置，「为什么没对上」写推算与比对的情况 | 打开 Internet Archive 的三家本扫描（daozang05_202201，第几册即 daozangNN），找到这一卷开头那一栏，按印刷页码（每页右下角，如「一—四一七」）在「实际起始（填）」写「册-页-栏」（如 \`1-417-中\`），重跑 \`npm run scans:sjb\` 与 \`npm run scans:build\`。重跑时已填的保留，对上的标「已对上」留在表末 |\n`;
 })();
+const PROOF_FILE = '32-书影校字.csv';
+const proofRow = (() => {
+  if (!fs.existsSync(path.join(OUT, PROOF_FILE))) return '';
+  const { head, rows } = readCsvRecords(path.join(OUT, PROOF_FILE));
+  const col = (name: string) => head.indexOf(name);
+  const open = rows.filter((r) => r[col('状态')] !== '已改');
+  const kind = (k: string) => open.filter((r) => r[col('类型')] === k).length;
+  const filled = open.filter((r) => r[col('改为（填）')]?.trim()).length;
+  const noLine = open.filter((r) => !r[col('行')]).length;
+  const unread = open.filter((r) => r[col('改为（填）')]?.trim() === '不辨').length;
+  return `| [${PROOF_FILE}](${PROOF_FILE}) | ${open.length}（⬤ ${kind('⬤')}、[缺] ${kind('[缺]')}、□ ${kind('□')}；已填 ${filled}，其中「不辨」${unread}；已改 ${rows.length - open.length}） | 漢籍リポジトリ的经里、所在那一面有三家本书影的缺字，每处一行（由 \`npm run proof:build\` 生成）：⬤ 录入时未识别的字，[缺] 外字与转换不了的组字式，□ 原文缺字（三家本与漢籍リポジトリ所据是同一底本，多半也是空的，但也有印得出的）。「行」「字」是在源文件里查到的底本行款位置（源文件每行即底本一行；查不到的 ${noLine} 处只能看整面）。没有书影的缺字（如《道藏辑要》各经、《易林》的 ⬤）不在此表，见第 5 项 | 开发服务器上打开 \`/proof\`（\`npm run dev\`）：左边是这一面的书影、框出大致位置，右边是这一面的录文与上下文，认出的字填进「改为」回车即存进本表；看不清选「不辨」，原是圈号等选「非缺字」，□ 在书影上也是空的选「原书亦缺」。填好后 \`npm run proof:apply\` 改进库里那几卷与 \`.kanripo/data-punct\`、\`.kanripo/data\` 的同一卷，改过的行标「已改」留在表末。填「不辨」的是三家本上也看不清的，要另查《中华道藏》（「《中华道藏》位置」列）、涵芬楼原本或其他版本，查到后把字改填进「改为」再跑 proof:apply。重跑时已填的保留 |\n`;
+})();
 const pgRows = texts
   .filter((t) => !pagedTexts.has(t.id))
   .sort((a, b) => Number(!a.dz_no) - Number(!b.dz_no) || (a.dz_no ?? 0) - (b.dz_no ?? 0) || a.id.localeCompare(b.id))
@@ -1182,7 +1195,7 @@ ${glyphRows}${cxRow}| [4-外字.csv](4-外字.csv) | ${n4} | 源文件中的外�
 | [5-缺字.csv](5-缺字.csv) | ${n5} 卷 | 缺字：□ ${boxes} 处（原文缺字，${kindTexts[0].size} 部）；⬤ ${dots} 处（录入时未能识别的字，${kindTexts[1].size} 部）；[缺] ${ques} 处（录不进来的字，多为外字、私用区字符与转换不了的组字式，见第 4 项与无法转换清单；${kindTexts[2].size} 部） | ⬤ 多可对照影印本认出；□ 多为底本本身漫漶，需对照其他版本（如《中华道藏》、藏外刊本）补正，并在校记中注明出处 |
 ${selfRow}${shRow}${lrRow}| [9-时代不详.csv](9-时代不详.csv) | ${n9 - n9Done}${n9Done ? `（另有已填、导入后已改正的 ${n9Done} 部留在表末）` : ''}${shidian.length ? `（识典书目有朝代的 ${n9Hint}，可作「建议时代」的 ${eraRows.filter((r) => r[9]).length}，其中存疑 ${n9Doubt}）` : ''} | 目录没写时代、撰者也没有朝代的经（检索的「朝代」筛选里归入「不详」）。「朝代（识典）」起各列取自识典古籍书目，见说明 | 据《道藏通考》《中华道藏》提要等查成书时代，填「时代（填）」（如「唐」「北宋」）；托名、说法不一等给读者的话填「时代说明（填）」（经目信息页显示在朝代下面）。「建议时代」「建议说明」据识典书目按规则生成，2026-12-04 已全部照抄进两个「填」列并导入，可逐条改。填好后重新导入那部经（\`npm run import -- .kanripo/data --only 编号\`；自行整理的经导入 \`data\`）即改正；已改正的行标「已改正」，不要删 |
 ${n10 === null ? '' : `| [10-识典书目未收.csv](10-识典书目未收.csv) | ${n10}（未收 ${n10By((r) => r.verdict === '未收')}；有相近的经、待核 ${n10By((r) => r.verdict !== '未收')}） | 识典古籍「道教部」书目（项目负责人整理，\`docs/gaps/file/道教部书目\`）中有、本站没有的书，同名的合成一行。按出处排：中华续道藏 ${n10By((r) => r.src === '中华续道藏')}、藏外道书 ${n10By((r) => r.src === '藏外道书')}、其他 ${n10By((r) => r.src === '其他')}、敦煌吐鲁番写本 ${n10By((r) => r.src === '敦煌吐鲁番写本')} | 「判断」不是「未收」的先看「本站相近的经」，确是同一部的在「处理（填）」填「已收」；要收的找底本按数据规范整理导入，填「待收」或「不收」。重跑时已填的保留 |
-`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${auRows}${sumRow}
+`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${proofRow}${auRows}${sumRow}
 说明
 ${shidian.length ? `- 识典古籍书目共 ${shidian.length} 条，本站已收的 ${shidianCovered} 条（DZ 编号相同，或经名相同；《道藏》的另一份目录、《道藏辑要》经名相近的也算，本站 DZ 1–1487 俱全，对不上的只是写法不同）。
   出处是据识典编号的前缀推断的：DZ《道藏》，LSDZ 等《道藏》的另一份目录，JYH、JYJ《道藏辑要》，ZWDS 藏外道书，ZHXDZ 中华续道藏，PC 与 Or.、LM、Дх 敦煌吐鲁番写本。

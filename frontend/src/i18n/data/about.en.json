@@ -347,7 +347,8 @@
         "The calendar rules and birthday notes, the notes on the divisions of the Three Caverns and Four Supplements, and the introductions to the chants are now in Traditional Chinese and English; in the English interface, lunar dates, the sexagenary cycle, solar terms and festival names stay in Chinese with English beside them",
         "The 119 events of History across its nine periods are now in Traditional Chinese and English; the period names in the catalogue follow the interface language too",
         "The summaries and dating notes on catalogue pages are now in Traditional Chinese and English",
-        "The site’s source code and the scriptures it has entered and edited are now public on GitHub; see “About · License and citation”"
+        "The site’s source code and the scriptures it has entered and edited are now public on GitHub; see “About · License and citation”",
+        "Checked against the scans of the Sanjiaben Daozang, 69 characters that could not be read at transcription (⬤) have been filled in"
     ]],
     ["2026-12-14", [
         "The _Yunzhuan Duren miaojing_ 云篆度人妙经 can be compared with the Cloud Seal script of the original: click “Cloud Seal” in the toolbar to show the original’s Cloud Seal beside each character (glyph images from the open-source font Yunzhuan Duren jing 云篆度人经 compiled by Zhibi zhi long 执笔之龙)",

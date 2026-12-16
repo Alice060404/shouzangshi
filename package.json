@@ -38,7 +38,9 @@
     "kanripo:fetch": "npm run kanripo:fetch -w backend --",
     "kanripo:convert": "npm run kanripo:convert -w backend --",
     "kanripo:composites": "npm run kanripo:composites -w backend --",
-    "kanripo:line-review": "npm run kanripo:line-review -w backend --"
+    "kanripo:line-review": "npm run kanripo:line-review -w backend --",
+    "proof:build": "npm run proof:build -w backend",
+    "proof:apply": "npm run proof:apply -w backend --"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

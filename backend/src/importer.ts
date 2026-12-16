@@ -486,6 +486,51 @@ export async function importData(db: Database.Database, root: string, opts: Impo
   return report;
 }
 
+/**
+ * 只改一卷的正文（书影校字 npm run proof:apply 用）：与导入同样解析、转繁简、重建检索，经的元数据与别的卷都不动。
+ * 正文有标记错误时抛错，不写库。之后要调用 rebuildHuiziOcc。
+ */
+export async function updateVolumeRaw(
+  db: Database.Database,
+  textId: string,
+  juan: number,
+  text: string,
+  glyphIndex: Record<string, string> = {}
+): Promise<void> {
+  const t = db.prepare('SELECT title_s, title_alt, script FROM texts WHERE id = ?').get(textId) as
+    | { title_s: string; title_alt: string; script: string }
+    | undefined;
+  const v = db.prepare('SELECT id, title_s FROM volumes WHERE text_id = ? AND juan_no = ?').get(textId, juan) as
+    | { id: number; title_s: string }
+    | undefined;
+  if (!t || !v) throw new Error(`库里没有 ${textId} 卷 ${juan}`);
+  const parsed = parseVolume(text.replace(/\r\n?/g, '\n').normalize('NFC'));
+  const errors = parsed.issues.filter((i) => i.level === 'error');
+  if (errors.length) throw new Error(`${textId} 卷 ${juan} 标记有误：${errors.map((e) => e.msg).join('；')}`);
+  const doc = normalizePunct(parsed.doc).doc;
+  const raw = stringify(doc);
+  const conv = await loadConverters();
+  const toOther = t.script === 'simp' ? conv.toT : conv.toS;
+  const docOther = mapText(doc, toOther);
+  const docS = t.script === 'simp' ? doc : docOther;
+  const docT = t.script === 'simp' ? docOther : doc;
+  const plain = toPlain(docS, glyphIndex);
+  const alts = (JSON.parse(t.title_alt || '[]') as string[]).map((s) => (t.script === 'simp' ? s : conv.toS(s)));
+  db.transaction(() => {
+    db.prepare('UPDATE volumes SET raw=?, raw_hash=?, doc_s=?, doc_t=?, body=?, notes=?, chars=? WHERE id=?').run(
+      raw,
+      createHash('sha1').update(raw).digest('hex'),
+      JSON.stringify(docS),
+      JSON.stringify(docT),
+      plain.body,
+      plain.notes,
+      (({ body, notes }) => [...(body + notes).replace(/\s/g, '')].length)(toPlain(doc, glyphIndex)),
+      v.id
+    );
+    indexVolume(db, { id: v.id, title: indexTitle(t.title_s, v.title_s, alts), body: plain.body, notes: plain.notes });
+  })();
+}
+
 /** 报告 → Markdown */
 export function reportToMarkdown(r: ImportReport): string {
   const count = (s: TextReport['status']) => r.texts.filter((t) => t.status === s).length;

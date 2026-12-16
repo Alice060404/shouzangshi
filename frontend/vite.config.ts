@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from 'vite';
+import { daoProof } from './scripts/proof-dev';
 
 /** public/ 中要预缓存的文件（离线时页面外壳要用到） */
 const PUBLIC_PRECACHE = [
@@ -128,7 +129,7 @@ function daoSeoData(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), daoServiceWorker(), daoFonts(loadEnv(mode, process.cwd(), 'VITE_').VITE_ASSET_BASE_URL ?? ''), daoScans(), daoSeoData()],
+  plugins: [react(), tailwindcss(), daoServiceWorker(), daoFonts(loadEnv(mode, process.cwd(), 'VITE_').VITE_ASSET_BASE_URL ?? ''), daoScans(), daoProof(), daoSeoData()],
   server: {
     port: 5173,
     // API_TARGET：后端不在 3000 端口时用（如 API_TARGET=http://localhost:3001）
