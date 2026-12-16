@@ -341,6 +341,9 @@
     }
   ],
   "changelog": [
+    ["2026-12-16", [
+        "Chants grew from 52 to 417 recordings, adding morning and evening liturgies, scripture chants, spirit incantations, precious invocations, and regional chant styles and rituals from temples across the country"
+    ]],
     ["2026-12-15", [
         "The interface can be switched between Simplified Chinese, Traditional Chinese and English with the language button at the top right of the header (marked 简, 繁 or EN); scriptures, titles and taboo glyphs stay in the original",
         "“About” and the section introductions on the home page are now in Traditional Chinese and English too",

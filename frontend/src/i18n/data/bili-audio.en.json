@@ -1,54 +1,1253 @@
 {
-  "A01": { "intro": "Live recording of the morning liturgy of a Quanzhen public monastery, with the Chengqing chant 澄清韵, the Eight Great Spirit Incantations, the Qingjing jing 清静经, the Xinyin jing 心印经 and the precious invocations of the morning service." },
-  "A02": { "intro": "Live recording of the evening liturgy at Zixiao Palace 紫霄宫 on Mount Wudang, with Pacing the Void, the Jiuku jing 救苦经, the Shengtian jing 生天经, the Jieyuan jing 解冤经 and the precious invocations of the evening service." },
-  "A03": { "intro": "Live recording of the Zhengyi morning and evening liturgy on Mount Longhu 龙虎山, showing the beat and rhythm of Zhengyi chant and the tradition of the patriarchs’ precious invocations." },
-  "A04": { "intro": "Live recording of the full-altar morning liturgy at Zixiao Palace on Mount Wudang, combining the Quanzhen shifang style with features of Wudang Daoist music." },
-  "A05": { "intro": "The first great chant that opens the morning liturgy: “jade and jasper ring out, the ten directions are purified”; a model performance in the shifang style of the White Cloud Temple 白云观 in Beijing." },
-  "A06": { "intro": "Live recording of the shifang “slow Chengqing” and “Diaogua” sung in sequence; clear, calm and settling to the mind." },
-  "A07": { "intro": "The Pacing the Void chant is slow and drawn out; it is said to imitate the sound of immortals walking through the void." },
-  "A08": { "intro": "A hymn often used in fasting and offering rites and in great birthday rituals, with bells and chimes sounding together in solemn order." },
-  "A09": { "intro": "The “Five Offerings” hymn of incense, flowers, lamps, ointment and fruit in ritual (no separate recording of the Gongzhai zhou 供斋咒 by 宇静道人 was found, so this similar chant stands in for it)." },
-  "B01": { "intro": "An essential scripture recited in every morning service, chanted clearly and calmly in the Qingwei style; good for following along with the text." },
-  "B02": { "intro": "A full reading of all eighty-one chapters of the Daodejing 道德经 (an original spoken reading is used instead)." },
-  "B03": { "intro": "The first scripture of the Zhengtong Daozang 正统道藏, a remastered chanting in the Longhu style." },
-  "B04": { "intro": "A scripture always recited when worshipping the Dipper and praying for peace; the ritual version of the White Cloud Temple in Beijing." },
-  "B05": { "intro": "The Longhu version of the Sanguan jing 三官经, often recited at the Three Primes festivals and in daily prayers for blessing." },
-  "B06": { "intro": "A short scripture at the heart of the morning service and inner-alchemy practice: “the three grades of the highest medicine: spirit, qi and essence”." },
-  "B07": { "intro": "The three hundred or so words of the Huangdi Yinfu jing 黄帝阴符经 chanted to guqin accompaniment; clear and archaic." },
-  "B08": { "intro": "A core scripture of thunder rites and the Zhengyi school; the recitation of the Celestial Master Palace 天师宫 in Yongxiu." },
-  "B09": { "intro": "A scripture of the morning service and daily recitation, in the chant of Longmen Cave 龙门洞." },
-  "B10": { "intro": "A scripture often recited in the evening service and in rites for the dead, in the Maoshan style." },
-  "B11": { "intro": "A scripture of Dipper worship for long life; the traditional Southern Min 闽南语 intonation keeps old sounds and rhythms." },
-  "B12": { "intro": "A scripture often recited in the evening service and in rites for releasing grievances and sins, in the Maoshan style." },
-  "B13": { "intro": "A short scripture often recited in the evening service and in prayers for peace and averting disaster, in the shifang style of Longmen Cave." },
-  "B14": { "intro": "An important scripture in the temples of the southeast coast and in the cult of the Heavenly Consort (Mazu)." },
-  "B15": { "intro": "A famous text often used in Quanzhen liturgy and self-examination, recited in the Wudang style." },
-  "C01": { "intro": "The Eight Great Spirit Incantations that open the morning liturgy (purifying the heart, mouth and body, calming the earth god, purifying heaven and earth, offering incense, golden light, and Xuanyun)." },
-  "C02": { "intro": "A collection of the Golden Light Incantation as chanted in the traditions of various schools (with subtitles of the words), for comparing by ear." },
-  "C03": { "intro": "“The Dao is learned through the heart, and the heart is conveyed by incense”: the incantation always recited when offering incense in the morning and evening services and in rituals." },
-  "C04": { "intro": "The protective spirit incantation of Marshal Wang Lingguan, often heard in the morning service and in rites guarding the altar." },
-  "C05": { "intro": "A great protective incantation at the core of the Northern Emperor tradition (宇静道人 has only the Tianpeng precious invocation, so this entry uses the original release by Qingwei Daozong)." },
-  "C06": { "intro": "The spirit incantation that accompanies Dipper worship and the Dipper scriptures, in the intonation of Zixiao Palace on Mount Wudang." },
-  "C07": { "intro": "The chant of the purifying rite that opens and cleanses the altar in fasting and offering rituals, in the shifang style of the White Cloud Temple in Beijing." },
-  "D01": { "intro": "A precious invocation praising the holy names of the Three Pure Ones together (there is also a collection of precious invocations by 宇静道人, BV17341147oz)." },
-  "D02": { "intro": "The first invocation of the Four Sovereigns in the Quanzhen morning service, in the style of Zixiao Palace on Mount Wudang." },
-  "D03": { "intro": "A core precious invocation of the Quanzhen evening service and Dipper worship; the complete prostration version in the shifang style of Longmen Cave." },
-  "D04": { "intro": "A collection of the precious invocations of the Three Officials: the Heavenly Official who grants blessings, the Earthly Official who pardons sins, and the Water Official who releases from misfortune." },
-  "D05": { "intro": "The precious invocation of the Perfected Warrior, in the traditional chant of Mount Wudang." },
-  "D06": { "intro": "The precious invocation of the Celestial Master Zhang Daoling 张道陵, patriarch of Zhengyi, recited in both Zhengyi and Quanzhen evening services." },
-  "D07": { "intro": "The precious invocation of the Heavenly Worthy of the Sound of Thunder, often recited at the end of the morning service and before the Yushu jing 玉枢经." },
-  "D08": { "intro": "The precious invocation of the Heavenly Worthy Taiyi Who Saves from Suffering, Great Emperor of Eastern Florescence; a core invocation of the evening service." },
-  "D09": { "intro": "“Xuanyuan responds and transforms, Wuqu divides from the Perfected”: the precious invocation of the evening service in gratitude for one’s parents." },
-  "D10": { "intro": "The precious invocation of the Lord Wenchang of Zitong, in the shifang style of Longmen Cave." },
-  "D11": { "intro": "The precious invocation of Wang Lingguan, in the shifang style of the Great Temple of Mount Nanyue 南岳大庙." },
-  "D12": { "intro": "The precious invocation of Patriarch Lü Dongbin 吕洞宾, in the Cantonese style of Fung Ying Seen Koon 蓬瀛仙馆 in Hong Kong." },
-  "D13": { "intro": "The precious invocation of Patriarch Qiu Chuji 丘处机, the Perfected Changchun." },
-  "D14": { "intro": "The precious invocation of the Three Mao Lords of Shangqing Maoshan, as handed down in Maoshan Daoist music." },
-  "E01": { "intro": "The Guangcheng style 广成韵, a representative intangible-heritage chant of southwestern Quanzhen: a live recording of the evening liturgy at Qingyang Palace 青羊宫 in Chengdu." },
-  "E02": { "intro": "Live recording of the morning liturgy on Maoshan 茅山, a famous Daoist mountain south of the Yangtze, with an archaic vocal style of its own." },
-  "E03": { "intro": "Live recording of the morning service at a Zhengyi temple in Shanghai, coloured by Jiangnan silk-and-bamboo music and local Daoist music." },
-  "E04": { "intro": "The Three Refuges section of the Lüzu chan 吕祖忏 in the Cantonese style of Lingnan, showing the character of Cantonese ritual music." },
-  "E05": { "intro": "The Qingwei morning liturgy recited in Southern Min, keeping features of the sounds of older Chinese." },
-  "F01": { "intro": "The famous Quanzhen Guangcheng piece Nanqing gong 南清宫, arranged for solo guqin by the Chengdu player Song Wenting 宋文庭." },
-  "F02": { "intro": "The traditional large guqin piece Shenren chang 神人畅, played by Juntianfang 钧天坊 (a national intangible-heritage research base)." }
+  "A01": {
+    "intro": "Live recording of the morning liturgy of a Quanzhen public monastery, with the Chengqing chant 澄清韵, the Eight Great Spirit Incantations, the Qingjing jing 清静经, the Xinyin jing 心印经 and the precious invocations of the morning service."
+  },
+  "A02": {
+    "intro": "Live recording of the evening liturgy at Zixiao Palace 紫霄宫 on Mount Wudang, with Pacing the Void, the Jiuku jing 救苦经, the Shengtian jing 生天经, the Jieyuan jing 解冤经 and the precious invocations of the evening service."
+  },
+  "A03": {
+    "intro": "Live recording of the Zhengyi morning and evening liturgy on Mount Longhu 龙虎山, showing the beat and rhythm of Zhengyi chant and the tradition of the patriarchs’ precious invocations."
+  },
+  "A04": {
+    "intro": "Live recording of the full-altar morning liturgy at Zixiao Palace on Mount Wudang, combining the Quanzhen shifang style with features of Wudang Daoist music."
+  },
+  "A05": {
+    "intro": "The first great chant that opens the morning liturgy: “jade and jasper ring out, the ten directions are purified”; a model performance in the shifang style of the White Cloud Temple 白云观 in Beijing."
+  },
+  "A06": {
+    "intro": "Live recording of the shifang “slow Chengqing” and “Diaogua” sung in sequence; clear, calm and settling to the mind."
+  },
+  "A07": {
+    "intro": "The Pacing the Void chant is slow and drawn out; it is said to imitate the sound of immortals walking through the void."
+  },
+  "A08": {
+    "intro": "A hymn often used in fasting and offering rites and in great birthday rituals, with bells and chimes sounding together in solemn order."
+  },
+  "A09": {
+    "intro": "The “Five Offerings” hymn of incense, flowers, lamps, ointment and fruit in ritual (no separate recording of the Gongzhai zhou 供斋咒 by 宇静道人 was found, so this similar chant stands in for it)."
+  },
+  "A10": {
+    "intro": "Live recording of the Quanzhen morning liturgy from Baxian Palace 八仙宫 in Xi’an, in the shifang style."
+  },
+  "A11": {
+    "intro": "Live recording of the Quanzhen evening liturgy from Baxian Palace 八仙宫 in Xi’an, in the shifang style."
+  },
+  "A12": {
+    "intro": "Standard half-altar morning liturgy demonstrated by Priest Meng Yuanhui 孟圆辉, clear in pronunciation and rhythm."
+  },
+  "A13": {
+    "intro": "Standard half-altar evening liturgy demonstrated by Priest Meng Yuanhui 孟圆辉, in the shifang style."
+  },
+  "A21": {
+    "intro": "The Chengqing chant in the traditional Wudang style, for comparison with the White Cloud Temple version."
+  },
+  "A22": {
+    "intro": "The Chengqing chant from Qianyuan Temple 乾元观 on Mount Mao, in the Maoshan style."
+  },
+  "A23": {
+    "intro": "The Chengqing chant in the Longhu style."
+  },
+  "A24": {
+    "intro": "The Chengqing chant in Cantonese from Fung Ying Seen Koon 蓬瀛仙馆 in Hong Kong."
+  },
+  "A25": {
+    "intro": "Pacing the Void from the Celestial Master Mansion on Mount Longhu."
+  },
+  "A26": {
+    "intro": "Pacing the Void from the City God Temple in Shanghai."
+  },
+  "A27": {
+    "intro": "Pacing the Void in the Zhejiang regional Daoist style."
+  },
+  "A28": {
+    "intro": "Pacing the Void chanted in the Cantonese style."
+  },
+  "A29": {
+    "intro": "The “Incense of the Three Treasures” chant in the shifang style of the White Cloud Temple 白云观."
+  },
+  "A30": {
+    "intro": "The “Incense of the Three Treasures” chant from Changchun Temple 长春观 in Wuhan."
+  },
+  "A31": {
+    "intro": "The “Three Offerings of Incense” chant from the City God Temple in Shanghai."
+  },
+  "A32": {
+    "intro": "The “Censing the Memorial” chant from Changchun Temple 长春观 in Wuhan, sung while censing ritual memorials."
+  },
+  "A33": {
+    "intro": "The “Opening the Heavenly Talisman” chant from Qiongtai Middle Temple on Mount Wudang."
+  },
+  "A34": {
+    "intro": "“Rolling Up the Bamboo Screen” (Daojuanlian), a classic tune of the Quanzhen shifang tradition from the White Cloud Temple 白云观."
+  },
+  "A35": {
+    "intro": "“Boat Going Downstream” (Xiashuichuan), a brisk traditional Daoist tune from Qiongtai on Mount Wudang."
+  },
+  "A36": {
+    "intro": "“Soul-Returning Incense” (Fanhunxiang) in the orthodox Quanzhen style, used in rites of salvation."
+  },
+  "A37": {
+    "intro": "“Flight of the White Crane” (Baihefei), a celebrated piece of Wudang Daoist music."
+  },
+  "A38": {
+    "intro": "“Plum Blossom Prelude” (Meihuayin) in the Zhejiang regional Daoist style."
+  },
+  "A39": {
+    "intro": "“Song of Cloud Music” (Yunlege), chanted when seeing off the deities at the close of a ritual."
+  },
+  "A40": {
+    "intro": "Master Meng Yuanhui chanting the Great and Small Invocations (Da Qiqing & Xiao Qiqing), standard Quanzhen opening liturgy pieces."
+  },
+  "A41": {
+    "intro": "Master Meng Yuanhui performing the Xiao Zan chant in traditional Shifang style."
+  },
+  "A42": {
+    "intro": "Huang Shizhen performing the classic liturgical tune White Crane in Flight (Baihe Fei), contrasting with the Wudang rendition."
+  },
+  "A43": {
+    "intro": "Huang Shizhen chanting the Morning Clarification (Chengqing) opening hymn, a clear rendition for comparison."
+  },
+  "A44": {
+    "intro": "Huang Shizhen singing the Grand Praise (Da Zan), a stately liturgical hymn used in major celebrations."
+  },
+  "A45": {
+    "intro": "Wang Mingyu singing the Double Diaogua chant in Zhejiang style, showing southern melodic ornament compared to Shifang style."
+  },
+  "A46": {
+    "intro": "Wudang Taihe Gong rendition combining Pacing the Void and Diaogua in honor of Zhenwu, in classic Wudang style."
+  },
+  "A47": {
+    "intro": "Fung Ying Seen Koon Cantonese-style Fanhunxiang chant, used in solemn rites for the departed."
+  },
+  "A48": {
+    "intro": "Maoshan Qianyuan Guan performing Willow Branch Rain (Liuzhi Yu), a meditative yin-mode liturgical chant."
+  },
+  "A49": {
+    "intro": "Malaysian Yuxu Gong preserving the Youming (Underworld) yin-mode chant from overseas Chinese Daoist liturgy."
+  },
+  "A50": {
+    "intro": "Malaysian Yuxu Gong performing the Great Salvific Invocation (Da Jiuku Yin) in traditional yin-mode liturgy."
+  },
+  "A51": {
+    "intro": "Traditional yin-mode liturgical piece San Na E, notable for its sweeping cadences in rites for the departed."
+  },
+  "A52": {
+    "intro": "Fung Ying Seen Koon performing the Birthday Eulogy (Zhushou Zan) for deity feast days."
+  },
+  "A53": {
+    "intro": "Beijing Baiyun Guan chanting the Song of Cloud Joy (Yunle Ge) for sending off the deities at the close of a rite."
+  },
+  "A54": {
+    "intro": "Complete collection of the Twelve Vows (Shi Er Yuan) chants praying for peace, harmony, and spiritual realization."
+  },
+  "A55": {
+    "intro": "Master Meng Yuanhui performing the complete Quanzhen Evening Service (over 76 minutes), preserving full liturgical cadence."
+  },
+  "A56": {
+    "intro": "Master Meng Yuanhui chanting the solemn Evening Refuges (Wan Guiyi) at the conclusion of evening liturgy."
+  },
+  "A57": {
+    "intro": "Longhu Mountain Zhengyi tradition chanting the Praise of the Three Refuges, contrasting with Quanzhen melodies."
+  },
+  "A58": {
+    "intro": "Qingyang Palace in Chengdu chanting the Three Refuges in Guangcheng style, rich in western Sichuan melodic flavor."
+  },
+  "A59": {
+    "intro": "Longmendong performing the Grand Three Refuges (Da Guiyi) in authentic Shifang style."
+  },
+  "A60": {
+    "intro": "Master Meng Yuanhui singing the Single Diaogua chant, a clear pedagogical model for Quanzhen chanting."
+  },
+  "A61": {
+    "intro": "Wudang-style Banner-Raising Diaogua chant, used when raising ritual banners at the start of major rites."
+  },
+  "A62": {
+    "intro": "Cantonese-style Chengqing opening hymn, offering a southern Lingnan contrast to northern Shifang renditions."
+  },
+  "A63": {
+    "intro": "Zhide Gong chanting the Clarification Hymn (Chengqing Yun) in gentle Jiangnan regional style."
+  },
+  "A64": {
+    "intro": "Northeastern Chinese style Clarification Hymn, notable for its broad and resonant phrasing."
+  },
+  "A65": {
+    "intro": "Northeastern-style Grand Praise (Da Zan), showcasing robust regional phrasing and percussion pacing."
+  },
+  "A66": {
+    "intro": "Northeastern-style Diaogua chant, adding another regional voice alongside Shifang, Wudang, and Zhejiang versions."
+  },
+  "A67": {
+    "intro": "Master Meng Yuanhui singing the Lustral Purification Chant (Sajing Yun) for purifying the ritual altar with holy water."
+  },
+  "A68": {
+    "intro": "Master Meng Yuanhui performing Daojuanlian (Rolling Back the Curtain) in Shifang style, a classic Quanzhen liturgical aria."
+  },
+  "A69": {
+    "intro": "Guangcheng-style rendition of Daojuanlian, contrasting western Sichuan melodic treatment with northern Shifang style."
+  },
+  "A70": {
+    "intro": "Master Meng Yuanhui chanting the Lamentation Aria (Beitan Yun), a moving reflection on impermanence in rites for the departed."
+  },
+  "A71": {
+    "intro": "Hangzhou-style Xia Shuichuan (Launching the Boat), a lively Jiangnan Zhengyi liturgical melody."
+  },
+  "A72": {
+    "intro": "Malaysian Yuxu Gong performing White Crane in Flight in Shifang style, preserving classical chanting overseas."
+  },
+  "A73": {
+    "intro": "Master Meng Yuanhui performing the complete 94-minute Quanzhen Morning Service from opening hymn to closing invocations."
+  },
+  "A74": {
+    "intro": "Master Meng Yuanhui singing the Chengqing opening hymn in Shifang style."
+  },
+  "A75": {
+    "intro": "Master Dong Zhiguang singing the Slow Chengqing chant in Shifang style."
+  },
+  "A76": {
+    "intro": "Cantonese-style Chengqing melody sung with Mandarin pronunciation, bridging regional styles for learners."
+  },
+  "A77": {
+    "intro": "Beijing Baiyun Guan chanting the Slow Chengqing & Three Treasures Praise for Laozi’s Birthday (2/15 lunar)."
+  },
+  "A78": {
+    "intro": "Wang Mingyu singing the Zhejiang-style Diaogua chant with fluid Jiangnan melodic phrasing."
+  },
+  "A79": {
+    "intro": "Wudang Zixiao Gong chanting the Northern Dipper Diaogua in Wudang style."
+  },
+  "A80": {
+    "intro": "Cantonese-style Dipper Worship Diaogua chant."
+  },
+  "A81": {
+    "intro": "Maoshan Temple chanting the Three Refuges in traditional Maoshan style."
+  },
+  "A82": {
+    "intro": "Laoshan Taiqing Gong performing the Three Refuges, preserving Shandong coastal monastic chanting."
+  },
+  "A83": {
+    "intro": "Beijing Baiyun Guan recording of the Three Refuges from the classic Shenzhou Shenyun collection."
+  },
+  "A84": {
+    "intro": "Taiwan Qingwei-lineage chanting of the Three Refuges."
+  },
+  "A85": {
+    "intro": "Longmendong monastic Evening Refuges (Wan Guiyi) in authentic Shifang style."
+  },
+  "A86": {
+    "intro": "Master Meng Yuanhui singing Xia Shuichuan (Launching the Boat), noted for its bright and flowing cadence."
+  },
+  "A87": {
+    "intro": "Shifang-style Praise to the Compassionate Sovereign (Cizun Zan), honoring Taiyi Jiuku Tianzun."
+  },
+  "A88": {
+    "intro": "Beijing Baiyun Guan performing the Praise of the Three Revered Ones (Sanzun Zan)."
+  },
+  "A89": {
+    "intro": "Master Meng Yuanhui singing the extended eight-minute Sanzun Zan in Shifang style."
+  },
+  "A90": {
+    "intro": "Beijing Baiyun Guan chanting the Three Treasures Incense hymn for morning and grand altars."
+  },
+  "A91": {
+    "intro": "Wudang Zixiao Gong chanting the Three Treasures Incense in Wudang style."
+  },
+  "A92": {
+    "intro": "Master Meng Yuanhui singing the Verses of the Three Treasures (Sanbao Ci) in Shifang style."
+  },
+  "A93": {
+    "intro": "Maoshan-style Incense Praise (Xiang Zan), chanted to consecrate incense offerings at altar opening."
+  },
+  "A94": {
+    "intro": "Fuzhou-style Incense Praise, preserving traditional Min coastal liturgical vocal inflection."
+  },
+  "A95": {
+    "intro": "Taiwan Qingwei-lineage Incense Praise accompanied by steady ritual percussion."
+  },
+  "A96": {
+    "intro": "Unaccompanied solo vocal Incense Praise, ideal for beginners learning pitch and melodic contour."
+  },
+  "A97": {
+    "intro": "Maoshan Qianyuan Guan’s Kaitianfu (Heaven-Opening Talisman) chant from the Shangqing liturgical repertoire."
+  },
+  "A98": {
+    "intro": "Master Meng Yuanhui performing Kaitianfu in Shifang style for comparison across regional schools."
+  },
+  "A99": {
+    "intro": "Mount Wudang rendition of Kaitianfu, completing a three-way comparison with Shifang and Maoshan."
+  },
+  "A100": {
+    "intro": "Mount Gexian Lingbao-style Pacing the Void (Buxu), preserving antique Jiangxi mountain melodies."
+  },
+  "A101": {
+    "intro": "Northeastern-style Pacing the Void chant used in Northern Dipper worship."
+  },
+  "A102": {
+    "intro": "Cantonese-style Pacing the Void Eulogy (Buxu Zan) in Lingnan liturgical practice."
+  },
+  "A103": {
+    "intro": "Mount Heming in Sichuan performing the Morning Clarification Hymn at the historical cradle of Daoism."
+  },
+  "A104": {
+    "intro": "Mount Heming Diaogua chant, offering a western Sichuan contrast to Shifang and Zhejiang versions."
+  },
+  "A105": {
+    "intro": "Malaysian Yuxu Gong preserving the classical Fanhunxiang lamentation chant."
+  },
+  "A106": {
+    "intro": "Old Baiyun (Hangzhou) Zhejiang-style Pacing the Void chant, noted for refined Jiangnan phrasing."
+  },
+  "A107": {
+    "intro": "Beijing Baiyun Guan performing the Grand Praise (Da Zan) in Shifang style."
+  },
+  "A108": {
+    "intro": "Master Meng Yuanhui singing the Grand Praise (Da Zan), highlighting sustained breath and vocal control."
+  },
+  "A109": {
+    "intro": "Master Meng Yuanhui performing the Send-Off Eulogy (Songhua Zan) when burning memorials at rite closing."
+  },
+  "A110": {
+    "intro": "Master Meng Yuanhui’s ten-minute Celebration Eulogy (Zhusheng Wen) for major deity feast days."
+  },
+  "A111": {
+    "intro": "Classic rendition of the beloved Daoist melody Xia Shuichuan (Launching the Boat)."
+  },
+  "B01": {
+    "intro": "An essential scripture recited in every morning service, chanted clearly and calmly in the Qingwei style; good for following along with the text."
+  },
+  "B02": {
+    "intro": "A full reading of all eighty-one chapters of the Daodejing 道德经 (an original spoken reading is used instead)."
+  },
+  "B03": {
+    "intro": "The first scripture of the Zhengtong Daozang 正统道藏, a remastered chanting in the Longhu style."
+  },
+  "B04": {
+    "intro": "A scripture always recited when worshipping the Dipper and praying for peace; the ritual version of the White Cloud Temple in Beijing."
+  },
+  "B05": {
+    "intro": "The Longhu version of the Sanguan jing 三官经, often recited at the Three Primes festivals and in daily prayers for blessing."
+  },
+  "B06": {
+    "intro": "A short scripture at the heart of the morning service and inner-alchemy practice: “the three grades of the highest medicine: spirit, qi and essence”."
+  },
+  "B07": {
+    "intro": "The three hundred or so words of the Huangdi Yinfu jing 黄帝阴符经 chanted to guqin accompaniment; clear and archaic."
+  },
+  "B08": {
+    "intro": "A core scripture of thunder rites and the Zhengyi school; the recitation of the Celestial Master Palace 天师宫 in Yongxiu."
+  },
+  "B09": {
+    "intro": "A scripture of the morning service and daily recitation, in the chant of Longmen Cave 龙门洞."
+  },
+  "B10": {
+    "intro": "A scripture often recited in the evening service and in rites for the dead, in the Maoshan style."
+  },
+  "B11": {
+    "intro": "A scripture of Dipper worship for long life; the traditional Southern Min 闽南语 intonation keeps old sounds and rhythms."
+  },
+  "B12": {
+    "intro": "A scripture often recited in the evening service and in rites for releasing grievances and sins, in the Maoshan style."
+  },
+  "B13": {
+    "intro": "A short scripture often recited in the evening service and in prayers for peace and averting disaster, in the shifang style of Longmen Cave."
+  },
+  "B14": {
+    "intro": "An important scripture in the temples of the southeast coast and in the cult of the Heavenly Consort (Mazu)."
+  },
+  "B15": {
+    "intro": "A famous text often used in Quanzhen liturgy and self-examination, recited in the Wudang style."
+  },
+  "B16": {
+    "intro": "Musical rendition of the Ming-dynasty Imperial Liturgical Hymns of the Profound Teaching 大明御制玄教乐章, whose text is preserved in the Zhengtong Daozang."
+  },
+  "B17": {
+    "intro": "Full recitation of the Tract of the Most High on Action and Response 太上感应篇, foundational Daoist text on moral retribution."
+  },
+  "B18": {
+    "intro": "Recitation of the Scripture of the Perfected Warrior 真武经 in the tradition of Qiongtai Middle Temple 琼台中观 on Mount Wudang."
+  },
+  "B19": {
+    "intro": "Chanting of the Scripture of the Five Kitchens 五厨经 in the shifang style, a short classic of qi cultivation and contemplation."
+  },
+  "B20": {
+    "intro": "Recitation of the Scripture of Marshal Zhao of the Altar of Mystery 玄坛赵大元帅财神宝经."
+  },
+  "B21": {
+    "intro": "Recitation of the Heart Scripture of Doumu for Extending Life 斗姥本命延生心经 from the Celestial Master Mansion 天师府 on Mount Longhu."
+  },
+  "B22": {
+    "intro": "Recitation of the Scripture of the Three Perfected Mao 三茅真经 in the distinctive melodic tradition of Mount Mao 茅山."
+  },
+  "B23": {
+    "intro": "Recitation of the Scripture of Saving from the Blood Lake 血湖真经 in the version of Zixiao Palace 紫霄宫 on Mount Wudang."
+  },
+  "B24": {
+    "intro": "The Qingjing jing in the Maoshan style, for comparison across regional traditions."
+  },
+  "B25": {
+    "intro": "The Qingjing jing in the shifang style of Longmen Cave 龙门洞."
+  },
+  "B26": {
+    "intro": "The Qingjing jing in the Guangcheng style of Qingyang Gong 青羊宫 in Chengdu."
+  },
+  "B27": {
+    "intro": "The Qingjing jing recited in the Cantonese style."
+  },
+  "B28": {
+    "intro": "The Beidou jing recited at the Celestial Master Mansion on Mount Longhu."
+  },
+  "B29": {
+    "intro": "Complete recitation of the Beidou jing from the Xi’an City God Temple 西安都城隍庙."
+  },
+  "B30": {
+    "intro": "Recitation of the Beidou jing from Yuxian Palace 玉仙宫 in Taizhou."
+  },
+  "B31": {
+    "intro": "Complete recitation of the Beidou jing in the Wudang style."
+  },
+  "B32": {
+    "intro": "Recitation of the Sanguan jing from the Celestial Master Mansion on Mount Longhu."
+  },
+  "B33": {
+    "intro": "Recitation of the Sanguan jing in the shifang style of the White Cloud Temple 白云观."
+  },
+  "B34": {
+    "intro": "Recitation of the Sanguan jing from the Xi’an City God Temple 西安都城隍庙."
+  },
+  "B35": {
+    "intro": "Recitation of the Sanguan jing from Zixiao Palace 紫霄宫 on Mount Wudang."
+  },
+  "B36": {
+    "intro": "Recitation of the Yushu jing 玉枢宝经 in the Longhu style."
+  },
+  "B37": {
+    "intro": "Recitation of the Yushu jing in the Taiwanese Lingbao chanting tune."
+  },
+  "B38": {
+    "intro": "Maoshan chanting of the Scripture of Sweet Dew and Ascent to Heaven (Shengtian Dedao Jing)."
+  },
+  "B39": {
+    "intro": "Compilation of Patriarch Qiu Chuji’s Repentance Prayer across multiple temple traditions for study and comparison."
+  },
+  "B40": {
+    "intro": "Complete seven-hour Jade Emperor Repentance (Huangchan) as performed at Longmendong in Shifang style."
+  },
+  "B41": {
+    "intro": "Minnan-dialect chanting of the Ming Jiajing edition of the Thunder Scripture (Yushu Baojing) in the Qingwei lineage."
+  },
+  "B42": {
+    "intro": "Mount Lao tradition chanting of the Scripture of the Three Officials (Sanguan Jing)."
+  },
+  "B43": {
+    "intro": "Taiwan Qingwei-lineage chanting of the Sanguan Jing with traditional southern percussion cadence."
+  },
+  "B44": {
+    "intro": "Minnan-dialect chanting of the Northern Dipper Longevity Scripture (Beidou Jing)."
+  },
+  "B45": {
+    "intro": "Zhejiang-style full recitation and chanting of the Northern Dipper Scripture."
+  },
+  "B46": {
+    "intro": "Full recitation of the Wondrous Scripture of Salvation (Duren Jing), the opening text of the Daoist Canon."
+  },
+  "B47": {
+    "intro": "Recitation of the Heart Scripture of Patriarch Lu (Luzu Xinjing), a concise classic of Daoist inner alchemy."
+  },
+  "B48": {
+    "intro": "Clear modern recitation of the Yellow Emperor’s Hidden Tally Scripture (Yinfu Jing), ideal for following the text."
+  },
+  "B49": {
+    "intro": "Longhu Mountain Tianshi Mansion classical chanting of the Scripture of Salvation (Duren Jing)."
+  },
+  "B50": {
+    "intro": "Longhu Mountain Tianshi Mansion chanting of the Heart Scripture of Doumu (Mother of the Dipper)."
+  },
+  "B51": {
+    "intro": "Longhu Mountain Tianshi Mansion chanting the Disaster-Averting Scripture of Marshal Zhao Gongming."
+  },
+  "B52": {
+    "intro": "Beijing Baiyun Guan complete Shifang-style recitation of the Northern Dipper Longevity Scripture."
+  },
+  "B53": {
+    "intro": "Longmendong full 70-minute liturgical Dipper-worship performance of the Northern Dipper Scripture."
+  },
+  "B54": {
+    "intro": "Master Meng Yuanhui’s full 92-minute chanting and recitation of the Northern Dipper Scripture."
+  },
+  "B55": {
+    "intro": "Xi’an City God Temple chanting the Scripture of the Three Officials (Sanguan Jing) in Shifang style."
+  },
+  "B56": {
+    "intro": "Longmendong monastic chanting of the Scripture of the Three Officials."
+  },
+  "B57": {
+    "intro": "Master Meng Yuanhui’s steady and clear recitation of the Scripture of the Three Officials."
+  },
+  "B58": {
+    "intro": "Longhu-style Yushu Jing infused with Yiyang opera-like vocal projection from northeastern Jiangxi."
+  },
+  "B59": {
+    "intro": "Cantonese recitation of the Scripture of Clarity and Stillness (Qingjing Jing), preserving classical entering tones."
+  },
+  "B60": {
+    "intro": "Ten-version anthology of the Qingjing Jing allowing side-by-side listening across different lineages."
+  },
+  "B61": {
+    "intro": "Cantonese recitation of the Yellow Emperor’s Hidden Tally Scripture (Yinfu Jing)."
+  },
+  "B62": {
+    "intro": "Master Meng Yuanhui reciting the Scripture for Untying Enmities and Salvation (Jieyuan Badu Jing)."
+  },
+  "B63": {
+    "intro": "Master Meng Yuanhui chanting the Numinous Treasure Scripture of Salvation from Suffering (Jiuku Jing)."
+  },
+  "B64": {
+    "intro": "Master Meng Yuanhui reciting the Jade Emperor’s Heart Seal Scripture (Xinyin Jing)."
+  },
+  "B65": {
+    "intro": "Longmendong monastic recitation of the Heart Seal Scripture."
+  },
+  "B66": {
+    "intro": "Female Daoist priestess (Kundao) chanting the Heart Seal Scripture in Sichuan Guangcheng style."
+  },
+  "B67": {
+    "intro": "Multi-temple compilation of the Jade Emperor’s Heart Seal Scripture for comparative study."
+  },
+  "B68": {
+    "intro": "Master Meng Yuanhui reciting the Scripture of Disaster-Averting and Life Protection."
+  },
+  "B69": {
+    "intro": "Master Meng Yuanhui reciting the Scripture for Ward-Off Calamities (Rangzai Du’e Jing)."
+  },
+  "B70": {
+    "intro": "Master Meng Yuanhui reciting the Scripture of Sweet Dew and Ascent to Heaven."
+  },
+  "B71": {
+    "intro": "Longhu Mountain Tianshi Mansion chanting of the Northern Dipper Scripture."
+  },
+  "B72": {
+    "intro": "Yongxiu Tianshi Palace rendition of the Northern Dipper Scripture from northern Jiangxi."
+  },
+  "B73": {
+    "intro": "Longhu Mountain Tianshi Mansion reciting the Scripture of the Three Officials."
+  },
+  "B74": {
+    "intro": "Remastered audio-visual edition of Master Meng Yuanhui’s Sanguan Jing recitation."
+  },
+  "B75": {
+    "intro": "Chanted Minnan-dialect Qingwei edition of the Thunder Scripture (Yushu Baojing), emphasizing melodic vocalization."
+  },
+  "B76": {
+    "intro": "Cantonese recitation of the Scripture of the Orthodox Seal of Dao Origin (Daoyuan Zhengyin Jing)."
+  },
+  "B77": {
+    "intro": "Wudang Zixiao Gong performing the Calamity-Dispelling Chant (Jie’e Yun) in Wudang style."
+  },
+  "B78": {
+    "intro": "Xi’an City God Temple’s 36-minute complete Calamity-Dispelling Chant (Jie’e Yun) in Shifang style."
+  },
+  "C01": {
+    "intro": "The Eight Great Spirit Incantations that open the morning liturgy (purifying the heart, mouth and body, calming the earth god, purifying heaven and earth, offering incense, golden light, and Xuanyun)."
+  },
+  "C02": {
+    "intro": "A collection of the Golden Light Incantation as chanted in the traditions of various schools (with subtitles of the words), for comparing by ear."
+  },
+  "C03": {
+    "intro": "“The Dao is learned through the heart, and the heart is conveyed by incense”: the incantation always recited when offering incense in the morning and evening services and in rituals."
+  },
+  "C04": {
+    "intro": "The protective spirit incantation of Marshal Wang Lingguan, often heard in the morning service and in rites guarding the altar."
+  },
+  "C05": {
+    "intro": "A great protective incantation at the core of the Northern Emperor tradition (宇静道人 has only the Tianpeng precious invocation, so this entry uses the original release by Qingwei Daozong)."
+  },
+  "C06": {
+    "intro": "The spirit incantation that accompanies Dipper worship and the Dipper scriptures, in the intonation of Zixiao Palace on Mount Wudang."
+  },
+  "C07": {
+    "intro": "The chant of the purifying rite that opens and cleanses the altar in fasting and offering rituals, in the shifang style of the White Cloud Temple in Beijing."
+  },
+  "C08": {
+    "intro": "The Eight Great Spirit Incantations in the shifang style of the White Cloud Temple 白云观."
+  },
+  "C09": {
+    "intro": "The Eight Great Spirit Incantations in the Guangcheng style of Qingyang Gong 青羊宫."
+  },
+  "C10": {
+    "intro": "The Eight Great Spirit Incantations from the Celestial Master Mansion on Mount Longhu."
+  },
+  "C11": {
+    "intro": "The Eight Great Spirit Incantations in the Maoshan style."
+  },
+  "C12": {
+    "intro": "The Eight Great Spirit Incantations from Baxian Palace 八仙宫 in Xi’an."
+  },
+  "C13": {
+    "intro": "The Eight Great Spirit Incantations from Gezao Shan 阁皂山."
+  },
+  "C14": {
+    "intro": "The “Invocation of Looking Up in Reverence” (Yangqizhou) from the White Cloud Temple 白云观."
+  },
+  "C15": {
+    "intro": "Patriarch Sa’s Invocation of Reverence in the Wudang style."
+  },
+  "C16": {
+    "intro": "The Incantation of Purifying Defilement from the Celestial Master Mansion on Mount Longhu."
+  },
+  "C17": {
+    "intro": "The Incantation of Purifying Heaven and Earth recited to the accompaniment of the small ritual drum."
+  },
+  "C18": {
+    "intro": "Three unaccompanied recitations of the Heart Incantation of Doumu 斗姥."
+  },
+  "C19": {
+    "intro": "The Dipper Incantation for Long Life and Clarity of Mind in the shifang style of Longmen Cave 龙门洞."
+  },
+  "C20": {
+    "intro": "The Incantation for Releasing Calamities from Baxian Palace 八仙宫 in Xi’an."
+  },
+  "C21": {
+    "intro": "The Incantation of Guarding the Spirits in the Maoshan style."
+  },
+  "C22": {
+    "intro": "The Incantation of Turning Back the Light in the Wudang tradition."
+  },
+  "C23": {
+    "intro": "The Fengdu Incantation from Zixiao Palace 紫霄宫 on Mount Wudang, used in rites of salvation."
+  },
+  "C24": {
+    "intro": "Longhu Mountain Tianshi Mansion chanting of the Incantation of Marshal Tianyou, one of the Four Saints of the North Pole."
+  },
+  "C25": {
+    "intro": "Longhu Mountain Tianshi Mansion Lantern Transformation Incantation, recited when lighting ritual lamps."
+  },
+  "C26": {
+    "intro": "Incantation of Zhenwu (Yousheng Zhenjun), invoking protection and clarity of mind."
+  },
+  "C27": {
+    "intro": "Cantonese-style recitation of Patriarch Lu’s Salvific Incantation."
+  },
+  "C28": {
+    "intro": "Cantonese-style Light Incantation (Guangming Zhou) chanted for illumination and clarity."
+  },
+  "C29": {
+    "intro": "Beijing Baiyun Guan chanting of the Three Officials’ Incantation of Awe-Inspiring Efficacy in Shifang style."
+  },
+  "C30": {
+    "intro": "Malaysian Yuxu Gong Shifang-style Opening-of-the-Throat Incantation for feeding rites in the underworld."
+  },
+  "C31": {
+    "intro": "Demon-Subduing Incantation of Marshal Nezha, a vigorous guardian invocation in Daoist ritual."
+  },
+  "C32": {
+    "intro": "Shanghainese-dialect recitation of the Golden Light Incantation, reflecting Jiangnan Zhengyi oral tradition."
+  },
+  "C33": {
+    "intro": "Purifying Heaven and Earth Incantation in the Lushan ritual tradition of Fujian and Taiwan."
+  },
+  "C34": {
+    "intro": "Northeastern-style Incantation of Marshal Wang Lingguan, crisp and vigorous."
+  },
+  "C35": {
+    "intro": "Ten-version anthology of Marshal Wang Lingguan’s Incantation across Sichuan, Shanghai, Minnan, and other dialects."
+  },
+  "C36": {
+    "intro": "Shanghai-style chanting of Marshal Wang Lingguan’s Incantation (Wangshuai Gao)."
+  },
+  "C37": {
+    "intro": "Guangzhou Sanyuan Gong Cantonese chanting of the Fengdu Incantation for underworld salvation rites."
+  },
+  "C38": {
+    "intro": "Guangzhou Sanyuan Gong Cantonese recitation of the Light Incantation (Guangming Zhou)."
+  },
+  "C39": {
+    "intro": "Taiwan Qingwei-lineage chanting of the Five Planets Incantation."
+  },
+  "C40": {
+    "intro": "Incantation for Longevity and Clarity of Mind (Changsheng Congming Zhou)."
+  },
+  "C41": {
+    "intro": "Taiwan Qingwei-lineage chanting of the Profound Mystery Incantation (Xuanyun Zhou), closing the Eight Great Incantations."
+  },
+  "C42": {
+    "intro": "Master Meng Yuanhui reciting the Eight Great Incantations, a standard pedagogical reference in Quanzhen style."
+  },
+  "C43": {
+    "intro": "Longmendong monastic recitation of the Eight Great Incantations."
+  },
+  "C44": {
+    "intro": "Wudang Zixiao Gong reciting the Eight Great Incantations in gentle Wudang style."
+  },
+  "C45": {
+    "intro": "Multi-version anthology of the Golden Light Incantation across Daoist temples and dialects."
+  },
+  "C46": {
+    "intro": "Anthology of the Mind-Purifying Incantation (Jingxin Shenzhou), the opening prayer of the Eight Great Incantations."
+  },
+  "C47": {
+    "intro": "Extensive 16-minute compilation of the Purifying Heaven and Earth Incantation across lineages."
+  },
+  "C48": {
+    "intro": "Eight-version compilation of the Northern Dipper Incantation across mainland and overseas lineages."
+  },
+  "C49": {
+    "intro": "Cantonese-style recitation of the Northern Dipper Incantation."
+  },
+  "C50": {
+    "intro": "Beijing Baiyun Guan chanting the Incense Invocation in Shifang style."
+  },
+  "C51": {
+    "intro": "Wudang Qiongtai Middle Temple chanting the Incense Invocation."
+  },
+  "C52": {
+    "intro": "Taiwan Qingwei-lineage chanting of the Incense Invocation with ritual drum cadence."
+  },
+  "C53": {
+    "intro": "Cantonese-dialect recitation of the Incense Invocation."
+  },
+  "C54": {
+    "intro": "Multi-version compilation of the Calamity-Dispelling Incantation."
+  },
+  "C55": {
+    "intro": "Eleven-minute Shifang-style Invocation to Patriarch Sa Shoujian, key opening chant in Iron-Alms Feeding rites."
+  },
+  "C56": {
+    "intro": "Longhu Mountain rendition of the Purifying Impurity Incantation (Jinghui Zhou)."
+  },
+  "C57": {
+    "intro": "Hong Kong Fung Ying Seen Koon Cantonese chanting of the Five Planets Incantation."
+  },
+  "C58": {
+    "intro": "Fujian-Taiwan ritual drum (Xiao Fagu) invocation to the Three Ladies (San Nai Furen)."
+  },
+  "C59": {
+    "intro": "Ritual drum invocation to Celestial Master Zhang, showcasing lively coastal folk-Daoist rhythm."
+  },
+  "C60": {
+    "intro": "Ritual drum invocation to Zhong Kui, exorcistic folk-ritual chant."
+  },
+  "C61": {
+    "intro": "Ritual drum invocation to Marshal Nezha, brisk protective chant in folk altar rites."
+  },
+  "D01": {
+    "intro": "A precious invocation praising the holy names of the Three Pure Ones together (there is also a collection of precious invocations by 宇静道人, BV17341147oz)."
+  },
+  "D02": {
+    "intro": "The first invocation of the Four Sovereigns in the Quanzhen morning service, in the style of Zixiao Palace on Mount Wudang."
+  },
+  "D03": {
+    "intro": "A core precious invocation of the Quanzhen evening service and Dipper worship; the complete prostration version in the shifang style of Longmen Cave."
+  },
+  "D04": {
+    "intro": "A collection of the precious invocations of the Three Officials: the Heavenly Official who grants blessings, the Earthly Official who pardons sins, and the Water Official who releases from misfortune."
+  },
+  "D05": {
+    "intro": "The precious invocation of the Perfected Warrior, in the traditional chant of Mount Wudang."
+  },
+  "D06": {
+    "intro": "The precious invocation of the Celestial Master Zhang Daoling 张道陵, patriarch of Zhengyi, recited in both Zhengyi and Quanzhen evening services."
+  },
+  "D07": {
+    "intro": "The precious invocation of the Heavenly Worthy of the Sound of Thunder, often recited at the end of the morning service and before the Yushu jing 玉枢经."
+  },
+  "D08": {
+    "intro": "The precious invocation of the Heavenly Worthy Taiyi Who Saves from Suffering, Great Emperor of Eastern Florescence; a core invocation of the evening service."
+  },
+  "D09": {
+    "intro": "“Xuanyuan responds and transforms, Wuqu divides from the Perfected”: the precious invocation of the evening service in gratitude for one’s parents."
+  },
+  "D10": {
+    "intro": "The precious invocation of the Lord Wenchang of Zitong, in the shifang style of Longmen Cave."
+  },
+  "D11": {
+    "intro": "The precious invocation of Wang Lingguan, in the shifang style of the Great Temple of Mount Nanyue 南岳大庙."
+  },
+  "D12": {
+    "intro": "The precious invocation of Patriarch Lü Dongbin 吕洞宾, in the Cantonese style of Fung Ying Seen Koon 蓬瀛仙馆 in Hong Kong."
+  },
+  "D13": {
+    "intro": "The precious invocation of Patriarch Qiu Chuji 丘处机, the Perfected Changchun."
+  },
+  "D14": {
+    "intro": "The precious invocation of the Three Mao Lords of Shangqing Maoshan, as handed down in Maoshan Daoist music."
+  },
+  "D15": {
+    "intro": "Precious invocation of the Lunar Sovereign Lady 太阴星君 in the shifang style of the White Cloud Temple 白云观, recited on her birthday at the Mid-Autumn Festival."
+  },
+  "D16": {
+    "intro": "Standalone precious invocation of the Most High Lord Lao 太上老君 (Heavenly Worthy of the Way and Virtue), recited on his birthday on the fifteenth of the second lunar month."
+  },
+  "D17": {
+    "intro": "Combined precious invocation praising the Four Sovereigns 四御 (Jade Emperor, Purple Tenuity, Heavenly Sovereign, and Sovereign Earth), in the shifang style of Longmen Cave 龙门洞."
+  },
+  "D18": {
+    "intro": "Precious invocation of the Sovereign Lord of Eastern Florescence 东华帝君 (Wood Sire), revered patriarch of the Quanzhen lineage."
+  },
+  "D19": {
+    "intro": "Precious invocation of Patriarch Sa Shoujian 萨守坚, in the Cantonese style of Fung Ying Seen Koon 蓬瀛仙馆 in Hong Kong."
+  },
+  "D20": {
+    "intro": "Precious invocation of the Thirtieth Celestial Master Zhang Jixian 张继先 (Perfected Xujing), commonly recited on his birthday on the twentieth of the tenth lunar month."
+  },
+  "D21": {
+    "intro": "Precious invocation of Marshal Zhao Gongming 赵公明 of the Altar of Mystery, in the shifang style of Ma’anshan Daoist Temple 马鞍山道院 in Rui’an."
+  },
+  "D22": {
+    "intro": "Precious invocation recited in the Shunxing star-worship and Taisui rites, in the version of the White Cloud Temple 白云观 in Beijing."
+  },
+  "D23": {
+    "intro": "Precious invocation of Marshal Yin Jiao 殷郊, Chief Sovereign of Taisui, as recited in the White Cloud Temple 白云观 in Beijing."
+  },
+  "D24": {
+    "intro": "Precious invocation of the Primordial Goddess of the Azure Clouds 碧霞元君 of Mount Tai, in the tradition of Bixia Temple 碧霞祠."
+  },
+  "D25": {
+    "intro": "Precious invocation of Sovereign Guan 关圣帝君, in the shifang style of Longmen Cave 龙门洞."
+  },
+  "D26": {
+    "intro": "Precious invocation of the Stove God 灶君, Sovereign of the Hearth and Arbiter of Destiny, in the shifang style."
+  },
+  "D27": {
+    "intro": "Precious invocation of the Upright Spirit of Blessing and Virtue 福德正神 (the local Earth God), widely recited in prayers for peace and gratitude to the land."
+  },
+  "D28": {
+    "intro": "Precious invocation of the Heavenly Empress 天后 (Mazu), chanted in the traditional Southern Min 闽南语 intonation."
+  },
+  "D29": {
+    "intro": "Precious invocation of the Compassionate Navigator 慈航道人 (Heavenly Worthy of Perfect Penetration and Ease)."
+  },
+  "D30": {
+    "intro": "Baogao hymn of Sun Simiao, the Medicine King (Yaowang), honoring his compassion and medical legacy."
+  },
+  "D31": {
+    "intro": "Baogao hymn of the Great Emperor of the Eastern Peak (Dongyue Dadi) of Mount Tai."
+  },
+  "D32": {
+    "intro": "Baogao hymn for the Great Emperor of the Northern Peak, Mount Heng."
+  },
+  "D33": {
+    "intro": "Baogao hymn honoring General Yue Fei, revered in Daoism as a loyal guardian marshal."
+  },
+  "D34": {
+    "intro": "Cantonese-style Baogao hymn of Zhongli Quan (Patriarch Zhengyang), performed at Fung Ying Seen Koon."
+  },
+  "D35": {
+    "intro": "Baogao hymn of Li Tieguai (Patriarch Xihua), foremost of the Eight Immortals."
+  },
+  "D36": {
+    "intro": "Baogao hymn of Lady Wei Huacun of the Southern Peak, founding matriarch of the Shangqing lineage."
+  },
+  "D37": {
+    "intro": "Baogao hymn of Kuixing, the Stellar Patron of Scholars and Examinations."
+  },
+  "D38": {
+    "intro": "Baogao hymn of the Old Man Under the Moon (Yuelao), patron of harmonious unions."
+  },
+  "D39": {
+    "intro": "Wudang Zixiao Gong chanting of the Baogao of Doufu (Father of the Dipper) in Wudang style."
+  },
+  "D40": {
+    "intro": "Longhu Mountain Tianshi Mansion chanting of the Baogao of the Nine Emperors (Jiuhuang)."
+  },
+  "D41": {
+    "intro": "Wudang-style chanting of the General Patriarchs’ Baogao honoring all lineage masters."
+  },
+  "D42": {
+    "intro": "Cantonese-style Baogao hymn for the Presiding Star Lord of one’s birth year."
+  },
+  "D43": {
+    "intro": "Baogao hymn of Marshal Tianpeng, chief of the Four Saints of the North Pole."
+  },
+  "D44": {
+    "intro": "Baogao hymn of Baosheng Dadi (Wu Ben), revered across Fujian and Taiwan as the Great Emperor of Life Protection."
+  },
+  "D45": {
+    "intro": "Minnan-dialect Baogao hymn of the Venerable Mother of Mount Li (Lishan Laomu)."
+  },
+  "D46": {
+    "intro": "General Baogao of the Jingming (Pure Brightness) Lineage, praising Patriarch Xu Xun and lineage masters."
+  },
+  "D47": {
+    "intro": "Baogao honoring the Twelve Perfected Ones of the Jingming lineage alongside Patriarch Xu Xun."
+  },
+  "D48": {
+    "intro": "Cantonese Baogao hymn of the Solar Lord (Taiyang Xingjun), completing the repertoire for the 3/19 Solar Deity Feast."
+  },
+  "D49": {
+    "intro": "Cantonese Baogao hymn of Master Chisong Huang Chuping (Wong Tai Sin), deeply venerated across Lingnan and Hong Kong."
+  },
+  "D50": {
+    "intro": "Baogao hymn of Marshal Zhao Gongming, Orthodox Marshal of the Mysterious Altar and God of Wealth."
+  },
+  "D51": {
+    "intro": "Baogao hymn of the Star Lord of Wealth (Caibo Xingjun), venerated for bestowing prosperity and generosity."
+  },
+  "D52": {
+    "intro": "Baogao hymn of Marshal Yin Jiao, Chief Commander of the Tai Sui Spirits."
+  },
+  "D53": {
+    "intro": "Baogao hymn of Marshal Wen Qiong of Mount Tai, revered as a guardian against pestilence and evil."
+  },
+  "D54": {
+    "intro": "Baogao hymn of Marshal Deng Bowen of the Celestial Ministry of Thunder."
+  },
+  "D55": {
+    "intro": "Minnan-dialect Baogao hymn honoring the ancient physician-sage Bian Que."
+  },
+  "D56": {
+    "intro": "Baogao hymn of General Che Gong, honored in southern China and Hong Kong for protection and safe passage."
+  },
+  "D57": {
+    "intro": "Beijing Baiyun Guan chanting of the Dragon Kings’ Baogao in Shifang style for timely rain and harmony."
+  },
+  "D58": {
+    "intro": "Baogao hymn honoring Zheng Chenggong (Koxinga), venerated in Fujian and Taiwan for loyalty and maritime protection."
+  },
+  "D59": {
+    "intro": "Baogao hymn of the Three Ancient Kings (Gu Gong San Wang), Southern Song loyalist heroes deified in Fujian-Taiwan tradition."
+  },
+  "D60": {
+    "intro": "Anthology of the Baogao hymns for all Five Dippers (East, South, West, North, and Central)."
+  },
+  "D61": {
+    "intro": "Master Meng Yuanhui’s 24-minute continuous chanting of the Collected Baogao Hymns in Shifang style."
+  },
+  "D62": {
+    "intro": "Longhu Mountain Tianshi Mansion full Baogao collection in Zhengyi chanting style."
+  },
+  "D63": {
+    "intro": "Master Meng Yuanhui’s 19-minute prostration-rite Baogao of the Jade Emperor."
+  },
+  "D64": {
+    "intro": "Longmendong monastic prostration-rite Baogao of the Jade Emperor (Miluo Gao)."
+  },
+  "D65": {
+    "intro": "Master Meng Yuanhui performing the 15-minute prostration-rite Baogao of Doumu."
+  },
+  "D66": {
+    "intro": "Baogao hymn for the Lunar Deity Taiyin Xingjun, chanted for the Mid-Autumn feast (8/15 lunar)."
+  },
+  "D67": {
+    "intro": "Extended two-minute Maoshan chanting of the Three Mao Perfected Lords’ Baogao."
+  },
+  "D68": {
+    "intro": "Hainan Yuchan Palace (Southern Lineage patriarchal temple) chanting the Baogao of Guanyin (Cihang)."
+  },
+  "D69": {
+    "intro": "Multi-version compilation of the Celestial Official’s Baogao for the 1/15 Shangyuan Festival."
+  },
+  "D70": {
+    "intro": "Compilation of the Water Official’s Baogao for the 10/15 Xiayuan Festival."
+  },
+  "D71": {
+    "intro": "Comprehensive compilation of Wealth Deity Baogao hymns featuring Marshal Zhao Gongming and fellow patrons."
+  },
+  "D72": {
+    "intro": "Compilation of General Thunder Ministry Baogao hymns honoring Puhua Tianzun and Thunder Marshals."
+  },
+  "D73": {
+    "intro": "Ten-version anthology of the Jade Emperor’s Baogao hymn across temples and regional melodies."
+  },
+  "D74": {
+    "intro": "Ten-version anthology of Doumu’s Baogao hymn for comparing chanting lineages."
+  },
+  "D75": {
+    "intro": "Nine-version compilation of Zhenwu’s Baogao hymn across distinct temple traditions."
+  },
+  "D76": {
+    "intro": "Nine-version compilation of Patriarch Zhang Daoling’s Baogao hymn across Zhengyi and Quanzhen traditions."
+  },
+  "D77": {
+    "intro": "Nine-version compilation of Puhua Tianzun (Ancestor of Thunder) Baogao hymns."
+  },
+  "D78": {
+    "intro": "Fourteen-minute multi-temple anthology of Taiyi Jiuku Tianzun’s Baogao hymn."
+  },
+  "D79": {
+    "intro": "Multi-version compilation of Marshal Wang Lingguan’s Baogao hymn."
+  },
+  "D80": {
+    "intro": "Compilation of Wenchang Dijun’s Baogao hymn for academic blessing and clarity."
+  },
+  "D81": {
+    "intro": "Multi-version anthology of Patriarch Lu Dongbin’s Baogao hymn."
+  },
+  "D82": {
+    "intro": "Multi-version anthology of Patriarch Xu Xun (Perfected Lord Xu) Baogao hymns."
+  },
+  "E01": {
+    "intro": "The Guangcheng style 广成韵, a representative intangible-heritage chant of southwestern Quanzhen: a live recording of the evening liturgy at Qingyang Palace 青羊宫 in Chengdu."
+  },
+  "E02": {
+    "intro": "Live recording of the morning liturgy on Maoshan 茅山, a famous Daoist mountain south of the Yangtze, with an archaic vocal style of its own."
+  },
+  "E03": {
+    "intro": "Live recording of the morning service at a Zhengyi temple in Shanghai, coloured by Jiangnan silk-and-bamboo music and local Daoist music."
+  },
+  "E04": {
+    "intro": "The Three Refuges section of the Lüzu chan 吕祖忏 in the Cantonese style of Lingnan, showing the character of Cantonese ritual music."
+  },
+  "E05": {
+    "intro": "The Qingwei morning liturgy recited in Southern Min, keeping features of the sounds of older Chinese."
+  },
+  "E06": {
+    "intro": "Full recording of the Limitless Repentance of Patriarch Lü 吕祖无极宝忏 in the Lingnan Cantonese style."
+  },
+  "E07": {
+    "intro": "The core lamentation passage (“Tanwen”) from the Quanzhen Iron-Cauldron Rite of Salvation 铁罐施食."
+  },
+  "E08": {
+    "intro": "The “Golden and Silver Skull” chant from the Quanzhen Iron-Cauldron Rite of Salvation, an evocative warning on impermanence."
+  },
+  "E09": {
+    "intro": "Selected blessings passage from the Imperial Jade Repentance 皇忏 in the shifang style of the White Cloud Temple 白云观 in Beijing."
+  },
+  "E10": {
+    "intro": "Full recording of the Repentance of the Patriarch Xu (Lord of Blessings) 净明福主忏 from Wanshou Palace 万寿宫 in Nanchang, preserving the Jiangxi Jingming liturgy."
+  },
+  "E11": {
+    "intro": "Recording of the Celestial Master Repentance 天师忏 from Mount Longhu, representative of the Zhengyi ancestral liturgy."
+  },
+  "E12": {
+    "intro": "Chanting of the Mind-Seal Repentance 白云心印忏 in the tradition of the White Cloud Temple 白云观."
+  },
+  "E13": {
+    "intro": "Morning liturgy from Gezao Shan 阁皂山, ancestral home of the Lingbao tradition."
+  },
+  "E14": {
+    "intro": "Remastered morning liturgy from Qingyang Gong 青羊宫 in Chengdu, in the solemn Guangcheng style."
+  },
+  "E15": {
+    "intro": "Evening liturgy from Heming Shan 鹤鸣山 in Sichuan, chanted in the Guangcheng style."
+  },
+  "E16": {
+    "intro": "Evening liturgy from Mount Mao 茅山, paired with the Maoshan morning service."
+  },
+  "E17": {
+    "intro": "Morning and evening liturgy from Wanshou Palace 万寿宫 in Nanchang."
+  },
+  "E18": {
+    "intro": "Morning liturgy in the local Fuzhou Daoist chant style."
+  },
+  "E19": {
+    "intro": "Evening liturgy from Mount Nanyue 南岳 in Hunan."
+  },
+  "E20": {
+    "intro": "Remastered evening liturgy of the Yunnan Changchun lineage."
+  },
+  "E21": {
+    "intro": "“Hymn to the Jade Emperor” from Xuanmiao Guan 玄妙观 in Suzhou, a classic of Jiangnan Zhengyi music."
+  },
+  "E22": {
+    "intro": "Erhu solo rendition of the Wudang Daoist piece “Yunqiangzan”."
+  },
+  "E23": {
+    "intro": "Medley of traditional instrumental tunes of the Zhengyi Daoist music of Mount Longhu."
+  },
+  "E24": {
+    "intro": "Ancient Dongjing ritual music “Dadong” performed by the Bai Dragon Lantern Music Society of Erhe, Dali."
+  },
+  "E25": {
+    "intro": "Zhide Gong’s Zhengyi daily liturgy opening with Linlang Zhenxiang, preserving local Zhengyi chanting traditions."
+  },
+  "E26": {
+    "intro": "Evening service from Zhongwudang in Yichang, Hubei, reflecting regional Jingchu Daoist chanting style."
+  },
+  "E27": {
+    "intro": "Cantonese-dialect Zhengyi evening service, preserving southern Lingnan liturgical pronunciation and rhythm."
+  },
+  "E28": {
+    "intro": "Longhu Mountain morning service chanted in Cantonese pronunciation, blending Zhengyi liturgy with Lingnan phonetics."
+  },
+  "E29": {
+    "intro": "Song of Ten Protections (Shibao Ge) from Longhu Mountain Tianshi Mansion, invoking tenfold blessings and protection."
+  },
+  "E30": {
+    "intro": "Fung Ying Seen Koon’s Opening Repentance Incantation in Cantonese style, chanted before formal repentance rites."
+  },
+  "E31": {
+    "intro": "Repentance liturgy of the Zhengyi Thunder Lineage (Leiting), guiding self-reflection and moral purification."
+  },
+  "E32": {
+    "intro": "Joy of the Immortals (Xianjia Le) performed in the Mount Lao Daoist music tradition, showcasing Shandong heritage wind-and-percussion ensemble."
+  },
+  "E33": {
+    "intro": "Morning and evening daily service from Longhu Mountain Tianshi Mansion, presenting the core Zhengyi liturgical repertoire."
+  },
+  "E34": {
+    "intro": "Complete 40-minute Morning Service from Maoshan Yuanfu Palace, preserving classic Jiangnan temple chanting."
+  },
+  "E35": {
+    "intro": "Evening Service from Maoshan Yuanfu Palace, pairing with the morning service from the same historic temple."
+  },
+  "E36": {
+    "intro": "Full 46-minute Evening Service recorded at Wudang Mountain’s Zixiao Palace in authentic Wudang style."
+  },
+  "E37": {
+    "intro": "Morning service of the Yunnan Changchun lineage, pairing with their evening service to show southwestern chanting art."
+  },
+  "E38": {
+    "intro": "Evening service from Mount Gexian in Jiangxi, reflecting the historic Lingbao mountain sanctuary tradition."
+  },
+  "E39": {
+    "intro": "Hangzhou-style chanting of Patriarch Lu’s Limitless Repentance (Luzu Wuji Baochan), contrasting with the Cantonese version."
+  },
+  "E40": {
+    "intro": "Beijing Baiyun Guan performance of the Void Sovereign Repentance (Xuhuang Chan) in Shifang style."
+  },
+  "E41": {
+    "intro": "Extended 25-minute excerpt from the Celestial Master Repentance at Longhu Mountain."
+  },
+  "E42": {
+    "intro": "Incense-Kindling chant (Nianxiang) in the Yongzhou style of Nanning, Guangxi."
+  },
+  "E43": {
+    "intro": "Tenfold Exposition of the Scripture (Shuojing Shibian) in local Gansu Daoist ritual style."
+  },
+  "E44": {
+    "intro": "Intangible cultural heritage excerpt of Hengyang Daoist ritual music from Hunan province."
+  },
+  "E45": {
+    "intro": "Guangzhou Sanyuan Gong performing the Three Treasures Incense hymn in local Cantonese ritual tradition."
+  },
+  "E46": {
+    "intro": "Dipper-worship liturgy of the Lushan tradition, featuring brisk ritual drum accompaniment."
+  },
+  "E47": {
+    "intro": "Wudang Zixiao Gong chanting Daoist Words to the Ten Directions (Daoyan Shifang)."
+  },
+  "E48": {
+    "intro": "Taiwanese Chanhe-style Eulogy for Zhenwu (Xuantian Zan), chanted for his 3/3 lunar feast day."
+  },
+  "E49": {
+    "intro": "Sik Sik Yuen Wong Tai Sin Temple in Hong Kong performing the Jade Altar Praise in Cantonese style."
+  },
+  "E50": {
+    "intro": "Kunming Longquan Guan chanting the Three Treasures Incense, reflecting Yunnan’s regional Daoist musical heritage."
+  },
+  "E51": {
+    "intro": "Malaysian Yuxu Gong performing the Three Treasures Incense in Shifang style."
+  },
+  "E52": {
+    "intro": "Suzhou (Gusu) style Yangqi Xiufeng, an extended invocation infused with lyrical Jiangnan Kunqu phrasing."
+  },
+  "E53": {
+    "intro": "Suzhou-style Incense Praise (Xiang Zan), showcasing delicate Jiangnan wind and percussion texture."
+  },
+  "E54": {
+    "intro": "Zhejiang-style 22-minute Northern Dipper Calamity-Dispelling Chant (Jie’e Yun)."
+  },
+  "E55": {
+    "intro": "Luzu Gong performing the 22-minute Calamity-Dispelling Chant."
+  },
+  "E56": {
+    "intro": "Mount Qingcheng Yin-mode liturgy chant (Youming Yun) used in rites for the departed."
+  },
+  "E57": {
+    "intro": "Mount Qingcheng Guangcheng-style Opening-of-the-Throat Incantation for feeding rites."
+  },
+  "E58": {
+    "intro": "Full 47-minute Dipper-Worship Liturgy (Lidou) recorded at Luzu Gong."
+  },
+  "E59": {
+    "intro": "Guangcheng-style master Dong Zhiguang singing Chao Sanbao (Pay Homage to the Three Treasures)."
+  },
+  "E60": {
+    "intro": "Master Dong Zhiguang singing Kanzi Yun in classic Sichuan Guangcheng liturgical style."
+  },
+  "E61": {
+    "intro": "Master Dong Zhiguang performing Ten Palaces (Shiwang Gong) for underworld liberation rites."
+  },
+  "E62": {
+    "intro": "Master Dong Zhiguang chanting the Intermission Verse (Tingke Ji) in Guangcheng liturgy."
+  },
+  "E63": {
+    "intro": "Master Dong Zhiguang singing Faithful Salutation (Xinli) in Guangcheng style."
+  },
+  "E64": {
+    "intro": "Master Dong Zhiguang chanting the Incense Invocation in Sichuan Guangcheng style."
+  },
+  "E65": {
+    "intro": "Master Dong Zhiguang performing the antique tune-pattern Erlang Shen in Guangcheng style."
+  },
+  "E66": {
+    "intro": "Master Dong Zhiguang chanting Reverent Audience (Canli) in Guangcheng style."
+  },
+  "E67": {
+    "intro": "Master Dong Zhiguang singing the Five-Syllable Galloping Chant (Paoma Yun) in Guangcheng style."
+  },
+  "E68": {
+    "intro": "Master Dong Zhiguang performing the 13-minute Dipper Worship liturgy in Guangcheng style."
+  },
+  "E69": {
+    "intro": "Master Dong Zhiguang singing Guangchengzi, honoring the ancient sage namesake of the Guangcheng lineage."
+  },
+  "E70": {
+    "intro": "Sichuan Guangcheng-style Silver Skull (Yin Kulou) lamentation, companion aria to the Golden Skull."
+  },
+  "E71": {
+    "intro": "Guangcheng-style Concluding Scripture Verse (Jiejing Ji)."
+  },
+  "E72": {
+    "intro": "Complete 41-minute Maoshan Morning Service, pairing with Maoshan’s evening service."
+  },
+  "E73": {
+    "intro": "Original recording of Zhengyi morning and evening liturgy at Nanchang Wanshou Palace."
+  },
+  "E74": {
+    "intro": "Wudang Qiongtai Middle Temple performing the Three Officials Worship (Bai Sanyuan)."
+  },
+  "E75": {
+    "intro": "Guangzhou Sanyuan Gong performing Cantonese Dipper Worship liturgy."
+  },
+  "E76": {
+    "intro": "Fourteen-minute Fuzhou Three Treasures Praise, displaying rich regional percussion and chorus."
+  },
+  "E77": {
+    "intro": "Fuzhou-style Scripture-Completion Praise (Wanjing Zan)."
+  },
+  "E78": {
+    "intro": "Fuzhou-dialect Water Praise (Shui Zan) for consecrating ritual purifying water."
+  },
+  "E79": {
+    "intro": "Mount Gexian Lingbao-style Scripture-Concluding Eulogy (Jiejing Zan)."
+  },
+  "E80": {
+    "intro": "Mount Gexian Daoist music classic Jade Capital Mountain (Yujing Shan)."
+  },
+  "E81": {
+    "intro": "Mount Gezao (patriarchal sanctuary of the Lingbao school) chanting the Closing Scripture Praise."
+  },
+  "E82": {
+    "intro": "Mount Gezao Purification Rite chant (Sajing) with traditional Lingbao drum rhythm."
+  },
+  "E83": {
+    "intro": "Mount Lao heritage concert rendition of the Lesser Salvific Invocation (Xiao Jiuku Yin)."
+  },
+  "E84": {
+    "intro": "Mount Lao heritage concert ensemble performance of the Lesser Praise (Xiao Zan)."
+  },
+  "E85": {
+    "intro": "Shanghai City God Temple’s Flower Offering Verse (Xianhua Ji), rich in Jiangnan wind-string color."
+  },
+  "E86": {
+    "intro": "Shanghai City God Temple’s Scroll-Curtain Talisman & Proclamation chant."
+  },
+  "E87": {
+    "intro": "Guangdong Daoist music suona instrumental piece Welcoming Spring (Yingchun)."
+  },
+  "E88": {
+    "intro": "Minnan-dialect Soul-Settling Chant (Shoujing Ge), a warmly preserved southern folk-Daoist rite."
+  },
+  "E89": {
+    "intro": "Wudang-style Vocal Aria Praise performed at the 13th National Daoist Music Festival."
+  },
+  "E90": {
+    "intro": "Malaysian Yuxu Gong performing Henan Three Incense Offerings in Yin-mode Shifang liturgy."
+  },
+  "F01": {
+    "intro": "The famous Quanzhen Guangcheng piece Nanqing gong 南清宫, arranged for solo guqin by the Chengdu player Song Wenting 宋文庭."
+  },
+  "F02": {
+    "intro": "The traditional large guqin piece Shenren chang 神人畅, played by Juntianfang 钧天坊 (a national intangible-heritage research base)."
+  }
 }
