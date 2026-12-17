@@ -1,7 +1,7 @@
-import { Suspense } from 'react';
+import { Suspense, useLayoutEffect } from 'react';
 import { PageSkeleton } from './Skeleton';
 import { WifiOff } from 'lucide-react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { useBiliPlayer } from '../contexts/BiliPlayer';
 import { CONTACT_EMAIL, SITE_HOST } from '../lib/contact';
 import { useOnline } from '../lib/offline';
@@ -9,6 +9,20 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { Header } from './Header';
 import { ScrollButtons } from './ScrollButtons';
 import { tn, useT } from '../i18n';
+
+/**
+ * 点链接进入另一页时回到页首（前端路由默认停在原来的滚动位置）。
+ * 只管换了路径的前进：后退由浏览器与各页的 useScrollMemory 复原；筛选、翻页等用 replace 的不动；带 # 的交给该页跳节。
+ * 放在内容前面：同一次提交里它先跑，阅读页随后跳到上次读到的地方不受影响。
+ */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  const type = useNavigationType();
+  useLayoutEffect(() => {
+    if (type === 'PUSH' && !hash) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+}
 
 export function Layout() {
   const online = useOnline();
@@ -38,6 +52,7 @@ export function Layout() {
         </div>
       )}
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8">
+        <ScrollToTop />
         {/* 某一页出错：页头页脚照常，换一页就恢复 */}
         <ErrorBoundary resetKey={pathname}>
           {/* 切到还没载入代码的页面时：页头页脚不动，只在内容区显示占位 */}

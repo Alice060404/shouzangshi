@@ -35,7 +35,7 @@ export function Bookshelf({
                 title={`${zhName(g.key)} · ${g.count ? t('{n} 部', { n: g.count }) : t('待收录')}${g.note ? ` · ${t(g.note)}` : ''}`}
                 aria-label={`${zhName(g.key)}${t('，')}${g.count ? t('{n} 部', { n: g.count }) : t('待收录')}`}
                 aria-pressed={active === g.key}
-                className={`relative flex w-full flex-col items-center rounded-t-xs transition-transform duration-300 ${active === g.key ? '-translate-y-5' : ''} hover:-translate-y-3 focus-visible:-translate-y-3 disabled:pointer-events-none disabled:opacity-50`}
+                className={`relative flex w-full flex-col items-center rounded-t-xs transition-transform duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)] ${active === g.key ? '-translate-y-5' : ''} hover:-translate-y-3 focus-visible:-translate-y-3 disabled:pointer-events-none disabled:opacity-50`}
                 style={{ height: h, background: `color-mix(in srgb, ${tone} var(--shade-pct), var(--c-shade))` }}
               >
                 <span className="absolute inset-x-0 top-3 h-px bg-white/40" />
@@ -48,7 +48,7 @@ export function Bookshelf({
                 >
                   {zhOnly(g.key)}
                 </span>
-                <span className="mt-auto mb-6 text-[10px] text-white/80 tabular-nums">{g.count || '—'}</span>
+                <span className="mt-auto mb-6 text-[12px] text-white/90 tabular-nums">{g.count || '—'}</span>
               </button>
             </li>
           );

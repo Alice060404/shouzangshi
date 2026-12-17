@@ -1,5 +1,5 @@
 import { Download, Upload } from 'lucide-react';
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useId, useRef, useState, type ChangeEvent } from 'react';
 import { exportReading, importReading } from '../lib/reading';
 import { useT } from '../i18n';
 
@@ -10,6 +10,7 @@ import { useT } from '../i18n';
 export function ReadingBackup({ canExport = true, className = '' }: { canExport?: boolean; className?: string }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const t = useT();
+  const labelId = useId();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const doExport = () => {
@@ -45,11 +46,15 @@ export function ReadingBackup({ canExport = true, className = '' }: { canExport?
 
   const btn = 'inline-flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-paper-2 hover:text-cinnabar';
   return (
-    <div className={`flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-ink-soft ${className}`}>
+    // 「进度与书签」作两个按钮共用的说明放在前头，按钮都只写两个字，一样长
+    <div role="group" aria-labelledby={labelId} className={`flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-ink-soft ${className}`}>
+      <span id={labelId} className="mr-1">
+        {t('进度与书签')}
+      </span>
       {canExport && (
         <button type="button" onClick={doExport} className={btn} title={t('把阅读进度与书签存成一个文件')}>
           <Download className="size-3.5" />
-          {t('导出进度与书签')}
+          {t('导出')}
         </button>
       )}
       <button type="button" onClick={() => fileRef.current?.click()} className={btn} title={t('从导出的文件恢复，与本机已有的合并')}>

@@ -1,9 +1,9 @@
-import { ResultsSkeleton } from '../components/Skeleton';
+import { Bar, ResultsSkeleton } from '../components/Skeleton';
 import { ArrowLeft, ChevronsDownUp, ListTree, Loader2, LocateFixed, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { CategoryTree, orderGroups } from '../components/CategoryTree';
-import { FinderInput, useFinder } from '../components/TitleFinder';
+import { CategoryTree, TextTail, orderGroups, preloadGroup } from '../components/CategoryTree';
+import { FinderInput, Hl, findTitles, useFinder, useTitles } from '../components/TitleFinder';
 import { Bookshelf } from '../components/Bookshelf';
 import { BookCover, FishtailTitle, FishtailRule, Seal, TitleSlip, toneOf } from '../components/Marks';
 import { Marked } from '../components/Marked';
@@ -14,7 +14,7 @@ import { HuiziGlyph } from '../components/HuiziGlyph';
 import type { Catalog, Huizi, SearchResponse, SearchSort } from '../lib/types';
 import { usePersistentState } from '../lib/usePersistentState';
 import { readingLink, useProgress, whereIn } from '../lib/reading';
-import { loadT2S, qiVariants } from '../lib/variants';
+import { foldVariants, loadT2S, qiVariants } from '../lib/variants';
 import { useTitle } from '../lib/useTitle';
 import { msg, tn, tp, useT } from '../i18n';
 import { useItemTr } from '../i18n/data';
@@ -26,6 +26,8 @@ const MAX_RESULTS = 520;
 const MORE_SIZE = 50;
 /** 检索结果上面列出的相关讳字个数，多的点「全部」到讳字 */
 const HUIZI_FIRST = 8;
+/** 检索结果上方列出的经名相符的经，最多几部 */
+const TITLE_FIRST = 4;
 
 export default function Daozang() {
   const [params] = useSearchParams();
@@ -179,6 +181,20 @@ export default function Daozang() {
     };
   }, [activeTid]);
   const metaFor = meta?.tid === activeTid ? meta : undefined;
+  // 当前经所在组的经目取到之前，目录栏先放占位：免得目录先收着画出来、随后展开把下面各组往下推
+  const [readyGroup, setReadyGroup] = useState<string>();
+  const metaGroup = metaFor?.group;
+  useEffect(() => {
+    if (!metaGroup) return;
+    let alive = true;
+    preloadGroup(metaGroup)
+      .catch(() => {})
+      .finally(() => alive && setReadyGroup(metaGroup));
+    return () => {
+      alive = false;
+    };
+  }, [metaGroup]);
+  const treePending = !catalog || (!!tid && (!metaFor || (!!metaGroup && readyGroup !== metaGroup)));
   // 网址没给卷序时：读过的经打开上次读到的那一卷，否则打开第一卷
   const progress = useProgress();
   const savedJuan = progress[tid ?? '']?.juan;
@@ -191,6 +207,14 @@ export default function Daozang() {
   useEffect(() => {
     if (q && !t2sReady) loadT2S().then(() => setT2sReady(true));
   }, [q, t2sReady]);
+  // 经名或通称与检索词相符的经，列在全文结果上面（搜「道德经」先给出《道德真经》）
+  const titles = useTitles(!!q && !tid);
+  const titleHits = useMemo(() => {
+    if (!titles || !q || textFilter) return null;
+    // 异名只存简体：繁体检索词另转一份简体一起比（「道德經」也先给出《道德真经》）
+    return findTitles(titles, t2sReady ? [q, foldVariants(q.trim())] : q, TITLE_FIRST);
+  }, [titles, q, textFilter, t2sReady]);
+
   // 高亮用的词：「炁、气同搜」时把每种写法都列上，阅读页里原文的 炁 也会标出
   const terms = useMemo(() => {
     if (!q || !t2sReady) return [];
@@ -268,7 +292,9 @@ export default function Daozang() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const iconBtn = 'rounded p-1 text-ink-soft hover:bg-paper hover:text-cinnabar disabled:opacity-40 disabled:hover:bg-transparent';
+  // 目录栏顶上的图标按钮：手机抽屉里 40px 见方，宽屏 32px
+  const iconBtn =
+    'inline-flex size-10 shrink-0 items-center justify-center rounded text-ink-soft hover:bg-paper hover:text-cinnabar disabled:opacity-40 disabled:hover:bg-transparent md:size-8';
   /** 目录栏（桌面侧栏与手机抽屉共用）：顶上是标题、按钮与经名查找，下面是目录树或查找结果 */
   const sidebar = (close: ReactNode) => (
     <>
@@ -295,7 +321,14 @@ export default function Daozang() {
         <FinderInput value={finderQ} onChange={setFinderQ} onKeyDown={finder.onKeyDown} />
       </div>
       <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-1.5 pb-2">
-        {finder.results ?? (
+        {finder.results ??
+          (treePending ? (
+            <div className="space-y-3 px-1.5 py-3" aria-hidden>
+              {Array.from({ length: 12 }, (_, i) => (
+                <Bar key={i} className="h-4" style={{ width: `${55 + ((i * 37) % 40)}%` }} />
+              ))}
+            </div>
+          ) : (
           <CategoryTree
             groups={catalog?.groups ?? []}
             activeGroup={metaFor?.group}
@@ -305,7 +338,7 @@ export default function Daozang() {
             locate={locate}
             reveal={reveal}
           />
-        )}
+          ))}
       </div>
     </>
   );
@@ -389,7 +422,7 @@ export default function Daozang() {
 
         {/* 检索结果 */}
         {q && !tid && (
-          <div className="animate-fade-in">
+          <div>
             <div className="mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-ink-soft">
               {searching ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -473,6 +506,56 @@ export default function Daozang() {
                 </label>
               </span>
             </div>
+            {titleHits && titleHits.total > 0 && (
+              <div className="mb-4 card px-4 py-3">
+                <p className="mb-1.5 text-sm text-ink-soft">
+                  {tr('经名相符的经 {n} 部', { n: titleHits.total })}
+                  {titleHits.total > titleHits.items.length && (
+                    <button
+                      onClick={() => {
+                        setFinderQ(q);
+                        setTreeOpen(true);
+                        setMobileTree(true);
+                      }}
+                      className="ml-2 text-cinnabar hover:underline"
+                    >
+                      {tr('在目录里看全部')}
+                    </button>
+                  )}
+                </p>
+                <ul className="divide-y divide-line/60">
+                  {titleHits.items.map((it) => {
+                    const k = q.trim().toLowerCase();
+                    const inTitle = it.title.includes(k) || it.title_t.includes(k);
+                    const altHit = inTitle ? undefined : it.alt.find((a) => a.includes(k));
+                    return (
+                      <li key={it.id}>
+                        <button
+                          onClick={() => open(it.id, it.first_juan)}
+                          className="group block w-full py-2 text-left"
+                        >
+                          <span className="flex items-baseline gap-2">
+                            <span className="min-w-0 truncate font-kai text-lg tracking-title group-hover:text-cinnabar">
+                              <Hl text={it.title_t.includes(k) && !it.title.includes(k) ? it.title_t : it.title} q={k} />
+                            </span>
+                            <TextTail dz={it.dz_no} vols={it.volume_count} />
+                          </span>
+                          <span className="block truncate text-xs text-ink-soft">
+                            {it.group}
+                            {altHit && (
+                              <>
+                                {` · ${tr('又名')} `}
+                                <Hl text={altHit} q={k} />
+                              </>
+                            )}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
             {huizi.length > 0 && (
               <div className="mb-4 card px-4 py-3">
                 <p className="mb-2 text-sm text-ink-soft">
@@ -685,7 +768,7 @@ function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (gr
   const recent = useMemo(() => Object.values(progress).sort((a, b) => b.at - a.at).slice(0, 4), [progress]);
   const groups = catalog ? orderGroups(catalog.groups) : [];
   return (
-    <div className="animate-fade-in space-y-10">
+    <div className="space-y-10">
       <header>
         <div className="flex items-center gap-3">
           <Seal text="藏" size={40} />
@@ -699,7 +782,7 @@ function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (gr
           )}
           {t('从三洞四辅目录选经，或在上方检索全文；按经名找经，用目录栏顶上的查找框。')}
         </p>
-        <FishtailRule className="mt-5" />
+        <FishtailRule className="mt-5" mark={{ text: '藏' }} />
       </header>
 
       {recent.length > 0 && (
@@ -724,7 +807,7 @@ function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (gr
 
       {groups.length > 0 && (
         <section>
-          <FishtailTitle className="mb-2" sub={t('书脊宽窄按收经多少')}>
+          <FishtailTitle className="mb-2">
             {t('三洞四辅')}
           </FishtailTitle>
           <Bookshelf
@@ -762,10 +845,11 @@ function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (gr
 
       <section>
         <FishtailTitle className="mb-4">{t('常读经目')}</FishtailTitle>
-        <ul className="flex flex-wrap items-start gap-2.5">
+        {/* 题签窄：间距挪进链接两侧，点击区宽一些，看上去间距不变 */}
+        <ul className="flex flex-wrap items-start gap-y-2.5">
           {POPULAR.map(([id, title]) => (
             <li key={id}>
-              <Link to={`/daozang/${id.toLowerCase()}`} title={title} className="block transition-transform hover:-translate-y-1 [&>span]:hover:border-cinnabar">
+              <Link to={`/daozang/${id.toLowerCase()}`} title={title} className="block px-[5px] transition-transform hover:-translate-y-1 [&>span]:hover:border-cinnabar">
                 <TitleSlip title={title} className="max-h-52" />
               </Link>
             </li>

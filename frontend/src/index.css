@@ -102,6 +102,8 @@ html {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* 预留滚动条的位置：页面载入后变长、出现滚动条时，页眉右侧的按钮不再往左跳 */
+  scrollbar-gutter: stable;
 }
 body {
   min-height: 100vh;
@@ -148,10 +150,15 @@ body {
   transition:
     color 0.15s,
     border-color 0.15s,
-    background-color 0.15s;
+    background-color 0.15s,
+    transform 0.12s cubic-bezier(0.23, 1, 0.32, 1);
   &:hover:not(:disabled) {
     border-color: var(--c-cinnabar);
     color: var(--c-cinnabar);
+  }
+  /* 按下时轻轻一缩：手指、鼠标按下去有回应 */
+  &:active:not(:disabled) {
+    transform: scale(0.97);
   }
   &:disabled {
     opacity: 0.5;
@@ -208,6 +215,56 @@ body {
   font-size: var(--text-xs);
   line-height: 1.5;
   color: var(--c-ink-soft);
+}
+/*
+ * 筛选签条（讳字分类、道韵分类、道历近期筛选等通用）：纸色底、细边、内衬一道细线，方角；
+ * 选中（aria-pressed / aria-selected 为 true，或加 tag-on）时边、内线与字转为 --tag 色（默认朱，道韵用石绿）
+ */
+@utility tag {
+  --tag: var(--c-cinnabar);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-xs);
+  outline: 1px solid color-mix(in srgb, var(--c-line) 70%, transparent);
+  outline-offset: -3px;
+  background: var(--c-paper);
+  padding: 0.25rem 0.75rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--c-ink);
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background-color 0.15s,
+    transform 0.12s cubic-bezier(0.23, 1, 0.32, 1);
+  &:hover {
+    border-color: var(--tag);
+    color: var(--tag);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+  &[aria-pressed='true'],
+  &[aria-selected='true'] {
+    border-color: var(--tag);
+    outline-color: color-mix(in srgb, var(--tag) 35%, transparent);
+    background: color-mix(in srgb, var(--tag) 6%, var(--c-paper));
+    color: var(--tag);
+  }
+  /* 内衬线占了 outline：键盘焦点改画在外侧 */
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--c-cinnabar) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+@utility tag-on {
+  border-color: var(--tag);
+  outline-color: color-mix(in srgb, var(--tag) 35%, transparent);
+  background: color-mix(in srgb, var(--tag) 6%, var(--c-paper));
+  color: var(--tag);
 }
 
 /* 键盘焦点：统一朱色细框 */
@@ -643,6 +700,33 @@ input[type='range'].dao-range::-moz-range-thumb {
   /* 不用 both：结束后若仍保留 transform，元素会成为 position: fixed 子元素的定位参照，
      页面一滚动，里面的弹窗、「勘误此句」浮钮就跑到屏幕外。终帧与默认样式相同，不留填充也一样 */
   animation: dao-fade-in 0.2s ease-out backwards;
+}
+
+/* 弹窗：手机上是贴底的面板，从屏幕底边升起；宽屏居中，轻轻淡入 */
+.modal-in {
+  animation: dao-sheet-up 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (min-width: 640px) {
+  .modal-in {
+    animation: dao-fade-in 0.2s ease-out backwards;
+  }
+}
+/* 手机底部面板（阅读设置）：从屏幕底边升起，遮罩淡入 */
+@keyframes dao-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes dao-fade {
+  from {
+    opacity: 0;
+  }
+}
+.sheet-panel {
+  animation: dao-sheet-up 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet-backdrop {
+  animation: dao-fade 0.2s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

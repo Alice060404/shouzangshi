@@ -11,6 +11,7 @@ import type { Huizi, HuiziCategory, HuiziText } from '../lib/types';
 import { useDebounced } from '../lib/usePersistentState';
 import { useScrollMemory } from '../lib/useScrollMemory';
 import { useTitle } from '../lib/useTitle';
+import { useMedia } from '../lib/useMedia';
 import { tn, tp, useT } from '../i18n';
 
 export default function HuiziPage() {
@@ -160,7 +161,23 @@ export default function HuiziPage() {
   const common = useMemo(() => commonParts(items ?? []), [items]);
   // 换了分类后选中的部件可能不在常见部件里，仍列出来，好取消
   const parts: [string, number][] = part && !common.some(([c]) => c === part) ? [...common, [part, shown?.length ?? 0]] : common;
+  // 手机上部件只先露几个（不然第一屏全是按钮，看不到讳字），其余点「更多部件」展开；选中的那个总在
+  const wideParts = useMedia('(min-width: 640px)');
+  const [allParts, setAllParts] = useState(false);
+  const partsShown =
+    wideParts || allParts || parts.length <= PARTS_FIRST
+      ? parts
+      : [...parts.slice(0, PARTS_FIRST), ...parts.slice(PARTS_FIRST).filter(([c]) => c === part)];
   const grouped = tag === '全部' && !dq && !part && !text && cats.length > 0;
+  // 卡片逐张淡入只在初次进来时播一回；之后换分类、搜索、筛部件都是常用操作，直接出来
+  const entered = useRef(false);
+  const loaded = shown !== null;
+  useEffect(() => {
+    if (!loaded) return;
+    const id = setTimeout(() => (entered.current = true), 800);
+    return () => clearTimeout(id);
+  }, [loaded]);
+  const stagger = !entered.current;
   // 详情框里翻看的顺序 = 页面上排的顺序
   const order = useMemo(() => {
     if (!shown) return [];
@@ -184,7 +201,7 @@ export default function HuiziPage() {
         title={tp('讳字')}
         desc={
           <>
-            {tn('讳字是道门符箓、科仪中代表神真的秘字。字形取法见 {link}。', {
+            {tn('讳字是道门符箓、科仪中代表神真的秘字。{link}', {
               link: (
                 <Link to="/about#huizi" className="underline underline-offset-2 hover:text-cinnabar">
                   {tr('关于本站')}
@@ -193,12 +210,7 @@ export default function HuiziPage() {
             })}
           </>
         }
-      >
-        <a href="/api/huizi/svg.zip" download className="btn btn-sm">
-          <Download className="size-3.5" />
-          {tr('下载全部字形（SVG 压缩包）')}
-        </a>
-      </PageHeader>
+      />
 
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={tr('分类筛选')}>
@@ -208,15 +220,11 @@ export default function HuiziPage() {
               role="tab"
               aria-selected={tag === t}
               onClick={() => setTag(t)}
-              /* 签条样：纸色底、细边、内衬一道细线；选中的边与字转朱 */
-              className={`border bg-paper px-3 py-1 font-kai text-base tracking-widest outline outline-1 -outline-offset-[3px] transition-colors ${
-                tag === t
-                  ? 'border-cinnabar bg-cinnabar/[0.06] text-cinnabar outline-cinnabar/35'
-                  : `border-line outline-line/70 hover:border-cinnabar hover:text-cinnabar ${count ? '' : 'text-ink-soft'}`
-              }`}
+              /* 签条（index.css 的 tag）；手机上高 44，手指好点 */
+              className={`tag min-h-11 font-kai text-base tracking-widest sm:min-h-0 ${count || tag === t ? '' : 'text-ink-soft'}`}
             >
               {t === '全部' ? tr('全部') : t}
-              <span className={`ml-1 font-sans text-xs tracking-normal tabular-nums ${tag === t ? 'text-cinnabar/80' : 'text-ink-soft'}`}>{count ?? '…'}</span>
+              <span className={`ml-1 font-sans text-xs tracking-normal tabular-nums ${tag === t ? 'text-cinnabar' : 'text-ink-soft'}`}>{count ?? '…'}</span>
             </button>
           ))}
         </div>
@@ -237,20 +245,30 @@ export default function HuiziPage() {
       {parts.length > 0 && (
         <div className="-mt-3 mb-5 flex flex-wrap items-center gap-1.5 text-sm" role="group" aria-label={tr('按部件筛选')}>
           <span className="mr-1 text-xs text-ink-soft">{tr('按部件：')}</span>
-          {parts.map(([c, n]) => (
+          {partsShown.map(([c, n]) => (
             <button
               key={c}
               onClick={() => setPart(part === c ? null : c)}
               aria-pressed={part === c}
               title={tr('结构里含「{c}」的讳，{n} 个', { c, n })}
-              className={`chip font-kai text-base ${part === c ? 'border-cinnabar text-cinnabar' : 'hover:border-cinnabar hover:text-cinnabar'}`}
+              className={`chip inline-flex min-h-11 min-w-11 items-center justify-center font-kai text-base sm:min-h-0 sm:min-w-0 ${part === c ? 'border-cinnabar text-cinnabar' : 'hover:border-cinnabar hover:text-cinnabar'}`}
             >
               {c}
               <span className="ml-0.5 font-sans text-xs text-ink-soft tabular-nums">{n}</span>
             </button>
           ))}
+          {!wideParts && parts.length > PARTS_FIRST && (
+            <button
+              onClick={() => setAllParts(!allParts)}
+              aria-expanded={allParts}
+              className="inline-flex min-h-11 items-center gap-0.5 px-2 text-xs text-ink-soft hover:text-cinnabar"
+            >
+              {allParts ? tr('收起') : tr('更多部件（{n}）', { n: parts.length - PARTS_FIRST })}
+              <ChevronDown className={`size-3.5 transition-transform ${allParts ? 'rotate-180' : ''}`} />
+            </button>
+          )}
           {part && (
-            <button onClick={() => setPart(null)} className="ml-1 text-xs text-ink-soft underline underline-offset-2 hover:text-cinnabar">
+            <button onClick={() => setPart(null)} className="ml-1 min-h-11 px-1 text-xs text-ink-soft underline underline-offset-2 hover:text-cinnabar sm:min-h-0">
               {tr('清除')}
             </button>
           )}
@@ -278,7 +296,10 @@ export default function HuiziPage() {
       {note && <p className="-mt-3 mb-5 max-w-2xl text-sm leading-relaxed text-ink-soft">{note}</p>}
 
       {shown === null ? (
-        <GlyphGridSkeleton />
+        // 占位至少一屏高：数据到了列表变长时，页脚不会先露出来再被推下去
+        <div className="min-h-screen">
+          <GlyphGridSkeleton n={24} />
+        </div>
       ) : shown.length === 0 ? (
         <p className="rounded-md border border-dashed border-line py-12 text-center text-ink-soft">{dq || part || text ? tr('暂无符合条件的讳字') : tr('这一类还没有收字')}</p>
       ) : (
@@ -293,13 +314,23 @@ export default function HuiziPage() {
                     {c.category}
                   </FishtailTitle>
                   {c.note && <p className="mb-3 max-w-2xl text-sm leading-relaxed text-ink-soft">{c.note}</p>}
-                  <GlyphGrid items={shown.filter((h) => h.category === c.category)} onOpen={setOpen} />
+                  <GlyphGrid items={shown.filter((h) => h.category === c.category)} onOpen={setOpen} stagger={stagger} />
                 </section>
               ))}
           </div>
         ) : (
-          <GlyphGrid items={shown} onOpen={setOpen} textId={text} />
+          <GlyphGrid items={shown} onOpen={setOpen} textId={text} stagger={stagger} />
         )
+      )}
+
+      {/* 下载放在页尾：不占页首第一屏，用得着的人翻到底自然看到 */}
+      {shown !== null && (
+        <p className="mt-12 text-center">
+          <a href="/api/huizi/svg.zip" download className="btn btn-sm">
+            <Download className="size-3.5" />
+            {tr('下载全部字形（SVG 压缩包）')}
+          </a>
+        </p>
       )}
 
       <HuiziModal item={active} onClose={close} keepOnInfo nav={nav} />
@@ -307,11 +338,11 @@ export default function HuiziPage() {
   );
 }
 
-function GlyphGrid({ items, onOpen, textId }: { items: Huizi[]; onOpen: (id: string) => void; textId?: string | null }) {
+function GlyphGrid({ items, onOpen, textId, stagger }: { items: Huizi[]; onOpen: (id: string) => void; textId?: string | null; stagger?: boolean }) {
   return (
     <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
       {items.map((h, i) => (
-        <li key={h.id} className="animate-fade-in" style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
+        <li key={h.id} className={stagger ? 'animate-fade-in' : undefined} style={stagger ? { animationDelay: `${Math.min(i, 12) * 40}ms` } : undefined}>
           <button onClick={() => onOpen(h.id)} className="group block w-full card p-3 text-left card-link">
             <div className="aspect-square p-1.5 transition-transform group-hover:scale-[1.03]">
               <HuiziGlyphs item={h} grid className="h-full w-full" />
@@ -331,6 +362,9 @@ function GlyphGrid({ items, onOpen, textId }: { items: Huizi[]; onOpen: (id: str
     </ul>
   );
 }
+
+/** 手机上部件先露几个 */
+const PARTS_FIRST = 8;
 
 const IDC = /[⿰-⿿]/u;
 /** 一个讳（含各种写法）结构里出现的部件 */

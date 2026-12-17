@@ -56,7 +56,7 @@ function View({ node, depth }: { node: Node; depth: number }): ReactNode {
   // 嵌套的一层：虚线框，角上注结构名
   return (
     <span className="relative inline-flex border border-dashed border-line px-3 pt-4 pb-2">
-      <span className="absolute top-0.5 left-1.5 text-[10px] text-ink-soft">{t(NAME[node.op])}</span>
+      <span className="absolute top-0.5 left-1.5 text-[12px] leading-none text-ink-soft">{t(NAME[node.op])}</span>
       {body}
     </span>
   );

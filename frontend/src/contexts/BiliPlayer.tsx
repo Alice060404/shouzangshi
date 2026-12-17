@@ -1,7 +1,8 @@
 /**
  * 道韵播放器：全站只有一个哔哩哔哩 iframe，挂在路由外层，换页时不卸载，声音不断（边听边读）。
  * - 道韵页宽屏：曲目展开处放一个占位框（setSlot），iframe 用绝对定位盖在占位框上，看起来就在列表里；
- * - 离开道韵页、或在手机上：iframe 原地不动，外框改成右下角的小窗（手机为吸底条，可展开）。
+ * - 离开道韵页、或在手机上：iframe 原地不动，外框改成右下角的小窗（手机为吸底条）。小窗默认收成一条（小缩略图 + 曲名），
+ *   不挡正文；要看画面再点「放大」。
  * iframe 节点始终不换位置，只改外框样式，所以不会重新载入。
  * - 播放队列：点开曲目时带上所在的列表（道韵页当前筛出的曲目、阅读页这部经的录音），小窗里可上一首、下一首；
  *   哔哩哔哩播放器不告诉本站一首何时放完，所以不会自动接下一首。
@@ -147,9 +148,14 @@ function BiliHost({
   const box = inline
     ? 'absolute z-[5] overflow-hidden rounded-md'
     : wide
-      ? 'fixed right-4 bottom-4 z-40 flex w-96 flex-col overflow-hidden rounded-md border border-line bg-paper shadow-xl'
+      ? `fixed right-4 bottom-4 z-40 flex w-96 overflow-hidden rounded-md border border-line bg-paper shadow-xl ${big ? 'flex-col' : 'items-center'}`
       : `fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-paper shadow-[0_-4px_16px_rgb(0_0_0/0.12)] ${big ? 'flex-col' : 'items-center'}`;
-  const frame = inline ? 'size-full' : wide ? 'aspect-video w-full' : big ? 'order-first aspect-video w-full' : 'order-first aspect-video w-36 shrink-0';
+  // 收起时 iframe 缩成曲名旁的小缩略图（仍在原处、照常出声），放大时铺满小窗宽
+  const frame = inline
+    ? 'size-full'
+    : big
+      ? `${wide ? '' : 'order-first'} aspect-video w-full`
+      : `order-first aspect-video ${wide ? 'w-28' : 'w-36'} shrink-0`;
 
   const t = useT();
   const iconBtn = 'grid size-8 shrink-0 place-items-center rounded-full text-ink-soft hover:bg-paper-2 hover:text-cinnabar';
@@ -179,11 +185,9 @@ function BiliHost({
               <Star className={`size-4 ${isFav ? 'fill-gold text-gold' : ''}`} />
             </button>
           )}
-          {!wide && (
-            <button onClick={() => setBig(!big)} className={iconBtn} aria-label={big ? t('缩小') : t('放大')} title={big ? t('缩小') : t('放大')}>
-              {big ? <ChevronDown className="size-4" /> : <ChevronUp className="size-4" />}
-            </button>
-          )}
+          <button onClick={() => setBig(!big)} className={iconBtn} aria-label={big ? t('缩小') : t('放大')} title={big ? t('缩小') : t('放大')}>
+            {big ? <ChevronDown className="size-4" /> : <ChevronUp className="size-4" />}
+          </button>
           <button onClick={onClose} className={iconBtn} aria-label={t('关闭播放器')} title={t('关闭（停止播放）')}>
             <X className="size-4" />
           </button>

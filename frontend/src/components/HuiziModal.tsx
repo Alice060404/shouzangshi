@@ -116,7 +116,7 @@ export function HuiziModal({
       <div
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
-        className="animate-fade-in relative max-h-[90vh] w-full overflow-y-auto rounded-t-xl border border-line bg-paper shadow-2xl sm:max-w-2xl sm:rounded-lg"
+        className="modal-in relative max-h-[90vh] w-full overflow-y-auto rounded-t-xl border border-line bg-paper shadow-2xl sm:max-w-2xl sm:rounded-lg"
       >
         <button
           ref={closeRef}

@@ -150,17 +150,28 @@ export function Fishtail({
 }
 
 /** 鱼尾分隔线：界栏 ── ◆鱼尾 ── 界栏 */
-export function FishtailRule({ className = '', color = 'ink' }: { className?: string; color?: Pigment }) {
+/**
+ * 界栏：一道横线，中间一枚鱼尾；给了 mark 时中间改钤这一栏的小圆印（各栏页首用，一眼看得出在哪一栏）
+ */
+export function FishtailRule({
+  className = '',
+  color = 'ink',
+  mark,
+}: {
+  className?: string;
+  color?: Pigment;
+  mark?: { text: string; color?: Pigment; kind?: 'zhu' | 'bai' };
+}) {
   return (
     <div className={`flex items-center gap-2 text-line ${className}`} role="separator">
       <span className="h-px flex-1 bg-current" />
-      <Fishtail size={12} color={color} />
+      {mark ? <Seal text={mark.text} color={mark.color} kind={mark.kind} size={22} round worn={false} /> : <Fishtail size={12} color={color} />}
       <span className="h-px flex-1 bg-current" />
     </div>
   );
 }
 
-/** 书口式标题：一对鱼尾夹住标题，上下双栏线 */
+/** 书口式标题：一对鱼尾夹住标题；右边可带一句小注 */
 export function FishtailTitle({
   children,
   sub,
@@ -180,7 +191,8 @@ export function FishtailTitle({
         <Fishtail size={16} dir="right" color={color} />
         <Tag className="font-kai text-xl tracking-title">{children}</Tag>
         <Fishtail size={16} dir="left" color={color} />
-        <span className="ml-1 h-px flex-1 bg-line" />
+        {/* 标题右边不画横线，只留空，让小注靠右 */}
+        <span className="flex-1" />
         {sub && <span className="hidden text-xs text-ink-soft sm:inline">{sub}</span>}
       </div>
     </div>
@@ -222,7 +234,7 @@ export function BookCover({
       {[14, 38, 62, 86].map((t) => (
         <span key={t} className="absolute right-0 h-px w-2 bg-white/60" style={{ top: `${t}%` }} />
       ))}
-      {children && <div className="absolute right-4 bottom-2 left-2 text-[11px] text-white/85">{children}</div>}
+      {children && <div className="absolute right-4 bottom-2 left-2 text-[12px] text-white/90">{children}</div>}
     </div>
   );
 }
@@ -234,14 +246,14 @@ export function TitleSlip({ title, vol, className = '' }: { title: string; vol?:
       className={`inline-flex border border-black/25 px-1 py-1.5 font-kai outline outline-1 outline-offset-[-3px] outline-black/10 ${className}`}
       style={{ writingMode: 'vertical-rl', background: 'var(--c-slip)', color: 'var(--c-slip-ink)' }}
     >
-      {/* 长经名字号缩小，尽量写全；再长才省略 */}
+      {/* 长经名字号缩小，尽量写全；再长才省略（最小 12.5px，再小就看不清了） */}
       <span
         className="overflow-hidden leading-none tracking-[0.1em] text-ellipsis whitespace-nowrap"
-        style={{ fontSize: [...title].length > 8 ? 11.5 : [...title].length > 6 ? 13 : 15 }}
+        style={{ fontSize: [...title].length > 8 ? 12.5 : [...title].length > 6 ? 13.5 : 15 }}
       >
         {title}
       </span>
-      {vol && <span className="mt-1.5 shrink-0 text-[11px] leading-none whitespace-nowrap opacity-70">{vol}</span>}
+      {vol && <span className="mt-1.5 shrink-0 text-[12px] leading-none whitespace-nowrap opacity-70">{vol}</span>}
     </span>
   );
 }

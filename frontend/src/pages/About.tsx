@@ -500,31 +500,26 @@ export default function About() {
         </nav>
 
         <article className="min-w-0 max-w-3xl space-y-10">
-          {/* 扉页：站名与来历，收经三数 */}
+          {/* 扉页：站名与来历，收经几何 */}
           <header className="rounded-md border border-line bg-paper px-5 py-7 text-center sm:px-8">
             <p className="font-kai text-3xl tracking-display">{ABOUT.intro.name}</p>
             <p className="mt-2 font-kai text-ink-soft">
               <Inline text={ABOUT.intro.origin} />
             </p>
+            {/* 收经几何：照书末刊记的样子写成一句，双线框，数目标朱 */}
             {t && (
-              <dl className="mx-auto mt-6 grid max-w-md grid-cols-3 divide-x divide-line">
-                {(
-                  [
-                    [tr('收经'), t.texts.toLocaleString(), tr('部')],
-                    [tr('分卷'), t.volumes.toLocaleString(), tr('卷')],
-                    [t.chars >= 10000 ? tr('全文约') : tr('全文'), wan(t.chars).replace(/^约 /, ''), tr('字')],
-                  ] as const
-                ).map(([k, v, u]) => (
-                  <div key={k} className="px-2">
-                    <dt className="text-xs tracking-widest text-ink-soft">{k}</dt>
-                    <dd className="mt-1 font-kai text-2xl text-cinnabar tabular-nums sm:text-3xl">
-                      {v}
-                      {/* 英文的量词已在上面的标题里（Texts、Juan），不再重复 */}
-                      {getLang() !== 'en' && <span className="ml-0.5 text-sm text-ink-soft">{u}</span>}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <p className="mx-auto mt-6 w-fit max-w-full border-[3px] border-double border-ink/50 p-1">
+                <span className="block border border-ink/30 px-4 py-2 font-kai text-base leading-relaxed tracking-title sm:px-6 sm:text-lg">
+                  {(() => {
+                    const v = {
+                      a: <span className="text-cinnabar tabular-nums">{t.texts.toLocaleString()}</span>,
+                      b: <span className="text-cinnabar tabular-nums">{t.volumes.toLocaleString()}</span>,
+                      c: <span className="text-cinnabar tabular-nums">{wan(t.chars).replace(/^约 /, '')}</span>,
+                    };
+                    return t.chars >= 10000 ? tn('今收经 {a} 部，分 {b} 卷，全文约 {c} 字', v) : tn('今收经 {a} 部，分 {b} 卷，全文 {c} 字', v);
+                  })()}
+                </span>
+              </p>
             )}
             <p className="mx-auto mt-6 max-w-2xl text-left leading-relaxed text-ink/90 sm:text-center">
               <Inline text={ABOUT.intro.lead} />

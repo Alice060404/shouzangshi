@@ -141,7 +141,7 @@ function Approx() {
     <Link
       to="/about#scans"
       title={t('正文这里没有记页码，此页按字数比例估出，前后可能差一页。点此看说明')}
-      className="mr-1 inline-block rounded-sm border border-current px-1 align-[0.1em] font-sans text-[10px] leading-[1.4] opacity-80 hover:opacity-100"
+      className="mr-1 inline-block rounded-sm border border-current px-1 align-[0.1em] font-sans text-[12px] leading-[1.35] opacity-80 hover:opacity-100"
     >
       {t('约')}
     </Link>

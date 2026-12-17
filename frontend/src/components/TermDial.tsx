@@ -81,7 +81,7 @@ export function TermDial({ n, className = '' }: { n: number; className?: string 
               textAnchor="middle"
               dominantBaseline="central"
               fontFamily="var(--font-kai)"
-              fontSize={on ? 13 : 11.5}
+              fontSize={on ? 13.5 : 12.5}
               fill={on ? 'var(--c-cinnabar)' : 'var(--c-ink-soft)'}
               fontWeight={on ? 700 : 400}
             >

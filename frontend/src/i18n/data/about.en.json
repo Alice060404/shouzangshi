@@ -134,6 +134,7 @@
             {
               "ul": [
                 "every text is indexed character by character, so single characters and long sentences can both be searched; separate several keywords with spaces to find passages containing all of them;",
+                "when the search term is a title or a common name (such as 道德经, 清静经 or 黄庭经), those texts are listed above the results, ready to open;",
                 "traditional, simplified and common variant forms (such as 𤣥 / 玄 and 寳 / 宝) count as the same character; this affects only searching, not the text;",
                 "by default 炁 is not treated as the same character as 气; tick “Match 炁 and 气” to search both spellings together;",
                 "results are sorted by relevance, or by canon order, number of juan or length; click “This text only”, or search from a text information page, to search within one text;",
@@ -234,7 +235,7 @@
             {"p": "The language button at the top right of the header (marked 简, 繁 or EN) switches the interface to Simplified Chinese, Traditional Chinese (Taiwan usage) or English. Your choice is remembered in this browser; on your first visit it follows the browser’s language."},
             {"ul": [
               "Only the interface changes: sections, buttons, hints and explanatory text. Scriptures, titles, juan names, taboo glyphs and quoted original text are not translated and stay as in the original books.",
-              "Whether a scripture is shown in simplified or traditional characters is switched separately, with the “Simp. / Trad.” button in the reading toolbar, and has nothing to do with the interface language.",
+              "Whether a scripture is shown in simplified or traditional characters is switched separately, with the “Simp. | Trad.” switch in the reading toolbar (on a phone, tap “Aa” at the right end of the toolbar), and has nothing to do with the interface language.",
               "In the English interface, section names are translated with pinyin added, as in Canon (Daozang); names of people, books and dynasties are given in pinyin with the Chinese characters; lunar dates, the sexagenary cycle, solar terms and deities’ birthdays in the Calendar stay in Chinese with English beside them.",
               "The explanations on every page are available in all three languages, including History and the summaries and “dating notes” on catalogue pages (the books they are based on, the titles of texts on this site and quotations stay in the original). The dynasty before an author’s name follows the original catalogue and is in Simplified Chinese only."
             ]}
@@ -262,7 +263,7 @@
               "ul": [
                 "the scripture chants, spirit incantations, precious invocations and Daoist guqin music are all public uploads on Bilibili, played in its official player; this site does not download or rehost them, and copyright stays with the platform and the uploaders;",
                 "each piece names its uploader and links to the original video; reposted ones also name the first source;",
-                "listen while you read: on other pages the player shrinks to a corner of the screen and keeps playing; when reading a text, the chants count at the head of the juan opens and plays directly; each piece has its own address that you can share;",
+                "listen while you read: on other pages the player shrinks to a slim bar in a corner of the screen and keeps playing without covering the text (tap “Enlarge” to see the video); when reading a text, the chants count at the head of the juan opens and plays directly; each piece has its own address that you can share;",
                 "the mini player can skip to the previous or next piece (among the pieces filtered at the time, or the recordings of that text); Bilibili’s player does not tell this site when a piece ends, so the next one does not start automatically;",
                 "“Today’s piece” changes daily, and on a deity’s birthday it offers that deity’s precious invocation; where several temples’ recordings exist of the same liturgy, such as the morning or evening service, they are listed together when expanded so you can switch between them;",
                 "“Played”, “Recently played”, favorites and filters are stored only in this browser; if a piece will not play, please let us know."
@@ -341,6 +342,12 @@
     }
   ],
   "changelog": [
+    ["2026-12-17", [
+        "Searching for a title or common name (such as 道德经 or 清静经) now lists that text above the results, ready to open",
+        "Reading on a phone: “Aa” in the toolbar opens reading settings, with font size, script, layout and focus mode",
+        "The chants mini player now starts as a slim bar that no longer covers the text",
+        "Layout and detail tidied across the site: the home page, calendar, About page and others are rearranged; buttons, tags and type sizes are more consistent, easier to tap on a phone, and steadier when loading or changing pages"
+    ]],
     ["2026-12-16", [
         "Chants grew from 52 to 417 recordings, adding morning and evening liturgies, scripture chants, spirit incantations, precious invocations, and regional chant styles and rituals from temples across the country"
     ]],

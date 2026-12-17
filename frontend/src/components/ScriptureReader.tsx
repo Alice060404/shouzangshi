@@ -12,19 +12,14 @@ import {
   ChevronRight,
   ChevronUp,
   CircleDot,
-  Columns3,
   FileDigit,
   Flag,
-  Languages,
   Maximize2,
   Minimize2,
   ListTree,
-  Loader2,
   Check,
   Cloud,
-  Ellipsis,
   Link2,
-  Rows3,
   X,
 } from 'lucide-react';
 import { lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
@@ -57,7 +52,7 @@ import { faceSpan, measureDoc, offsetOf, offsetOfPage, pageAt, parseScanLabel, p
 import { yunzhuanFor, yunzhuanManifest, type YunzhuanManifest } from '../lib/yunzhuan';
 import { useMedia } from '../lib/useMedia';
 import { pointIn, quoteForLink, textLen } from '../lib/textpos';
-import { Banxin, SourceFooter, ToolBtn, VolumeNav } from './reader/ReaderParts';
+import { Banxin, BottomSheet, Segmented, SheetRow, SourceFooter, ToolBtn, VolumeNav } from './reader/ReaderParts';
 import { msg, useT } from '../i18n';
 import { zhName } from '../i18n/names';
 
@@ -762,8 +757,9 @@ export function ScriptureReader({
     [allBookmarks, tid]
   );
   const [showMarks, setShowMarks] = useState(false);
-  // 手机上工具栏只留一行：简繁、竖排、标点、专注、勘误、字号收进「更多」
+  // 手机上工具栏只留一行：字号、简繁、排版、专注、标点、叶码、云篆、勘误收进「Aa」阅读设置面板
   const [showMore, setShowMore] = useState(false);
+  const closeMore = useCallback(() => setShowMore(false), []);
   const [marked, setMarked] = useState(false);
   const markHere = () => {
     const root = bodyRef.current;
@@ -809,16 +805,44 @@ export function ScriptureReader({
     setJumpIdx(idx);
     setShowToc(false);
   };
+  /** 经文字形（只改经文，不改界面语言） */
+  const scriptCtrl = (
+    <Segmented
+      label={tr('经文字形')}
+      value={trad}
+      onChange={setTrad}
+      busy={loading}
+      options={[
+        { value: false, text: tr('简'), title: tr('经文用简体') },
+        { value: true, text: tr('繁'), title: tr('经文用繁体') },
+      ]}
+    />
+  );
+  /** 排版；short 时只写「横」「竖」（宽屏工具栏一行要排得下） */
+  const layoutCtrl = (short: boolean) => (
+    <Segmented
+      label={tr('排版')}
+      value={vertical}
+      onChange={setVertical}
+      options={[
+        { value: false, text: short ? tr('横') : tr('横排'), title: tr('横排') },
+        { value: true, text: short ? tr('竖') : tr('竖排'), title: tr('古籍竖排：从右往左读') },
+      ]}
+    />
+  );
+  const fontCtrl = (
+    <>
+      <ToolBtn onClick={() => setFontSize(Math.max(FONT_MIN, fontSize - 2))} label={tr('缩小字号')} disabled={fontSize <= FONT_MIN}>
+        <AArrowDown className="size-4" />
+      </ToolBtn>
+      <span className="w-8 text-center text-xs text-ink-soft tabular-nums">{fontSize}</span>
+      <ToolBtn onClick={() => setFontSize(Math.min(FONT_MAX, fontSize + 2))} label={tr('放大字号')} disabled={fontSize >= FONT_MAX}>
+        <AArrowUp className="size-4" />
+      </ToolBtn>
+    </>
+  );
   const viewCtrls = (
     <>
-      <ToolBtn onClick={() => setTrad(!trad)} active={trad} label={trad ? tr('切换为简体') : tr('切换为繁体')}>
-        {loading ? <Loader2 className="size-4 animate-spin" /> : <Languages className="size-4" />}
-        {trad ? tr('繁') : tr('简')}
-      </ToolBtn>
-      <ToolBtn onClick={() => setVertical(!vertical)} active={vertical} label={vertical ? tr('切换为横排') : tr('切换为古籍竖排')}>
-        {vertical ? <Columns3 className="size-4" /> : <Rows3 className="size-4" />}
-        {vertical ? tr('竖排') : tr('横排')}
-      </ToolBtn>
       {allowed.length > 1 ? (
         <ToolBtn
           onClick={() => setPunctPref(nextPunct)}
@@ -850,7 +874,12 @@ export function ScriptureReader({
   const tailCtrls = (
     <>
       {onFocusChange && (
-        <ToolBtn onClick={() => onFocusChange(!focus)} active={focus} label={focus ? tr('退出专注阅读（Esc）') : tr('专注阅读：收起页眉与目录')}>
+        <ToolBtn
+          onClick={() => {
+            setShowMore(false);
+            onFocusChange(!focus);
+          }}
+          active={focus} label={focus ? tr('退出专注阅读（Esc）') : tr('专注阅读：收起页眉与目录')}>
           {focus ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
           <span>{focus ? tr('退出专注') : tr('专注')}</span>
         </ToolBtn>
@@ -876,17 +905,6 @@ export function ScriptureReader({
         <Flag className="size-4" />
         <span>{tr('勘误')}</span>
       </ToolBtn>
-      {/* 字号三件放在一组：窄屏一行放不下时整组换行、靠右，不会只剩一个按钮掉到下一行 */}
-      <div className="ml-auto flex items-center sm:ml-0">
-        <span className="mx-1 hidden h-5 w-px bg-line sm:block" />
-        <ToolBtn onClick={() => setFontSize(Math.max(FONT_MIN, fontSize - 2))} label={tr('缩小字号')} disabled={fontSize <= FONT_MIN}>
-          <AArrowDown className="size-4" />
-        </ToolBtn>
-        <span className="w-6 text-center text-xs text-ink-soft tabular-nums sm:w-8">{fontSize}</span>
-        <ToolBtn onClick={() => setFontSize(Math.min(FONT_MAX, fontSize + 2))} label={tr('放大字号')} disabled={fontSize >= FONT_MAX}>
-          <AArrowUp className="size-4" />
-        </ToolBtn>
-      </div>
     </>
   );
   const more = allShown ? null : (
@@ -896,7 +914,7 @@ export function ScriptureReader({
   );
 
   return (
-    <article className="animate-fade-in overflow-clip rounded-md border border-line bg-paper shadow-sm">
+    <article className="overflow-clip rounded-md border border-line bg-paper shadow-sm">
       {/* 标题：部类与编号 / 经名 / 卷名·作者·经目信息 */}
       <header className="border-b border-line bg-paper-2/50 px-5 pt-5 pb-3 text-center">
         <div className="mb-1 text-xs tracking-widest text-gold">
@@ -951,7 +969,7 @@ export function ScriptureReader({
               <span className="text-xs tabular-nums opacity-75">
                 {volIdx + 1}/{vol.volumes.length}
               </span>
-              <ChevronDown className="size-3.5" />
+              <ChevronDown className="hidden size-3.5 sm:block" />
             </ToolBtn>
             <ToolBtn onClick={() => nextVol && onNavigate(nextVol.juan_no)} label={nextVol ? tr('下一卷：{title}（→）', { title: nextVol.title }) : tr('已是末卷')} disabled={!nextVol}>
               <ChevronRight className="size-4" />
@@ -1007,7 +1025,11 @@ export function ScriptureReader({
             <span className="mx-1 hidden h-5 w-px bg-line sm:block" />
           </div>
         )}
-        <div className="hidden sm:contents">{viewCtrls}</div>
+        <div className="hidden sm:contents">
+          {scriptCtrl}
+          {layoutCtrl(true)}
+          {viewCtrls}
+        </div>
         {headings.length > 1 && (
           // 窄屏时菜单相对整条工具栏定位、与之同宽，不会伸出屏幕右边
           <div className="sm:relative">
@@ -1068,7 +1090,7 @@ export function ScriptureReader({
                   ))}
                 </ul>
               ) : (
-                <p className="border-t border-line px-2 py-2 text-xs text-ink-soft">{tr('本经还没有书签。书签只保存在本浏览器中。')}</p>
+                <p className="border-t border-line px-2 py-2 text-xs text-ink-soft">{tr('本经还没有书签。')}</p>
               )}
             </div>
           )}
@@ -1087,8 +1109,15 @@ export function ScriptureReader({
             <span className="hidden sm:inline">{tr('书影')}</span>
           </ToolBtn>
         )}
-        <div className="hidden sm:contents">{tailCtrls}</div>
-        {/* 手机：其余按钮收进「更多」，工具栏只占一行 */}
+        <div className="hidden sm:contents">
+          {tailCtrls}
+          {/* 字号三件放在一组，不会只剩一个按钮掉到下一行 */}
+          <div className="flex items-center">
+            <span className="mx-1 h-5 w-px bg-line" />
+            {fontCtrl}
+          </div>
+        </div>
+        {/* 手机：字号、简繁、排版等收进「Aa」阅读设置，从底部升起；工具栏只占一行 */}
         <div className="ml-auto sm:hidden">
           <ToolBtn
             onClick={() => {
@@ -1098,15 +1127,20 @@ export function ScriptureReader({
               setShowMarks(false);
             }}
             active={showMore}
-            label={tr('更多：简繁、竖排、标点、叶码、云篆、字号、勘误')}
+            label={tr('阅读设置：字号、简繁、排版、专注等')}
           >
-            <Ellipsis className="size-4" />
+            <span className="font-kai text-base leading-none">Aa</span>
           </ToolBtn>
           {showMore && (
-            <div className="absolute top-full right-2 left-2 z-20 mt-1 flex flex-wrap items-center gap-1 rounded-md border border-line bg-paper p-2 shadow-lg">
-              {viewCtrls}
-              {tailCtrls}
-            </div>
+            <BottomSheet title={tr('阅读设置')} onClose={closeMore}>
+              <SheetRow label={tr('字号')}>{fontCtrl}</SheetRow>
+              <SheetRow label={tr('经文')}>{scriptCtrl}</SheetRow>
+              <SheetRow label={tr('排版')}>{layoutCtrl(false)}</SheetRow>
+              <SheetRow label={tr('其他')}>
+                {viewCtrls}
+                {tailCtrls}
+              </SheetRow>
+            </BottomSheet>
           )}
         </div>
 

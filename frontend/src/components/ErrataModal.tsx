@@ -261,7 +261,7 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
       aria-labelledby="errata-title"
     >
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={requestClose} />
-      <div className="animate-fade-in relative max-h-[92vh] w-full overflow-y-auto rounded-t-xl border border-line bg-paper p-5 shadow-2xl sm:max-w-lg sm:rounded-lg sm:p-6">
+      <div className="modal-in relative max-h-[92vh] w-full overflow-y-auto rounded-t-xl border border-line bg-paper p-5 shadow-2xl sm:max-w-lg sm:rounded-lg sm:p-6">
         <button
           type="button"
           onClick={requestClose}

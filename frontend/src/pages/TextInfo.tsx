@@ -1,7 +1,7 @@
 import { LoadError } from '../components/LoadError';
 import { InfoSkeleton } from '../components/Skeleton';
 import { ArrowLeft, Bookmark, BookOpenText, Check, Copy, Download, Flag, History, Loader2, Search } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ErrataModal, type ErrataTarget } from '../components/ErrataModal';
 import { SourceLines } from '../components/SourceInfo';
@@ -54,6 +54,8 @@ export default function TextInfo() {
     if (q) navigate(`/daozang?q=${encodeURIComponent(q)}&text=${tid.toLowerCase()}`);
   };
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
+  const citeRef = useRef<HTMLParagraphElement>(null);
   const [errataTarget, setErrataTarget] = useState<ErrataTarget | null>(null);
   const closeErrata = useCallback(() => setErrataTarget(null), []);
   const progress = useProgress()[tid];
@@ -175,14 +177,25 @@ export default function TextInfo() {
       : tr('电子文本：{src}，', { src: t.source.digital.replace(/https?:\/\/\S+/g, '').replace(/[：:\s]+$/, '') }),
     tr('经「守藏室」整理{lic}，{url}。', { lic: lic.url ? tr('（{l}）', { l: lic.label.replace(/（.*）/, '') }) : '', url }),
   ].join('');
+  // 复制不成（浏览器不许、非安全连接等）：替读者选中引用文字，提示手动复制
+  const copyFallback = () => {
+    const el = citeRef.current;
+    const sel = window.getSelection();
+    if (el && sel) {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }
+    setCopyFailed(true);
+  };
   const copy = () => {
-    navigator.clipboard?.writeText(citation).then(
-      () => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
-      },
-      () => undefined
-    );
+    setCopyFailed(false);
+    if (!navigator.clipboard) return copyFallback();
+    navigator.clipboard.writeText(citation).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    }, copyFallback);
   };
 
   const facts: [string, string][] = [
@@ -221,20 +234,23 @@ export default function TextInfo() {
         {t.title_alt.length > 0 && <div className="mt-1 text-sm text-ink-soft">{tr('又名：')}{t.title_alt.join(tr('、'))}</div>}
         {authors.length > 0 && <div className="mt-1 text-sm text-ink-soft">{authors.join('　')}</div>}
         <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <Link
-            to={read(first)}
-            className="btn btn-primary px-4 tracking-widest"
-          >
-            <BookOpenText className="size-4" />
-            {tr('开始阅读')}
-          </Link>
-          {progress && (
-            <Link
-              {...readingLink(progress)}
-              className="btn btn-accent px-4"
-            >
-              <History className="size-4" />
-              {tr('继续阅读：')}{progress.volTitle} · {whereIn(progress)}
+          {/* 读过的：「继续阅读」是主按钮，另给一个次一等的「从头读」；没读过的只有「开始阅读」 */}
+          {progress ? (
+            <>
+              <Link {...readingLink(progress)} className="btn btn-primary px-4">
+                <History className="size-4" />
+                {tr('继续阅读：')}
+                {progress.volTitle} · {whereIn(progress)}
+              </Link>
+              <Link to={read(first)} className="btn px-4">
+                <BookOpenText className="size-4" />
+                {tr('从头读')}
+              </Link>
+            </>
+          ) : (
+            <Link to={read(first)} className="btn btn-primary px-4 tracking-widest">
+              <BookOpenText className="size-4" />
+              {tr('开始阅读')}
             </Link>
           )}
           <button
@@ -423,7 +439,6 @@ export default function TextInfo() {
               </li>
             ))}
           </ul>
-          <p className="mt-1.5 text-xs text-ink-soft">{tr('书签只保存在本浏览器中。')}</p>
         </Section>
       )}
 
@@ -435,7 +450,7 @@ export default function TextInfo() {
 
       <Section title={tr('引用格式')}>
         <div className="flex items-start gap-2 card px-3 py-2">
-          <p className="min-w-0 flex-1 text-sm leading-relaxed [overflow-wrap:anywhere]">{citation}</p>
+          <p ref={citeRef} className="min-w-0 flex-1 text-sm leading-relaxed [overflow-wrap:anywhere]">{citation}</p>
           <button
             onClick={copy}
             className="btn btn-sm shrink-0"
@@ -444,6 +459,11 @@ export default function TextInfo() {
             {copied ? tr('已复制') : tr('复制')}
           </button>
         </div>
+        {copyFailed && (
+          <p role="status" className="mt-1.5 text-xs text-cinnabar">
+            {tr('没能自动复制：已替你选中引用文字，请手动复制。')}
+          </p>
+        )}
       </Section>
 
       <ErrataModal target={errataTarget} onClose={closeErrata} />

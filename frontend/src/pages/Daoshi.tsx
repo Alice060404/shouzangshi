@@ -108,7 +108,7 @@ export default function DaoshiPage() {
         title={tp('道史')}
         desc={
           <>
-            {tn('道教发展的大事年表。点表中事目，展开一页：版心记年，一侧为「史」（学界看法），一侧为「传」（教内所传）。选材与写法见 {link}。', {
+            {tn('道教发展的大事年表。点表中事目，展开一页：版心记年，一侧为「史」（学界看法），一侧为「传」（教内所传）。{link}', {
               link: (
                 <Link to="/about#daoshi" className="underline underline-offset-2 hover:text-cinnabar">
                   {t('关于本站')}
@@ -183,7 +183,7 @@ function TimeRuler({ current, onChoose }: { current: string; onChoose: (id: stri
                 }`}
               >
                 <span className={`block truncate text-sm ${en ? '' : 'font-kai tracking-widest'}`}>{label}</span>
-                <span className="block truncate text-[10px] tabular-nums opacity-70">{span}</span>
+                <span className="block truncate text-xs tabular-nums opacity-80">{span}</span>
               </button>
             </li>
           );
@@ -474,7 +474,7 @@ function EventModal({
       <div
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
-        className="animate-fade-in relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-xl border border-line bg-paper shadow-2xl sm:max-w-3xl sm:rounded-lg"
+        className="modal-in relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-xl border border-line bg-paper shadow-2xl sm:max-w-3xl sm:rounded-lg"
       >
         <div className="flex items-center gap-2 border-b border-line px-4 py-2 text-xs text-ink-soft">
           <Fishtail size={10} dir="right" color="cinnabar" />

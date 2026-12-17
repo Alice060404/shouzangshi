@@ -106,8 +106,12 @@ function LangMenu({ className = '' }: { className?: string }) {
 export function Header() {
   const { theme, toggle } = useTheme();
   const t = useT();
+  // 英文栏目名比中文长得多：英文界面导航晚一档（lg）才摆开，页眉检索框再晚一档（xl），免得 1024 宽时把页眉撑出屏幕
+  const wide = useLang().lang === 'en';
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  // 首页、道藏页与阅读页自有检索框，页眉不再重复；经目信息页等仍给全站检索
+  const ownSearch = pathname === '/' || /^\/daozang(\/[^/]+(\/\d+)?)?\/?$/.test(pathname);
   const menuBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => setOpen(false), [pathname]);
   // 手机菜单：按 Esc 收起，焦点回到菜单按钮
@@ -123,7 +127,7 @@ export function Header() {
   }, [open]);
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
-    `relative whitespace-nowrap px-1 py-1 tracking-widest transition-colors hover:text-cinnabar ${
+    `relative whitespace-nowrap px-1 py-1 ${wide ? '' : 'tracking-widest'} transition-colors hover:text-cinnabar ${
       isActive ? 'text-cinnabar after:absolute after:inset-x-1 after:-bottom-0.5 after:h-px after:bg-cinnabar' : ''
     }`;
 
@@ -135,7 +139,7 @@ export function Header() {
           <span className="font-kai text-lg tracking-title">{t('守藏室')}</span>
         </NavLink>
 
-        <nav className="ml-4 hidden items-center gap-6 md:flex" aria-label={t('主导航')}>
+        <nav className={`ml-4 hidden items-center ${wide ? 'gap-5 lg:flex' : 'gap-6 md:flex'}`} aria-label={t('主导航')}>
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className={linkCls}>
               {t(n.label)}
@@ -143,10 +147,9 @@ export function Header() {
           ))}
         </nav>
 
-        {/* 道藏页自有检索框，页眉不再重复 */}
-        {!pathname.startsWith('/daozang') && <GlobalSearch className="ml-auto hidden w-64 lg:block" />}
+        {!ownSearch && <GlobalSearch className={`ml-auto hidden w-64 ${wide ? 'xl:block' : 'lg:block'}`} />}
 
-        <LangMenu className={pathname.startsWith('/daozang') ? 'ml-auto' : 'ml-auto lg:ml-0'} />
+        <LangMenu className={ownSearch ? 'ml-auto' : wide ? 'ml-auto xl:ml-0' : 'ml-auto lg:ml-0'} />
         <button
           onClick={toggle}
           className="rounded-full p-2 text-ink-soft hover:bg-paper-2 hover:text-cinnabar"
@@ -158,7 +161,7 @@ export function Header() {
         <button
           ref={menuBtn}
           onClick={() => setOpen((o) => !o)}
-          className="rounded-full p-2 text-ink-soft hover:bg-paper-2 md:hidden"
+          className={`rounded-full p-2 text-ink-soft hover:bg-paper-2 ${wide ? 'lg:hidden' : 'md:hidden'}`}
           aria-label={t('菜单')}
           aria-expanded={open}
         >
@@ -167,7 +170,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-line bg-paper px-4 py-3 md:hidden">
+        <div className={`border-t border-line bg-paper px-4 py-3 ${wide ? 'lg:hidden' : 'md:hidden'}`}>
           <GlobalSearch className="mb-3" />
           <nav className="grid grid-cols-2 gap-1 sm:grid-cols-3" aria-label={t('移动端导航')}>
             {NAV.map((n) => (

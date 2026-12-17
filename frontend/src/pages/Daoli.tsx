@@ -2,7 +2,7 @@ import { PageHeader } from '../components/PageHeader';
 import { sunAt, TermDial } from '../components/TermDial';
 import { FishtailTitle } from '../components/Marks';
 import { Check, ChevronLeft, ChevronRight, Link2, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref, type TouchEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref, type TouchEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   cnYear,
@@ -95,11 +95,17 @@ export default function Daoli() {
 
       <DayPanel panelRef={panel} n={sel} now={now} benming={benming} onToday={() => select(now)} />
 
+      {/* 左栏月历与本命日（本命日标在月历上，放在一处）；右栏「近期」与左栏等高 */}
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <MonthGrid view={view} setView={setView} sel={sel} now={now} benming={benming} onSelect={select} />
-        <aside className="space-y-8">
+        {/* 手机上拆开排：月历、近期、本命日，与原来的先后一样 */}
+        <div className="min-w-0 max-lg:contents lg:space-y-8">
+          <MonthGrid view={view} setView={setView} sel={sel} now={now} benming={benming} onSelect={select} />
+          <div className="max-lg:order-last">
+            <Benming birth={birth} setBirth={setBirth} now={now} onSelect={select} />
+          </div>
+        </div>
+        <aside className="relative">
           <Upcoming from={now} benming={benming} onSelect={select} />
-          <Benming birth={birth} setBirth={setBirth} now={now} onSelect={select} />
         </aside>
       </div>
 
@@ -359,7 +365,8 @@ function MonthGrid({
         onKeyDown={onKey}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
-        className="grid touch-pan-y grid-cols-7 overflow-hidden rounded-md border border-line text-center"
+        // 月历铺一层实色纸底：页面底纹较深处，格里的朱、金小字对比度会掉到 4.5 以下
+        className="grid touch-pan-y grid-cols-7 overflow-hidden rounded-md border border-line bg-paper text-center"
         role="grid"
         aria-label={tr('月历，可用方向键逐日移动')}
       >
@@ -448,6 +455,9 @@ const pickMarks = (marks: Mark[], f: UpFilter) =>
 const daysLeft = (k: number) => (k === 0 ? t('今日') : k === 1 ? t('明日') : k === 2 ? t('后日') : t('{n} 天后', { n: k }));
 
 /** 今日起若干天内的节日，可按圣诞、斋日筛选，一次多看 60 天 */
+/** 手机上「近期」先列几条 */
+const PHONE_FIRST = 6;
+
 function Upcoming({ from, benming, onSelect }: { from: number; benming: number | null; onSelect: (n: number) => void }) {
   const [filter, setFilter] = usePersistentState<UpFilter>('daoli.upcomingFilter', 'all');
   const [range, setRange] = useState(60);
@@ -461,14 +471,46 @@ function Upcoming({ from, benming, onSelect }: { from: number; benming: number |
     }
     return r;
   }, [from, benming, filter, range]);
+
+  // 不在栏里另套滚动条：宽屏时这一栏与左边月历、本命日等高，放得下几条就列几条；
+  // 手机上先列 PHONE_FIRST 条。其余点「再列 n 条」展开，展开后这一栏按内容变长。
+  const [expanded, setExpanded] = useState(false);
+  const [fit, setFit] = useState<number>(PHONE_FIRST);
+  const ul = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    const el = ul.current;
+    if (!el || expanded) return;
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const measure = () => {
+      if (!wide.matches) return setFit(PHONE_FIRST);
+      const limit = el.clientHeight;
+      let k = 0;
+      for (const li of el.children as HTMLCollectionOf<HTMLElement>) {
+        if (li.offsetTop + li.offsetHeight > limit + 1) break;
+        k++;
+      }
+      setFit(Math.max(1, k));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    wide.addEventListener('change', measure);
+    return () => {
+      ro.disconnect();
+      wide.removeEventListener('change', measure);
+    };
+  }, [expanded, list]);
+  const shown = expanded ? list.length : Math.min(fit, list.length);
+  const more = list.length - shown;
+
   return (
-    <section>
+    <section className={expanded ? '' : 'lg:absolute lg:inset-0 lg:flex lg:flex-col'}>
       <FishtailTitle className="mb-3" sub={tr('{n} 天内', { n: range })}>
         {tr('近期')}
       </FishtailTitle>
       <div className="mb-2 flex gap-1" role="group" aria-label={tr('筛选')}>
         {UPCOMING_FILTERS.map(([k, label]) => (
-          <button key={k} onClick={() => setFilter(k)} aria-pressed={filter === k} className={`btn btn-sm ${filter === k ? 'btn-accent' : ''}`}>
+          <button key={k} onClick={() => setFilter(k)} aria-pressed={filter === k} className="tag px-2.5 py-0.5 text-xs">
             {tr(label)}
           </button>
         ))}
@@ -476,12 +518,14 @@ function Upcoming({ from, benming, onSelect }: { from: number; benming: number |
       {list.length === 0 ? (
         <p className="text-sm text-ink-soft">{tr('{n} 天内没有{what}。', { n: range, what: filter === 'shengdan' ? tr('圣诞') : filter === 'zhai' ? tr('斋日') : tr('节日') })}</p>
       ) : (
-        <ul className="thin-scroll max-h-[28rem] divide-y divide-line overflow-y-auto card">
-          {list.map(({ n, marks }) => {
+        <ul ref={ul} className={`divide-y divide-line card ${expanded ? '' : 'lg:min-h-0 lg:flex-1 lg:overflow-hidden'}`}>
+          {list.map(({ n, marks }, i) => {
             const { m, d } = ymdOf(n);
             const l = lunarOf(n);
+            // 宽屏未展开时，放不下的几条仍占位（好量高度），只是看不见、点不到
+            const out = i >= shown;
             return (
-              <li key={n}>
+              <li key={n} className={out ? 'max-lg:hidden lg:invisible' : ''} aria-hidden={out || undefined}>
                 <button onClick={() => onSelect(n)} className="group flex w-full items-baseline gap-3 px-3 py-2 text-left hover:bg-paper-2/60">
                   <span className={`${getLang() === 'en' ? 'w-24' : 'w-20'} shrink-0 text-xs text-ink-soft`}>
                     {tr('{m}月{d}日', { m, d })}
@@ -497,10 +541,22 @@ function Upcoming({ from, benming, onSelect }: { from: number; benming: number |
           })}
         </ul>
       )}
-      {from + range <= MAX_DAY && (
-        <button onClick={() => setRange((r) => r + 60)} className="btn btn-sm mt-2 w-full">
-          {tr('再看 60 天')}
+      {more > 0 ? (
+        <button onClick={() => setExpanded(true)} className="btn btn-sm mt-2 w-full shrink-0">
+          {tr('再列 {n} 条', { n: more })}
         </button>
+      ) : (
+        from + range <= MAX_DAY && (
+          <button
+            onClick={() => {
+              setExpanded(true);
+              setRange((r) => r + 60);
+            }}
+            className="btn btn-sm mt-2 w-full shrink-0"
+          >
+            {tr('再看 60 天')}
+          </button>
+        )
       )}
     </section>
   );
@@ -555,7 +611,7 @@ function Benming({
           </p>
         ) : null}
         {birth ? <NextBenming gz={benmingOf(birth)} now={now} onSelect={onSelect} /> : null}
-        <p className="mt-2 text-xs leading-relaxed text-ink-soft">{tr('按农历年算：春节前出生的，填上一年。只保存在本浏览器中。')}</p>
+        <p className="mt-2 text-xs leading-relaxed text-ink-soft">{tr('按农历年算：春节前出生的，填上一年。')}</p>
       </div>
     </section>
   );

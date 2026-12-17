@@ -41,6 +41,17 @@ function centerInScroller(el: HTMLElement) {
   box.scrollTo({ top: box.scrollTop + r.top - b.top - (box.clientHeight - r.height) / 2, behavior: 'smooth' });
 }
 
+/** 已取到的各组经目：再展开时直接画出，不先闪一下转圈 */
+const loadedGroups = new Map<string, TextListItem[]>();
+
+/** 预取一组经目（阅读页先取好当前经所在的组，目录一出来就是展开好的，不再往下推） */
+export function preloadGroup(group: string): Promise<TextListItem[]> {
+  return api.textsIn(group).then((r) => {
+    loadedGroups.set(group, r);
+    return r;
+  });
+}
+
 /** 目录里经名右侧的小字：DZ 编号（道藏）与卷数 */
 export function TextTail({ dz, vols, active }: { dz: number | null; vols: number; active?: boolean }) {
   const t = useT();
@@ -100,13 +111,13 @@ function GroupItems({
   locate?: number;
   onSelect: (tid: string, juan: number) => void;
 }) {
-  const [items, setItems] = useState<TextListItem[] | null>(null);
+  const [items, setItems] = useState<TextListItem[] | null>(() => loadedGroups.get(group) ?? null);
   const [error, setError] = useState('');
   const tr = useT();
   useEffect(() => {
+    if (loadedGroups.has(group)) return setItems(loadedGroups.get(group)!);
     let alive = true;
-    api
-      .textsIn(group)
+    preloadGroup(group)
       .then((r) => alive && setItems(r))
       .catch((e: Error) => alive && setError(e.message));
     return () => {

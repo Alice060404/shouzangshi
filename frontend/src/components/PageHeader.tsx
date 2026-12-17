@@ -24,7 +24,7 @@ export function PageHeader({
       </div>
       {desc && <p className="mt-2 max-w-3xl text-sm text-ink-soft">{desc}</p>}
       {children && <div className="mt-3 flex flex-wrap items-center gap-2">{children}</div>}
-      <FishtailRule className="mt-5" />
+      <FishtailRule className="mt-5" mark={seal} />
     </header>
   );
 }

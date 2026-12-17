@@ -1,8 +1,9 @@
 /**
  * 阅读页（components/ScriptureReader.tsx）里不带状态的小部件：书口与鱼尾、工具栏按钮、卷次翻页、出处页脚。
  */
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import type { TextMeta, VolumeDoc, VolumeRef } from '../../lib/types';
 import { Colophon } from '../Marks';
@@ -51,12 +52,108 @@ export function ToolBtn({
       title={label}
       aria-label={label}
       aria-pressed={active}
-      className={`inline-flex min-h-9 items-center gap-1 rounded px-1.5 py-1 text-sm transition-colors disabled:opacity-40 sm:min-h-0 sm:px-2 ${
+      // 手机上点击区至少高 44、宽 36（手指好点，七个按钮仍排得下一行）；宽屏恢复紧凑
+      className={`inline-flex min-h-11 min-w-9 items-center justify-center gap-1 rounded px-1.5 py-1 text-sm transition-[color,background-color,transform] duration-150 ease-out active:scale-[0.97] disabled:opacity-40 disabled:active:scale-100 sm:min-h-0 sm:min-w-0 sm:px-2 ${
         active ? 'bg-cinnabar text-paper' : 'hover:bg-paper hover:text-cinnabar'
       }`}
     >
       {children}
     </button>
+  );
+}
+
+/**
+ * 二选一的分段按钮（经文 简｜繁、排版 横排｜竖排）：两种都看得见，当前那种标朱，
+ * 不会和页眉的界面语言按钮弄混，读屏也读得出是哪一组、选的哪一个。
+ */
+export function Segmented<V extends string | boolean>({
+  label,
+  value,
+  options,
+  onChange,
+  busy,
+}: {
+  /** 这一组是什么（读屏与悬停提示） */
+  label: string;
+  value: V;
+  options: { value: V; text: string; title?: string }[];
+  onChange: (v: V) => void;
+  /** 正在切换（如繁体正文载入中）：在选中的那一格显示转圈 */
+  busy?: boolean;
+}) {
+  return (
+    <div role="radiogroup" aria-label={label} title={label} className="inline-flex shrink-0 overflow-hidden rounded border border-line text-sm">
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <button
+            key={String(o.value)}
+            role="radio"
+            aria-checked={on}
+            title={o.title}
+            onClick={() => !on && onChange(o.value)}
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-2 transition-[color,background-color,transform] duration-150 ease-out active:scale-[0.97] sm:min-h-8 sm:min-w-0 sm:px-1.5 ${
+              on ? 'bg-cinnabar text-paper' : 'bg-paper hover:text-cinnabar'
+            }`}
+          >
+            {on && busy && <Loader2 className="size-3.5 animate-spin" />}
+            {o.text}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * 手机上从屏幕底部升起的面板（阅读设置）：点遮罩或按 Esc 收起，收起后焦点回到打开它的按钮。
+ * 挂到 body 上：工具栏有 backdrop-filter，fixed 子元素会被它困住。
+ */
+export function BottomSheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const t = useT();
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null;
+    panel.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      back?.focus?.();
+    };
+  }, [onClose]);
+  return createPortal(
+    <div className="fixed inset-0 z-50 sm:hidden" data-print-hide>
+      <div className="sheet-backdrop absolute inset-0 bg-black/30" onClick={onClose} />
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        tabIndex={-1}
+        className="sheet-panel absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-xl border-t border-line bg-paper px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl outline-none"
+      >
+        <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-line" aria-hidden />
+        <div className="mb-2 flex items-center">
+          <span className="font-kai text-lg tracking-title">{title}</span>
+          <button onClick={onClose} className="-mr-2 ml-auto inline-flex size-11 items-center justify-center rounded text-ink-soft hover:text-cinnabar" aria-label={t('关闭')}>
+            <X className="size-5" />
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+/** 面板里的一行：左边小字说明，右边控件 */
+export function SheetRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex min-h-12 items-center gap-3 border-t border-line/70 py-1.5">
+      <span className="w-12 shrink-0 text-sm text-ink-soft">{label}</span>
+      <div className="flex flex-1 flex-wrap items-center gap-1">{children}</div>
+    </div>
   );
 }
 

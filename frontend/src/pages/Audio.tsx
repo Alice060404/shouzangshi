@@ -303,10 +303,8 @@ export default function AudioPage() {
     );
   };
 
-  const chip = (on: boolean) =>
-    `shrink-0 rounded-full border px-3 py-1 text-sm transition-colors ${
-      on ? 'border-malachite bg-malachite/10 text-malachite' : 'border-line text-ink-soft hover:border-malachite hover:text-malachite'
-    }`;
+  // 与讳字、道历同一种筛选签条（index.css 的 tag），道韵用石绿；on 用于没有 aria-pressed 的「更多筛选」
+  const chip = (on: boolean) => `tag shrink-0 [--tag:var(--c-malachite)] ${on ? 'tag-on' : ''}`;
   const select = 'field py-1.5 pr-8 pl-3 text-sm';
   const showMore = wide || moreOpen;
 
@@ -506,7 +504,6 @@ export default function AudioPage() {
           })}
         </ul>
         <p className="mt-2 text-xs text-ink-soft">
-          {t('「听过」与收藏只存在本浏览器里。')}
           <Link to="/about#audio" className="underline underline-offset-2 hover:text-cinnabar">
             {t('选曲与出处说明')}
           </Link>

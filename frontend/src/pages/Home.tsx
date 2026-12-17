@@ -1,5 +1,5 @@
-import { X } from 'lucide-react';
-import { useMemo } from 'react';
+import { ChevronRight, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GlobalSearch } from '../components/Header';
 import { ReadingBackup } from '../components/ReadingBackup';
@@ -11,6 +11,7 @@ import { cnYear, dayGzIndex, daoYear, lunarOf, today } from '../lib/calendar';
 import { isFeast, marksOf } from '../lib/daoli';
 import { readingLink, removeBookmark, removeProgress, useBookmarks, useProgress, whereIn } from '../lib/reading';
 import { useTitle } from '../lib/useTitle';
+import { api } from '../lib/api';
 import { getLang, useLang, useT } from '../i18n';
 import { gzText, lunarText, markText, zhName } from '../i18n/calendar';
 import { useItemTr } from '../i18n/data';
@@ -61,11 +62,13 @@ export default function Home() {
           </div>
           <figure className="flex items-start gap-3 [grid-area:slip]">
             <blockquote
-              className="max-h-[17em] border border-line bg-paper-2/70 px-3 py-4 font-kai text-lg leading-[2] tracking-[0.12em] text-ink/90"
+              className="max-h-[17em] pt-1 font-kai text-lg leading-[2] tracking-[0.12em] text-ink/90"
               style={{ writingMode: 'vertical-rl' }}
             >
               {d.text}
             </blockquote>
+            {/* 经文与出处之间一道竖界线，与站名旁那道一样 */}
+            <div className="self-stretch border-l border-line" aria-hidden />
             <figcaption className="pt-1 text-xs text-ink-soft" style={{ writingMode: 'vertical-rl' }}>
               <Link
                 to={`/daozang/${d.tid.toLowerCase()}/${d.juan}?q=${encodeURIComponent(d.q)}`}
@@ -87,25 +90,58 @@ export default function Home() {
 
       <ReadingShelf />
 
-      <section className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5" aria-label={t('栏目')}>
+      <SectionIndex sections={sections} />
+    </div>
+  );
+}
+
+/**
+ * 栏目：仿古籍卷首的目录页，一栏一行——栏目印、楷体栏目名、一句简介，行末记这一栏眼下的情况
+ * （道藏收经部数、讳字字数、道历今天的农历日子），像目录行末的卷叶。不用卡片框，行间也不画线。
+ */
+function SectionIndex({ sections }: { sections: Record<(typeof ENTRIES)[number]['key'], { title: string; desc: string }> }) {
+  const t = useT();
+  const [texts, setTexts] = useState<number>();
+  const [glyphs, setGlyphs] = useState<number>();
+  useEffect(() => {
+    api.catalog().then((c) => setTexts(c.totals.texts)).catch(() => {});
+    api.huiziCategories().then((cs) => setGlyphs(cs.reduce((a, c) => a + c.count, 0))).catch(() => {});
+  }, []);
+  const l = lunarOf(today());
+  const facts: Partial<Record<string, string>> = {
+    daozang: texts ? t('收经 {n} 部', { n: texts.toLocaleString() }) : undefined,
+    huizi: glyphs ? t('{n} 个讳', { n: glyphs }) : undefined,
+    daoli: lunarText(l),
+  };
+  return (
+    <section className="mt-12" aria-labelledby="home-sections">
+      <FishtailTitle className="mb-2" as="h2">
+        <span id="home-sections">{t('栏目')}</span>
+      </FishtailTitle>
+      <ul>
         {ENTRIES.map(({ key, to, seal, color, kind }) => {
           const { title, desc } = sections[key];
           return (
-            <Link
-              key={to}
-              to={to}
-              className="group card card-link flex gap-4 p-4 sm:block sm:p-6"
-            >
-              <Seal text={seal} color={color} kind={kind} size={44} />
-              <div>
-                <h2 className="font-kai text-xl tracking-title group-hover:text-cinnabar sm:mt-4 sm:text-2xl">{t(title)}</h2>
-                <p className="mt-1 text-sm text-ink-soft sm:mt-2">{desc}</p>
-              </div>
-            </Link>
+            <li key={to}>
+              <Link
+                to={to}
+                className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-1 py-4 sm:grid-cols-[auto_7rem_minmax(0,1fr)_auto] sm:gap-x-6 sm:px-3"
+              >
+                <span className="row-span-2 self-start sm:row-span-1 sm:self-center">
+                  <Seal text={seal} color={color} kind={kind} size={36} />
+                </span>
+                <span className="font-kai text-xl tracking-title transition-colors group-hover:text-cinnabar sm:text-2xl">{t(title)}</span>
+                <span className="col-start-2 row-start-2 mt-1 text-sm text-ink-soft sm:col-start-3 sm:row-start-1 sm:mt-0">{desc}</span>
+                <span className="col-start-3 row-span-2 row-start-1 flex items-center gap-1 text-xs whitespace-nowrap text-ink-soft tabular-nums sm:col-start-4 sm:row-span-1">
+                  {facts[key] && <span className="hidden sm:inline">{facts[key]}</span>}
+                  <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:text-cinnabar" />
+                </span>
+              </Link>
+            </li>
           );
         })}
-      </section>
-    </div>
+      </ul>
+    </section>
   );
 }
 
@@ -164,7 +200,8 @@ function ReadingShelf() {
                   </Link>
                   <button
                     onClick={() => removeProgress(p.tid)}
-                    className="absolute -top-1.5 -right-1.5 rounded-full border border-line bg-paper p-0.5 text-ink-soft opacity-80 hover:text-cinnabar sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+                    // 看上去是个小圆钮，点击区向四周外扩到约 35px；不再大，免得点书角时误删
+                    className="absolute -top-1.5 -right-1.5 rounded-full border border-line bg-paper p-0.5 text-ink-soft opacity-80 after:absolute after:-inset-2 after:content-[''] hover:text-cinnabar sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
                     aria-label={t('从继续阅读中移除《{title}》', { title: p.title })}
                     title={t('移除')}
                   >

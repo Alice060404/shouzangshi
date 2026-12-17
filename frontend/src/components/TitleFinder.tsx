@@ -7,27 +7,57 @@ import { useT } from '../i18n';
 
 const LIMIT = 80;
 
-/** 按经名查找：经名（简、繁）、异名、DZ 编号；经名开头相符的排前面 */
-function find(all: TitleItem[], raw: string): { items: TitleItem[]; total: number } {
-  const q = raw.trim().toLowerCase();
-  if (!q) return { items: [], total: 0 };
-  const dz = /^(?:dz)?\s*0*(\d{1,4})$/.exec(q);
+/**
+ * 按经名查找：经名（简、繁）、异名、DZ 编号。
+ * 排序：经名或通称（如「道德经」之于《道德真经》）整个相同的最前，其次经名开头相符，再次经名含此词，最后异名含此词。
+ */
+export function findTitles(all: TitleItem[], raw: string | string[], limit = LIMIT): { items: TitleItem[]; total: number } {
+  // 可给几种写法（如原词与转成简体的词），每部经取其中最好的一档
+  const qs = [...new Set((Array.isArray(raw) ? raw : [raw]).map((r) => r.trim().toLowerCase()).filter(Boolean))];
+  if (!qs.length) return { items: [], total: 0 };
   const scored: [number, TitleItem][] = [];
   for (const t of all) {
-    let s = -1;
-    if (dz && t.dz_no === Number(dz[1])) s = 0;
-    else if (t.title.startsWith(q) || t.title_t.startsWith(q)) s = 1;
-    else if (t.title.includes(q) || t.title_t.includes(q)) s = 2;
-    else if (t.alt.some((a) => a.includes(q))) s = 3;
-    else if (t.id.toLowerCase() === q) s = 0;
-    if (s >= 0) scored.push([s, t]);
+    let best = -1;
+    for (const q of qs) {
+      const s = tier(t, q);
+      if (s >= 0 && (best < 0 || s < best)) best = s;
+    }
+    if (best >= 0) scored.push([best, t]);
   }
   scored.sort((a, b) => a[0] - b[0]); // 稳定排序：同一档内保持经目次序
-  return { items: scored.slice(0, LIMIT).map(([, t]) => t), total: scored.length };
+  return { items: scored.slice(0, limit).map(([, t]) => t), total: scored.length };
+}
+
+/** 一部经与一个查找词相符的档次，越小越前；不相符为 -1 */
+function tier(t: TitleItem, q: string): number {
+  const dz = /^(?:dz)?\s*0*(\d{1,4})$/.exec(q);
+  if (dz && t.dz_no === Number(dz[1])) return 0;
+  if (t.title === q || t.title_t === q || t.alt.includes(q) || t.id.toLowerCase() === q) return 0;
+  if (t.title.startsWith(q) || t.title_t.startsWith(q)) return 1;
+  if (t.title.includes(q) || t.title_t.includes(q)) return 2;
+  if (t.alt.some((a) => a.includes(q))) return 3;
+  return -1;
+}
+
+/** 全部经名：enabled 为真时才取（只取一次，api 层有缓存） */
+export function useTitles(enabled: boolean) {
+  const [all, setAll] = useState<TitleItem[] | null>(null);
+  useEffect(() => {
+    if (!enabled || all) return;
+    let alive = true;
+    api
+      .titles()
+      .then((r) => alive && setAll(r))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [enabled, all]);
+  return all;
 }
 
 /** 经名中命中的部分标朱 */
-function Hl({ text, q }: { text: string; q: string }) {
+export function Hl({ text, q }: { text: string; q: string }) {
   const i = q ? text.indexOf(q) : -1;
   if (i < 0) return <>{text}</>;
   return (
@@ -88,7 +118,7 @@ export function useFinder(query: string, onOpen: (t: TitleItem) => void, activeI
       .then(setAll)
       .catch((e: Error) => setError(e.message));
   }, [active, all]);
-  const res = useMemo(() => (all ? find(all, query) : { items: [], total: 0 }), [all, query]);
+  const res = useMemo(() => (all ? findTitles(all, query) : { items: [], total: 0 }), [all, query]);
   useEffect(() => setSel(0), [query]);
 
   const onKeyDown = (e: KeyboardEvent) => {

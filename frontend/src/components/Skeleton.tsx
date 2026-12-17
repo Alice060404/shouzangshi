@@ -130,8 +130,9 @@ export function InfoSkeleton() {
 export function PageSkeleton() {
   const html = ssrHtml();
   if (html) return <SsrContent html={html} className="mx-auto max-w-3xl" />;
+  // 至少一屏高：新页载入后变长时，页脚不会先露出来再被推下去
   return (
-    <Shell className="space-y-6 py-2">
+    <Shell className="min-h-screen space-y-6 py-2">
       <div className="space-y-3 border-b border-line pb-5">
         <Bar className="h-8 w-40" />
         <Bar className="h-4 w-80 max-w-full" />
