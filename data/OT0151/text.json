@@ -1,0 +1,35 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0151",
+  "title": "呂祖金華宗旨闡幽問答",
+  "title_alt": [
+    "金华宗旨阐幽问答",
+    "太乙金华宗旨阐幽问答"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "惠觉",
+      "role": "撰",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清代惠觉以师徒问答体阐发《太乙金华宗旨》回光守中、先天心性及动静修持要诀的丹道注疏。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清代刊本（《太乙金华宗旨》阐注问答单行本）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E9%87%91%E8%8F%AF%E5%AE%97%E6%97%A8%E9%97%A1%E5%B9%BD%E5%95%8F%E7%AD%94",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2395773（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字"
+  }
+}

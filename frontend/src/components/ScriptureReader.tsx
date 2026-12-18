@@ -53,7 +53,7 @@ import { yunzhuanFor, yunzhuanManifest, type YunzhuanManifest } from '../lib/yun
 import { useMedia } from '../lib/useMedia';
 import { pointIn, quoteForLink, textLen } from '../lib/textpos';
 import { Banxin, BottomSheet, Segmented, SheetRow, SourceFooter, ToolBtn, VolumeNav } from './reader/ReaderParts';
-import { msg, useT } from '../i18n';
+import { READER_TRAD_EVENT, READER_TRAD_KEY, getLang, msg, useT } from '../i18n';
 import { zhName } from '../i18n/names';
 
 // 勘误表单（连人机验证）、讳字卡片、书影只在点开时用到：按需载入，不压在阅读页的包里
@@ -102,7 +102,8 @@ export function ScriptureReader({
 }) {
   const [vol, setVol] = useState<VolumeDoc | null>(null);
   const [error, setError] = useState('');
-  const [trad, setTrad] = usePersistentState('dao-reader-trad', false);
+  // 没选过时随界面：繁体界面默认繁体；界面换成简体 / 繁体时跟着换（见 i18n setLang）
+  const [trad, setTrad] = usePersistentState(READER_TRAD_KEY, getLang() === 'zh-Hant', READER_TRAD_EVENT);
   const [vertical, setVertical] = usePersistentState('dao-reader-vertical', false);
   const [fontSize, setFontSize] = usePersistentState('dao-reader-font', 20);
   const [punctPref, setPunctPref] = usePersistentState<Punct>('dao-reader-punct', 'modern');

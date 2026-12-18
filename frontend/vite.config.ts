@@ -131,9 +131,10 @@ function daoSeoData(): Plugin {
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss(), daoServiceWorker(), daoFonts(loadEnv(mode, process.cwd(), 'VITE_').VITE_ASSET_BASE_URL ?? ''), daoScans(), daoProof(), daoSeoData()],
   server: {
+    host: '127.0.0.1',
     port: 5173,
     // API_TARGET：后端不在 3000 端口时用（如 API_TARGET=http://localhost:3001）
-    proxy: { '/api': { target: process.env.API_TARGET || 'http://localhost:3000', changeOrigin: true } },
+    proxy: { '/api': { target: process.env.API_TARGET || 'http://127.0.0.1:3000', changeOrigin: true } },
   },
   build: {
     target: 'es2020',

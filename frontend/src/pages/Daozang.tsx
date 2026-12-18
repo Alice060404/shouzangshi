@@ -1,4 +1,5 @@
 import { Bar, ResultsSkeleton } from '../components/Skeleton';
+import { Select } from '../components/Select';
 import { ArrowLeft, ChevronsDownUp, ListTree, Loader2, LocateFixed, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -194,7 +195,10 @@ export default function Daozang() {
       alive = false;
     };
   }, [metaGroup]);
-  const treePending = !catalog || (!!tid && (!metaFor || (!!metaGroup && readyGroup !== metaGroup)));
+  // 只在目录第一次画出来之前放占位；之后换读别的经，目录照旧留着（不卸载、不回到顶上），取到新经的组再展开
+  const treeShown = useRef(false);
+  const treePending = !treeShown.current && (!catalog || (!!tid && (!metaFor || (!!metaGroup && readyGroup !== metaGroup))));
+  if (!treePending) treeShown.current = true;
   // 网址没给卷序时：读过的经打开上次读到的那一卷，否则打开第一卷
   const progress = useProgress();
   const savedJuan = progress[tid ?? '']?.juan;
@@ -300,7 +304,7 @@ export default function Daozang() {
     <>
       <div className="space-y-2 border-b border-line p-2">
         <div className="flex items-center gap-1 px-1">
-          <span className="mr-auto font-kai tracking-widest">{tr('三洞四辅目录')}</span>
+          <span className="mr-auto font-kai tracking-widest">{tr('经目')}</span>
           <button
             onClick={() => {
               setFinderQ('');
@@ -339,13 +343,15 @@ export default function Daozang() {
             reveal={reveal}
           />
           ))}
+        {/* 目录末尾留白：最后几部经（如「其他」组末）也能滚到目录栏中间 */}
+        {!finder.results && !treePending && <div aria-hidden className="h-[40vh]" />}
       </div>
     </>
   );
 
   return (
     <div className="flex gap-6">
-      {/* 左侧：三洞四辅目录（桌面可折叠；收起后留一条窄栏，点开再展开） */}
+      {/* 左侧：经目（三洞四辅、续道藏、藏外、其他；桌面可折叠；收起后留一条窄栏，点开再展开） */}
       {treeOpen ? (
         <aside
           data-focus-hide
@@ -366,7 +372,7 @@ export default function Daozang() {
           title={tr('展开目录')}
         >
           <PanelLeftOpen className="size-4" />
-          <span className="font-kai tracking-widest [writing-mode:vertical-rl]">{tr('三洞四辅目录')}</span>
+          <span className="font-kai tracking-widest [writing-mode:vertical-rl]">{tr('经目')}</span>
         </button>
       )}
 
@@ -454,20 +460,15 @@ export default function Daozang() {
               {/* 筛选与「只搜正文」放在一组：窄屏另起一行、靠左，宽屏在右侧 */}
               <span className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
                 {search && search.total > 1 && (
-                  <select
+                  <Select
                     value={sort}
-                    onChange={(e) => update({ q, sort: e.target.value as SearchSort })}
-                    aria-label={tr('结果排法')}
-                    className={`rounded border bg-paper-2/50 px-1.5 py-0.5 text-sm outline-none focus:border-cinnabar ${
+                    onChange={(v) => update({ q, sort: v })}
+                    ariaLabel={tr('结果排法')}
+                    className={`rounded border bg-paper-2/50 px-1.5 py-0.5 text-sm hover:border-cinnabar ${
                       sort !== 'rel' ? 'border-cinnabar text-cinnabar' : 'border-line text-ink-soft'
                     }`}
-                  >
-                    {SORT_KEYS.map((k) => (
-                      <option key={k} value={k}>
-                        {tr(SORT_NAME[k])}
-                      </option>
-                    ))}
-                  </select>
+                    options={SORT_KEYS.map((k) => ({ value: k, label: tr(SORT_NAME[k]) }))}
+                  />
                 )}
                 {search && !search.text && (
                   <>
@@ -725,21 +726,18 @@ function FilterSelect({
   const t = useT();
   const shown = value && !options.some((o) => o.key === value) ? [...options, { key: value, count: 0 }] : options;
   return (
-    <select
+    <Select
       value={value ?? ''}
-      onChange={(e) => onChange(e.target.value || null)}
-      aria-label={t('按{label}筛选', { label: t(label) })}
-      className={`max-w-full min-w-0 truncate rounded border bg-paper-2/50 px-1.5 py-0.5 text-sm outline-none focus:border-cinnabar ${
+      onChange={(v) => onChange(v || null)}
+      ariaLabel={t('按{label}筛选', { label: t(label) })}
+      className={`rounded border bg-paper-2/50 px-1.5 py-0.5 text-sm hover:border-cinnabar ${
         value ? 'border-cinnabar text-cinnabar' : 'border-line text-ink-soft'
       }`}
-    >
-      <option value="">{t('全部{label}', { label: t(label) })}</option>
-      {shown.map((o) => (
-        <option key={o.key} value={o.key}>
-          {zhName(o.key)}{t('（{x}）', { x: o.count })}
-        </option>
-      ))}
-    </select>
+      options={[
+        { value: '', label: t('全部{label}', { label: t(label) }) },
+        ...shown.map((o) => ({ value: o.key, label: `${zhName(o.key)}${t('（{x}）', { x: o.count })}` })),
+      ]}
+    />
   );
 }
 
@@ -780,7 +778,7 @@ function Landing({ catalog, onReveal }: { catalog: Catalog | null; onReveal: (gr
               {t('共收经 {a} 部、{b} 卷。', { a: catalog.totals.texts.toLocaleString(), b: catalog.totals.volumes.toLocaleString() })}{' '}
             </>
           )}
-          {t('从三洞四辅目录选经，或在上方检索全文；按经名找经，用目录栏顶上的查找框。')}
+          {t('从左侧经目选经，或在上方检索全文；按经名找经，用目录栏顶上的查找框。')}
         </p>
         <FishtailRule className="mt-5" mark={{ text: '藏' }} />
       </header>

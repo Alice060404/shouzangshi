@@ -1,0 +1,35 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0150",
+  "title": "一貫天機直講",
+  "title_alt": [
+    "后觉道人一贯天机直讲",
+    "魏尧一贯天机直讲"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "魏尧",
+      "role": "撰",
+      "dynasty": "民国"
+    }
+  ],
+  "dynasty": "民国",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "民国三十年（1941）后觉道人魏尧（字则之）讲述，凡四十九讲，用白话讲性命双修、筑基炼己、周天火候与天元、人元丹法。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "民国三十年（1941）后觉道人魏尧（则之）口讲刊本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E4%B8%80%E8%B2%AB%E5%A4%A9%E6%A9%9F%E7%9B%B4%E8%AC%9B",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2633082（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字"
+  }
+}

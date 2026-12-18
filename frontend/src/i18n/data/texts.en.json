@@ -64,6 +64,9 @@
   "DZ0120": {
     "dynasty_note": "By Xu Yuanyi 胥元一 of Tongchuan in Shu, late Jin to early Yuan."
   },
+  "DZ0124": {
+    "summary": "A commentary on the Huangdi yinfu jing 黄帝阴符经 by the Southern Song Neo-Confucian Zhu Xi 朱熹, written under the name “Zou Xin 邹䜣, Daoist of Kongtong” (titled Yinfu jing kaoyi 阴符经考异 in the Siku quanshu). In one juan, it collates variant readings of the Yinfu jing and briefly explains the text; a well-known Song Confucian reading of the Yinfu."
+  },
   "DZ0127": {
     "dynasty_note": "Commentary by Yuan Shuzhen of the Northern Song."
   },
@@ -1216,6 +1219,51 @@
   },
   "OT0146": {
     "summary": "The complete Zhengyi Qingwei liturgy of the yellow register for saving the dead by breaking the hells. It covers the Chengqing melody for purifying the altar, the incantation for purifying heaven and earth, the hymn of saving from suffering, the Taishang dongxuan lingbao jiuku baizui miaojing, the address to the Ten Kings of the underworld and the lords of the hells, lighting the divine lamps and the three summonses; then, in order, breaking open the ten hells — wind and thunder at the east gate, fire and smoke at the south, vajra at the west, dark cold at the north, boiling cauldrons at the northeast, bronze pillars at the southeast, butchery at the southwest, fire carts at the northwest, universal plunder at the centre, and the Avīci hell beyond the gates — and ending with the hymn of the threefold refuge to lead the souls to their seats."
+  },
+  "OT0147": {
+    "summary": "A commentary on the Laozi from the early Celestial Masters, traditionally attributed to Zhang Daoling 张道陵 (or Zhang Lu 张鲁). Only the Dunhuang manuscript S.6825 survives, a fragment running from the end of chapter 3 to chapter 37; it reads the Laozi through the precepts of the Dao and the keeping of the Dao for long life. Gaps in the manuscript are kept as they are."
+  },
+  "OT0148": {
+    "summary": "A commentary on the Laozi by the Ming monk Deqing 德清 (Hanshan 憨山), in an introduction and upper and lower parts, explaining the Laozi through Buddhist teachings on the mind and its nature."
+  },
+  "OT0149": {
+    "summary": "Wang Fuzhi’s 王夫之 chapter-by-chapter elaboration of the Laozi, completed in the twelfth year of Shunzhi in the Qing (1655) and included in the Chuanshan yishu 船山遗书; its preface says it does not follow the Han and Song commentaries."
+  },
+  "OT0150": {
+    "summary": "Lectures given in the thirtieth year of the Republic (1941) by Wei Yao 魏尧 (style Zezhi 则之), the Daoist of Later Awakening, forty-nine in all. In plain language they cover the joint cultivation of nature and life, laying the foundation and refining the self, the fire phases of the circulation, and the alchemical methods of the Heavenly and Human Origins."
+  },
+  "OT0151": {
+    "summary": "An inner-alchemy commentary by Huijue 惠觉 of the Qing, in the form of questions and answers between master and disciples, expounding the Taiyi jinhua zongzhi 太乙金华宗旨: turning the light around and guarding the centre, the prior-heaven mind and nature, and practice in movement and stillness."
+  },
+  "OT0152": {
+    "summary": "Seven-character regulated poems on inner alchemy attributed to the Tang immortal Lü Chunyang 吕纯阳, with a commentary on each poem by Bai Yuchan 白玉蟾, fifth patriarch of the Southern lineage. In upper, middle and lower parts (Zhixuan san can 指玄三灿), they sing of lead and mercury, dragon and tiger, and the fire phases of the returned elixir."
+  },
+  "OT0153": {
+    "summary": "A treatise on inner alchemy attributed to Wu Shouyang 伍守阳 (Chongxuzi 冲虚子) of the Ming, master of the Wu–Liu school. It opens with an essay on life and death, followed by nine chapters on the prior and later heavens, the medicine, the tripod, the fire phases, refining the self, laying the foundation, refining the medicine, subduing the breath and embryonic breathing, setting out the stages of inner alchemy in order."
+  },
+  "OT0154": {
+    "summary": "Sayings of Wang Dongting 汪东亭 (styled the Mountain Man Who Embodies the Real), a late-Qing master of the Eastern school of inner alchemy, recorded by his disciple Xuanyin waishi 玄隐外史 of western Zhejiang. They speak directly of the one opening of the mysterious pass, the fire phases of quiet sitting, and the oral instructions of his teachers."
+  },
+  "OT0155": {
+    "summary": "A biography of an immortal written by the Ming founder Zhu Yuanzhang 朱元璋 in the twenty-sixth year of Hongwu (1393) and carved in stone on Mount Lu. It tells how the eccentric Zhou the Madman showed wonders in Nanchang, during the battle of Lake Poyang and in Jiankang, foretold the rise and fall of rulers, and vanished at Tianchi on Mount Lu."
+  },
+  "OT0156": {
+    "summary": "The surviving fragments of the Guicang 归藏, one of the three ancient Changes of the pre-Qin period, collected and collated by Ma Guohan 马国翰 and Yan Kejun 严可均 of the Qing: the Qishi pian 启筮篇 and hexagram and oracle texts quoted in later compendia, with the old notes of Xue Zhen 薛贞 of the Jin."
+  },
+  "OT0157": {
+    "summary": "Attributed to Bodhidharma and probably dating from the Ming or Qing, a companion to the Yijin jing 易筋经. It contains a general section, six chapters from “the bell of qi before the beginning” to “washing the marrow and returning to the origin”, and verses, mixing Buddhist and Daoist teachings on refining qi and nurturing the spirit."
+  },
+  "OT0158": {
+    "summary": "An ancient book on the art of the bedchamber and nourishing life, framed as dialogues between the Yellow Emperor and the Plain Girl, and between Pengzu and the Elected Girl, on the union of yin and yang, restraining desire to keep the essence, and long life. The original was long lost; in the late Qing Ye Dehui 叶德辉 collected it from quotations in the Japanese Ishinpō 医心方 of Tanba no Yasuyori 丹波康赖."
+  },
+  "OT0159": {
+    "summary": "A book on the art of the bedchamber and nourishing life, author unknown (sometimes attributed to Zhang Ding 张鼎 of the Tang), probably from the Tang. The original was long lost; in the late Qing Ye Dehui 叶德辉 collected it from quotations in the Ishinpō 医心方. It discusses the union of yin and yang and ways of calming the spirit and nourishing one’s nature."
+  },
+  "OT0160": {
+    "summary": "A Ming treatise on the art of the bedchamber and nourishing life (also called Shenxian huotan lu 神仙活谈录). Besides a preface it has eight sections, on origins, the nine postures, depth, size, the five desires and five injuries, the four arrivals and nine attainments, the great relations, and nourishing life, summarising the older teachings on the subject."
+  },
+  "OT0161": {
+    "summary": "A Tang or Five Dynasties story for oral performance preserved in the Dunhuang manuscript S.6836. It tells how the Daoist Ye Jingneng 叶净能 (known in history as Ye Fashan 叶法善) obtained talismans and cultivated the Dao, subdued demons, took Emperor Xuanzong of Tang to visit the palace of the moon, and went to Jiannan to see the lanterns."
   },
   "ZW0022": {
     "summary": "By Liu Huayang 柳华阳 of the Qing. Originally a Confucian scholar, Liu entered Chan and became a monk at the Shuanglian Temple on the Wan River, then studied inner alchemy in Wu Shouyang’s line, and wrote this book, explaining inner alchemy in Buddhist terms and advocating the common source of immortals and buddhas and pure, quiet practice; it includes diagrams explaining the exhaustion of leakage, the six periods, and the Ren and Du channels. In 1929 Richard Wilhelm translated it into German together with the Taiyi jinhua zongzhi, in The Secret of the Golden Flower."

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0149",
+  "title": "老子衍",
+  "title_alt": [
+    "船山老子衍",
+    "王船山老子衍"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "王夫之",
+      "role": "撰",
+      "dynasty": "明末清初"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "王夫之逐章推演《老子》之作，成于清顺治十二年（1655），收入《船山遗书》，自序称不依傍汉宋旧注。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清同治刻《船山遗书》本（原成书于清顺治十二年，1655）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E8%88%B9%E5%B1%B1%E9%81%BA%E6%9B%B8%2F%E8%80%81%E5%AD%90%E8%A1%8D",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2633059（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字"
+  }
+}

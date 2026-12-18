@@ -1,0 +1,36 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0147",
+  "title": "老子想爾注",
+  "title_alt": [
+    "想尔注",
+    "道德经想尔注",
+    "老子想尔注（敦煌本）"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "张道陵（旧题）",
+      "role": "注",
+      "dynasty": "东汉"
+    }
+  ],
+  "dynasty": "秦汉",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "早期天师道解《老子》的注本，旧题张道陵（一说张鲁）撰。仅存敦煌写本 S.6825 残卷，起第三章末至第三十七章，以道诫与守道长生之义解《老》，原卷残缺处照留。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷（殘卷）"
+    }
+  ],
+  "source": {
+    "base_edition": "英藏敦煌写本 S.6825（Or.8210/S.6825，六朝残卷）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E8%80%81%E5%AD%90%E6%83%B3%E7%88%BE%E6%B3%A8",
+    "license": "CC-BY-SA-4.0",
+    "notes": "敦煌吐鲁番写本 Or.8210/S.6825（识典书目对应条目）；维基文库版本参考 rev.2607101（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字"
+  }
+}

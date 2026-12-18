@@ -151,7 +151,11 @@ export function Header() {
 
         <LangMenu className={ownSearch ? 'ml-auto' : wide ? 'ml-auto xl:ml-0' : 'ml-auto lg:ml-0'} />
         <button
-          onClick={toggle}
+          onClick={(e) => {
+            // 从按钮中心向外漫开；键盘触发时（无鼠标坐标）也取按钮中心
+            const b = e.currentTarget.getBoundingClientRect();
+            toggle({ x: b.left + b.width / 2, y: b.top + b.height / 2 });
+          }}
           className="rounded-full p-2 text-ink-soft hover:bg-paper-2 hover:text-cinnabar"
           aria-label={theme === 'dark' ? t('切换到宣纸浅色') : t('切换到玄黑深色')}
           title={theme === 'dark' ? t('宣纸') : t('玄黑')}

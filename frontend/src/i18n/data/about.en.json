@@ -235,7 +235,7 @@
             {"p": "The language button at the top right of the header (marked 简, 繁 or EN) switches the interface to Simplified Chinese, Traditional Chinese (Taiwan usage) or English. Your choice is remembered in this browser; on your first visit it follows the browser’s language."},
             {"ul": [
               "Only the interface changes: sections, buttons, hints and explanatory text. Scriptures, titles, juan names, taboo glyphs and quoted original text are not translated and stay as in the original books.",
-              "Whether a scripture is shown in simplified or traditional characters is switched separately, with the “Simp. | Trad.” switch in the reading toolbar (on a phone, tap “Aa” at the right end of the toolbar), and has nothing to do with the interface language.",
+              "When the interface is switched to Simplified or Traditional Chinese, the scriptures switch to the same script; switching to English leaves the script of the scriptures as it was. You can still switch it separately with the “Simp. | Trad.” switch in the reading toolbar (on a phone, tap “Aa” at the right end of the toolbar).",
               "In the English interface, section names are translated with pinyin added, as in Canon (Daozang); names of people, books and dynasties are given in pinyin with the Chinese characters; lunar dates, the sexagenary cycle, solar terms and deities’ birthdays in the Calendar stay in Chinese with English beside them.",
               "The explanations on every page are available in all three languages, including History and the summaries and “dating notes” on catalogue pages (the books they are based on, the titles of texts on this site and quotations stay in the original). The dynasty before an author’s name follows the original catalogue and is in Simplified Chinese only."
             ]}
@@ -342,6 +342,16 @@
     }
   ],
   "changelog": [
+    ["2026-12-18", [
+        "Switching between light and dark now spreads outward from the button like light, instead of the whole screen changing at once",
+        "Faint Daoist patterns in the background of every page: a ring of the Former Heaven trigrams around a taiji in the centre, a band of clouds at the very bottom, and on wide screens a line of scripture down each side, changing daily",
+        "Simpler page footer: sources and licensing are explained on the About page, and the footer just links to it",
+        "Drop-down menus on the Chants, Calendar and Canon search pages now match the site’s paper style instead of the system’s blue menus",
+        "The Canon page sidebar is now titled “Catalogue”, since it holds more than the Three Caverns and Four Supplements",
+        "Canon page sidebar: opening a text keeps the list in place and centres that text, instead of jumping back to the top first",
+        "Switching the interface to Simplified or Traditional Chinese now switches the scriptures to the same script; the English interface leaves them unchanged",
+        "15 new texts, including 老子想尔注, 憨山’s 老子道德经解, 王夫之’s 老子衍, 一贯天机直讲, 金华宗旨阐幽问答, 体真山人真诀语录, 御制周颠仙人传, the 归藏 fragments and 叶净能诗"
+    ]],
     ["2026-12-17", [
         "Searching for a title or common name (such as 道德经 or 清静经) now lists that text above the results, ready to open",
         "Reading on a phone: “Aa” in the toolbar opens reading settings, with font size, script, layout and focus mode",

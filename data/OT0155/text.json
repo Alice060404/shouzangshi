@@ -1,0 +1,36 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0155",
+  "title": "御製周顛仙人傳",
+  "title_alt": [
+    "周颠仙人传",
+    "御制周颠僊人传",
+    "周颠仙传"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "朱元璋",
+      "role": "撰",
+      "dynasty": "明"
+    }
+  ],
+  "dynasty": "明",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "明太祖朱元璋于洪武二十六年亲撰并勒石庐山之神仙传记，详述奇人周颠仙在南昌、鄱阳湖战役与建康间屡显异迹、预言兴亡并隐去庐山天池之始末。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "明洪武二十六年（1393）庐山御制碑刻及《国朝典故》传本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%BE%A1%E8%A3%BD%E5%91%A8%E9%A1%9B%E4%BB%99%E4%BA%BA%E5%82%B3",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.5844930（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

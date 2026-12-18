@@ -1,0 +1,30 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0161",
+  "title": "葉淨能詩",
+  "title_alt": [
+    "叶净能诗（敦煌本）",
+    "敦煌变文叶净能诗",
+    "叶法善变文"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [],
+  "dynasty": "隋唐五代",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "敦煌写本 S.6836 所存唐五代讲唱故事，叙道士叶净能（史称叶法善）得符修道、伏妖除魅，及携唐玄宗游月宫、往剑南观灯等事。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷（殘卷）"
+    }
+  ],
+  "source": {
+    "base_edition": "英藏敦煌写本 S.6836（《中华道藏》道史仙传部亦收）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%8F%B6%E5%87%80%E8%83%BD%E8%AF%97",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2484987（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字"
+  }
+}

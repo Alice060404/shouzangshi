@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/PageHeader';
+import { Select } from '../components/Select';
 import { AudioLines, BookOpen, ChevronDown, ExternalLink, History, Play, Search, SkipBack, SkipForward, SlidersHorizontal, Sparkles, Star, X } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { FishtailTitle } from '../components/Marks';
@@ -305,7 +306,7 @@ export default function AudioPage() {
 
   // 与讳字、道历同一种筛选签条（index.css 的 tag），道韵用石绿；on 用于没有 aria-pressed 的「更多筛选」
   const chip = (on: boolean) => `tag shrink-0 [--tag:var(--c-malachite)] ${on ? 'tag-on' : ''}`;
-  const select = 'field py-1.5 pr-8 pl-3 text-sm';
+  const select = 'field py-1.5 pr-2.5 pl-3 text-sm hover:border-[var(--c-malachite)]';
   const showMore = wide || moreOpen;
 
   return (
@@ -388,30 +389,30 @@ export default function AudioPage() {
         <div className="mb-4 flex flex-wrap items-center gap-2">
           {showMore && (
             <>
-              <select value={place} onChange={(e) => setParam('place', e.target.value)} aria-label={t('按宫观筛选')} className={select}>
-                <option value="">{t('宫观：不限')}</option>
-                {PLACES.map(([v, n]) => (
-                  <option key={v} value={v}>
-                    {zhName(v)}{t('（{x}）', { x: n })}
-                  </option>
-                ))}
-              </select>
-              <select value={yun} onChange={(e) => setParam('yun', e.target.value)} aria-label={t('按韵腔筛选')} className={select}>
-                <option value="">{t('韵腔：不限')}</option>
-                {YUNS.map(([v, n]) => (
-                  <option key={v} value={v}>
-                    {zhName(v)}{t('（{x}）', { x: n })}
-                  </option>
-                ))}
-              </select>
-              <select value={len} onChange={(e) => setParam('len', e.target.value)} aria-label={t('按时长筛选')} className={select}>
-                <option value="">{t('时长：不限')}</option>
-                {LENS.map(([v, label]) => (
-                  <option key={v} value={v}>
-                    {t(label)}
-                  </option>
-                ))}
-              </select>
+              <Select
+                value={place}
+                onChange={(v) => setParam('place', v)}
+                ariaLabel={t('按宫观筛选')}
+                className={select}
+                accent="var(--c-malachite)"
+                options={[{ value: '', label: t('宫观：不限') }, ...PLACES.map(([v, n]) => ({ value: v, label: `${zhName(v)}${t('（{x}）', { x: n })}` }))]}
+              />
+              <Select
+                value={yun}
+                onChange={(v) => setParam('yun', v)}
+                ariaLabel={t('按韵腔筛选')}
+                className={select}
+                accent="var(--c-malachite)"
+                options={[{ value: '', label: t('韵腔：不限') }, ...YUNS.map(([v, n]) => ({ value: v, label: `${zhName(v)}${t('（{x}）', { x: n })}` }))]}
+              />
+              <Select
+                value={len}
+                onChange={(v) => setParam('len', v)}
+                ariaLabel={t('按时长筛选')}
+                className={select}
+                accent="var(--c-malachite)"
+                options={[{ value: '', label: t('时长：不限') }, ...LENS.map(([v, label]) => ({ value: v, label: t(label) }))]}
+              />
               <button onClick={() => setParam('fav', onlyFav ? null : '1')} aria-pressed={onlyFav} className={`${chip(onlyFav)} inline-flex items-center gap-1`}>
                 <Star className={`size-3.5 ${onlyFav ? 'fill-current' : ''}`} />
                 {t('收藏')} {fav.length}

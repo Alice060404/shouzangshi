@@ -86,7 +86,7 @@ function removeElements(html: string, tag: string, shouldDrop: (openTag: string)
 }
 
 const DROP_CLASS_RE =
-  /\b(?:ws-header|headertemplate|ws-noexport|license|navbox|ambox|mbox|ombox|toc|noprint|mw-editsection|pagenum|prp-pagequality|thumb|gallery|printfooter|sisterproject|dablink|hatnote|metadata|plainlinks|reference|mw-empty-elt)\b/i;
+  /\b(?:ws-header|headertemplate|ws-noexport|license|navbox|ambox|mbox|ombox|toc|noprint|mw-editsection|pagenum|prp-pagequality|thumb|gallery|printfooter|sisterproject|dablink|hatnote|metadata|plainlinks|reference|references|reflist|mw-empty-elt)\b/i;
 const DROP_ID_RE = /\bid=["'](?:header|ws-header|toc|catlinks)["']/i;
 /** 维基文库站务模板残留行过滤（版权声明、姐妹计划、丛书提示等） */
 export const WS_BOILERPLATE_RE =
@@ -102,6 +102,7 @@ function stripNonBody(html: string): string {
   s = s.replace(/<(?:style|script|noscript|figure)\b[^>]*>[\s\S]*?<\/(?:style|script|noscript|figure)>/gi, '');
   s = removeElements(s, 'table', shouldDropEl);
   s = removeElements(s, 'div', shouldDropEl);
+  s = removeElements(s, 'ol', shouldDropEl);
   s = removeElements(s, 'span', shouldDropEl);
   s = removeElements(s, 'sup', shouldDropEl);
   return s;
@@ -155,6 +156,8 @@ export function htmlToSpecLines(html: string, opts: ConvertOptions = {}): string
   // 若有 prp-pages-output，尽量保持顺序但把整个文档视为块流
   // 规范化 <div class="mw-heading mw-heading2"><h2...>Title</h2></div> → <h2...>Title</h2>
   s = s.replace(/<div\b[^>]*class=["'][^"']*mw-heading[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi, '$1');
+  // 兼容 {{VtextStart}} 竖排单行 div（ws-dynlayout-disable）→ 转为 <p> 提取正文
+  s = s.replace(/<div\b[^>]*class=["'][^"']*\bws-dynlayout-disable\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi, '<p>$1</p>');
 
   const lines: string[] = [];
   const baseH = opts.baseHeading ?? 2;

@@ -13,7 +13,7 @@ import { readingLink, useBookmarks, useProgress, whereIn } from '../lib/reading'
 import type { HuiziText, Related, TextDetail } from '../lib/types';
 import { usePersistentState } from '../lib/usePersistentState';
 import { useTitle } from '../lib/useTitle';
-import { getLang, msg, t, tn, useT } from '../i18n';
+import { READER_TRAD_EVENT, READER_TRAD_KEY, getLang, msg, t, tn, useT } from '../i18n';
 import { useItemTr } from '../i18n/data';
 import { zhName } from '../i18n/names';
 
@@ -34,7 +34,8 @@ const wan = (n: number) =>
  */
 export default function TextInfo() {
   const tid = useParams<{ tid: string }>().tid?.toUpperCase() ?? '';
-  const [trad] = usePersistentState('dao-reader-trad', false);
+  // 没选过时随界面：繁体界面默认繁体；界面换成简体 / 繁体时跟着换（见 i18n setLang）
+  const [trad] = usePersistentState(READER_TRAD_KEY, getLang() === 'zh-Hant', READER_TRAD_EVENT);
   const [t, setT] = useState<TextDetail | null>(null);
   const tr = useT();
   /** 提要、时代说明的繁体、英文译本（简体界面为空，用原文） */

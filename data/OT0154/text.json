@@ -1,0 +1,40 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0154",
+  "title": "體真山人真訣語錄",
+  "title_alt": [
+    "汪东亭体真山人真诀语录",
+    "体真山人语录"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "汪东亭",
+      "role": "述",
+      "dynasty": "清"
+    },
+    {
+      "name": "玄隐外史",
+      "role": "编",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "清末内丹东派传人汪东亭（号体真山人）讲授丹道实修真诀、由浙西门人玄隐外史笔录而成的语录专著，直陈玄关一窍、静坐火候与师承口诀。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清末民国浙西门人玄隐外史笔录刊本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E9%AB%94%E7%9C%9F%E5%B1%B1%E4%BA%BA%E7%9C%9F%E8%A8%A3%E8%AA%9E%E9%8C%84",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2353325（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字，合并底本硬折行"
+  }
+}

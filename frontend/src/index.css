@@ -729,6 +729,44 @@ input[type='range'].dao-range::-moz-range-thumb {
   animation: dao-fade 0.2s ease-out;
 }
 
+/* 背景八卦环：二十分钟转一周，几乎察觉不到地在动（减少动态效果时由下面一条停掉） */
+/* 背景纹样：云纹贴整页底部，以 body 为定位基准 */
+body { position: relative; }
+.backdrop-ring {
+  animation: dao-spin 1200s linear infinite;
+}
+@keyframes dao-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 主题切换：新主题从按钮处像一团光向外漫开（ThemeContext 里设 --vt-x/--vt-y/--vt-end 后发起视图过渡）。
+   遮罩是边缘柔和的圆：圆内 160px 以里全显新主题，往外渐隐，像光晕的边。 */
+@property --vt-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 160px), transparent var(--vt-r));
+  mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 160px), transparent var(--vt-r));
+  animation: vt-spread 750ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes vt-spread {
+  from {
+    --vt-r: 0px;
+  }
+  to {
+    --vt-r: var(--vt-end);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

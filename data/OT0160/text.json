@@ -1,0 +1,28 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0160",
+  "title": "素女妙論",
+  "title_alt": [
+    "神仙活谈录"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [],
+  "dynasty": "明",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "明代房中摄养专著（又名《神仙活谈录》），含序及原始、九势、浅深、大小长短、五欲五伤、四至九到、大伦、养生八篇，系统综述古代房中养身之论。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "明刊《素女妙论》（一名《神仙活谈录》）传本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E7%B4%A0%E5%A5%B3%E5%A6%99%E8%AB%96",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2159402（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字"
+  }
+}

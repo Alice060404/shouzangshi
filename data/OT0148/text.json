@@ -1,0 +1,46 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0148",
+  "title": "老子道德經解（憨山注）",
+  "title_alt": [
+    "老子道德经憨山注",
+    "老子道德经解",
+    "道德经憨山注",
+    "憨山道德经解",
+    "老子道德经注（憨山）"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "释德清",
+      "role": "注",
+      "dynasty": "明"
+    }
+  ],
+  "dynasty": "明",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "明释德清（憨山）注。分叙意、上篇、下篇，以佛教心性之说解《老子》。",
+  "volumes": [
+    {
+      "juan_no": 0,
+      "title": "序（敘意）"
+    },
+    {
+      "juan_no": 1,
+      "title": "上篇"
+    },
+    {
+      "juan_no": 2,
+      "title": "下篇"
+    }
+  ],
+  "source": {
+    "base_edition": "明万历间憨山大师德清刻本（清代屡次重刻）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E8%80%81%E5%AD%90%E9%81%93%E5%BE%B7%E7%B6%93%E8%A8%BB",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2506447（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0153",
+  "title": "内炼金丹心法",
+  "title_alt": [
+    "伍冲虚内炼金丹心法",
+    "冲虚子内炼金丹心法"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "伍守阳",
+      "role": "撰",
+      "dynasty": "明"
+    }
+  ],
+  "dynasty": "明",
+  "script": "simp",
+  "punctuation": "modern",
+  "summary": "题明代伍柳派宗师伍守阳（冲虚子）所著内丹心法专论，首列《生死说》，次分先后二天、药物、鼎器、火候、炼己、筑基、炼药、伏气、胎息九章，系统阐明内炼金丹次第。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "明清通行伍冲虚（守阳）内丹心法传本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%85%A7%E7%85%89%E9%87%91%E4%B8%B9%E5%BF%83%E6%B3%95",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.1441934（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

@@ -30,15 +30,16 @@ export function orderGroups(groups: CatalogGroup[]): (CatalogGroup & { note: str
 const GROUP_H = 'top-0 h-9';
 const LEI_TOP = 'top-9';
 
-/** 把目录里的一项滚到它所在滚动框（目录栏、手机抽屉）的中间；只滚目录，不动整页 */
-function centerInScroller(el: HTMLElement) {
+/** 把目录里的一项滚到它所在滚动框（目录栏、手机抽屉）的中间；只滚目录，不动整页。
+ *  instant：目录刚画出来时直接定在中间，不从顶上一路滚下来 */
+function centerInScroller(el: HTMLElement, instant = false) {
   let box = el.parentElement;
   while (box && !(box.scrollHeight > box.clientHeight && /(auto|scroll)/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
   if (!box || box === document.body || box === document.documentElement) return;
   const r = el.getBoundingClientRect();
   if (!r.height) return; // 隐藏着的那一份目录（桌面 / 手机只显示一份）
   const b = box.getBoundingClientRect();
-  box.scrollTo({ top: box.scrollTop + r.top - b.top - (box.clientHeight - r.height) / 2, behavior: 'smooth' });
+  box.scrollTo({ top: box.scrollTop + r.top - b.top - (box.clientHeight - r.height) / 2, behavior: instant ? 'auto' : 'smooth' });
 }
 
 /** 已取到的各组经目：再展开时直接画出，不先闪一下转圈 */
@@ -77,9 +78,12 @@ function TextNode({
 }) {
   const isActive = active?.tid === t.id;
   const ref = useRef<HTMLLIElement>(null);
-  // 正在读的经：在目录里滚到中间（换了一部经、从别处跳来、或按了「定位到当前经」）
+  // 正在读的经：在目录里滚到中间（换了一部经、从别处跳来、或按了「定位到当前经」）。
+  // 这一行刚画出来就是当前经（打开页面、展开组）时直接定位；在目录里点开、按「定位」时平滑滚过去
+  const mounted = useRef(false);
   useEffect(() => {
-    if (isActive && ref.current) centerInScroller(ref.current);
+    if (isActive && ref.current) centerInScroller(ref.current, !mounted.current);
+    mounted.current = true;
   }, [isActive, locate]);
 
   return (
@@ -216,7 +220,7 @@ export function CategoryTree({
   }, [collapseAll]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <nav aria-label={t('三洞四辅目录')} className="text-sm">
+    <nav aria-label={t('经目')} className="text-sm">
       <ul>
         {ordered.map((g) => {
           const gOpen = isOpen(g);

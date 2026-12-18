@@ -1,0 +1,50 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0156",
+  "title": "歸藏（輯佚本）",
+  "title_alt": [
+    "归藏",
+    "传本归藏辑校",
+    "归藏易"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "薛贞",
+      "role": "注",
+      "dynasty": "晋"
+    },
+    {
+      "name": "马国翰",
+      "role": "集",
+      "dynasty": "清"
+    },
+    {
+      "name": "严可均",
+      "role": "校",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "先秦",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "先秦三易之一《归藏》的传世辑佚本，收《启筮篇》及历代类书所引卦辞、繇辞与晋薛贞旧注，清代马国翰、严可均辑校。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "卷一 啓筮篇"
+    },
+    {
+      "juan_no": 2,
+      "title": "卷二 輯校"
+    }
+  ],
+  "source": {
+    "base_edition": "清马国翰《玉函山房辑佚书》及严可均辑校本（附晋薛贞注）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E6%AD%B8%E8%97%8F",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.1997846（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字"
+  }
+}

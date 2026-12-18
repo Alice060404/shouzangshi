@@ -19,6 +19,10 @@ export const LANGS: { lang: Lang; label: string; short: string }[] = [
   { lang: 'en', label: 'English', short: 'EN' },
 ];
 const KEY = 'dao-lang';
+/** 阅读器简繁偏好（ScriptureReader、TextInfo 用 usePersistentState 存这个键） */
+export const READER_TRAD_KEY = 'dao-reader-trad';
+/** 界面换成简体 / 繁体时发出，打开着的阅读器跟着换（detail：是否繁体） */
+export const READER_TRAD_EVENT = 'dao-reader-trad';
 
 type Dict = Record<string, string>;
 const dicts: Partial<Record<Lang, Dict>> = { 'zh-Hans': {} };
@@ -138,6 +142,11 @@ export function LangProvider({ children }: { children: ReactNode }) {
         startTransition(() => setState(l));
         try {
           localStorage.setItem(KEY, l);
+          // 换成简体或繁体界面时，经文也跟着换成同一种字（阅读器的简繁偏好）；英文界面不动经文
+          if (l !== 'en') {
+            localStorage.setItem(READER_TRAD_KEY, JSON.stringify(l === 'zh-Hant'));
+            dispatchEvent(new CustomEvent(READER_TRAD_EVENT, { detail: l === 'zh-Hant' }));
+          }
         } catch {
           /* 隐私模式 */
         }

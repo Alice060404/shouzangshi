@@ -1,0 +1,28 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0158",
+  "title": "素女經",
+  "title_alt": [
+    "黄帝素女经"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [],
+  "dynasty": "秦汉",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "古代房中养生书，托黄帝与素女、彭祖与采女问答，论阴阳交接、节欲保精与养生延年。原书久佚，清末叶德辉据日本丹波康赖《医心方》所引辑出。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "日本丹波康赖《医心方》所引及清叶德辉《双梅景闇丛书》辑本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E7%B4%A0%E5%A5%B3%E7%B6%93",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2528532（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

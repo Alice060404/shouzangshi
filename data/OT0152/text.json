@@ -1,0 +1,41 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0152",
+  "title": "呂祖指玄篇詩注",
+  "title_alt": [
+    "指玄篇诗注",
+    "指玄三灿",
+    "吕纯阳指玄篇白玉蟾注"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "吕洞宾（托名）",
+      "role": "撰",
+      "dynasty": "唐"
+    },
+    {
+      "name": "白玉蟾",
+      "role": "注",
+      "dynasty": "宋"
+    }
+  ],
+  "dynasty": "宋",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "题唐吕纯阳真人撰、南宗五祖白玉蟾逐首注释的内丹七律诗注本，分《指玄三灿》上、中、下篇，歌咏铅汞龙虎与还丹火候之旨。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "传统丹经单行刊本（题吕祖自序、白玉蟾注，与 DZ0263A《修真十书·杂著指玄篇》异书）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%91%82%E7%A5%96%E6%8C%87%E7%8E%84%E7%AF%87%E8%A9%A9%E6%B3%A8",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2266391（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字"
+  }
+}

@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/PageHeader';
+import { Select } from '../components/Select';
 import { sunAt, TermDial } from '../components/TermDial';
 import { FishtailTitle } from '../components/Marks';
 import { Check, ChevronLeft, ChevronRight, Link2, X } from 'lucide-react';
@@ -319,33 +320,25 @@ function MonthGrid({
           <ChevronLeft className="size-5" />
         </button>
         <label className="flex items-center gap-1">
-          <select
+          <Select
             value={y}
-            onChange={(e) => setView({ y: +e.target.value, m })}
-            aria-label={tr('年')}
-            className="rounded border border-line bg-paper px-1 py-0.5 font-kai text-xl"
-          >
-            {Array.from({ length: MAX_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i).map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
+            onChange={(v) => setView({ y: v, m })}
+            ariaLabel={tr('年')}
+            className="rounded border border-line bg-paper px-1.5 py-0.5 font-kai text-xl hover:border-cinnabar"
+            menuClassName="font-kai text-base"
+            options={Array.from({ length: MAX_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i).map((v) => ({ value: v, label: v }))}
+          />
           <span className="font-kai text-xl">{tr('年')}</span>
         </label>
         <label className="flex items-center gap-1">
-          <select
+          <Select
             value={m}
-            onChange={(e) => setView({ y, m: +e.target.value })}
-            aria-label={tr('月')}
-            className="rounded border border-line bg-paper px-1 py-0.5 font-kai text-xl"
-          >
-            {Array.from({ length: 12 }, (_, i) => i + 1).map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
+            onChange={(v) => setView({ y, m: v })}
+            ariaLabel={tr('月')}
+            className="rounded border border-line bg-paper px-1.5 py-0.5 font-kai text-xl hover:border-cinnabar"
+            menuClassName="font-kai text-base"
+            options={Array.from({ length: 12 }, (_, i) => i + 1).map((v) => ({ value: v, label: v }))}
+          />
           <span className="font-kai text-xl">{tr('月')}</span>
         </label>
         <button onClick={() => step(1)} className={btn} aria-label={tr('下个月')} disabled={y === MAX_YEAR && m === 12}>

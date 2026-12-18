@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WS_BOOKS, type WsBookSpec } from './books.js';
+import { applyFixes, mergeWrappedLines } from './fixes.js';
 import { detectPunct, detectScript, fetchWsPage, htmlToSpecLines, sleep } from './lib.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -114,15 +115,29 @@ async function processBook(book: WsBookSpec) {
     volOutputs.push({ juan: vol.juan, title: vol.title, text, chars });
   }
 
+  const script = book.normalizeScript ?? detectScript(volOutputs.map((v) => v.text).join('\n'));
+  // 校改一简对多繁的误转与错字（fixes.ts），并按需合并底本硬折行
+  const missCount = new Map<string, number>();
+  let fixed = false;
+  for (const v of volOutputs) {
+    const merged = book.mergeWrapped ? mergeWrappedLines(v.text, book.mergeWrapped) : v.text;
+    const r = applyFixes(book.id, merged, script);
+    r.missed.forEach((m) => missCount.set(m, (missCount.get(m) ?? 0) + 1));
+    if (r.text !== v.text) fixed = true;
+    v.text = r.text;
+    v.chars = r.text.replace(/\[(?:题2?|注|偈):|\[缺\]|\]|\s/g, '').length;
+  }
+  // 逐部规则只要在某一卷命中即可
+  for (const [m, n] of missCount) if (n === volOutputs.length) console.warn(`  ! 警告：${book.id} 校改规则没有命中：${m}`);
   const combined = volOutputs.map((v) => v.text).join('\n');
-  const script = book.normalizeScript ?? detectScript(combined);
   const punctuation = detectPunct(combined);
   const wsUrl = `https://zh.wikisource.org/wiki/${encodeURIComponent(book.wsMainPage)}`;
   const today = new Date().toISOString().slice(0, 10);
 
   const notesParts = [
     ...(book.notes ? [book.notes] : []),
-    `维基文库版本参考 ${revSummary}（${today} 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接`,
+    `维基文库版本参考 ${revSummary}（${today} 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接` +
+      (fixed ? `；改正繁简误转（如引语前的「雲」作「云」、自称的「餘」作「余」）与个别错字${book.mergeWrapped ? '，合并底本硬折行' : ''}` : ''),
   ];
 
   const titleForMeta = script === 'trad' ? toT(book.title) : book.title;

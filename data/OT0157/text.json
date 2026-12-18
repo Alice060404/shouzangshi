@@ -1,0 +1,34 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0157",
+  "title": "洗髓經",
+  "title_alt": [
+    "达摩洗髓经"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "达摩（托名）",
+      "role": "撰",
+      "dynasty": "南北朝"
+    }
+  ],
+  "dynasty": "明",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "托名达摩，约出于明清，与《易筋经》相配。含总义、无始钟气至洗髓还原六篇及偈子，杂糅佛道炼气养神之说。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "明清以来传世《易筋》《洗髓》养生导引刻本",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E6%B4%97%E9%AB%93%E7%B6%93",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.465617（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+  }
+}

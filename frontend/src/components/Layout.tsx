@@ -1,4 +1,5 @@
 import { Suspense, useLayoutEffect } from 'react';
+import { Backdrop } from './Backdrop';
 import { PageSkeleton } from './Skeleton';
 import { WifiOff } from 'lucide-react';
 import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
@@ -31,6 +32,8 @@ export function Layout() {
   const t = useT();
   return (
     <div className="flex min-h-screen flex-col" style={dockHeight ? { paddingBottom: dockHeight } : undefined}>
+      {/* 全站背景纹样：正中八卦环与太极、宽屏两侧每日经句、页底云纹（见 Backdrop） */}
+      <Backdrop />
       {/* 键盘读者：第一下 Tab 先到这里，回车跳过页头导航直达正文 */}
       <a
         href="#main"
@@ -63,11 +66,13 @@ export function Layout() {
       </main>
       <footer data-focus-hide className="mt-12 border-t border-line bg-paper-2/40 px-4 py-8 text-center text-xs text-ink-soft">
         <p className="font-kai text-base tracking-display text-ink/80">{t('道法自然 · 典藏传承')}</p>
-        <p className="mx-auto mt-3 max-w-3xl">{t('经文多据漢籍リポジトリ，部分为本站录入，均以 CC BY-SA 4.0 提供')}</p>
-        <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1">
+        {/* 来源与许可详见「关于本站」，页脚只放链接；每行居中 */}
+        <p className="mt-3">
           <Link to="/about" className="underline underline-offset-2 hover:text-cinnabar">
             {t('关于本站：来源、许可与已知问题')}
           </Link>
+        </p>
+        <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1">
           <span>
             {tn('联系：{mail}', {
               mail: (
