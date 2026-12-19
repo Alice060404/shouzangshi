@@ -989,7 +989,20 @@ const n24 = csv(OCR_FILE, ['编号', '本站编号', '经名', '卷', '网址', 
 const ocrTexts = new Set(ocrRows.map((r) => r[1])).size;
 
 const SUS_FILE = '23-疑为误字.csv';
-const susKeep = keepFilled(SUS_FILE, '改为（填）', '编号');
+// 按「经 + 字 + 上下文」认旧行，不按编号里的序号：前面的字改正后从正文消失，序号会前移，填写值就错贴到别处。
+// 已改正（正文里不再有）而「改为」填过的行标「已改」，留在表末
+const susCtx = (id: string, ch: string, ctx: string) => `${id}|${ch}|${ctx.replace(/[\s\p{P}\p{S}]/gu, '')}`;
+const susOld = new Map<string, string[][]>();
+const susUsed = new Set<string>();
+const susOldFile = path.join(OUT, SUS_FILE);
+const susPrev = fs.existsSync(susOldFile) ? readCsvRecords(susOldFile) : { head: [] as string[], rows: [] as string[][] };
+const susCol = (name: string) => susPrev.head.indexOf(name);
+for (const r of susPrev.rows) {
+  susUsed.add(r[0]);
+  if (r[susCol('状态')] === '已改') continue;
+  const k = susCtx(r[susCol('本站编号')], r[susCol('字')], r[susCol('上下文（【】为该字）')]);
+  susOld.set(k, [...(susOld.get(k) ?? []), r]);
+}
 const susRows: (string | number)[][] = [];
 for (const v of vols) {
   const t = textById.get(v.text_id)!;
@@ -998,17 +1011,26 @@ for (const v of vols) {
   for (const m of v.raw.matchAll(new RegExp(`[${Object.keys(SUSPECT).join('')}]`, 'gu'))) {
     const s = SUSPECT[m[0]];
     if (s.nonKrOnly && fromKanripo(t)) continue;
-    const key = `${t.id}/${v.juan_no}/${++k}`;
+    const ctx = around(v.raw, m.index!, m[0].length);
+    const old = susOld.get(susCtx(t.id, m[0], ctx))?.shift();
+    let key = old?.[0] ?? '';
+    while (!key || (!old && susUsed.has(key))) key = `${t.id}/${v.juan_no}/${++k}`;
+    susUsed.add(key);
     const kr = fromKanripo(t);
     susRows.push([
       key, m[0], s.guess, t.id, t.title_s, v.title_s, url(t.id, v.juan_no), kr ? krOf(t) ?? '' : '', kr ? srcFileOf(t, v.juan_no) : bookDirOf.get(t.id) ?? '',
-      pageBefore(v.raw, m.index!), around(v.raw, m.index!, m[0].length), s.note, susKeep.get(key) ?? '',
+      pageBefore(v.raw, m.index!), ctx, s.note, old?.[susCol('改为（填）')] ?? '', '',
     ]);
   }
 }
-const n23 = csv(SUS_FILE, ['编号', '字', '疑为', '本站编号', '经名', '卷', '网址', 'KR 编号', '源文件或整理稿', '页（[页:N]）', '上下文（【】为该字）', '说明', '改为（填）'], susRows);
-const susBy = Object.keys(SUSPECT).map((c) => [c, susRows.filter((r) => r[1] === c).length] as const).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
-const susRow = `| [${SUS_FILE}](${SUS_FILE}) | ${n23}（${susBy.map(([c, n]) => `${c} ${n}`).join('、')}） | 不是异体、而是录入或识读时的错字（2026-12-10 异体字第三批摸底时看出，见 \`.kanripo/variant-review-3.md\`），每处一行；「疑为」是据上下文的推测，空着的是字不可辨。多在自行整理与网上来的经文里，「冇」「伹」漢籍リポジトリ的经里也有。第 24 项整部待核的经不再逐字列 | 对照原书（自行整理的经看整理稿那一页的影像，漢籍リポジトリ的经看《中华道藏》或涵芬楼本）核实，在「改为（填）」写正字（原字不误的写「不改」），交给 Claude 改整理稿或加进转换时的改字表，再导入那部经。重跑时已填的保留 |\n`;
+const susDone = [
+  ...[...susOld.values()].flat().filter((r) => r[susCol('改为（填）')]?.trim() && !r[susCol('改为（填）')].startsWith('不改')),
+  ...susPrev.rows.filter((r) => r[susCol('状态')] === '已改'),
+].map((r) => [...r.slice(0, 13), '已改']);
+const susNoChange = susRows.filter((r) => String(r[12]).startsWith('不改')).length;
+const n23 = csv(SUS_FILE, ['编号', '字', '疑为', '本站编号', '经名', '卷', '网址', 'KR 编号', '源文件或整理稿', '页（[页:N]）', '上下文（【】为该字）', '说明', '改为（填）', '状态'], [...susRows, ...susDone]);
+const susBy = Object.keys(SUSPECT).map((c) => [c, susRows.filter((r) => r[1] === c && !String(r[12]).startsWith('不改')).length] as const).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+const susRow = `| [${SUS_FILE}](${SUS_FILE}) | ${n23}（待核 ${susRows.length - susNoChange}；已改 ${susDone.length}、已标不改 ${susNoChange}：${susBy.map(([c, n]) => `${c} ${n}`).join('、')}） | 不是异体、而是录入或识读时的错字（2026-12-10 异体字第三批摸底时看出，见 \`.kanripo/variant-review-3.md\`），每处一行；「疑为」是据上下文的推测，空着的是字不可辨。多在自行整理与网上来的经文里，「冇」「伹」漢籍リポジトリ的经里也有。第 24 项整部待核的经不再逐字列 | 对照原书（自行整理的经看整理稿那一页的影像，漢籍リポジトリ的经看《中华道藏》或涵芬楼本）核实，在「改为（填）」写正字（原字不误的写「不改」），交给 Claude 改整理稿或加进转换时的改字表，再导入那部经。重跑时已填的保留，改好的标「已改」留在表末 |\n`;
 const ocrRow = `| [${OCR_FILE}](${OCR_FILE}) | ${n24} 卷（${ocrTexts} 部；整部都在内的 ${wholeText.size} 部：${[...wholeText].map((id) => textById.get(id)!.title_s).join('、') || '无'}） | 不是取自漢籍リポジトリ的卷里，识读错误明显偏多的：笔画碎片字（丨凵乂亅⺀等）每千字 2 个以上，或「山川小下八」这几个常被误识出的字占 5% 以上（全库中位数约 0.8%；山志等本来就多「山」字，所以同时要有碎片字）。前者多是 OCR 把一个字拆成了几笔，后者多是整段识读失败。《长春观志》整部读不通 | 对照原书影像看那一卷：错得多的重新录入或重新识读，零星的照第 23 项逐字改。在「处理（填）」写「重录」「逐字改」或「不改」。重跑时已填的保留 |\n`;
 
 /* ---------- 25. 读者勘误（线上 errata.db，由 deploy/errata-pull.ps1 取回到 backend/data/errata-server.db） ---------- */

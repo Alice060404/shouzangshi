@@ -80,6 +80,12 @@ const AUTHOR_FIX: Record<string, { name: string; role: string; dynasty?: string 
   DZ0005: [],
 };
 // 规范里没有的角色（作序、托名）写进 source.notes（数据规范：撰者取自作者行，本规范没有的角色写进 source.notes）
+// 上游漢籍リポジトリ误拆的残文件（按 KR 编号列出三位文件号）：转换时跳过，免得正文多出一堆单字残卷
+const SKIP_FILES: Record<string, string[]> = {
+  // 《要修科仪戒律钞》卷四的题署行被上游拆成了 12 个单字/残行文件（004–015），完整卷四在 016
+  KR5b0147: ['004', '005', '006', '007', '008', '009', '010', '011', '012', '013', '014', '015'],
+};
+
 const AUTHOR_NOTE: Record<string, string> = {
   DZ0006: '撰人不详；卷首《上清大洞真经序》题「茅山上清二十三代宗师观妙先生朱自英述」，目录误记为撰者',
   DZ0005: '旧题文昌帝君撰，系托名：据称为文昌帝君于南宋乾道四年（1168）降坛所传',
@@ -124,9 +130,10 @@ for (const { e, meta } of mapped) {
     row.status = '未下载';
     continue;
   }
+  const skip = new Set(SKIP_FILES[e.kr] ?? []);
   const files = fs
     .readdirSync(repo)
-    .filter((f) => new RegExp(`^${e.kr}_\\d{3}\\.txt$`).test(f))
+    .filter((f) => new RegExp(`^${e.kr}_\\d{3}\\.txt$`).test(f) && !skip.has(f.slice(-7, -4)))
     .sort();
   const vols: { kr: number; markup: string; stats: VolumeStats }[] = [];
   let base: string | undefined;

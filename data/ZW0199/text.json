@@ -8,7 +8,20 @@
   "dynasty": "清",
   "script": "simp",
   "punctuation": "modern",
-  "volumes": [],
+  "volumes": [
+    {
+      "juan_no": 0,
+      "title": "卷首"
+    },
+    {
+      "juan_no": 1,
+      "title": "上卷"
+    },
+    {
+      "juan_no": 2,
+      "title": "下卷"
+    }
+  ],
   "source": {
     "base_edition": "藏外道书本（清）",
     "digital": "项目负责人自行录入校对（据原书影像）",

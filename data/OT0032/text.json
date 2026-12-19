@@ -11,7 +11,16 @@
   "dynasty": "清",
   "script": "simp",
   "punctuation": "modern",
-  "volumes": [],
+  "volumes": [
+    {
+      "juan_no": 0,
+      "title": "卷首及目录"
+    },
+    {
+      "juan_no": 1,
+      "title": "总目正文"
+    }
+  ],
   "source": {
     "base_edition": "清光绪间刻本",
     "digital": "项目负责人自行录入校对（据原书影像）",

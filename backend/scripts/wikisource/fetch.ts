@@ -90,7 +90,8 @@ async function processBook(book: WsBookSpec) {
         dropTitles: [book.title, toT(book.title), vol.title, toT(vol.title), p.page.split('/').pop() ?? ''],
         ...book.convertOpts,
       });
-      const sliced = sliceLines(lines, vol.slice);
+      const sliced0 = sliceLines(lines, vol.slice);
+      const sliced = vol.transformLines ? vol.transformLines(sliced0) : sliced0;
       if (!sliced.length) {
         console.warn(`  ! 警告：${book.id} 卷${vol.juan} 页面「${p.page}」解析后为空`);
         continue;

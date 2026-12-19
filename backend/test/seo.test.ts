@@ -473,8 +473,9 @@ describe('安全响应头', async () => {
     assert.match(csp, /frame-ancestors 'self'/);
   });
 
-  it('默认只报告；CSP=enforce 拦截，CSP=off 不发', () => {
-    assert.equal(cspMode(undefined), 'report-only');
+  it('默认拦截；CSP=report-only 只报告，CSP=off 不发', () => {
+    assert.equal(cspMode(undefined), 'enforce');
+    assert.equal(cspMode('report-only'), 'report-only');
     assert.equal(cspMode('enforce'), 'enforce');
     assert.ok('Content-Security-Policy' in cspHeader(page, 'enforce'));
     assert.ok('Content-Security-Policy-Report-Only' in cspHeader(page, 'report-only'));
@@ -483,12 +484,12 @@ describe('安全响应头', async () => {
 
   it('页面响应带 CSP，静态文件不带', async () => {
     const r = await site.request('/daozang');
-    assert.match(r.headers.get('content-security-policy-report-only') ?? '', /default-src 'self'/);
+    assert.match(r.headers.get('content-security-policy') ?? '', /default-src 'self'/);
     const missing = await site.request('/no-such-page');
     assert.equal(missing.status, 404);
-    assert.ok(missing.headers.get('content-security-policy-report-only'));
+    assert.ok(missing.headers.get('content-security-policy'));
     fs.writeFileSync(path.join(dist, 'robots-test.txt'), 'x');
     const file = await site.request('/robots-test.txt');
-    assert.equal(file.headers.get('content-security-policy-report-only'), null);
+    assert.equal(file.headers.get('content-security-policy'), null);
   });
 });

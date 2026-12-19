@@ -5,9 +5,9 @@
  *   内联脚本（首屏主题、载入字体样式表）按 sha256 放行，不开 'unsafe-inline'；静态资源域名（字体、字图、书影，
  *   即 VITE_ASSET_BASE_URL）从 index.html 里的外链取，换域名不用改这里。
  *   另放行：Cloudflare Turnstile（勘误验证）、Cloudflare Web Analytics（Cloudflare 自动注入的统计脚本）、哔哩哔哩播放器（道韵）。
- * - 现在默认只报告不拦（Content-Security-Policy-Report-Only，违规只在浏览器控制台里列出）：Cloudflare 会往页面里
- *   注入自己的脚本（如 Bot Fight Mode 的 JavaScript 检测），本地测不到。上线后在线上页面的控制台看几天，没有违规再把
- *   下面 cspMode 的默认改成 enforce（2026-12-14 起，见 ROADMAP）。环境变量 CSP=enforce 拦截，CSP=report-only 只报告，CSP=off 不发。
+ * - 现已默认拦截（Content-Security-Policy，2026-12-18 切换）：线上首页、阅读页（书影）、道韵（播放）已实测无违规；
+ *   Cloudflare Web Analytics 与 /about 的邮箱混淆脚本（同源 'self'）均已放行，Turnstile 按官方 CSP 文档放行。
+ *   环境变量 CSP=report-only 可退回只报告，CSP=off 不发。
  * 原有的 X-Content-Type-Options、X-Frame-Options、Referrer-Policy 由 nginx 加（deploy/nginx-dao.conf），这里不重复。
  */
 import crypto from 'node:crypto';
@@ -66,7 +66,7 @@ export function buildCsp(html: string): string {
 }
 
 export type CspMode = 'enforce' | 'report-only' | 'off';
-export const cspMode = (v = process.env.CSP): CspMode => (v === 'off' ? 'off' : v === 'enforce' ? 'enforce' : 'report-only');
+export const cspMode = (v = process.env.CSP): CspMode => (v === 'off' ? 'off' : v === 'report-only' ? 'report-only' : 'enforce');
 
 /** 页面响应要加的 CSP 头（off 时为空） */
 export function cspHeader(html: string, mode: CspMode = cspMode()): Record<string, string> {

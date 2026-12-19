@@ -146,6 +146,8 @@ export interface ConvertOptions {
   dropBeforeFirstHeading?: boolean;
   /** 标题最低级别映射（默认 h2→[题:], h3/h4→[题2:]；若全页只有 h3 可设 baseHeading=3） */
   baseHeading?: 2 | 3;
+  /** 四库全书等整页用 <poem> 包裹的散文：去掉 [偈:] 前缀改为普通段落 */
+  unwrapPoem?: boolean;
 }
 
 /**
@@ -202,7 +204,7 @@ export function htmlToSpecLines(html: string, opts: ConvertOptions = {}): string
       const text = htmlInlineToMarkup(poemInner);
       for (const ln of text.split('\n')) {
         const t = ln.trim();
-        if (t) lines.push(`[偈:${t}]`);
+        if (t) lines.push(opts.unwrapPoem ? t : `[偈:${t}]`);
       }
       continue;
     }

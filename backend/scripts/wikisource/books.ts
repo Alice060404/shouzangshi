@@ -13,6 +13,8 @@ export interface WsVolumeSpec {
   pages: { page: string; subTitle?: string }[];
   /** 若源页面合载多卷，可按 [题:...] 拆分（只取从 startHeading 起至 stopBeforeHeading 前） */
   slice?: { startHeading?: string; stopBeforeHeading?: string };
+  /** 对解析并切片后的行做定制整理（如四库本篇题升级为 [题:]） */
+  transformLines?: (lines: string[]) => string[];
 }
 
 export interface WsBookSpec {
@@ -755,5 +757,80 @@ export const WS_BOOKS: WsBookSpec[] = [
     summary: '敦煌写本 S.6836 所存唐五代讲唱故事，叙道士叶净能（史称叶法善）得符修道、伏妖除魅，及携唐玄宗游月宫、往剑南观灯等事。',
     normalizeScript: 'trad',
     volumes: [{ juan: 1, title: '全一卷（残卷）', pages: [{ page: '叶净能诗' }] }],
+  },
+  {
+    id: 'OT0162',
+    title: '庄子翼附录（含庄子阙误）',
+    title_alt: ['庄子阙误', '庄子翼附录', '庄子翼阙误'],
+    collection: '其他',
+    authors: [
+      { name: '焦竑', role: '集', dynasty: '明' },
+      { name: '陈景元', role: '撰', dynasty: '宋' },
+    ],
+    dynasty: '明',
+    wsMainPage: '莊子翼 (四庫全書本)/闕誤',
+    base_edition: '《钦定四库全书》本《庄子翼》书末所附（《庄子阙误》为宋陈景元撰）',
+    summary: '明焦竑《庄子翼》（DZ1487B，本站《续道藏》本止于卷八）书末所附两卷，据《四库全书》本补收：卷一为宋陈景元《庄子阙误》，详载《庄子》三十三篇古今本异文与阙文；卷二为《庄子翼附录》，收司马迁《庄子列传》、阮籍《庄论》、王安石《庄子论》、苏轼《庄子祠堂记》、潘佑《赠别》、王雱《杂说》及李士表《庄子九论》。',
+    notes: '据维基文库《莊子翼 (四庫全書本)/闕誤》整理，补回维基文库 SKchar 缺字（衒、跂、弦、鉉、揚、鬚、說、𨃠、軱等）并统一異寫（𫝊、𨗇、𫎇、𩔖、𤣥、𨽻、𡨋、𠈃、荘）',
+    convertOpts: { unwrapPoem: true },
+    volumes: [
+      {
+        juan: 1,
+        title: '庄子阙误',
+        pages: [{ page: '莊子翼 (四庫全書本)/闕誤' }],
+        transformLines: (lines) => {
+          const end = lines.findIndex((l) => l.includes('附録') || l.includes('附錄'));
+          const part = (end >= 0 ? lines.slice(0, end) : lines).filter(
+            (l) => l !== '欽定四庫全書' && l !== '莊子闕誤',
+          );
+          // 将篇名行（含 [注:〈計…字〉] 或〈訃七字〉）及「覽過南華經名氏」升为 [题:]
+          return part.map((l) => {
+            if (/^[^\s\[]+\[注:〈[計訃][^〉]+〉\]$/.test(l)) {
+              const m = l.match(/^([^\s\[]+)(\[注:.*\])$/);
+              if (m) return `[题:${m[1]}]\n${m[2]}`;
+            }
+            if (l === '覽過南華經名氏') return `[题:${l}]`;
+            return l;
+          }).flatMap((l) => l.split('\n'));
+        },
+      },
+      {
+        juan: 2,
+        title: '庄子翼附录',
+        pages: [{ page: '莊子翼 (四庫全書本)/闕誤' }],
+        transformLines: (lines) => {
+          const start = lines.findIndex((l) => l.includes('附録') || l.includes('附錄'));
+          if (start < 0) return [];
+          const part = lines.slice(start + 1).filter(
+            (l) => l !== '欽定四庫全書' && !/^[莊荘]子翼附[録錄]$/.test(l),
+          );
+          const out: string[] = [];
+          for (const l of part) {
+            // 「莊子九論　李士表[注:〈元卓〉]夢蝶」拆为题、撰者注、首篇小标题
+            const jiu = l.match(/^(莊子九論)[　 ]+(李士表\[注:〈元卓〉\])(夢蝶)$/);
+            if (jiu) {
+              out.push(`[题:${jiu[1]}]`, jiu[2], `[题2:${jiu[3]}]`);
+              continue;
+            }
+            // 「篇名　撰者」拆为题与撰者行
+            const essay = l.match(/^([^　]{2,8})[　 ]+([^　]{2,8})$/);
+            if (essay && !/[。，]/.test(l)) {
+              out.push(`[题:${essay[1]}]`, essay[2]);
+              continue;
+            }
+            if (l === '莊子論下') {
+              out.push(`[题:${l}]`);
+              continue;
+            }
+            if (/^(?:解牛|藏舟|坐忘|壺子|[𤣥玄]珠|濠梁|墜車|道術)$/.test(l)) {
+              out.push(`[题2:${l}]`);
+              continue;
+            }
+            out.push(l);
+          }
+          return out;
+        },
+      },
+    ],
   },
 ];

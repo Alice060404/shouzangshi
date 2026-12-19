@@ -196,16 +196,18 @@ def mark_hd(dest: Path, pages: list[dict]) -> bool:
     return anyhd
 
 
-def link_or_copy(src: Path, dst: Path) -> None:
+def link_or_copy(src: Path, dst: Path) -> bool:
+    """硬链接（跨盘则复制）。返回 dst 是不是新放的，或换成了另一张图（起栏改过）"""
     if dst.exists():
-        if dst.stat().st_size == src.stat().st_size:
-            return
+        if os.path.samefile(src, dst) or (dst.stat().st_size == src.stat().st_size and dst.read_bytes() == src.read_bytes()):
+            return False
         dst.unlink()
     dst.parent.mkdir(parents=True, exist_ok=True)
     try:
         os.link(src, dst)
     except OSError:
         shutil.copyfile(src, dst)
+    return True
 
 
 def build_sjb(out_root: Path, only: set[str], force: bool) -> int:
@@ -287,8 +289,11 @@ def build_sjb(out_root: Path, only: set[str], force: bool) -> int:
             def put(item: tuple[str, Path]) -> dict:
                 label, src = item
                 name = f'{label}.webp'
-                link_or_copy(src, dest / name)
-                write_image(src, dest / 'thumb' / name, THUMB_EDGE, 70, force)
+                changed = link_or_copy(src, dest / name)
+                # 换了图的叶：缩略图重做，旧的高清图删掉（再跑 sjb_hd.py 补）
+                write_image(src, dest / 'thumb' / name, THUMB_EDGE, 70, force or changed)
+                if changed:
+                    (dest / 'hd' / name).unlink(missing_ok=True)
                 with Image.open(src) as im:
                     w, h = im.size
                 return {'n': label, 'f': name, 'w': w, 'h': h}

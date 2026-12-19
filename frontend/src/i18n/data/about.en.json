@@ -350,7 +350,11 @@
         "The Canon page sidebar is now titled “Catalogue”, since it holds more than the Three Caverns and Four Supplements",
         "Canon page sidebar: opening a text keeps the list in place and centres that text, instead of jumping back to the top first",
         "Switching the interface to Simplified or Traditional Chinese now switches the scriptures to the same script; the English interface leaves them unchanged",
-        "15 new texts, including 老子想尔注, 憨山’s 老子道德经解, 王夫之’s 老子衍, 一贯天机直讲, 金华宗旨阐幽问答, 体真山人真诀语录, 御制周颠仙人传, the 归藏 fragments and 叶净能诗"
+        "15 new texts, including 老子想尔注, 憨山’s 老子道德经解, 王夫之’s 老子衍, 一贯天机直讲, 金华宗旨阐幽问答, 体真山人真诀语录, 御制周颠仙人传, the 归藏 fragments and 叶净能诗",
+        "Added the Siku Quanshu edition of _Zhuangzi yi fulu_ 庄子翼附录 (with _Zhuangzi quewu_ 庄子阙误)",
+        "Corrected juan divisions across multiple self-entered texts and fixed the mis-split fourth juan of _Yaoxiu keyi jielü chao_ 要修科仪戒律钞",
+        "Corrected over a hundred transcription errors and missing characters checked against the scans and context",
+        "Corrected Sanjiaben scan alignment for _Zitong dijun huashu_ 梓潼帝君化书, _Xishan qunxian huizhen ji_ 西山群仙会真记, _Tujing yanyi bencao_ 图经衍义本草, _Lingbao yujian_ 灵宝玉鉴, _Daofa huiyuan_ 道法会元 and others, adding scans for dozens more texts"
     ]],
     ["2026-12-17", [
         "Searching for a title or common name (such as 道德经 or 清静经) now lists that text above the results, ready to open",

@@ -17,58 +17,42 @@
   "volumes": [
     {
       "juan_no": 0,
-      "title": "卷首"
+      "title": "卷首及目录"
     },
     {
       "juan_no": 1,
-      "title": "劝诫编卷四"
+      "title": "元化指南（卷一至二）"
     },
     {
       "juan_no": 2,
-      "title": "劝诫续编卷五"
+      "title": "元化指南劝诫编卷三"
     },
     {
       "juan_no": 3,
-      "title": "卷一"
+      "title": "元化指南劝诫编卷四"
     },
     {
       "juan_no": 4,
-      "title": "元化指南劝诚编卷三"
+      "title": "元化指南劝诫续编卷五"
     },
     {
       "juan_no": 5,
-      "title": "元化指南卷三"
-    },
-    {
-      "juan_no": 6,
-      "title": "卷四"
-    },
-    {
-      "juan_no": 7,
-      "title": "元化指南劝诚续编卷五"
-    },
-    {
-      "juan_no": 8,
       "title": "仁性集成编卷一"
     },
     {
-      "juan_no": 9,
+      "juan_no": 6,
       "title": "义路是由编卷二"
     },
     {
-      "juan_no": 10,
-      "title": "卷十"
+      "juan_no": 7,
+      "title": "礼秩昭然编卷三"
     },
     {
-      "juan_no": 11,
-      "title": "卷之三"
-    },
-    {
-      "juan_no": 12,
+      "juan_no": 8,
       "title": "智果编录卷四"
     },
     {
-      "juan_no": 13,
+      "juan_no": 9,
       "title": "信德洽孚编卷五"
     }
   ],

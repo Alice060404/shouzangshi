@@ -11,28 +11,7 @@
   "dynasty": "清",
   "script": "simp",
   "punctuation": "modern",
-  "volumes": [
-    {
-      "juan_no": 0,
-      "title": "卷首"
-    },
-    {
-      "juan_no": 1,
-      "title": "卷四"
-    },
-    {
-      "juan_no": 2,
-      "title": "卷七"
-    },
-    {
-      "juan_no": 3,
-      "title": "卷一"
-    },
-    {
-      "juan_no": 4,
-      "title": "卷九"
-    }
-  ],
+  "volumes": [],
   "source": {
     "base_edition": "道书十二种本（清）",
     "digital": "项目负责人自行录入校对（据原书影像）",

@@ -10,20 +10,20 @@
   "punctuation": "modern",
   "volumes": [
     {
-      "juan_no": 0,
-      "title": "卷首"
-    },
-    {
       "juan_no": 1,
-      "title": "卷二"
+      "title": "卷一"
     },
     {
       "juan_no": 2,
-      "title": "卷三"
+      "title": "卷二"
     },
     {
       "juan_no": 3,
-      "title": "新义录卷九十目录"
+      "title": "卷三"
+    },
+    {
+      "juan_no": 4,
+      "title": "卷四（附新义录目录）"
     }
   ],
   "source": {

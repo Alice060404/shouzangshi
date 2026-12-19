@@ -8,7 +8,16 @@
   "dynasty": "不详",
   "script": "simp",
   "punctuation": "modern",
-  "volumes": [],
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "穹窿山志卷三"
+    },
+    {
+      "juan_no": 2,
+      "title": "穹窿山执事志"
+    }
+  ],
   "source": {
     "base_edition": "刻本",
     "digital": "项目负责人自行录入校对（据原书影像）",

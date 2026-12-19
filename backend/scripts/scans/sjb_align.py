@@ -144,6 +144,7 @@ def resolve_overlaps(result: dict, us: list[dict], leaf_exp) -> list[str]:
     两卷占了同一些栏（锚点记错、推算或影像定错其一）：各算自己起栏处的相关，明显好的（≥ 0.5 且高出 0.25）留下，另一卷改为待核；
     两卷字数逐叶相同（漢籍リポジトリ把同一部经收了两次）的都留；只重叠三栏以内、两卷又都合（≥ 0.6）的都留，
     前一卷重叠的末几叶不出书影（记 trim）；分不出好坏的两卷都改为待核。
+    手工锚点（sjb-anchors.tsv）照留。裁叶要等哪些卷作废都定了再算：与作废的卷重叠不裁。
     """
     size = {f"{u['kr']}/{u['hjuan']}": u for u in us}
     occ: dict[tuple[int, int], str] = {}
@@ -168,6 +169,7 @@ def resolve_overlaps(result: dict, us: list[dict], leaf_exp) -> list[str]:
 
     log = []
     drop: dict[str, str] = {}
+    trims: list[tuple[str, str, int, str]] = []  # (前一卷, 后一卷, 重叠栏数, 说明)
     for k in result['units']:
         result['units'][k].pop('trim', None)
     for a, b in sorted(pairs_):
@@ -179,10 +181,25 @@ def resolve_overlaps(result: dict, us: list[dict], leaf_exp) -> list[str]:
         common = sorted(set(ea) & set(eb))
         if [ea[s_] for s_ in common] == [eb[s_] for s_ in common]:
             continue
+        ma, mb = bool(size[a].get('manual')), bool(size[b].get('manual'))
+        if ma and mb:
+            trims.append((a, b, ov, f'{a}：与手工锚点 {b} 重叠 {ov} 栏，两卷均保留，{a} 末 {ov} 叶不出书影'))
+            continue
+        if mb and not ma:
+            if ov >= size[a]['leaves']:
+                drop.setdefault(a, f'与手工锚点 {b} 占了同一些栏，保留手工锚点 {b}')
+            else:
+                trims.append((a, b, ov, f'{a}：与手工锚点 {b} 重叠 {ov} 栏，保留手工锚点 {b}，{a} 末 {ov} 叶不出书影'))
+            continue
+        if ma and not mb:
+            if size[b]['i'] > size[a]['i'] and A['start'] < B['start'] and ov < size[a]['leaves'] and score(b) >= 0.5:
+                trims.append((a, b, ov, f'{a}：与手工锚点后的 {b}（{score(b):.2f}）重叠 {ov} 栏，保留两者，{a} 末 {ov} 叶不出书影'))
+            else:
+                drop.setdefault(b, f'与手工锚点 {a} 占了同一些栏，保留手工锚点 {a}')
+            continue
         ra, rb = score(a), score(b)
         if ov <= 3 and ra >= 0.6 and rb >= 0.6:
-            A['trim'] = max(A.get('trim', 0), ov)
-            log.append(f'{a}：与 {b} 重叠 {ov} 栏，两卷都合（{ra:.2f}、{rb:.2f}），末 {ov} 叶不出书影')
+            trims.append((a, b, ov, f'{a}：与 {b} 重叠 {ov} 栏，两卷都合（{ra:.2f}、{rb:.2f}），末 {ov} 叶不出书影'))
             continue
         if ra >= 0.5 and ra - rb >= 0.25:
             drop.setdefault(b, f'与 {a} 占了同一些栏，影像比对 {a} 较合（{ra:.2f} 比 {rb:.2f}）')
@@ -191,6 +208,11 @@ def resolve_overlaps(result: dict, us: list[dict], leaf_exp) -> list[str]:
         else:
             drop.setdefault(a, f'与 {b} 占了同一些栏，影像比对分不清（{ra:.2f}、{rb:.2f}）')
             drop.setdefault(b, f'与 {a} 占了同一些栏，影像比对分不清（{rb:.2f}、{ra:.2f}）')
+    for a, b, ov, why in trims:
+        if a in drop or b in drop:
+            continue
+        result['units'][a]['trim'] = max(result['units'][a].get('trim', 0), ov)
+        log.append(why)
     for k, why in drop.items():
         r = result['units'][k]
         result['units'][k] = {kk: vv for kk, vv in r.items() if kk not in ('start', 'by')} | {'start': None, 'guess': r['start'], 'why': why}
@@ -249,6 +271,10 @@ def main() -> None:
             clear = u['leaves'] >= 3 and top_s >= 0.5 and top_s - second >= 0.15
             if u.get('manual') and claimed is not None:
                 rec |= {'start': claimed, 'by': 'plan'}  # 看影像补的，不再改
+                at = scores.get(claimed, float('nan'))
+                if u['leaves'] >= 6 and top_c != claimed and top_s >= 0.5 and (at != at or top_s - at >= 0.25):
+                    print(f'[align] ! 手工锚点 {u["kr"]}/{u["hjuan"]} 记在 {v}-{claimed // 3}-{"上中下"[claimed % 3]}（相关 {at:.2f}），'
+                          f'{v}-{top_c // 3}-{"上中下"[top_c % 3]} 更合（{top_s:.2f}），请看影像核对', flush=True)
             elif claimed is not None and not all(vol.at(claimed + k) for k in range(u['leaves'])):
                 # 推算的位置在本册扫描之外（或有扫描页认不出页框）：多半是锚点标错了册
                 g = top_c if ranked and clear else None

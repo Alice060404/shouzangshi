@@ -15,15 +15,31 @@
     },
     {
       "juan_no": 1,
-      "title": "贞居先生诗集卷第五"
+      "title": "诗集卷一至卷三"
     },
     {
       "juan_no": 2,
-      "title": "贞居聚卷五"
+      "title": "诗集卷四"
     },
     {
       "juan_no": 3,
-      "title": "卷九"
+      "title": "诗集卷五"
+    },
+    {
+      "juan_no": 4,
+      "title": "诗集卷六至卷八"
+    },
+    {
+      "juan_no": 5,
+      "title": "补遗"
+    },
+    {
+      "juan_no": 6,
+      "title": "附录卷上"
+    },
+    {
+      "juan_no": 7,
+      "title": "附录卷下"
     }
   ],
   "source": {
