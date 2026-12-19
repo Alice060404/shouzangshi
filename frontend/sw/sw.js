@@ -6,7 +6,7 @@
  *   dao-shell-<版本>  页面外壳：index.html、主包与首页、道藏、经目信息页的脚本与样式、图标、manifest，安装时一次取齐
  *                     （清单见 vite.config.ts 的 PRECACHE_PAGES），离线时这几页都能打开；其余各页的脚本第一次打开时存进来。
  *                     新版本激活后删除旧版。
- *   dao-data-v1       读过的接口响应：单卷正文（先用缓存、后台更新），经目、目录等（先联网、断网用缓存）。
+ *   dao-data-v1       读过的接口响应：单卷正文、经目、目录等，都先联网，断网（正文还包括网络太慢）时用缓存。
  *                     最多 DATA_MAX 条，超出删最早的。
  *   dao-saved-v1      「离线保存整部经」主动存下的卷与经目，不自动清理。
  *   dao-fonts-v1      字体分片（带哈希，先用缓存）与 fonts.css（先用缓存、后台更新）。
@@ -21,6 +21,8 @@ const SAVED = 'dao-saved-v1';
 const FONTS = 'dao-fonts-v1';
 const GLYPHS = 'dao-glyphs-v1';
 const DATA_MAX = 400;
+/** 读过的卷：联网取新的最多等这么久（毫秒），再慢就先用缓存 */
+const VOLUME_WAIT = 2500;
 /** 主动保存时页面带上这个请求头：直接联网，不重复写入 dao-data */
 const SAVE_HEADER = 'x-dao-save';
 
@@ -140,15 +142,19 @@ self.addEventListener('fetch', (e) => {
         const hit = await cached(req);
         // 更新写回原处：主动保存的留在 dao-saved，其余进 dao-data
         const update = () =>
-          fetch(req).then((res) => {
+          // 正文跳过浏览器自己的 HTTP 缓存：经文与书影清单要同时是新的，否则叶码对不上
+          fetch(req, isVolume ? { cache: 'no-cache' } : undefined).then((res) => {
             if (res.ok)
               e.waitUntil(hit?.saved ? caches.open(SAVED).then((c) => c.put(req, res.clone())) : remember(req, res.clone()));
             return res;
           });
-        // 单卷正文：有缓存就先用，后台更新（重新导入后下次打开即是新内容）
+        // 单卷正文：先联网取新的；有缓存的最多等 VOLUME_WAIT，太慢、断网或出错就先用缓存，取到后仍写回
         if (isVolume && hit) {
-          e.waitUntil(update().catch(() => undefined));
-          return hit.res;
+          const fresh = update().catch(() => null);
+          e.waitUntil(fresh);
+          const late = new Promise((r) => setTimeout(r, VOLUME_WAIT, null));
+          const res = await Promise.race([fresh, late]);
+          return res?.ok ? res : hit.res;
         }
         try {
           return await update();

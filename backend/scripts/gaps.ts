@@ -25,6 +25,7 @@
  *   28-道韵曲目待补.csv  （人工整理，只登记）道韵页曲目清单
  *   29-道韵失效.csv、30-道韵最初出处待补.csv （由 npm run audio:check 生成，只登记）
  *   31-名经简介草稿.csv （人工整理，只登记）名经的简介与异名草稿，核定后由 npm run catalog:drafts 写进 data/title-alts.json
+ *   34-缺段.csv         （人工整理，只登记）成段、成面的缺文：底本缺叶、漏拍、源文漏录
  * CSV 带 BOM，可直接用 Excel 打开。导入新数据后重跑即可更新。
  */
 import Database from 'better-sqlite3';
@@ -526,7 +527,10 @@ const popRow =
         const rows = popRecs.rows.filter((r) => r[0]?.trim());
         const cnt = (col: string, val: string) => rows.filter((r) => r[idx(col)] === val).length;
         const done = rows.filter((r) => r[idx('处理（填）')]?.trim()).length;
-        return `| [19-清末民国流行经文.csv](19-清末民国流行经文.csv) | ${rows.length}（未收 ${cnt('本站收录状态', '未收')}、仅收早期或异名本 ${cnt('本站收录状态', '仅收早期或异名本')}、仅收部分单篇或注本 ${cnt('本站收录状态', '仅收部分单篇或注本')}、已收 ${cnt('本站收录状态', '已收')}；高优先级待补 ${cnt('收录优先级', '高')}，已填「处理」的 ${done}） | 联网梳理并对照本站数据库核验的清末民国以来日常常见流行道教经文、科仪、宝忏、善书、丹经与日用通书（人工整理，不由脚本生成），涵盖宫观功课与宝诰 ${cnt('类别', '宫观功课与宝诰')}、斋醮科仪 ${cnt('类别', '斋醮科仪')}、通行宝忏与神明经 ${cnt('类别', '通行宝忏与神明经')}、善书鸾书与宝卷 ${cnt('类别', '善书鸾书与宝卷')}、内丹名著与道书丛编 ${cnt('类别', '内丹名著与道书丛编')}、日用通书与方术 ${cnt('类别', '日用通书与方术')} | 按「收录优先级」与「本站收录状态」筛选，优先补收「高」优先级条目（其中《性命圭旨》《吕祖全书》《正一天师科书集》《历代神仙通鉴》《列仙全传》《女金丹》等在 10 号识典未收清单已有线索）；找到公版底本整理导入后，在「处理（填）」「底本与备注（填）」登记 |\n`;
+        const high = cnt('收录优先级', '高');
+        const highTodo = rows.filter((r) => r[idx('收录优先级')] === '高' && !r[idx('处理（填）')]?.trim()).length;
+        const medTodo = rows.filter((r) => r[idx('收录优先级')] === '中' && !r[idx('处理（填）')]?.trim()).length;
+        return `| [19-清末民国流行经文.csv](19-清末民国流行经文.csv) | ${rows.length}（未收 ${cnt('本站收录状态', '未收')}、仅收早期或异名本 ${cnt('本站收录状态', '仅收早期或异名本')}、仅收部分单篇或注本 ${cnt('本站收录状态', '仅收部分单篇或注本')}、已收 ${cnt('本站收录状态', '已收')}；高优先级待补 ${highTodo}（共 ${high} 条，已处理 ${high - highTodo}）、中优先级待补 ${medTodo}，已填「处理」的 ${done}） | 联网梳理并对照本站数据库核验的清末民国以来日常常见流行道教经文、科仪、宝忏、善书、丹经与日用通书（人工整理，不由脚本生成），涵盖宫观功课与宝诰 ${cnt('类别', '宫观功课与宝诰')}、斋醮科仪 ${cnt('类别', '斋醮科仪')}、通行宝忏与神明经 ${cnt('类别', '通行宝忏与神明经')}、善书鸾书与宝卷 ${cnt('类别', '善书鸾书与宝卷')}、内丹名著与道书丛编 ${cnt('类别', '内丹名著与道书丛编')}、日用通书与方术 ${cnt('类别', '日用通书与方术')} | 按「收录优先级」与「本站收录状态」筛选，优先补收「高」优先级条目（其中《性命圭旨》《吕祖全书》《正一天师科书集》《历代神仙通鉴》《列仙全传》《女金丹》等在 10 号识典未收清单已有线索）；找到公版底本整理导入后，在「处理（填）」「底本与备注（填）」登记 |\n`;
       })();
 // 人工整理的：讳字大全里还缺字形或出处、要项目负责人去找的大讳
 const hzTodoFile = path.join(OUT, '13-讳字待补.csv');
@@ -1199,6 +1203,17 @@ const djyRow = djyRows
     })()
   : '';
 
+// 成段、成面的缺文：人工整理，只登记
+const SPAN_GAPS = '34-缺段.csv';
+const spanRows = auCount(SPAN_GAPS);
+const spanRow = spanRows
+  ? (() => {
+      const iFill = readCsvRecords(path.join(OUT, SPAN_GAPS)).head.indexOf('补文（填）');
+      const done = spanRows.filter((r) => (r[iFill] ?? '').trim()).length;
+      return `| [${SPAN_GAPS}](${SPAN_GAPS}) | ${spanRows.length}（已补 ${done}） | 成段、成面的缺文（人工整理，不由 \`npm run gaps\` 生成）：影印本漏拍、纸破，或源文漏录而书影上有的，也记缺图；每条写明缺在何处、缺什么、到哪里查 | 照书影或别本录出，填「补文（填）」，再改进正文；源文与书影字句有出入的，先核是否另据别本 |\n`;
+    })()
+  : '';
+
 // 人工整理的审核报告（不由本脚本生成），只登记
 const ERA_REPORT = '9-时代存疑审核报告.md';
 const eraReportRow = fs.existsSync(path.join(OUT, ERA_REPORT))
@@ -1230,7 +1245,7 @@ ${glyphRows}${cxRow}| [4-外字.csv](4-外字.csv) | ${n4} | 源文件中的外�
 | [5-缺字.csv](5-缺字.csv) | ${n5} 卷 | 缺字：□ ${boxes} 处（原文缺字，${kindTexts[0].size} 部）；⬤ ${dots} 处（录入时未能识别的字，${kindTexts[1].size} 部）；[缺] ${ques} 处（录不进来的字，多为外字、私用区字符与转换不了的组字式，见第 4 项与无法转换清单；${kindTexts[2].size} 部） | ⬤ 多可对照影印本认出；□ 多为底本本身漫漶，需对照其他版本（如《中华道藏》、藏外刊本）补正，并在校记中注明出处 |
 ${selfRow}${shRow}${lrRow}| [9-时代不详.csv](9-时代不详.csv) | ${n9 - n9Done}${n9Done ? `（另有已填、导入后已改正的 ${n9Done} 部留在表末）` : ''}${shidian.length ? `（识典书目有朝代的 ${n9Hint}，可作「建议时代」的 ${eraRows.filter((r) => r[9]).length}，其中存疑 ${n9Doubt}）` : ''} | 目录没写时代、撰者也没有朝代的经（检索的「朝代」筛选里归入「不详」）。「朝代（识典）」起各列取自识典古籍书目，见说明 | 据《道藏通考》《中华道藏》提要等查成书时代，填「时代（填）」（如「唐」「北宋」）；托名、说法不一等给读者的话填「时代说明（填）」（经目信息页显示在朝代下面）。「建议时代」「建议说明」据识典书目按规则生成，2026-12-04 已全部照抄进两个「填」列并导入，可逐条改。填好后重新导入那部经（\`npm run import -- .kanripo/data --only 编号\`；自行整理的经导入 \`data\`）即改正；已改正的行标「已改正」，不要删 |
 ${n10 === null ? '' : `| [10-识典书目未收.csv](10-识典书目未收.csv) | ${n10}（未收 ${n10By((r) => r.verdict === '未收')}；有相近的经、待核 ${n10By((r) => r.verdict !== '未收')}） | 识典古籍「道教部」书目（项目负责人整理，\`docs/gaps/file/道教部书目\`）中有、本站没有的书，同名的合成一行。按出处排：中华续道藏 ${n10By((r) => r.src === '中华续道藏')}、藏外道书 ${n10By((r) => r.src === '藏外道书')}、其他 ${n10By((r) => r.src === '其他')}、敦煌吐鲁番写本 ${n10By((r) => r.src === '敦煌吐鲁番写本')} | 「判断」不是「未收」的先看「本站相近的经」，确是同一部的在「处理（填）」填「已收」；要收的找底本按数据规范整理导入，填「待收」或「不收」。重跑时已填的保留 |
-`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${proofRow}${auRows}${sumRow}${djyRow}
+`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${proofRow}${auRows}${sumRow}${djyRow}${spanRow}
 说明
 ${shidian.length ? `- 识典古籍书目共 ${shidian.length} 条，本站已收的 ${shidianCovered} 条（DZ 编号相同，或经名相同；《道藏》的另一份目录、《道藏辑要》经名相近的也算，本站 DZ 1–1487 俱全，对不上的只是写法不同）。
   出处是据识典编号的前缀推断的：DZ《道藏》，LSDZ 等《道藏》的另一份目录，JYH、JYJ《道藏辑要》，ZWDS 藏外道书，ZHXDZ 中华续道藏，PC 与 Or.、LM、Дх 敦煌吐鲁番写本。

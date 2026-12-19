@@ -29,6 +29,13 @@ SC = ROOT / '.scans'
 PLAN = SC / 'sjb-plan.json'
 OUT = SC / 'sjb-align.json'
 SURE = {'anchor', 'derived'}
+MISSING = Path(__file__).with_name('sjb-missing.tsv')
+
+
+def known_missing(v: int) -> set[int]:
+    """人工看出扫描缺的印刷页（该页的位置上是别页的废片，偏移不变，比对看不出来）"""
+    rows = [ln.split('\t') for ln in MISSING.read_text(encoding='utf-8').splitlines()[1:] if ln.strip()]
+    return {int(r[1]) for r in rows if int(r[0]) == v}
 
 
 def corr(xs: list[float], ys: list[float]) -> float:
@@ -47,7 +54,7 @@ class Vol:
         self.ink = {int(k): r['ink'] for k, r in feat.items() if r['ink']}
         self.nscan = len(feat)
         self.segs: list[tuple[int, int]] = []  # (起页, 偏移)：扫描序号 = 印刷页码 + 偏移
-        self.missing: set[int] = set()  # 扫描里缺的印刷页
+        self.missing: set[int] = known_missing(v)  # 扫描里缺的印刷页
 
     def off_at(self, page: int) -> int:
         off = self.segs[0][1]

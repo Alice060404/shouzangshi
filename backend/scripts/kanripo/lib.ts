@@ -319,15 +319,21 @@ function tokenize(
   let witness: string | undefined;
   let title: string | undefined;
   let fwTitles = 0;
+  // 卷首文件开头混进的末卷末叶叶码（如 KR5a0247 的 005-012b，紧接着就是 000-001a）：去掉，不然打开卷首先翻到全书最后一叶
+  text = text.replace(/(?<=^(?:#.*\s+|\s)*[¶\s]*)<md:\w+_\d*[1-9]\d*-\d+[ab]>(?=(?:[¶\s]|<pb:[^>]*>)*<md:\w+_0+-0*1a>)/, '');
   // 卷中有 <md:>（底本页码）就只取 <md:>；否则取与 BASEEDITION 同一版本的 <pb:>（BASEEDITION 在文件头，先于正文读到）
-  const hasMd = text.includes('<md:');
+  // 例外：<md:> 是别的版本（四部丛刊），卷中另有涵芬楼 <pb:> 的（KR5c0048、49、51、65）取涵芬楼：书影是三家本（缩印涵芬楼本），叶码要同一套
+  const preferHfl = /^<pb:\w+_HFL_/m.test(text) && !/<md:\w+_HFL_/.test(text.replace(/^#.*$/gm, ''));
+  const hasMd = !preferHfl && text.includes('<md:');
   /** 页码标记的 id（KR5a0002_HFL_001-001a）；不收的返回 null */
   const pageId = (tag: string): string | null => {
     const m = tag.match(/^<(md|pb):([^>]+)>$/);
     if (!m) return null;
-    if (m[1] === 'md') return m[2];
-    if (hasMd || !base || !PAGE_EDITIONS.has(base)) return null;
-    return m[2].match(/^KR5\w+?_([A-Z][A-Z-]*)_/)?.[1] === base ? m[2] : null;
+    if (m[1] === 'md') return preferHfl ? null : m[2];
+    // 文件头没写 BASEEDITION 的（KR5d0085、KR5g0020）：正文标的是涵芬楼叶码就按涵芬楼收
+    const ed = preferHfl ? 'HFL' : (base ?? 'HFL');
+    if (hasMd || !PAGE_EDITIONS.has(ed)) return null;
+    return m[2].match(/^KR5\w+?_([A-Z][A-Z-]*)_/)?.[1] === ed ? m[2] : null;
   };
   const pagesIn = (s: string) => {
     for (const m of s.matchAll(/<(?:md|pb):[^>]+>/g)) {

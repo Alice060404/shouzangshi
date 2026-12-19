@@ -9,6 +9,20 @@ const toS = Converter({ from: 't', to: 'cn' });
 const crlf = (lines: string[]) => lines.join('\r\n') + '\r\n';
 const convert = (lines: string[], title: string) => convertVolume(crlf(lines), [title], toS);
 
+describe('Kanripo 正文转换：文件头没写 BASEEDITION', () => {
+  it('正文标的是涵芬楼叶码就收，别的版本不收', () => {
+    const lines = (ed: string) => [
+      '#+TITLE: 測試經',
+      `<pb:KR5x0001_${ed}_000-001a>¶`,
+      '一二三四五六七八九十一二三四五六七¶',
+      `<pb:KR5x0001_${ed}_000-001b>¶`,
+      '八九十¶',
+    ];
+    assert.equal(convert(lines('HFL'), '測試經').markup.match(/\[页:[^\]]+\]/g)?.join(''), '[页:0-1a][页:0-1b]');
+    assert.doesNotMatch(convert(lines('SJB'), '測試經').markup, /页:/);
+  });
+});
+
 describe('Kanripo 正文转换：底本行款（每行 17 字）', () => {
   const r = convert(
     [
@@ -95,6 +109,40 @@ describe('Kanripo 正文转换：底本同版本的 <pb:> 叶码', () => {
       '測試經'
     );
     assert.deepEqual(r.markup.split('\n').filter(Boolean), ['甲乙丙丁戊己庚辛壬癸甲乙丙丁戊己庚', '[偈:一二三四五六七八九十一二三〔注注〕]', '[偈:[页:1-2a]呪曰]']);
+  });
+});
+
+describe('Kanripo 正文转换：底本叶码不是涵芬楼的', () => {
+  const marks = (l: string[]) => convert(l, '測試經').markup.match(/\[页:[^\]]+\]/g)?.join('');
+  it('<md:> 是四部丛刊、另有涵芬楼 <pb:>：取涵芬楼（与三家本书影同一套叶码）', () => {
+    assert.equal(
+      marks([
+        '#+PROPERTY: BASEEDITION SBCK',
+        '#+PROPERTY: LASTPB  <md:KR5x0005_SBCK_001-001a>',
+        '<md:KR5x0005_SBCK_001-001b>¶',
+        '甲乙丙丁戊己庚辛壬癸',
+        '<pb:KR5x0005_HFL_000-002a>',
+        '子丑寅卯辰巳午未',
+        '<md:KR5x0005_SBCK_001-002a>¶',
+        '申酉戌亥',
+        '<pb:KR5x0005_HFL_000-002b>',
+        '天地玄黃',
+      ]),
+      '[页:0-2a][页:0-2b]'
+    );
+  });
+  it('卷首开头混进的末卷末叶叶码：去掉；正文中间的空白叶照留', () => {
+    const head = ['#+PROPERTY: BASEEDITION HFL', '#+PROPERTY: JUAN 0'];
+    assert.equal(
+      marks([...head, '¶¶¶¶<md:KR5x0005_HFL_005-012b>¶¶¶<pb:KR5x0005_CK-KZ_01p093b>', '<md:KR5x0005_HFL_000-001a>¶<pb:KR5x0005_CK-KZ_01p052a>', '甲乙丙丁戊己庚辛壬癸甲乙丙丁戊¶己庚辛', '<md:KR5x0005_HFL_000-001b>¶', '子丑寅卯']),
+      '[页:0-1a][页:0-1b]'
+    );
+  });
+  it('<md:> 本是涵芬楼：照旧只取 <md:>', () => {
+    assert.equal(
+      marks(['#+PROPERTY: BASEEDITION HFL', '<md:KR5x0005_HFL_001-001a>¶', '甲乙丙丁戊己庚辛', '<pb:KR5x0005_HFL_009-009a>', '子丑寅卯', '<md:KR5x0005_HFL_001-001b>¶', '天地玄黃']),
+      '[页:1-1a][页:1-1b]'
+    );
   });
 });
 

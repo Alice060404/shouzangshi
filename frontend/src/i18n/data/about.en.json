@@ -150,10 +150,10 @@
             {"p": "For texts with images of the original book, “Scans” appears in the reading toolbar, so you can read alongside the original."},
             {
               "ul": [
-                "the 8 texts entered by this site use the images of the books they were transcribed from; the texts of the _Zhengtong Daozang_ use scans of the Sanjiaben _Daozang_ 三家本道藏 (a reduced reprint of the Hanfenlou edition), matched leaf by leaf to the folio numbers of the text;",
+                "the 8 texts entered by this site and Wei Yuan’s _Laozi benyi_ 老子本义 use the images of the books they were transcribed from; the texts of the _Zhengtong Daozang_ use scans of the Sanjiaben _Daozang_ 三家本道藏 (a reduced reprint of the Hanfenlou edition), matched leaf by leaf to the folio numbers of the text;",
                 "the scans turn with your reading position; select a sentence and click “View scan” to turn to the side it is on; the link button above the scans copies the address of that leaf;",
                 "click an image for full screen: zoom with the wheel, two fingers or a double-click, and drag to move; on the keyboard ← is the next page and → the previous (old books turn from right to left), and Esc closes;",
-                "some juan have no scans yet (the position could not be matched, or the scan is missing or damaged); page numbers for texts entered by this site are estimates, marked ≈; scans are not saved for offline reading and cannot be seen without a connection."
+                "some juan have no scans yet (the position could not be matched, or the scan is missing or damaged); page numbers for the 8 texts entered by this site are estimates, marked ≈; scans are not saved for offline reading and cannot be seen without a connection."
               ]
             }
           ]
@@ -342,6 +342,17 @@
     }
   ],
   "changelog": [
+    ["2026-12-19", [
+        "Added _Laozi benyi_ 老子本义 by Wei Yuan 魏源 of the Qing, not yet punctuated, with page-by-page scans of the original book",
+        "Corrected over 140 transcription errors checked against the scans and context, most of them 衁 misread for 宁",
+        "Added missing Sanjiaben scans for about ten texts, including _Dongling zhenjing_ 洞灵真经, _Nanhua zhenjing_ 南华真经 and _Daofa huiyuan_ 道法会元",
+        "Fixed the scans of _Nanhua zhenjing_ 南华真经 not turning with the text, and added the missing scans for juan 1 and 2",
+        "Restored a passage by the author in juan 1 of _Yuqing jinsi Qinghua biwen jinbao neilian danjue_ 玉清金笥青华秘文金宝内炼丹诀 from the Sanjiaben scans; its opening lines are still missing, as that page was not scanned",
+        "Added the missing juan 10 of _Wushang neimi zhenzang jing_ 无上内秘真藏经, corrected where juan 6 and others begin and end, and added scans for juan 7 to 10",
+        "Fixed scans that did not match the text in _Wenshi zhenjing_ 文始真经, _Chongxu zhide zhenjing_ 冲虚至德真经 and the Heshang gong commentary _Daode zhenjing zhu_ 道德真经注",
+        "In nine texts, including _Zhonghe ji_ 中和集 and _Yuhuang benxing jijing_ 玉皇本行集经, the scans for the opening juan no longer start at the last leaf of the book",
+        "Reopening a juan you have read now shows the latest text first, so the passage matching the scan is marked correctly"
+    ]],
     ["2026-12-18", [
         "Switching between light and dark now spreads outward from the button like light, instead of the whole screen changing at once",
         "Faint Daoist patterns in the background of every page: a ring of the Former Heaven trigrams around a taiji in the centre, a band of clouds at the very bottom, and on wide screens a line of scripture down each side, changing daily",

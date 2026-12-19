@@ -16,6 +16,8 @@ daoScans 插件在 /mock-assets/scans/ 下提供；发布时 deploy/scans-upload
 现有的版本：
     self  本站录入所据原书影像：项目负责人整理经文时所据的影像（docs/gaps/file/<编号>_<经名>/chapters/*/images/page-NNNN.webp），
           正文里的 [页:N] 就是 book.json 里的 pageNum。按 data/<经编号>/text.json 的经名对上整理稿目录。
+          另有据公版影印本录文的（IA_BOOKS，如 OT0163《老子本义》）：Internet Archive 各册的单页影像包放在
+          .scans/src/<经编号>/v<册>.zip（缺了自动下载），正文的 [页:册-页] 即该册第几张影像。
     sjb   三家本《道藏》（1988 年文物出版社、上海书店、天津古籍出版社合印，缩印涵芬楼本；Internet Archive daozang05_202201 的扫描）：
           每栏一叶，由 sjb_extract.py 裁好（.scans/tiers），sjb_plan.py / sjb_align.py 定出每卷起栏与每册扫描偏移（.scans/sjb-align.json）。
           文件名与页码是涵芬楼「卷-叶」（如 1-16）；正文的 [页:1-16a]、[页:1-16b] 都对到这一叶（阅读页去掉 a/b 再找）。
@@ -27,6 +29,7 @@ daoScans 插件在 /mock-assets/scans/ 下提供；发布时 deploy/scans-upload
 from __future__ import annotations
 
 import argparse
+import io
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
@@ -34,6 +37,8 @@ import re
 import shutil
 import sqlite3
 import sys
+import urllib.request
+import zipfile
 from pathlib import Path
 
 from PIL import Image
@@ -45,6 +50,11 @@ MAX_EDGE = 2000
 THUMB_EDGE = 300
 EDITIONS = {'self': '本站录入所据原书影像', 'sjb': '三家本《道藏》（1988 年影印，缩印涵芬楼本）'}
 SC = ROOT / '.scans'
+# 据 Internet Archive 公版影印本录文、正文页码为「册-张」的经：版本名（显示在书影栏）、各册的 IA 编号、裁去白边后留下的范围（左上右下，占原图比例）
+IA_BOOKS: dict[str, dict] = {
+    'OT0163': {'name': '清光绪庚子（1900）袁昶渐西村舍刻本', 'items': ['02092060.cn', '02092061.cn'],
+               'crop': (0.03, 0.07, 0.95, 0.945)},
+}
 DB = ROOT / 'backend' / 'data' / 'dao.db'
 PAGE_RE = re.compile(r'\[页:([^\]]+)\]')
 
@@ -165,6 +175,66 @@ def build_self(out_root: Path, only: set[str], force: bool) -> int:
         }
         (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         print(f'  {tid}  {book_dir.name}  {len(pages)} 页（正文用到 {len(labels)} 页）')
+        n += 1
+    return n
+
+
+def ia_pages(tid: str, items: list[str], crop: tuple) -> dict[str, Path]:
+    """各册影像包解开到 .scans/src/<经编号>/<册>/，返回 页码「册-张」→ 图片"""
+    out: dict[str, Path] = {}
+    for v, item in enumerate(items, 1):
+        base = SC / 'src' / tid
+        pack = base / f'v{v}.zip'
+        if not pack.exists():
+            base.mkdir(parents=True, exist_ok=True)
+            part = pack.with_suffix('.part')
+            urllib.request.urlretrieve(f'https://archive.org/download/{item}/{item}_tif.zip', part)
+            part.replace(pack)
+        with zipfile.ZipFile(pack) as z:
+            for name in z.namelist():
+                m = re.search(r'_(\d+)\.tif$', name)
+                if not m:
+                    continue
+                f = base / str(v) / f'{int(m[1]):04d}.png'
+                if not f.exists():
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    with Image.open(io.BytesIO(z.read(name))) as im:
+                        gray = im.convert('L')
+                        box = tuple(round(k * s) for k, s in zip(crop, (*im.size, *im.size)))
+                        gray.crop(box).save(f)
+                out[f'{v}-{int(m[1])}'] = f
+    return out
+
+
+def build_ia(out_root: Path, only: set[str], force: bool) -> int:
+    n = 0
+    for tid, book in IA_BOOKS.items():
+        if only and tid not in only:
+            continue
+        labels = page_labels(DATA / tid)
+        images = ia_pages(tid, book['items'], book['crop'])
+        missing = [x for x in labels if x not in images]
+        if missing:
+            print(f'  ! {tid}：正文页码 {", ".join(missing[:10])} 没有影像', file=sys.stderr)
+        dest = out_root / 'self' / tid
+
+        def put(label: str) -> dict:
+            v, p = label.split('-')
+            name = f'{v}-{int(p):04d}.webp'
+            w, h = write_image(images[label], dest / name, MAX_EDGE, 82, force)
+            write_image(images[label], dest / 'thumb' / name, THUMB_EDGE, 70, force)
+            return {'n': label, 'f': name, 'w': w, 'h': h}
+
+        # 只出正文有页码的（封面不出）
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            pages = list(pool.map(put, [x for x in labels if x in images]))
+        index = {p['n']: i for i, p in enumerate(pages)}
+        manifest = {
+            'edition': 'self', 'edition_name': book['name'], 'label': '第{v}册第{l}页', 'exact': True, 'text': tid,
+            'pages': pages, 'vols': volume_ranges(DATA / tid, index, len(pages)),
+        }
+        (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        print(f'  {tid}  {len(pages)} 页（正文页码 {len(labels)} 处）')
         n += 1
     return n
 
@@ -420,6 +490,7 @@ def main() -> None:
     only = {s.strip().upper() for s in re.split(r'[,，]', a.only) if s.strip()}
     print(f'[scans] 输出：{out_root}')
     n = build_self(out_root, only, a.force)
+    n += build_ia(out_root, only, a.force)
     n += build_sjb(out_root, only, a.force)
     texts = write_index(out_root)
     pages = sum(len(json.loads(f.read_text(encoding='utf-8'))['pages']) for f in out_root.glob('*/*/index.json'))

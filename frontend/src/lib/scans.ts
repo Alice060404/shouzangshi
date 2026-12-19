@@ -26,7 +26,7 @@ export interface ScanManifest {
   edition_name: string;
   /** 一张图是整叶：右半是 a 面、左半是 b 面（三家本每栏一叶）。侧栏只显示正读到的那一面，看大图时整叶 */
   faces?: boolean;
-  /** 页码的读法：{n} 换成页码，如「第{n}页」；「卷-叶」式页码（如 1-16）可用 {juan}（卷N，卷 0 作卷首）与 {l}（叶号），如「{juan}第{l}叶」 */
+  /** 页码的读法：{n} 换成页码，如「第{n}页」；「卷-叶」式页码（如 1-16）可用 {juan}（卷N，卷 0 作卷首）与 {l}（叶号），如「{juan}第{l}叶」；「册-页」式（如 1-29）用 {v}（册号）与 {l} */
   label: string;
   /** 正文每页都有锚点 */
   exact: boolean;
@@ -105,6 +105,7 @@ export function pageName(m: ScanManifest, p: ScanPage): string {
   const [j, l] = p.n.split('-');
   return m.label
     .replace('{n}', p.n)
+    .replace('{v}', j)
     .replace('{juan}', j === '0' ? '卷首' : `卷${j}`)
     .replace('{l}', l ?? '');
 }

@@ -57,6 +57,10 @@ def units() -> list[dict]:
                 hj, leaf = int(m.group(1)), int(m.group(2))
                 j = juans.setdefault(hj, {'kr': d, 'hjuan': hj, 'file': os.path.basename(f), 'leaves': 0})
                 j['leaves'] = max(j['leaves'], leaf)
+                # 卷首文件（_000）里偶有一处后面某卷的叶码（KR5c0049 的 002-035b），那一卷的次序以正文文件为准
+                if hj and j['file'].endswith('_000.txt') and not f.endswith('_000.txt'):
+                    del juans[hj]
+                    juans[hj] = {**j, 'file': os.path.basename(f)}
             # LASTPB 是本卷开始之前的最后一个页码，即上一栏；本卷另起一栏，起于下一栏（第 1 册影像实测：错位 +1 时墨量与字数相关 0.7–0.96，错位 0 时近于 0）
             for m in SJB_J.finditer(raw):
                 anchors.setdefault(int(m.group(1)), [int(m.group(2)), int(m.group(3)) * 3 + 'abc'.index(m.group(4)) + 1])
@@ -220,8 +224,16 @@ def extra_anchors(us: list[dict]) -> int:
     for line in EXTRA.read_text(encoding='utf-8').splitlines()[1:]:
         if not line.strip():
             continue
-        kr, hj, vol, page, tier, *_ = line.split('	')
-        u = by_key[(kr, int(hj))]
+        kr, hj, vol, page, tier, _, *more = line.split('	')
+        u = by_key.get((kr, int(hj)))
+        if u is None:
+            # 漢籍リポジトリ整卷没有涵芬楼叶码的（如《南华真经》卷一）：末列「叶数」由影像数出，按卷序补一卷
+            if not more or not more[0].strip():
+                raise SystemExit(f'{EXTRA.name}：{kr} 卷 {hj} 没有涵芬楼叶码，要在末列填叶数')
+            u = {'kr': kr, 'hjuan': int(hj), 'file': '', 'leaves': int(more[0])}
+            at = next((i for i, x in enumerate(us) if (x['kr'], x['hjuan']) > (kr, int(hj))), len(us))
+            us.insert(at, u)
+            by_key[(kr, int(hj))] = u
         u['anchor'] = [int(vol), int(page) * 3 + '上中下'.index(tier)]
         u['manual'] = True
         n += 1
