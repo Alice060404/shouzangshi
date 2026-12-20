@@ -1,0 +1,48 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0174",
+  "title": "古文參同契集解",
+  "title_alt": [
+    "古文参同契集解",
+    "古文周易參同契集解",
+    "蔣一彪古文參同契集解"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "蔣一彪",
+      "role": "集",
+      "dynasty": "明"
+    }
+  ],
+  "dynasty": "明",
+  "script": "trad",
+  "punctuation": "none",
+  "summary": "明代余姚蒋一彪（号复阳子）据杨慎所传「古本」编次集解，分提要序及上、中、下三卷，汇集彭晓、陈显微、陈致虚、俞琰四家之注，并附《参同契笺注》《三相类》等。本版据中文维基文库《四库全书》本整理。",
+  "volumes": [
+    {
+      "juan_no": 0,
+      "title": "卷首（提要及序）"
+    },
+    {
+      "juan_no": 1,
+      "title": "卷上"
+    },
+    {
+      "juan_no": 2,
+      "title": "卷中"
+    },
+    {
+      "juan_no": 3,
+      "title": "卷下"
+    }
+  ],
+  "source": {
+    "base_edition": "清乾隆《欽定四庫全書》子部道家類本《古文參同契集解》三卷（明·蔣一彪撰）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E5%8F%A4%E6%96%87%E5%8F%83%E5%90%8C%E5%A5%91%E9%9B%86%E8%A7%A3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.626698、rev.771931、rev.771937、rev.771934（2026-12-20 拉取，對應漢籍リポジトリ目录 KR5d0026）；本站修改：据 MediaWiki 渲染 HTML 解析 {SKchar} 造字图（含核定 4 处复合描述：暘、揚、夾脊之脊、皓首茫然之茫），将四库原小字夹注转为 [注:...]，剔除页眉页脚与透明尖括号，无现代标点。"
+  }
+}

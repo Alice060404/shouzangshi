@@ -30,6 +30,8 @@ export interface ScanManifest {
   label: string;
   /** 正文每页都有锚点 */
   exact: boolean;
+  /** 正文里的 [页:…] 与本套书影不是同一底本（如无涵芬楼叶码却配了三家本），忽略正文锚点、纯按卷范围比例估页 */
+  unanchored?: boolean;
   /** 有叶带高清大图（各叶的 hd）：全屏放大到看得出糊时换上。hdScale 是旧清单整部一个倍数的写法 */
   hd?: boolean;
   hdScale?: number;
@@ -160,12 +162,14 @@ function points(m: ScanManifest, juan: number, d: DocMeasure): Point[] | null {
   const at = new Map(m.pages.map((p, i) => [p.n, i]));
   // 一张图是整叶（a、b 两面）的版本：正文的「1-16a」「1-16b」都对到「1-16」
   const find = (label: string) => at.get(label) ?? at.get(label.replace(/[ab]$/, ''));
-  const pts = d.anchors.flatMap((a): Point[] => {
-    const i = find(a.label);
-    if (i === undefined) return [];
-    const f = m.faces ? /([ab])$/.exec(a.label)?.[1] : undefined;
-    return [{ off: a.off, idx: i, face: f as Face | undefined }];
-  });
+  const pts: Point[] = m.unanchored
+    ? []
+    : d.anchors.flatMap((a): Point[] => {
+        const i = find(a.label);
+        if (i === undefined) return [];
+        const f = m.faces ? /([ab])$/.exec(a.label)?.[1] : undefined;
+        return [{ off: a.off, idx: i, face: f as Face | undefined }];
+      });
   const range = m.vols[String(juan)];
   const start = range?.[0] ?? pts[0]?.idx;
   if (start === undefined) return null;
@@ -183,8 +187,18 @@ export function pageAt(m: ScanManifest, juan: number, d: DocMeasure, off: number
   const b = seq[k + 1];
   const span = b.idx - a.idx;
   const last = m.pages.length - 1;
-  if (span <= 1 || b.off <= a.off) return { idx: Math.min(last, a.idx), exact: span <= 1, face: a.face };
+  // 影印本装订颠倒、正文已理正叶序的：紧接着的那页锚点在本卷别处，不是没有标页，不必估
+  const moved = span > 1 && seq.slice(1, -1).some((p) => p.idx === a.idx + 1);
+  if (span <= 1 || moved || b.off <= a.off) return { idx: Math.min(last, a.idx), exact: span <= 1 || moved, face: a.face };
   const frac = (off - a.off) / (b.off - a.off);
+  if (m.faces) {
+    const half = Math.min(span * 2 - 1, Math.floor(frac * span * 2));
+    return {
+      idx: Math.min(last, a.idx + Math.floor(half / 2)),
+      exact: false,
+      face: half % 2 === 0 ? 'a' : 'b',
+    };
+  }
   return {
     idx: Math.min(last, a.idx + Math.min(span - 1, Math.floor(frac * span))),
     exact: false,

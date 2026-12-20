@@ -62,7 +62,11 @@ for (const t of texts) {
   const vols = volsOf.all(t.id) as VolRow[];
   if (!vols.some((v) => /⬤|□|\[缺\]/.test(v.raw))) continue;
 
-  const manifest = JSON.parse(fs.readFileSync(path.join(SCANS, 'sjb', t.id, 'index.json'), 'utf8')) as { pages: { n: string; f: string }[] };
+  const manifest = JSON.parse(fs.readFileSync(path.join(SCANS, 'sjb', t.id, 'index.json'), 'utf8')) as {
+    exact?: boolean;
+    pages: { n: string; f: string }[];
+  };
+  if (manifest.exact === false) continue; // 无涵芬楼叶码、按卷范围估页的经，不可拿他本叶码去对三家本
   const pageFile = new Map(manifest.pages.map((p) => [p.n, p.f]));
   const faces = readFaces(path.join(REPOS, kr));
 

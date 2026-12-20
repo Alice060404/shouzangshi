@@ -54,6 +54,55 @@ SC = ROOT / '.scans'
 IA_BOOKS: dict[str, dict] = {
     'OT0163': {'name': '清光绪庚子（1900）袁昶渐西村舍刻本', 'items': ['02092060.cn', '02092061.cn'],
                'crop': (0.03, 0.07, 0.95, 0.945)},
+    'OT0164': {'name': '清宣统元年（1909）长沙思贤讲舍刻本',
+               'items': ['02092150.cn', '02092151.cn', '02092152.cn', '02092153.cn', '02092154.cn'],
+               'crop': (0.03, 0.07, 0.96, 0.94)},
+    'OT0165': {'name': '明刻本《老子集解》二卷附《老子考异》',
+               'items': ['02092058.cn', '02092059.cn'],
+               'crop': (0.03, 0.06, 0.96, 0.95)},
+    'OT0166': {'name': '旧抄本《关尹子阐玄》三卷',
+               'items': ['02092155.cn'],
+               'crop': (0.03, 0.01, 0.95, 0.99)},
+    'OT0167': {'name': '清嘉庆石研斋刻本《列子》卢重元注',
+               'items': ['02092156.cn', '02092157.cn', '02092158.cn'],
+               'crop': (0.04, 0.08, 0.945, 0.917)},
+    'OT0168': {'name': '清康熙此藏轩刻本《药地炮庄》',
+               'items': [f'0209{n}.cn' for n in range(2123, 2134)],
+               'crop': (0.056, 0.047, 0.917, 0.95)},
+    'OT0169': {'name': '明嘉靖浩然斋刻本《庄子通义》附《义海纂微》',
+               'items': [f'0209{n}.cn' for n in range(2084, 2094)],
+               'crop': (0.021, 0.08, 0.963, 0.909)},
+    'OT0170': {'name': '明天启刻本《南华发覆》',
+               'items': [f'0209{n}.cn' for n in range(2117, 2123)],
+               'crop': (0.087, 0.084, 0.908, 0.915)},
+    'OT0171': {'name': '明万历刻本《南华真经旁注》',
+               'items': [f'0209{n}.cn' for n in range(2112, 2117)],
+               'crop': (0.088, 0.077, 0.908, 0.922)},
+    'OT0172': {'name': '明万历郑氏光裕堂刻本《庄子通》',
+               'items': [f'0209{n}.cn' for n in range(2103, 2112)],
+               'crop': (0.05, 0.075, 0.93, 0.932)},
+    # 单册公开扫描包（页码不含册号，显式给出 页码 → 包内文件名；末页含当代刊记者用 page_crop 裁去）
+    'OT0128': {'name': '清光绪十三年（1887）一清道人重刊刻本（民国修补、1995年重印）',
+               'items': ['xmzwgkj_images'], 'pack': 'xmzwgkj_images.zip', 'label': '页 {n}',
+               'crop': (0.0, 0.0, 1.0, 1.0),
+               'map': {**{f'序{i}': f'{i+2}.jpg' for i in range(1, 7)}, **{str(i): f'{i+8}.jpg' for i in range(1, 90)}}},
+    'OT0131': {'name': '清末民国宫观通行经摺装木刻本',
+               'items': ['xuehufachan'], 'pack': 'xuehufachan_images.zip', 'label': '第{n}页',
+               'crop': (0.0, 0.0, 1.0, 1.0),
+               'map': {str(i): f'Scan {i}.png' for i in range(1, 46)}},
+    'OT0132': {'name': '清末民国通行《财神经》科诵本（已裁去末页当代刊记）',
+               'items': ['xuantancaishenjing'], 'pack': 'caishenjing_images.zip', 'label': '第{n}页',
+               'crop': (0.0, 0.0, 1.0, 1.0),
+               'page_crop': {'28': (0.389, 0.0, 1.0, 1.0)},
+               'map': {str(i): f'Scan {i+1}.jpeg' for i in range(1, 29)}},
+    'OT0135': {'name': '清末民国民间通行单行刻本（三经合册本之《血盆经》）',
+               'items': ['xuepenjingimages'], 'pack': 'Xuepenjing_images.zip', 'label': '第{n}页',
+               'crop': (0.0, 0.0, 1.0, 1.0),
+               'map': {str(i): ('08jpg.jpg' if i == 7 else f'{i+1:02d}.jpg') for i in range(1, 10)}},
+    'OT0136': {'name': '清末民国通行仿木刻句读本（《中华道典》）',
+               'items': ['tyj_images'], 'pack': 'tyj_images.zip', 'label': '第{n}页',
+               'crop': (0.0, 0.0, 1.0, 1.0),
+               'map': {str(i): f'{i+2}.jpeg' for i in range(1, 17)}},
 }
 DB = ROOT / 'backend' / 'data' / 'dao.db'
 PAGE_RE = re.compile(r'\[页:([^\]]+)\]')
@@ -179,9 +228,32 @@ def build_self(out_root: Path, only: set[str], force: bool) -> int:
     return n
 
 
-def ia_pages(tid: str, items: list[str], crop: tuple) -> dict[str, Path]:
-    """各册影像包解开到 .scans/src/<经编号>/<册>/，返回 页码「册-张」→ 图片"""
+def ia_pages(tid: str, book: dict) -> dict[str, Path]:
+    """各册影像包解开到 .scans/src/<经编号>/<册>/，返回 页码 → 图片"""
+    items: list[str] = book['items']
+    crop: tuple = book['crop']
     out: dict[str, Path] = {}
+    if 'map' in book:
+        base = SC / 'src' / tid
+        pack = base / 'v1.zip'
+        if not pack.exists():
+            base.mkdir(parents=True, exist_ok=True)
+            part = pack.with_suffix('.part')
+            urllib.request.urlretrieve(f"https://archive.org/download/{items[0]}/{book['pack']}", part)
+            part.replace(pack)
+        page_crop: dict[str, tuple] = book.get('page_crop', {})
+        with zipfile.ZipFile(pack) as z:
+            for k, (label, name) in enumerate(book['map'].items(), 1):
+                f = base / '1' / f'{k:04d}.png'
+                if not f.exists():
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    with Image.open(io.BytesIO(z.read(name))) as im:
+                        gray = im.convert('L')
+                        c = page_crop.get(label, crop)
+                        box = tuple(round(r * s) for r, s in zip(c, (*im.size, *im.size)))
+                        gray.crop(box).save(f)
+                out[label] = f
+        return out
     for v, item in enumerate(items, 1):
         base = SC / 'src' / tid
         pack = base / f'v{v}.zip'
@@ -212,25 +284,31 @@ def build_ia(out_root: Path, only: set[str], force: bool) -> int:
         if only and tid not in only:
             continue
         labels = page_labels(DATA / tid)
-        images = ia_pages(tid, book['items'], book['crop'])
+        images = ia_pages(tid, book)
         missing = [x for x in labels if x not in images]
         if missing:
             print(f'  ! {tid}：正文页码 {", ".join(missing[:10])} 没有影像', file=sys.stderr)
         dest = out_root / 'self' / tid
+        valid = [x for x in labels if x in images]
+        seq = {x: i for i, x in enumerate(valid, 1)}
 
         def put(label: str) -> dict:
-            v, p = label.split('-')
-            name = f'{v}-{int(p):04d}.webp'
+            if '-' in label and 'map' not in book:
+                v, p = label.split('-')
+                name = f'{v}-{int(p):04d}.webp'
+            else:
+                name = f'{seq[label]:04d}.webp'
             w, h = write_image(images[label], dest / name, MAX_EDGE, 82, force)
             write_image(images[label], dest / 'thumb' / name, THUMB_EDGE, 70, force)
             return {'n': label, 'f': name, 'w': w, 'h': h}
 
         # 只出正文有页码的（封面不出）
         with ThreadPoolExecutor(max_workers=8) as pool:
-            pages = list(pool.map(put, [x for x in labels if x in images]))
+            pages = list(pool.map(put, valid))
         index = {p['n']: i for i, p in enumerate(pages)}
         manifest = {
-            'edition': 'self', 'edition_name': book['name'], 'label': '第{v}册第{l}页', 'exact': True, 'text': tid,
+            'edition': 'self', 'edition_name': book['name'], 'label': book.get('label', '第{v}册第{l}页'),
+            'exact': len(pages) == len(labels), 'text': tid,
             'pages': pages, 'vols': volume_ranges(DATA / tid, index, len(pages)),
         }
         (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
@@ -325,18 +403,20 @@ def build_sjb(out_root: Path, only: set[str], force: bool) -> int:
         if not rec or rec.get('start') is None or not u['leaves']:
             continue
         v = rec['v']
+        base = u.get('leaf_start', 1)
         for L in range(1, u['leaves'] + 1):
+            leaf_no = base + L - 1
             scan, page, tier = scan_of(v, rec['start'] + L - 1)
             src = SC / 'tiers' / f'{v:02d}' / f'{scan:04d}-{tier}.webp' if scan is not None else None
             if L > u['leaves'] - rec.get('trim', 0):
-                lost.setdefault((u['kr'], u['hjuan']), []).append(f"{u['hjuan']}-{L}（{v}-{page}-{'上中下'[tier]}，与下一卷起处重叠，分不清是哪一卷的）")
+                lost.setdefault((u['kr'], u['hjuan']), []).append(f"{u['hjuan']}-{leaf_no}（{v}-{page}-{'上中下'[tier]}，与下一卷起处重叠，分不清是哪一卷的）")
             elif scan is not None and (v, scan, tier) in black:
-                lost.setdefault((u['kr'], u['hjuan']), []).append(f"{u['hjuan']}-{L}（{v}-{page}-{'上中下'[tier]}，扫描页全黑）")
+                lost.setdefault((u['kr'], u['hjuan']), []).append(f"{u['hjuan']}-{leaf_no}（{v}-{page}-{'上中下'[tier]}，扫描页全黑）")
             elif src and src.exists():
-                leaves.setdefault(u['kr'], []).append((f"{u['hjuan']}-{L}", src))
+                leaves.setdefault(u['kr'], []).append((f"{u['hjuan']}-{leaf_no}", src))
             else:
                 why = '扫描缺此页' if scan is None else f'扫描第 {scan} 张认不出页框'
-                lost.setdefault((u['kr'], u['hjuan']), []).append(f"{u['hjuan']}-{L}（{v}-{page}-{'上中下'[tier]}，{why}）")
+                lost.setdefault((u['kr'], u['hjuan']), []).append(f"{u['hjuan']}-{leaf_no}（{v}-{page}-{'上中下'[tier]}，{why}）")
     db = sqlite3.connect(DB)
     kr_of: dict[str, list[str]] = {}
     for tid, source in db.execute("select id, source from texts where source like '%KR5%'"):
@@ -393,6 +473,74 @@ def build_sjb(out_root: Path, only: set[str], force: bool) -> int:
             n += 1
             if n % 100 == 0 or only:
                 print(f'  {tid}  {kr}  {len(pages)} 叶（正文叶码 {total} 处，有影像 {used} 处）', flush=True)
+    # 无涵芬楼叶码（如源文件头标 HFL 但正文实为四库 WYG）的三家本经：按 sjb-unanchored.json 人工核定的卷起止栏出图，
+    # 标 exact=False、unanchored=True（阅读页忽略正文里的他本叶码，按卷内字数比例估页），叶码用三家本印刷「页-栏」
+    unanchored_f = Path(__file__).with_name('sjb-unanchored.json')
+    if unanchored_f.exists():
+        def parse_slot(s: str) -> tuple[int, int]:
+            m = re.fullmatch(r'(\d+)-(\d+)-([上中下])', s.strip())
+            if not m:
+                raise SystemExit(f'{unanchored_f.name}：栏位格式错误：{s}')
+            return int(m[1]), int(m[2]) * 3 + '上中下'.index(m[3])
+
+        for tid, cfg in json.loads(unanchored_f.read_text(encoding='utf-8')).items():
+            built_tids.add(tid)
+            if only and tid not in only:
+                continue
+            v0, s_start = parse_slot(cfg['start'])
+            v1, s_end = parse_slot(cfg['end'])
+            if v0 != v1 or v0 != cfg['vol'] or s_end < s_start:
+                raise SystemExit(f'{unanchored_f.name}：{tid} 起止栏位不在同一册或顺序有误')
+            items_u: list[tuple[str, str, Path]] = []
+            slot_idx: dict[int, int] = {}
+            for slot in range(s_start, s_end + 1):
+                scan, page, tier = scan_of(v0, slot)
+                src = SC / 'tiers' / f'{v0:02d}' / f'{scan:04d}-{tier}.webp' if scan is not None else None
+                if scan is None or (v0, scan, tier) in black or not src or not src.exists():
+                    continue
+                slot_idx[slot] = len(items_u)
+                items_u.append((f"{page}-{'上中下'[tier]}", f'{page}-{tier}.webp', src))
+            if not items_u:
+                print(f'  [跳过] {tid}  无有效三家本栏图')
+                continue
+            dest = out_root / 'sjb' / tid
+
+            def put_u(item: tuple[str, str, Path]) -> dict:
+                label, name, src = item
+                changed = link_or_copy(src, dest / name)
+                write_image(src, dest / 'thumb' / name, THUMB_EDGE, 70, force or changed)
+                if changed:
+                    (dest / 'hd' / name).unlink(missing_ok=True)
+                with Image.open(src) as im:
+                    w, h = im.size
+                return {'n': label, 'f': name, 'w': w, 'h': h}
+
+            pages = list(pool.map(put_u, items_u))
+            valid_files = {p['f'] for p in pages}
+            for sub in (dest, dest / 'thumb', dest / 'hd'):
+                if sub.exists():
+                    for old_f in sub.glob('*.webp'):
+                        if old_f.name not in valid_files:
+                            old_f.unlink()
+            ranges = {}
+            for juan_s, (a_s, b_s) in cfg['vols'].items():
+                va, sa = parse_slot(a_s)
+                vb, sb = parse_slot(b_s)
+                if va != v0 or vb != v0 or sb < sa:
+                    raise SystemExit(f'{unanchored_f.name}：{tid} 卷 {juan_s} 栏位有误：{a_s}..{b_s}')
+                idx = [slot_idx[s] for s in range(sa, sb + 1) if s in slot_idx]
+                if idx:
+                    ranges[str(juan_s)] = [min(idx), max(idx) + 1]
+            manifest = {
+                'edition': 'sjb', 'edition_name': EDITIONS['sjb'], 'label': f'第{v0}册{{v}}页{{l}}栏',
+                'faces': True, 'exact': False, 'unanchored': True, 'text': tid,
+                'pages': pages, 'vols': ranges,
+            }
+            if mark_hd(dest, pages):
+                manifest['hd'] = True
+            (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+            n += 1
+            print(f'  {tid}  {cfg.get("kr", "")}  {len(pages)} 栏（无涵芬楼叶码，exact=false，{len(ranges)} 卷）', flush=True)
     # 清理不再有任何有效叶（例如全部为黑页）的旧目录，免得总索引里留着旧黑图
     sjb_dir = out_root / 'sjb'
     if sjb_dir.exists():
@@ -479,6 +627,350 @@ def write_index(out_root: Path) -> dict[str, list[str]]:
     return texts
 
 
+def build_ndl(out_root: Path, only: set[str], force: bool) -> int:
+    """日本国立国会图书馆（NDL）IIIF 双页扫本（如 ZW0275《白云观志》）：按核定卷起止帧拆成单页、去黑边、出 exact:false 清单"""
+    cfg_f = Path(__file__).with_name('ndl-books.json')
+    if not cfg_f.exists():
+        return 0
+    n = 0
+    for tid, cfg in json.loads(cfg_f.read_text(encoding='utf-8')).items():
+        if only and tid not in only:
+            continue
+        raw_dir = SC / 'src' / tid / 'raw'
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        # 收集所有需要的 (帧号, 左/右半)，按阅读顺序（右先左后）去重
+        seq: list[tuple[int, str]] = []
+        seen: set[tuple[int, str]] = set()
+        vol_spans: dict[str, list[tuple[int, str]]] = {}
+        for juan_s, spec in cfg['vols'].items():
+            # spec: ["5L", "6R", "6L"] 或 {"from": "38L", "to": "52L", "skip": ["82L"]}
+            items: list[tuple[int, str]] = []
+            if isinstance(spec, list):
+                items = [(int(s[:-1]), s[-1]) for s in spec]
+            else:
+                fa, sa = int(spec['from'][:-1]), spec['from'][-1]
+                fb, sb = int(spec['to'][:-1]), spec['to'][-1]
+                skip = set(spec.get('skip', []))
+                for fr in range(fa, fb + 1):
+                    for side in ('R', 'L'):
+                        if fr == fa and sa == 'L' and side == 'R':
+                            continue
+                        if fr == fb and sb == 'R' and side == 'L':
+                            continue
+                        if f'{fr}{side}' in skip:
+                            continue
+                        items.append((fr, side))
+            vol_spans[juan_s] = items
+            for it in items:
+                if it not in seen:
+                    seen.add(it)
+                    seq.append(it)
+        # 补下载缺失帧
+        for fr in sorted({f for f, _ in seq}):
+            p = raw_dir / f'R{fr:07d}.jpg'
+            if not p.exists():
+                url = f"https://dl.ndl.go.jp/api/iiif/{cfg['pid']}/R{fr:07d}/full/2600,/0/default.jpg"
+                part = p.with_suffix('.part')
+                urllib.request.urlretrieve(url, part)
+                part.replace(p)
+        # 裁去扫描黑边、按中缝分左右半页（缓存到 .scans/src/<tid>/pages/）
+        page_dir = SC / 'src' / tid / 'pages'
+        page_dir.mkdir(parents=True, exist_ok=True)
+        dest = out_root / 'self' / tid
+        pos_of: dict[tuple[int, str], int] = {it: i for i, it in enumerate(seq)}
+        # 每帧只读一次
+        by_frame: dict[int, list[str]] = {}
+        for fr, side in seq:
+            by_frame.setdefault(fr, []).append(side)
+        for fr, sides in sorted(by_frame.items()):
+            needed = [s for s in sides if force or not (page_dir / f'{fr:04d}-{s}.png').exists()]
+            if not needed:
+                continue
+            with Image.open(raw_dir / f'R{fr:07d}.jpg') as im:
+                gray = im.convert('L')
+                w, h = gray.size
+                px = gray.load()
+                # 按抽样像素定位纸张亮区（灰度 > 135）
+                xs = [x for x in range(0, w, 4) if sum(1 for y in range(0, h, 8) if px[x, y] > 135) > (h // 8) * 0.5]
+                ys = [y for y in range(0, h, 4) if sum(1 for x in range(0, w, 8) if px[x, y] > 135) > (w // 8) * 0.5]
+                x0 = xs[0] if xs else 0
+                x1 = xs[-1] if xs else w
+                y0 = ys[0] if ys else 0
+                y1 = ys[-1] if ys else h
+                # 书脊中缝：中段 [0.47, 0.53] 内垂直平均亮度最低的列
+                mid_x = min(range(int(w * 0.47), int(w * 0.53), 2),
+                            key=lambda x: sum(px[x, y] for y in range(y0, y1, 8)))
+                for side in needed:
+                    box = (x0, y0, mid_x, y1) if side == 'L' else (mid_x, y0, x1, y1)
+                    gray.crop(box).save(page_dir / f'{fr:04d}-{side}.png')
+
+        def put(idx_item: tuple[int, tuple[int, str]]) -> dict:
+            i, (fr, side) = idx_item
+            name = f'{i + 1:04d}.webp'
+            src = page_dir / f'{fr:04d}-{side}.png'
+            w, h = write_image(src, dest / name, MAX_EDGE, 82, force)
+            write_image(src, dest / 'thumb' / name, THUMB_EDGE, 70, force)
+            return {'n': str(i + 1), 'f': name, 'w': w, 'h': h}
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            pages = list(pool.map(put, enumerate(seq)))
+        vols = {j: [pos_of[items[0]], pos_of[items[-1]] + 1] for j, items in vol_spans.items() if items}
+        manifest = {
+            'edition': 'self', 'edition_name': cfg['name'], 'label': '第{n}页',
+            'exact': False, 'unanchored': True, 'text': tid,
+            'pages': pages, 'vols': vols,
+        }
+        (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        print(f'  {tid}  {len(pages)} 页（NDL IIIF pid/{cfg["pid"]}，exact=false，{len(vols)} 卷）')
+        n += 1
+    return n
+
+
+def build_wyg(out_root: Path, only: set[str], force: bool) -> int:
+    """清乾隆《文渊阁四库全书》（浙江大学图书馆 060*.cn _tif.zip）：单面一图，与 Kanripo 的 WYG [页:卷-叶a/b] 1:1 精确对齐"""
+    cfg_f = Path(__file__).with_name('wyg-books.json')
+    if not cfg_f.exists():
+        return 0
+    db = sqlite3.connect(DB)
+    n = 0
+    for tid, cfg in json.loads(cfg_f.read_text(encoding='utf-8')).items():
+        if only and tid not in only:
+            continue
+        base = SC / 'src' / tid
+        page_dir = base / 'pages'
+        page_dir.mkdir(parents=True, exist_ok=True)
+        entries: list[tuple[str, str, Path]] = []  # (label, fname, png_path)
+        for v, zspec in enumerate(cfg['zips'], 1):
+            pack = base / f'v{v}.zip'
+            if not pack.exists():
+                base.mkdir(parents=True, exist_ok=True)
+                part = pack.with_suffix('.part')
+                it = zspec['item']
+                urllib.request.urlretrieve(f'https://archive.org/download/{it}/{it}_tif.zip', part)
+                part.replace(pack)
+            skip = set(zspec.get('skip', []))
+            omit = set(zspec.get('omit_faces', []))
+            expected_labels = [
+                f'{j}-{leaf}{face}'
+                for j, cnt in zspec['juans']
+                for leaf in range(1, cnt + 1)
+                for face in ('a', 'b')
+                if f'{j}-{leaf}{face}' not in omit
+            ]
+            with zipfile.ZipFile(pack) as z:
+                tifs = [nm for idx, nm in enumerate(sorted(x for x in z.namelist() if x.lower().endswith('.tif')), 1) if idx not in skip]
+                if len(tifs) != len(expected_labels):
+                    raise SystemExit(f'{tid} v{v}: 张数 {len(tifs)} 与 2×叶数 {len(expected_labels)} 不符')
+                for label, nm in zip(expected_labels, tifs):
+                    fn = f'{label}.webp'
+                    png = page_dir / f'{label}.png'
+                    if force or not png.exists():
+                        with Image.open(io.BytesIO(z.read(nm))) as im:
+                            im.convert('L').save(png)
+                    entries.append((label, fn, png))
+        dest = out_root / 'self' / tid
+
+        def put_w(item: tuple[str, str, Path]) -> dict:
+            label, fn, src = item
+            w, h = write_image(src, dest / fn, MAX_EDGE, 82, force)
+            write_image(src, dest / 'thumb' / fn, THUMB_EDGE, 70, force)
+            return {'n': label, 'f': fn, 'w': w, 'h': h}
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            pages = list(pool.map(put_w, entries))
+        index = {p['n']: i for i, p in enumerate(pages)}
+        db_vols = db.execute('SELECT juan_no, raw FROM volumes WHERE text_id=? ORDER BY juan_no', (tid,)).fetchall()
+        ranges: dict[str, list[int]] = {}
+        matched = 0
+        total = 0
+        for juan, raw in db_vols:
+            lbs = PAGE_RE.findall(raw or '')
+            total += len(lbs)
+            idxs = [index[x] for x in lbs if x in index]
+            matched += len(idxs)
+            if idxs:
+                ranges[str(juan)] = [min(idxs), max(idxs) + 1]
+        # 卷 0（提要）在四库里通常并入卷 1 前页，按 DB 实际卷范围即可
+        manifest = {
+            'edition': 'self', 'edition_name': cfg['name'], 'label': '{juan}第{l}面',
+            'exact': matched == total and total > 0, 'text': tid,
+            'pages': pages, 'vols': ranges,
+        }
+        (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        print(f'  {tid}  {len(pages)} 面（正文叶码 {total} 处，命中 {matched} 处，exact={manifest["exact"]}）', flush=True)
+        n += 1
+    db.close()
+    return n
+
+
+DJY_DEFAULT_NAME = '清光绪三十二年成都二仙庵《重刊道藏辑要》本'
+DJY_DEFAULT_CROP = (0.05, 0.06, 0.95, 0.95)
+
+
+def build_djy(out_root: Path, only: set[str], force: bool) -> int:
+    """《重刊道藏辑要》（Archive.org chongkedaozangjiyao 28 集 PDF）：一页一折叶（右 a 左 b，faces=True），按 djy-books.json 核定起止页（0-based 闭区间）出图"""
+    cfg_f = Path(__file__).with_name('djy-books.json')
+    if not cfg_f.exists():
+        return 0
+    books = json.loads(cfg_f.read_text(encoding='utf-8'))
+    targets = [(tid, cfg) for tid, cfg in books.items() if not only or tid in only]
+    if not targets:
+        return 0
+    import pymupdf
+
+    pdf_dir = SC / 'djy' / 'pdf'
+    open_docs: dict[str, pymupdf.Document] = {}
+    db = sqlite3.connect(DB)
+    n = 0
+    try:
+        for tid, cfg in targets:
+            pdf_name = cfg['pdf']
+            pdf_path = pdf_dir / pdf_name
+            if not pdf_path.exists():
+                print(f'  [跳过] {tid}  缺少 PDF：{pdf_name}', file=sys.stderr)
+                continue
+            doc = open_docs.get(pdf_name)
+            if doc is None:
+                doc = pymupdf.open(pdf_path)
+                open_docs[pdf_name] = doc
+            crop = tuple(cfg.get('crop', DJY_DEFAULT_CROP))
+            skip_pages = {int(x) for x in cfg.get('skip_pages', [])}
+            seq: list[int] = []
+            seen: set[int] = set()
+            vol_spans: dict[str, tuple[int, int]] = {}
+            for juan_s, (p0, p1) in cfg['vols'].items():
+                if not (0 <= p0 <= p1 < len(doc)):
+                    raise SystemExit(f'djy-books.json：{tid} 卷 {juan_s} 页码越界 {p0}..{p1}（共 {len(doc)} 页）')
+                vol_spans[str(juan_s)] = (p0, p1)
+                for p in range(p0, p1 + 1):
+                    if p not in seen and p not in skip_pages:
+                        seen.add(p)
+                        seq.append(p)
+            # 可选：leaf_labels（PDF 0-based 页号 → "卷-叶"）或 label_runs（[[卷, 起叶, p0, p1], ...]）用于与 dao.db 的 [页:卷-叶a/b] 精确对齐
+            leaf_map: dict[int, str] = {}
+            if 'leaf_labels' in cfg:
+                leaf_map = {int(k): str(v) for k, v in cfg['leaf_labels'].items()}
+            elif 'label_runs' in cfg:
+                for v_no, start_l, rp0, rp1 in cfg['label_runs']:
+                    for off, rp in enumerate(range(rp0, rp1 + 1)):
+                        leaf_map[rp] = f'{v_no}-{start_l + off}'
+            dest = out_root / 'self' / tid
+            thumb_dir = dest / 'thumb'
+            dest.mkdir(parents=True, exist_ok=True)
+            thumb_dir.mkdir(parents=True, exist_ok=True)
+
+            # 仅对缺失或 --force 的页从 PDF 提取内嵌 1-bit 无损原图；纯空白分隔页（无内嵌图且灰度全白）跳过
+            raw_jobs: list[tuple[int, str, bytes | None]] = []
+            skipped_blank: list[int] = []
+            for p in seq:
+                fn = f'{p + 1:04d}.webp'
+                need = force or not (dest / fn).exists() or not (thumb_dir / fn).exists()
+                raw_bytes: bytes | None = None
+                if need:
+                    imgs = doc[p].get_images(full=True)
+                    if not imgs:
+                        pix = doc[p].get_pixmap(matrix=pymupdf.Matrix(0.05, 0.05), colorspace=pymupdf.csGRAY)
+                        if not any(b < 200 for b in pix.samples):
+                            skipped_blank.append(p)
+                            continue
+                        raise SystemExit(f'djy-books.json：{tid} ({pdf_name}) 第 {p} 页无内嵌图像且非空白')
+                    raw_bytes = doc.extract_image(imgs[0][0])['image']
+                raw_jobs.append((p, fn, raw_bytes))
+            if skipped_blank:
+                print(f'  （{tid} 跳过 {len(skipped_blank)} 张空白页：{skipped_blank}）', flush=True)
+
+            def put_d(job: tuple[int, str, bytes | None]) -> dict:
+                p, fn, raw_bytes = job
+                out_p = dest / fn
+                th_p = thumb_dir / fn
+                label = leaf_map.get(p, str(p + 1))
+                if raw_bytes is None:
+                    with Image.open(out_p) as im:
+                        w, h = im.size
+                    return {'n': label, 'f': fn, 'w': w, 'h': h}
+                with Image.open(io.BytesIO(raw_bytes)) as im:
+                    gray = im.convert('L')
+                    box = tuple(round(r * s) for r, s in zip(crop, (*gray.size, *gray.size)))
+                    cropped = gray.crop(box)
+                    w, h = cropped.size
+                    if max(w, h) > MAX_EDGE:
+                        k = MAX_EDGE / max(w, h)
+                        full = cropped.resize((round(w * k), round(h * k)), Image.Resampling.LANCZOS)
+                    else:
+                        full = cropped
+                    full.save(out_p, 'WEBP', quality=82, method=4)
+                    fw, fh = full.size
+                    tk = THUMB_EDGE / max(w, h)
+                    cropped.resize((max(1, round(w * tk)), max(1, round(h * tk))), Image.Resampling.LANCZOS).save(
+                        th_p, 'WEBP', quality=70, method=4
+                    )
+                return {'n': label, 'f': fn, 'w': fw, 'h': fh}
+
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                pages = list(pool.map(put_d, raw_jobs))
+            pos_of = {p: i for i, (p, _, _) in enumerate(raw_jobs)}
+            vols = {}
+            for j, (p0, p1) in vol_spans.items():
+                idxs = [pos_of[p] for p in range(p0, p1 + 1) if p in pos_of]
+                if idxs:
+                    vols[j] = [min(idxs), max(idxs) + 1]
+            valid_files = {p['f'] for p in pages}
+            for sub in (dest, thumb_dir):
+                for old_f in sub.glob('*.webp'):
+                    if old_f.name not in valid_files:
+                        old_f.unlink()
+            if leaf_map:
+                page_idx = {p['n']: i for i, p in enumerate(pages)}
+                matched = 0
+                total = 0
+                exact_vols: dict[str, list[int]] = {}
+                for juan, raw in db.execute('SELECT juan_no, raw FROM volumes WHERE text_id=? ORDER BY juan_no', (tid,)):
+                    lbs = PAGE_RE.findall(raw or '')
+                    total += len(lbs)
+                    hits = [page_idx[re.sub(r'[ab]$', '', x)] for x in lbs if re.sub(r'[ab]$', '', x) in page_idx]
+                    matched += len(hits)
+                    if hits:
+                        exact_vols[str(juan)] = [min(hits), max(hits) + 1]
+                # 优先用锚点命中的卷范围，避免无锚点/空白页偏移
+                for j_s, r in exact_vols.items():
+                    vols[j_s] = r
+                is_exact = total > 0 and (matched == total or (cfg.get('allow_missing_leaves') and matched >= total * 0.90))
+                manifest = {
+                    'edition': 'self',
+                    'edition_name': cfg.get('name', DJY_DEFAULT_NAME),
+                    'label': cfg.get('label', '{juan}第{l}叶'),
+                    'faces': True,
+                    'exact': is_exact,
+                    'text': tid,
+                    'pages': pages,
+                    'vols': vols,
+                }
+                if total == 0:
+                    manifest['unanchored'] = True
+                (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+                print(f'  {tid}  {len(pages)} 叶（{pdf_name}，正文锚点 {matched}/{total}，exact={is_exact}，{len(vols)} 卷）', flush=True)
+            else:
+                manifest = {
+                    'edition': 'self',
+                    'edition_name': cfg.get('name', DJY_DEFAULT_NAME),
+                    'label': cfg.get('label', f"{cfg['lodge']}集第{{n}}叶"),
+                    'faces': True,
+                    'exact': False,
+                    'unanchored': True,
+                    'text': tid,
+                    'pages': pages,
+                    'vols': vols,
+                }
+                (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+                print(f'  {tid}  {len(pages)} 叶（{pdf_name}，exact=false，{len(vols)} 卷）', flush=True)
+            n += 1
+    finally:
+        db.close()
+        for doc in open_docs.values():
+            doc.close()
+    return n
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description='生成书影图片与清单')
     ap.add_argument('--out', default=str(ROOT / '.scans' / 'site'))
@@ -491,6 +983,9 @@ def main() -> None:
     print(f'[scans] 输出：{out_root}')
     n = build_self(out_root, only, a.force)
     n += build_ia(out_root, only, a.force)
+    n += build_ndl(out_root, only, a.force)
+    n += build_wyg(out_root, only, a.force)
+    n += build_djy(out_root, only, a.force)
     n += build_sjb(out_root, only, a.force)
     texts = write_index(out_root)
     pages = sum(len(json.loads(f.read_text(encoding='utf-8'))['pages']) for f in out_root.glob('*/*/index.json'))

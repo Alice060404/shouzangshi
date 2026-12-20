@@ -26,6 +26,8 @@
  *   29-道韵失效.csv、30-道韵最初出处待补.csv （由 npm run audio:check 生成，只登记）
  *   31-名经简介草稿.csv （人工整理，只登记）名经的简介与异名草稿，核定后由 npm run catalog:drafts 写进 data/title-alts.json
  *   34-缺段.csv         （人工整理，只登记）成段、成面的缺文：底本缺叶、漏拍、源文漏录
+ *   35-药地炮庄眉批疑漏.csv （人工整理，只登记）《药地炮庄》书影有眉批、录文疑漏的页
+ *   36-南华真经副墨经文疑脱.csv （人工整理，只登记）《副墨》所录《庄子》经文比通行本少字的地方
  * CSV 带 BOM，可直接用 Excel 打开。导入新数据后重跑即可更新。
  */
 import Database from 'better-sqlite3';
@@ -200,11 +202,24 @@ const noGlyph = [...ids.keys()].filter((k) => !glyphOf.has(k));
 const noGlyphOcc = noGlyph.reduce((a, k) => a + ids.get(k)!.n, 0);
 
 /* ---------- 4. 外字（源文件中的实体与私用区字符） ---------- */
+// 漢籍リポジトリ的经：转换时取 <md:> 与底本同版本的 <pb:>（涵芬楼 HFL、四库 WYG、四部丛刊 SBCK，见 kanripo/lib.ts）
+const PG_EDITIONS = new Set(['HFL', 'WYG', 'SBCK']);
+interface KrPageInfo { base: string; has: boolean; hasHfl: boolean; bodyTags: Set<string> }
+const krPageInfo = new Map<string, KrPageInfo>();
 const outer: (string | number)[][] = [];
 if (fs.existsSync(repoDir))
-  for (const r of fs.readdirSync(repoDir).filter((r) => r.startsWith('KR5')).sort())
+  for (const r of fs.readdirSync(repoDir).filter((r) => r.startsWith('KR5')).sort()) {
+    const pinfo: KrPageInfo = { base: '', has: false, hasHfl: false, bodyTags: new Set() };
     for (const f of fs.readdirSync(path.join(repoDir, r)).filter((f) => f.endsWith('.txt')).sort()) {
       const s = fs.readFileSync(path.join(repoDir, r, f), 'utf8');
+      pinfo.base ||= s.match(/^#\+(?:PROPERTY:\s*)?BASEEDITION:?\s+(\S+)/m)?.[1] ?? '';
+      const body = s.replace(/^#\+.*$/gm, '');
+      for (const pm of body.matchAll(/<(md|pb):KR5\w+?_([A-Z0-9-]+)_/gi)) {
+        const ed = pm[2].toUpperCase();
+        pinfo.bodyTags.add(`${pm[1].toLowerCase()}:${ed}`);
+        if (ed === 'HFL') pinfo.hasHfl = true;
+      }
+      if (body.includes('<md:') || (pinfo.base && PG_EDITIONS.has(pinfo.base) && body.includes(`_${pinfo.base}_`))) pinfo.has = true;
       const site = siteByKr.get(r);
       const juan = Number(f.match(/_(\d+)\.txt$/)?.[1] ?? 0);
       for (const m of s.matchAll(/&(KR\d+);|[-\u{F0000}-\u{FFFFD}\u{100000}-\u{10FFFD}]/gu)) {
@@ -215,6 +230,8 @@ if (fs.existsSync(repoDir))
         outer.push([code, r, f, site?.id ?? '', site ? url(site.id, juan || undefined) : '', ctx]);
       }
     }
+    krPageInfo.set(r.toLowerCase(), pinfo);
+  }
 const n4 = csv('4-外字.csv', ['代码', 'KR 编号', '源文件', '本站编号', '本站网址', '源文件上下文（【】为该字）'], outer);
 
 /* ---------- 5. 缺字 ---------- */
@@ -1091,25 +1108,22 @@ const errDone = errRows.filter((r) => String(r[15] ?? '').trim()).length;
 const errRow = `| [${ERR_FILE}](${ERR_FILE}) | ${errRows.length - errDone}（已处理 ${errDone}）${errFresh ? '' : '（这次没取回线上勘误库，照旧）'} | 读者在网站上免登录提交的勘误，每条一行（线上 \`errata.db\`，先运行 \`deploy/errata-pull.ps1\` 取回，再 \`npm run gaps\`）。「上下文」是读者划词时前后各约 25 字，【】标的是所选原文；读者改过原文片段的没有上下文。称呼与联系方式不写进清单（站上承诺不公开），要致谢或列入贡献者时去 Telegram 消息里看 | 打开网址、对照底本核实：确有错漏的改正录文（自行整理的经改整理稿，漢籍リポジトリ的经加进转换时的改字表），重新导入那部经，「处理（填）」写「已改」；底本原本如此或可两存的写「不改」，在「备注（填）」写依据。重跑时已填的保留，已处理的排到表末 |\n`;
 
 /* ---------- 26. 无叶码的经：正文里一个 [页:] 也没有，书影无法按叶自动对上 ---------- */
-// 漢籍リポジトリ的经：转换时取 <md:> 与底本同版本的 <pb:>（涵芬楼 HFL、四库 WYG、四部丛刊 SBCK，见 kanripo/lib.ts）
 const PG_FILE = '26-无叶码经.csv';
-const PG_EDITIONS = new Set(['HFL', 'WYG', 'SBCK']);
 const baseName = (code: string) => ({ 'CK-KZ': '重刊道藏辑要（CK-KZ）', CHANT: 'CHANT 电子文本', tls: 'TLS 电子文本' } as Record<string, string>)[code] ?? code;
 const pgDo = keepFilled(PG_FILE, '处理（填）');
 const volCount = new Map<string, number>();
 for (const v of vols) volCount.set(v.text_id, (volCount.get(v.text_id) ?? 0) + 1);
-/** 源文件的底本代号与有没有底本叶码 */
-const srcPages = (kr: string): { base: string; has: boolean } | null => {
-  const dir = path.join(repoDir, kr);
-  if (!fs.existsSync(dir)) return null;
-  let base = '';
-  let has = false;
-  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.txt'))) {
-    const s = fs.readFileSync(path.join(dir, f), 'utf8');
-    base ||= s.match(/^#\+(?:PROPERTY:\s*)?BASEEDITION:?\s+(\S+)/m)?.[1] ?? '';
-    if (s.includes('<md:') || (base && PG_EDITIONS.has(base) && s.includes(`_${base}_`))) has = true;
-  }
-  return { base, has };
+/** 源文件的底本代号与页码标记情况（第 4 项遍历时已采集） */
+const srcPages = (kr: string): { base: string; has: boolean; hasHfl: boolean; bodyTags: string[] } | null => {
+  const info = krPageInfo.get(kr.toLowerCase());
+  return info ? { base: info.base, has: info.has, hasHfl: info.hasHfl, bodyTags: [...info.bodyTags].sort() } : null;
+};
+/** 文件头标 HFL 但正文不含涵芬楼叶码（如 KR5c0091、KR5c0121 实为 WYG/CK-KZ，或 KR5g0071、KR5h0044 实为 SBCK） */
+const hflMissing = (t: TextRow): boolean => {
+  const kr = krOf(t);
+  if (!kr || !fromKanripo(t)) return false;
+  const sp = srcPages(kr);
+  return !!sp && sp.base === 'HFL' && !sp.hasHfl;
 };
 // npm run scans:build 生成的：三家本书影对不上的卷
 const SJB_FILE = '27-三家本书影待对.csv';
@@ -1134,7 +1148,7 @@ const proofRow = (() => {
   return `| [${PROOF_FILE}](${PROOF_FILE}) | ${open.length}（⬤ ${kind('⬤')}、[缺] ${kind('[缺]')}、□ ${kind('□')}；已填 ${filled}，其中「不辨」${unread}；已改 ${rows.length - open.length}） | 漢籍リポジトリ的经里、所在那一面有三家本书影的缺字，每处一行（由 \`npm run proof:build\` 生成）：⬤ 录入时未识别的字，[缺] 外字与转换不了的组字式，□ 原文缺字（三家本与漢籍リポジトリ所据是同一底本，多半也是空的，但也有印得出的）。「行」「字」是在源文件里查到的底本行款位置（源文件每行即底本一行；查不到的 ${noLine} 处只能看整面）。没有书影的缺字（如《道藏辑要》各经、《易林》的 ⬤）不在此表，见第 5 项 | 开发服务器上打开 \`/proof\`（\`npm run dev\`）：左边是这一面的书影、框出大致位置，右边是这一面的录文与上下文，认出的字填进「改为」回车即存进本表；看不清选「不辨」，原是圈号等选「非缺字」，□ 在书影上也是空的选「原书亦缺」。填好后 \`npm run proof:apply\` 改进库里那几卷与 \`.kanripo/data-punct\`、\`.kanripo/data\` 的同一卷，改过的行标「已改」留在表末。填「不辨」的是三家本上也看不清的，要另查《中华道藏》（「《中华道藏》位置」列）、涵芬楼原本或其他版本，查到后把字改填进「改为」再跑 proof:apply。重跑时已填的保留 |\n`;
 })();
 const pgRows = texts
-  .filter((t) => !pagedTexts.has(t.id))
+  .filter((t) => !pagedTexts.has(t.id) || hflMissing(t))
   .sort((a, b) => Number(!a.dz_no) - Number(!b.dz_no) || (a.dz_no ?? 0) - (b.dz_no ?? 0) || a.id.localeCompare(b.id))
   .map((t) => {
     const kr = krOf(t);
@@ -1146,16 +1160,20 @@ const pgRows = texts
       ? '不是取自漢籍リポジトリ（自行整理、网上或 OCR 来的录文），录文里没有标原书页'
       : !sp
         ? '源文件不在本地'
-        : sp.has
-          ? '源文件有底本叶码，本站没取到（转换有误，交给 Claude 查）'
-          : sp.base && !PG_EDITIONS.has(sp.base)
-            ? `底本 ${baseName(sp.base)}，源文件只有涵芬楼、四库、四部丛刊本以外的页码或没有页码，转换时不取`
-            : `源文件没有底本叶码（底本 ${sp.base || '未注明'}）`;
+        : sp.base === 'HFL' && !sp.hasHfl
+          ? sp.bodyTags.length
+            ? `文件头标 HFL，但正文无涵芬楼叶码（实际只有 ${sp.bodyTags.join('、')}），三家本书影无法按叶自动对上`
+            : '源文件没有底本叶码（底本 HFL）'
+          : sp.has
+            ? '源文件有底本叶码，本站没取到（转换有误，交给 Claude 查）'
+            : sp.base && !PG_EDITIONS.has(sp.base)
+              ? `底本 ${baseName(sp.base)}，源文件只有涵芬楼、四库、四部丛刊本以外的页码或没有页码，转换时不取`
+              : `源文件没有底本叶码（底本 ${sp.base || '未注明'}）`;
     return [t.id, t.title_s, dzOf(t), t.bu ?? t.collection, volCount.get(t.id) ?? 0, (JSON.parse(t.source) as { base_edition?: string }).base_edition ?? '', kr ?? '', url(t.id), zhdzOf(t), reason, pgDo.get(t.id) ?? ''];
   });
 const n26 = csv(PG_FILE, ['本站编号', '经名', 'DZ 编号', '部', '卷数', '底本', 'KR 编号', '网址', '《中华道藏》位置', '原因', '处理（填）'], pgRows);
 const n26Dz = pgRows.filter((r) => r[2]).length;
-const pgRow = `| [${PG_FILE}](${PG_FILE}) | ${n26}（其中有 DZ 编号的 ${n26Dz}） | 正文里一处底本叶码（\`[页:…]\`，阅读页「叶码」按钮显示的小字）也没有的经，将来的书影没法按叶自动对上。漢籍リポジトリ的经转换时取底本页码（涵芬楼、四库、四部丛刊本）；自行整理的经按整理稿影像的页序标 \`[页:N]\`。「原因」说明为什么没有 | 有 DZ 编号的经要在涵芬楼本 / 三家本里找到起讫页，做书影时按页另对；不打算配书影的在「处理（填）」写「不配」。重跑时已填的保留 |\n`;
+const pgRow = `| [${PG_FILE}](${PG_FILE}) | ${n26}（其中有 DZ 编号的 ${n26Dz}） | 正文里一处底本叶码（\`[页:…]\`，阅读页「叶码」按钮显示的小字）也没有，或文件头标 HFL 但正文只有四库 / 四部丛刊等他本叶码、没有涵芬楼叶码的经，书影无法按叶自动对上。漢籍リポジトリ的经转换时取底本页码（涵芬楼、四库、四部丛刊本）；自行整理的经按整理稿影像的页序标 \`[页:N]\`。「原因」说明为什么没有 | 有 DZ 编号的经要在涵芬楼本 / 三家本里找到起讫页，做书影时按页另对；不打算配书影的在「处理（填）」写「不配」。重跑时已填的保留 |\n`;
 
 // 道韵：28 人工整理；29、30 由 npm run audio:check 生成，这里只登记
 const AU_LIST = '28-道韵曲目待补.csv';
@@ -1214,6 +1232,61 @@ const spanRow = spanRows
     })()
   : '';
 
+// 《药地炮庄》漏录的眉批：人工整理，只登记
+const BROW_GAPS = '35-药地炮庄眉批疑漏.csv';
+const browRows = auCount(BROW_GAPS);
+const browRow = browRows
+  ? (() => {
+      const iFill = readCsvRecords(path.join(OUT, BROW_GAPS)).head.indexOf('眉批补文（填）');
+      const done = browRows.filter((r) => (r[iFill] ?? '').trim()).length;
+      return `| ↳ [${BROW_GAPS}](${BROW_GAPS}) | ${browRows.length}（已补 ${done}） | 《药地炮庄》（OT0168）卷之二至卷之九里，书影上栏有眉批、录文字数却只够正文的页（按书影墨迹与录文字数筛出，不由 \`npm run gaps\` 生成）。抽看 12 页，约两成是底本上栏整栏划去、本来无字的，不算缺；没列进来的页也可能漏录一部分 | 打开网址对照书影上栏，把眉批照录进「眉批补文（填）」；上栏划去无字的在「备注（填）」写「无眉批」 |\n`;
+    })()
+  : '';
+
+// 《南华真经副墨》经文疑脱：人工整理，只登记
+const FUMO_GAPS = '36-南华真经副墨经文疑脱.csv';
+const fumoRows = auCount(FUMO_GAPS);
+const fumoRow = fumoRows
+  ? (() => {
+      const iFill = readCsvRecords(path.join(OUT, FUMO_GAPS)).head.indexOf('补文（填）');
+      const done = fumoRows.filter((r) => (r[iFill] ?? '').trim()).length;
+      return `| ↳ [${FUMO_GAPS}](${FUMO_GAPS}) | ${fumoRows.length}（已补 ${done}） | 《南华真经副墨》（OT0176）所录《庄子》经文比通行本连少两字以上的地方（逐段比对得出，不由 \`npm run gaps\` 生成）。维基文库录文如此，多半是录入脱字，也可能陆西星所据的本子本来就没有；最长的一处在《庚桑楚》，缺 140 字；只少一字的没有列 | 查明刻本影印：原书有的，把脱字填进「补文（填）」；原书就没有的，在「备注（填）」写「原书如此」 |\n`;
+    })()
+  : '';
+
+// 漢籍リポジトリ源文误拼他经 / 漏录前叶：人工核对三家本书影后登记
+const MISPACK_GAPS = '37-源文误拼他经.csv';
+const mispackRows = auCount(MISPACK_GAPS);
+const mispackRow = mispackRows
+  ? (() => {
+      const iFill = readCsvRecords(path.join(OUT, MISPACK_GAPS)).head.indexOf('处理（填）');
+      const done = mispackRows.filter((r) => (r[iFill] ?? '').trim()).length;
+      return `| [${MISPACK_GAPS}](${MISPACK_GAPS}) | ${mispackRows.length}（已处理 ${done}） | 2026-12-20 核对 \`27-三家本书影待对.csv\` 时发现的漢籍リポジトリ源文误拼他经条目（人工整理，不由 \`npm run gaps\` 生成）：\`DZ0286\`、\`DZ0825\` 前段混入他经，\`DZ0014\`、\`DZ0582\`、\`DZ0815\` 卷十后段混入他经，\`DZ1052\` 误拼《华阳陶隐居集》两卷（均已裁切重编并同步 \`sjb-slices.json\`）；\`KR5C0094\` 复核勘误，原库已含 0-36a「釋音」18 条注音，已通过 \`sjb-slices.json\` 与 \`sjb-anchors.tsv\` 升级为 \`exact: true\` | —（已全部处理） |\n`;
+    })()
+  : '';
+
+// 本轮检索《重刊道藏辑要》28 集 PDF 与浙大四库包后仍未收的书影缺口：人工整理登记
+const SCAN_MISS_GAPS = '38-书影暂缺经.csv';
+const scanMissRows = auCount(SCAN_MISS_GAPS);
+const scanMissRow = scanMissRows
+  ? (() => {
+      const iFill = readCsvRecords(path.join(OUT, SCAN_MISS_GAPS)).head.indexOf('处理（填）');
+      const done = scanMissRows.filter((r) => (r[iFill] ?? '').trim()).length;
+      return `| [${SCAN_MISS_GAPS}](${SCAN_MISS_GAPS}) | ${scanMissRows.length}（已处理 ${done}） | 2026-12-20 批量配齐 \`重刊道藏辑要\` 与 \`WYG\` 四库书影后仍暂缺公开影像的经（人工整理，不由 \`npm run gaps\` 生成）：11 部 \`KR5I*\` 未见于 1906 重刊 28 集 PDF、18 部 \`ZW*\` 辑要底本经不在主目、7 部 \`WYG\` 四库经未见于浙大 \`060*.cn\` | 另寻续刻本、单行刊本或他馆文渊阁四库扫描本后接入 \`build.py\`，并在「处理（填）」登记 |\n`;
+    })()
+  : '';
+
+// 已有书影但 exact: false、尚无逐页/逐面原文跟随高亮的经：人工整理登记
+const SCAN_UNEXACT_GAPS = '39-书影未逐叶高亮.csv';
+const scanUnexactRows = auCount(SCAN_UNEXACT_GAPS);
+const scanUnexactRow = scanUnexactRows
+  ? (() => {
+      const iFill = readCsvRecords(path.join(OUT, SCAN_UNEXACT_GAPS)).head.indexOf('处理（填）');
+      const done = scanUnexactRows.filter((r) => (r[iFill] ?? '').trim()).length;
+      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 2026-12-20 升级 101 部（98 部 \`KR5I*\` + 改配浙大 \`WYG\` 的 \`DZ0704\`/\`DZ0730\` + 修正切片后的 \`KR5C0094\`）为 \`exact: true\` 后，\`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐面原文跟随高亮的书影（人工整理，不由 \`npm run gaps\` 生成）：含本轮剩余 2 部无锚点经（\`ZW0025\`、\`ZW0275\`）与原有 8 部自录经（仅章节开头记部分 \`[页:]\`）。另注：已升级的 98 部 \`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | 逐部补标逐页 \`[页:]\` 锚点后重跑 \`scans:build\` 升级 \`exact: true\`，并在「处理（填）」登记 |\n`;
+    })()
+  : '';
+
 // 人工整理的审核报告（不由本脚本生成），只登记
 const ERA_REPORT = '9-时代存疑审核报告.md';
 const eraReportRow = fs.existsSync(path.join(OUT, ERA_REPORT))
@@ -1245,7 +1318,7 @@ ${glyphRows}${cxRow}| [4-外字.csv](4-外字.csv) | ${n4} | 源文件中的外�
 | [5-缺字.csv](5-缺字.csv) | ${n5} 卷 | 缺字：□ ${boxes} 处（原文缺字，${kindTexts[0].size} 部）；⬤ ${dots} 处（录入时未能识别的字，${kindTexts[1].size} 部）；[缺] ${ques} 处（录不进来的字，多为外字、私用区字符与转换不了的组字式，见第 4 项与无法转换清单；${kindTexts[2].size} 部） | ⬤ 多可对照影印本认出；□ 多为底本本身漫漶，需对照其他版本（如《中华道藏》、藏外刊本）补正，并在校记中注明出处 |
 ${selfRow}${shRow}${lrRow}| [9-时代不详.csv](9-时代不详.csv) | ${n9 - n9Done}${n9Done ? `（另有已填、导入后已改正的 ${n9Done} 部留在表末）` : ''}${shidian.length ? `（识典书目有朝代的 ${n9Hint}，可作「建议时代」的 ${eraRows.filter((r) => r[9]).length}，其中存疑 ${n9Doubt}）` : ''} | 目录没写时代、撰者也没有朝代的经（检索的「朝代」筛选里归入「不详」）。「朝代（识典）」起各列取自识典古籍书目，见说明 | 据《道藏通考》《中华道藏》提要等查成书时代，填「时代（填）」（如「唐」「北宋」）；托名、说法不一等给读者的话填「时代说明（填）」（经目信息页显示在朝代下面）。「建议时代」「建议说明」据识典书目按规则生成，2026-12-04 已全部照抄进两个「填」列并导入，可逐条改。填好后重新导入那部经（\`npm run import -- .kanripo/data --only 编号\`；自行整理的经导入 \`data\`）即改正；已改正的行标「已改正」，不要删 |
 ${n10 === null ? '' : `| [10-识典书目未收.csv](10-识典书目未收.csv) | ${n10}（未收 ${n10By((r) => r.verdict === '未收')}；有相近的经、待核 ${n10By((r) => r.verdict !== '未收')}） | 识典古籍「道教部」书目（项目负责人整理，\`docs/gaps/file/道教部书目\`）中有、本站没有的书，同名的合成一行。按出处排：中华续道藏 ${n10By((r) => r.src === '中华续道藏')}、藏外道书 ${n10By((r) => r.src === '藏外道书')}、其他 ${n10By((r) => r.src === '其他')}、敦煌吐鲁番写本 ${n10By((r) => r.src === '敦煌吐鲁番写本')} | 「判断」不是「未收」的先看「本站相近的经」，确是同一部的在「处理（填）」填「已收」；要收的找底本按数据规范整理导入，填「待收」或「不收」。重跑时已填的保留 |
-`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${proofRow}${auRows}${sumRow}${djyRow}${spanRow}
+`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${proofRow}${auRows}${sumRow}${djyRow}${spanRow}${browRow}${fumoRow}${mispackRow}${scanMissRow}${scanUnexactRow}
 说明
 ${shidian.length ? `- 识典古籍书目共 ${shidian.length} 条，本站已收的 ${shidianCovered} 条（DZ 编号相同，或经名相同；《道藏》的另一份目录、《道藏辑要》经名相近的也算，本站 DZ 1–1487 俱全，对不上的只是写法不同）。
   出处是据识典编号的前缀推断的：DZ《道藏》，LSDZ 等《道藏》的另一份目录，JYH、JYJ《道藏辑要》，ZWDS 藏外道书，ZHXDZ 中华续道藏，PC 与 Or.、LM、Дх 敦煌吐鲁番写本。

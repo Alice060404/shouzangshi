@@ -1,0 +1,40 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0173",
+  "title": "莊子通",
+  "title_alt": [
+    "庄子通",
+    "船山莊子通",
+    "王夫之莊子通"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "王夫之",
+      "role": "撰",
+      "dynasty": "明末清初"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "modern",
+  "summary": "明末清初思想家王夫之（1619—1692，号船山、南岳卖姜翁）撰，收入《船山遗书》。作者己未（1679）避兵楂林山中，借《庄子》各篇以通君子之道，含自叙及《逍遥游》至《天下》二十九篇短论（王氏于《天下》明言「《让王》四篇，赝书也，鄙倍不可通」，故删而不论）。与站内明·沈一贯《庄子通》（OT0172）非同一书。",
+  "volumes": [
+    {
+      "juan_no": 0,
+      "title": "敘"
+    },
+    {
+      "juan_no": 1,
+      "title": "莊子通（二十九篇）"
+    }
+  ],
+  "source": {
+    "base_edition": "清同治刻《船山遺書》本（己未 1679 自敘）",
+    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E8%88%B9%E5%B1%B1%E9%81%BA%E6%9B%B8%2F%E8%8E%8A%E5%AD%90%E9%80%9A",
+    "license": "CC-BY-SA-4.0",
+    "notes": "维基文库版本参考 rev.2639968（2026-12-20 拉取）；本站修改：据 MediaWiki 标题转为 [题:...]，删去页眉与分类；订正 5 处明显错字（胠簧→胠篋、覷伯玉→蘧伯玉、哀騁它→哀駘它、宋釓→宋銒、田鈰→田駢）。"
+  }
+}

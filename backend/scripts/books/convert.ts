@@ -20,7 +20,7 @@ import { coarseEra, mapEntry, parseCatalog, type CatalogEntry } from '../kanripo
 import { csvCell } from '../glyphs/csv.js';
 import { readCsvRecords } from '../glyphs/recognized.js';
 import { eraAdvice, eraOf, sourceOf, type ShidianBook } from '../catalog/shidian.js';
-import { BOOKS, convertBook, formatCredits, parseAuthors, type Book, type BookConfig, type Credit } from './lib.js';
+import { BOOKS, convertBook, formatCredits, fixAuthorText, parseAuthors, type Book, type BookConfig, type Credit } from './lib.js';
 import { assignIds, describeVolumes, detectPunctuation, formatIdTable, parseIdTable, parseVolumeOverride, planVolumes } from './shidian.js';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -69,7 +69,8 @@ interface Meta {
 /** 写一部经；6、8 两份清单的行一并记下 */
 function writeBook(dirName: string, book: Book, cfg: BookConfig, meta: Omit<Meta, 'notes' | 'punctuation'> & { punctuation?: string; notes: (others: string[], credits: Credit[]) => string[] }) {
   const { volumes, gaps, headings, dropped, credits } = convertBook(book, cfg);
-  const { authors, others } = parseAuthors(book.authorText ?? '', toS);
+  const authorFix = fixAuthorText(book.authorText);
+  const { authors, others } = parseAuthors(authorFix.text, toS);
   const edition = toS(book.edition ?? '').trim() || '不详';
   const textJson = {
     id: meta.id,
@@ -89,7 +90,7 @@ function writeBook(dirName: string, book: Book, cfg: BookConfig, meta: Omit<Meta
       digital: '项目负责人自行录入校对（据原书影像）',
       // 项目负责人定（2026-12-05）：本站录入的经文与取自漢籍リポジトリ的一样，以 CC BY-SA 4.0 提供；是否本站录入看 digital
       license: 'CC-BY-SA-4.0',
-      notes: meta.notes(others, credits).join('；'),
+      notes: [...meta.notes(others, credits), ...(authorFix.note ? [authorFix.note] : [])].join('；'),
     },
   };
   const dir = path.join(outDir, meta.id);
@@ -235,8 +236,9 @@ if (!flag('--no-shidian') && fs.existsSync(LIST10)) {
     const cat = catalog.get(code) ?? row.codes.map((c) => catalog.get(c)).find(Boolean);
     const collection = id.startsWith('ZW') ? '藏外道书' : '其他';
     const advice = cat ? eraAdvice([cat], collection) : undefined;
-    const { authors } = parseAuthors(book.authorText ?? '', toS);
-    const dynasty = advice?.hint || eraOf(authors[0]?.dynasty ?? '') || coarseEra(book.authorText?.match(/\[([^\]]+)\]/)?.[1] ?? '') || '不详';
+    const authorFix = fixAuthorText(book.authorText);
+    const { authors } = parseAuthors(authorFix.text, toS);
+    const dynasty = (!authorFix.note && advice?.hint) || eraOf(authors[0]?.dynasty ?? '') || coarseEra(book.authorText?.match(/\[([^\]]+)\]/)?.[1] ?? '') || '不详';
     const alt = [...new Set([cat?.displayName, cat && toS(cat.bookName), toS(row.name)].filter((x): x is string => !!x && x !== title))];
     const sources = [...new Set(row.codes.map((c) => sourceOf({ bookId: c, bookName: row.name })))];
     writeBook(dir, book, { volumes, mode: 'shidian', toS }, {
@@ -250,7 +252,7 @@ if (!flag('--no-shidian') && fs.existsSync(LIST10)) {
       punctuation: detectPunctuation(book),
       notes: (others, credits) => [
         `识典编号 ${row.codes.join('、')}（出处据编号推断：${sources.join('、')}）`,
-        ...(advice?.note ? [`时代：${advice.note}`] : []),
+        ...(advice?.note && !authorFix.note ? [`时代：${advice.note}`] : []),
         ...(others.length ? [`另有 ${others.join('、')}`] : []),
         '项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序',
         ...(credits.length ? [`校录责任人（整理稿各节末所署，转换时移出正文）：${formatCredits(credits)}`] : []),

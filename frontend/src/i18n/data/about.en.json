@@ -18,7 +18,7 @@
             {"h": "Entered by this site"},
             {"p": "About 380 texts were transcribed, punctuated and proofread by the site’s maintainer from images of the original books: the 8 texts of the _Daozang_ for which the Kanseki Repository has no full text (such as the _Tianyinzi_ 天隐子), the texts in the _Zangwai daoshu_ 藏外道书 (numbers beginning with ZW), and texts from the _Zhonghua xu Daozang_ 中华续道藏, Dunhuang manuscripts, ritual manuals from the Qing dynasty onward and others (numbers beginning with OT)."},
             {"h": "Other sources"},
-            {"p": "About 45 more come from the [Chinese Wikisource](https://zh.wikisource.org/), public-domain scans on the Internet Archive and texts circulating online, edited and proofread by this site."},
+            {"p": "About 75 more come from the [Chinese Wikisource](https://zh.wikisource.org/), public-domain scans on the Internet Archive and texts circulating online, edited and proofread by this site."},
             {"p": "For the base edition of each text and how it was entered, see “Source” on its text information page and “Base edition” at the end of each juan."}
           ]
         },
@@ -150,10 +150,10 @@
             {"p": "For texts with images of the original book, “Scans” appears in the reading toolbar, so you can read alongside the original."},
             {
               "ul": [
-                "the 8 texts entered by this site and Wei Yuan’s _Laozi benyi_ 老子本义 use the images of the books they were transcribed from; the texts of the _Zhengtong Daozang_ use scans of the Sanjiaben _Daozang_ 三家本道藏 (a reduced reprint of the Hanfenlou edition), matched leaf by leaf to the folio numbers of the text;",
+                "the 8 texts entered by this site, and books transcribed from facsimiles such as _Laozi benyi_ 老子本义, _Zhuangzi jijie_ 庄子集解 and _Yaodi pao Zhuang_ 药地炮庄, use the images of the books they were transcribed from; texts of the _Zhengtong Daozang_ mainly use scans of the Sanjiaben _Daozang_ 三家本道藏 (a reduced reprint of the Hanfenlou edition), while texts of the _Daozang jiyao_ and certain other works use the _Chongkan Daozang jiyao_ 重刊道藏辑要, Zhejiang University Library’s _Wenyuange Siku Quanshu_ 文渊阁四库全书 and the National Diet Library’s _Baiyunguan zhi_ 白云观志, with the vast majority matched leaf by leaf to the folio numbers of the text;",
                 "the scans turn with your reading position; select a sentence and click “View scan” to turn to the side it is on; the link button above the scans copies the address of that leaf;",
                 "click an image for full screen: zoom with the wheel, two fingers or a double-click, and drag to move; on the keyboard ← is the next page and → the previous (old books turn from right to left), and Esc closes;",
-                "some juan have no scans yet (the position could not be matched, or the scan is missing or damaged); page numbers for the 8 texts entered by this site are estimates, marked ≈; scans are not saved for offline reading and cannot be seen without a connection."
+                "some juan have no scans yet (the position could not be matched, or the scan is missing or damaged); page numbers for the 8 texts entered by this site, as well as the _Zhong Lü erxian chuandao ji_ 钟吕二仙传道集 and _Baiyunguan zhi_ 白云观志, are not yet marked page by page and are estimates, marked ≈; scans are not saved for offline reading and cannot be seen without a connection."
               ]
             }
           ]
@@ -342,6 +342,15 @@
     }
   ],
   "changelog": [
+    ["2026-12-20", [
+        "Added scans from the _Chongkan Daozang jiyao_ 重刊道藏辑要, parts of the _Wenyuange Siku Quanshu_ 文渊阁四库全书, the _Baiyunguan zhi_ 白云观志 and the _Zhong Lü erxian chuandao ji_ 钟吕二仙传道集, most of which follow and highlight the text leaf by leaf",
+        "Removed mis-merged duplicate passages from other texts in _Taishang dengzhen sanjiao lingying jing_ 太上登真三矫灵应经, _Yanling xiansheng ji xinjiu fuqi jing_ 延陵先生集新旧服气经, _Gaoshang yuhuang taixi jing_ 高上玉皇胎息经, _Kuigang liusuo mifa_ 魁罡六锁秘法 and juan 10 of _Beiji zhenwu puci dushi fachan_ 北极真武普慈度世法忏, adding Sanjiaben scans for the first two and aligning the scans of _Daode zhenjing jizhu shiyin_ 道德真经集注释音 leaf by leaf",
+        "_Zongxuan xiansheng xuangang lun_ 宗玄先生玄纲论 (DZ1052) is now a single juan after removing the mis-merged text of the _Huayang Tao Yinju ji_ 华阳陶隐居集, which already stands separately as DZ1050",
+        "Added 9 books with page-by-page scans of the originals, none yet punctuated: _Zhuangzi jijie_ 庄子集解 by Wang Xianqian, _Laozi jijie_ 老子集解 by Xue Hui, _Guanyinzi chanxuan_ 关尹子阐玄 by Du Daojian, the _Liezi_ 列子 with Lu Zhongyuan’s commentary, _Yaodi pao Zhuang_ 药地炮庄 by Fang Yizhi, _Zhuangzi tongyi_ 庄子通义 by Zhu Dezhi, _Nanhua fafu_ 南华发覆 by Xingtong, _Nanhua zhenjing pangzhu_ 南华真经旁注 by Fang Xuming and _Zhuangzi tong_ 庄子通 by Shen Yiguan",
+        "Of these, _Guanyinzi chanxuan_ 关尹子阐玄 and _Yaodi pao Zhuang_ 药地炮庄 are drafts with many misread characters, and most of the small notes between the lines of _Nanhua zhenjing pangzhu_ 南华真经旁注 and _Zhuangzi tongyi_ 庄子通义 are not yet transcribed; please read them alongside the scans",
+        "Added _Zhuangzi tong_ 庄子通 by Wang Fuzhi, _Guwen Cantong qi jijie_ 古文参同契集解 by Jiang Yibiao, _Zhuangzi neipian zhu_ 庄子内篇注 by Hanshan and _Nanhua zhenjing fumo_ 南华真经副墨 by Lu Xixing",
+        "Corrected the authors of _Nanhua jing yinran_ 南华经因然 (Wu Boyu 吴伯与, Ming), _Nanhua benyi_ 南华本义 and its appendix (Chen Zhian 陈治安, Ming), _Taishang daodejing jiangyi_ 太上道德经讲义 (Song Changxing 宋常星, Qing), and _Changchun daojiao yuanliu_ 长春道教源流 and _Fushan zhi_ 浮山志 (Chen Minggui 陈铭珪, Qing)"
+    ]],
     ["2026-12-19", [
         "Added _Laozi benyi_ 老子本义 by Wei Yuan 魏源 of the Qing, not yet punctuated, with page-by-page scans of the original book",
         "Corrected over 140 transcription errors checked against the scans and context, most of them 衁 misread for 宁",

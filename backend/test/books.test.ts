@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { convertBook, formatCredits, parseAuthors, type Book } from '../scripts/books/lib.js';
+import { convertBook, fixAuthorText, formatCredits, parseAuthors, type Book } from '../scripts/books/lib.js';
 import { assignIds, describeVolumes, isJuanTitle, juanNumber, detectPunctuation, formatIdTable, parseIdTable, parseVolumeOverride, planVolumes } from '../scripts/books/shidian.js';
 import { htmlToSpecLines } from '../scripts/wikisource/lib.js';
 
@@ -78,6 +78,16 @@ describe('自行整理的经文转换', () => {
 
   it('章节没有分到卷里时报错', () => {
     assert.throws(() => convertBook(book, { kr: 'KR5a0000', volumes: [{ juan: 1, chapters: [2] }] }), /没有分到卷里/);
+  });
+
+  it('识典书目拆错的撰者据书内署名改正，别的不动', () => {
+    const toS = (s: string) => s.replace('吳', '吴').replace('與', '与').replace('陳', '陈').replace('銘', '铭');
+    const of = (t: string) => parseAuthors(fixAuthorText(t).text, toS).authors;
+    assert.deepEqual(of('[吴] 明伯與 撰'), [{ name: '吴伯与', role: '撰', dynasty: '明' }]);
+    assert.deepEqual(of('[南朝陈] 明治安 撰'), [{ name: '陈治安', role: '撰', dynasty: '明' }]);
+    assert.deepEqual(of('[南朝宋] 清常星 撰'), [{ name: '宋常星', role: '撰', dynasty: '清' }]);
+    assert.deepEqual(of('[南朝陈] 清銘珪 撰'), [{ name: '陈铭珪', role: '撰', dynasty: '清' }]);
+    assert.equal(fixAuthorText('[清] 劉一明 撰').note, undefined);
   });
 
   it('撰者：转简体、角色归入数据规范的几种，「序」另列，佚名不列', () => {

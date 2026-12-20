@@ -340,6 +340,20 @@ export function convertBook(
 
 const ROLE: Record<string, string> = { 撰: '撰', 注: '注', 註: '注', 疏: '疏', 述: '述', 集: '集', 編: '编', 编: '编', 校: '校', 傳: '传', 传: '传' };
 
+/**
+ * 识典书目拆错的撰者：「明·吳伯與」误拆成朝代「吳」、姓名「明伯與」。据书内署名逐条改正，键为整理稿原文；
+ * 书目的朝代也跟着错了，改正过的书时代以改正后的撰者朝代为准。
+ */
+const AUTHOR_FIXES: Record<string, { text: string; note: string }> = {
+  '[吴] 明伯與 撰': { text: '[明] 吳伯與 撰', note: '撰者据各卷卷端「延陵吴伯与福生隅解」改正（整理稿误作「[吴] 明伯与」）' },
+  '[南朝陈] 明治安 撰': { text: '[明] 陳治安 撰', note: '撰者据《南华本义》卷三「会稽陈治安父注」、《附录》自叙署名改正（整理稿误作「[南朝陈] 明治安」）' },
+  '[南朝宋] 清常星 撰': { text: '[清] 宋常星 撰', note: '撰者据书首康熙序「元老故臣宋龙渊所注道德经讲义」改正，常星字龙渊（整理稿误作「[南朝宋] 清常星」）' },
+  '[南朝陈] 清銘珪 撰': { text: '[清] 陳銘珪 撰', note: '撰者据《长春道教源流》自序署「罗浮酥醪洞主陈教友」、卷三小传「名铭圭，字友珊，东莞人」改正（整理稿误作「[南朝陈] 清铭珪」）' },
+};
+export function fixAuthorText(authorText: string | undefined): { text: string; note?: string } {
+  return AUTHOR_FIXES[(authorText ?? '').trim()] ?? { text: authorText ?? '' };
+}
+
 /** 「[北宋] 張伯端 撰，[南宋] 翁葆光 注，[元] 陳達靈 序」→ 撰者（角色不在数据规范之列的，如「序」，另列） */
 export function parseAuthors(authorText: string, toS: (s: string) => string) {
   const authors: { name: string; role: string; dynasty?: string }[] = [];

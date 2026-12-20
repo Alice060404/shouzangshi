@@ -28,6 +28,9 @@ REPOS = ROOT / '.kanripo' / 'src' / 'repos'
 OUT = ROOT / '.scans' / 'sjb-plan.json'
 # 看影像补的、改的锚点（漢籍リポジトリ没标或标错的卷首）
 EXTRA = Path(__file__).with_name('sjb-anchors.tsv')
+# 上游誤拼他經或沿用他卷叶码的裁切/重编表（sjb_chars.py、sjb_plan.py 共用）
+SLICES_F = Path(__file__).with_name('sjb-slices.json')
+SLICES: dict[str, dict] = json.loads(SLICES_F.read_text(encoding='utf-8')) if SLICES_F.exists() else {}
 ALIGN = Path(__file__).resolve().parents[3] / '.scans' / 'sjb-align.json'
 GAPS = Path(__file__).resolve().parents[3] / 'docs' / 'gaps' / '27-三家本书影待对.csv'
 
@@ -40,7 +43,7 @@ SJB_J = re.compile(r'<pb:KR5\w+?_SJB_(\d+)-(\d\d)(\d{4})([abc])>')
 def units() -> list[dict]:
     """
     以「经 + 涵芬楼卷号」为单位（三家本按涵芬楼的卷另起一栏；漢籍リポジトリ的文件有时不按涵芬楼分卷，一个文件里有上一卷的尾巴）：
-    一部经各文件里的涵芬楼叶码按卷号归组，按卷号首次出现的先后排；每卷叶数取最大叶号。
+    一部经各文件里的涵芬楼叶码按卷号归组，按卷号首次出现的先后排；每卷叶数取最大叶号（sjb-slices.json 裁切过的卷按裁定区间算）。
     三家本锚点记在文件头（LASTPB），带卷号（如 002-010419a 的 002），对到同号的卷；LASTPB 是上一栏，本卷起于其下一栏。
     """
     out = []
@@ -55,15 +58,34 @@ def units() -> list[dict]:
             body = re.sub(r'(?m)^#\+.*$', '', raw)
             for m in HFL.finditer(body):
                 hj, leaf = int(m.group(1)), int(m.group(2))
-                j = juans.setdefault(hj, {'kr': d, 'hjuan': hj, 'file': os.path.basename(f), 'leaves': 0})
-                j['leaves'] = max(j['leaves'], leaf)
+                rule = SLICES.get(f'{d}/{hj}')
+                if rule:
+                    if rule.get('drop'):
+                        continue
+                    lo, hi = rule.get('min', 1), rule.get('max')
+                    if leaf < lo or (hi is not None and leaf > hi):
+                        continue
+                    out_hj = int(rule.get('out_hjuan', hj))
+                    out_l = (leaf - lo + int(rule['renumber'])) if 'renumber' in rule else leaf
+                    leaf_start = 1 if 'renumber' in rule else lo
+                    leaf_cnt = out_l - leaf_start + 1
+                else:
+                    out_hj, leaf_start, leaf_cnt = hj, 1, leaf
+                j = juans.setdefault(out_hj, {'kr': d, 'hjuan': out_hj, 'file': os.path.basename(f), 'leaves': 0})
+                j['leaves'] = max(j['leaves'], leaf_cnt)
+                if leaf_start > 1:
+                    j['leaf_start'] = leaf_start
                 # 卷首文件（_000）里偶有一处后面某卷的叶码（KR5c0049 的 002-035b），那一卷的次序以正文文件为准
-                if hj and j['file'].endswith('_000.txt') and not f.endswith('_000.txt'):
-                    del juans[hj]
-                    juans[hj] = {**j, 'file': os.path.basename(f)}
+                if out_hj and j['file'].endswith('_000.txt') and not f.endswith('_000.txt'):
+                    del juans[out_hj]
+                    juans[out_hj] = {**j, 'file': os.path.basename(f)}
             # LASTPB 是本卷开始之前的最后一个页码，即上一栏；本卷另起一栏，起于下一栏（第 1 册影像实测：错位 +1 时墨量与字数相关 0.7–0.96，错位 0 时近于 0）
             for m in SJB_J.finditer(raw):
-                anchors.setdefault(int(m.group(1)), [int(m.group(2)), int(m.group(3)) * 3 + 'abc'.index(m.group(4)) + 1])
+                ahj = int(m.group(1))
+                rule = SLICES.get(f'{d}/{ahj}')
+                if rule and rule.get('drop'):
+                    continue
+                anchors.setdefault(int(rule.get('out_hjuan', ahj)) if rule else ahj, [int(m.group(2)), int(m.group(3)) * 3 + 'abc'.index(m.group(4)) + 1])
         for hj, j in juans.items():
             if hj in anchors:
                 j['anchor'] = anchors[hj]

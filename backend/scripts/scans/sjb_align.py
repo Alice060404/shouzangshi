@@ -241,7 +241,8 @@ def main() -> None:
         if u['kr'] not in chars:
             chars[u['kr']] = leaf_chars(u['kr'])
         c = chars[u['kr']]
-        return {start + L - 1: c.get((u['hjuan'], L), [0, 0]) for L in range(1, u['leaves'] + 1)}
+        base = u.get('leaf_start', 1)
+        return {start + L - 1: c.get((u['hjuan'], base + L - 1), [0, 0]) for L in range(1, u['leaves'] + 1)}
 
     result = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'vols': {}, 'units': {}}
     for v in vols:

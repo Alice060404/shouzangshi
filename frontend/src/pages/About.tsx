@@ -349,7 +349,7 @@ function Changelog() {
             </time>
             <ul className="list-disc space-y-0.5 pl-5">
               {items.map((x) => (
-                <li key={x}>{x}</li>
+                <li key={x}><Inline text={x} /></li>
               ))}
             </ul>
           </li>

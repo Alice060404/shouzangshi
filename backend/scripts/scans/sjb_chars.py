@@ -6,18 +6,35 @@
 from __future__ import annotations
 
 import glob
+import json
 import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 REPOS = ROOT / '.kanripo' / 'src' / 'repos'
+SLICES_F = Path(__file__).with_name('sjb-slices.json')
+SLICES: dict[str, dict] = json.loads(SLICES_F.read_text(encoding='utf-8')) if SLICES_F.exists() else {}
 MARK = re.compile(r'<(?:md|pb):KR5\w+?_HFL_(\d+)-(\d+)([ab])>')
 HAN = re.compile(r'[㐀-鿿\U00020000-\U0003134f豈-﫿&]')
 
 
 def _count(seg: str) -> int:
     return len(HAN.findall(seg)) + seg.count('＿')
+
+
+def _map_leaf(kr: str, hj: int, leaf: int) -> tuple[int, int] | None:
+    rule = SLICES.get(f'{kr}/{hj}')
+    if not rule:
+        return hj, leaf
+    if rule.get('drop'):
+        return None
+    lo, hi = rule.get('min', 1), rule.get('max')
+    if leaf < lo or (hi is not None and leaf > hi):
+        return None
+    out_hj = int(rule.get('out_hjuan', hj))
+    out_l = (leaf - lo + int(rule['renumber'])) if 'renumber' in rule else leaf
+    return out_hj, out_l
 
 
 def leaf_chars(kr: str) -> dict[tuple[int, int], list[int]]:
@@ -32,11 +49,15 @@ def leaf_chars(kr: str) -> dict[tuple[int, int], list[int]]:
         last = 0
         for m in MARK.finditer(s):
             if cur:
-                out.setdefault(cur[:2], [0, 0])[cur[2]] += _count(s[last : m.start()])
+                mapped = _map_leaf(kr, cur[0], cur[1])
+                if mapped is not None:
+                    out.setdefault(mapped, [0, 0])[cur[2]] += _count(s[last : m.start()])
             cur = (int(m.group(1)), int(m.group(2)), 0 if m.group(3) == 'a' else 1)
             last = m.end()
         if cur:
-            out.setdefault(cur[:2], [0, 0])[cur[2]] += _count(s[last:])
+            mapped = _map_leaf(kr, cur[0], cur[1])
+            if mapped is not None:
+                out.setdefault(mapped, [0, 0])[cur[2]] += _count(s[last:])
     return out
 
 
