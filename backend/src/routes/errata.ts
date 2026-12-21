@@ -34,14 +34,14 @@ const VALID_SCOPES = new Set<ErrataScope>(['text', 'volume']);
 const VALID_SCRIPTS = new Set<ErrataScript>(['simp', 'trad']);
 const VALID_CATEGORIES = new Set<ErrataCategory>(['typo', 'glyph', 'punctuation', 'structure', 'other']);
 
-const MAX_QUOTE = 200;
-const MAX_CONTEXT = 400;
+const MAX_QUOTE = 1000;
+const MAX_CONTEXT = 1200;
 const MIN_SUGGESTION = 2;
 const MAX_SUGGESTION = 1000;
 const MAX_CONTACT = 100;
 const DEDUP_WINDOW_MS = 10 * 60_000;
 const MAX_DEDUP_KEYS = 2000;
-/** 请求体上限：各字段上限合计约 1700 字，按 JSON 转义最坏 6 字节一字、加人机验证令牌，32 KB 足够；超过的不读完就拒 */
+/** 请求体上限：各字段上限合计约 3300 字，按 JSON 转义最坏 6 字节一字约 20 KB、加人机验证令牌，32 KB 足够；超过的不读完就拒 */
 const MAX_BODY = 32 * 1024;
 
 /** 单 IP / 全站每 10 分钟的提交上限（Turnstile 才是主防线，这里只防滥刷，给校读一卷的读者留足余地） */

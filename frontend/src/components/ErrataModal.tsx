@@ -365,12 +365,12 @@ export function ErrataModal({ target, onClose }: { target: ErrataTarget | null; 
             <div>
               <label htmlFor="errata-quote" className="mb-1 flex items-center justify-between text-xs text-ink-soft">
                 <span>{t('原文片段（选填）')}</span>
-                <span className="tabular-nums">{quote.length} / 200</span>
+                <span className="tabular-nums">{quote.length} / 1000</span>
               </label>
               <textarea
                 id="errata-quote"
                 rows={2}
-                maxLength={200}
+                maxLength={1000}
                 value={quote}
                 onChange={(e) => setQuote(e.target.value)}
                 placeholder={t('可粘贴或划词带入有误的句子')}

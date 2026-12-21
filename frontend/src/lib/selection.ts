@@ -3,7 +3,7 @@
  */
 
 const BLOCK_SELECTOR = 'p, h1, h2, h3, h4, li, blockquote, section, article, div';
-const MAX_QUOTE_LEN = 200;
+const MAX_QUOTE_LEN = 1000;
 const CONTEXT_PAD = 25;
 
 /** 递归提取节点文本，兼容本站字图（.dz-gw）与组字式（.dz-ids）节点 */
@@ -50,7 +50,8 @@ export interface CapturedSelection {
 }
 
 /**
- * 读取当前在 container 内的有效选区；若选区不在容器内、为空或超过 200 字则返回 null。
+ * 读取当前在 container 内的有效选区；若选区不在容器内或为空则返回 null。
+ * 超过 MAX_QUOTE_LEN 时截取前段并以「…」结尾（不附上下文，避免【】误标截断处）。
  */
 export function captureSelectionIn(container: HTMLElement): CapturedSelection | null {
   const sel = window.getSelection();
@@ -59,19 +60,21 @@ export function captureSelectionIn(container: HTMLElement): CapturedSelection | 
   const range = sel.getRangeAt(0);
   if (!container.contains(range.commonAncestorContainer)) return null;
 
-  const quote = normalizeWhitespace(extractNodeText(range.cloneContents()));
-  if (!quote || quote.length > MAX_QUOTE_LEN) return null;
+  const rawQuote = normalizeWhitespace(extractNodeText(range.cloneContents()));
+  if (!rawQuote) return null;
+  const truncated = rawQuote.length > MAX_QUOTE_LEN;
+  const quote = truncated ? `${rawQuote.slice(0, MAX_QUOTE_LEN - 1)}…` : rawQuote;
 
   const rect = range.getBoundingClientRect();
   if (rect.width === 0 && rect.height === 0) return null;
 
-  // 在所在块级节点内截取前后各 ~25 字上下文
+  // 在所在块级节点内截取前后各 ~25 字上下文（被截断的超长选区不附上下文，免得【】标得不准）
   let context = '';
   const ancestorEl =
     range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
       ? (range.commonAncestorContainer as Element)
       : range.commonAncestorContainer.parentElement;
-  const block = ancestorEl?.closest(BLOCK_SELECTOR);
+  const block = truncated ? null : ancestorEl?.closest(BLOCK_SELECTOR);
 
   if (block && container.contains(block)) {
     try {

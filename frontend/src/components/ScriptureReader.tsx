@@ -241,7 +241,7 @@ export function ScriptureReader({
   const errataEver = useRef(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const closeErrata = useCallback(() => setErrataTarget(null), []);
-  // 划词浮层：选中正文 1–200 字后在选区附近展示「勘误此句」
+  // 划词浮层：选中正文后在选区附近展示「勘误此句」等按钮（超过 1000 字截取前段）
   const [selPopup, setSelPopup] = useState<{ quote: string; context: string; x: number; y: number; below: boolean } | null>(null);
   useEffect(() => {
     setSelPopup(null);
@@ -1331,7 +1331,7 @@ export function ScriptureReader({
                 window.prompt(tr('复制这个链接：'), url);
               }
             }}
-            className="inline-flex items-center gap-1 rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-ink-soft shadow-md transition-colors hover:border-cinnabar hover:text-cinnabar"
+            className="inline-flex items-center gap-1 rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-ink-soft shadow-md transition-colors hover:border-cinnabar hover:bg-cinnabar hover:text-paper"
           >
             {linkCopied ? <Check className="size-3.5" /> : <Link2 className="size-3.5" />}
             {linkCopied ? tr('已复制') : tr('复制链接')}
@@ -1346,7 +1346,7 @@ export function ScriptureReader({
                 window.getSelection()?.removeAllRanges();
               }}
               title={tr('书影翻到这句所在的那一面')}
-              className="inline-flex items-center gap-1 rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-ink-soft shadow-md transition-colors hover:border-cinnabar hover:text-cinnabar"
+              className="inline-flex items-center gap-1 rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-ink-soft shadow-md transition-colors hover:border-cinnabar hover:bg-cinnabar hover:text-paper"
             >
               <BookImage className="size-3.5" />
               {tr('看书影')}

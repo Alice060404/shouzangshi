@@ -715,13 +715,33 @@ def build_ndl(out_root: Path, only: set[str], force: bool) -> int:
         with ThreadPoolExecutor(max_workers=8) as pool:
             pages = list(pool.map(put, enumerate(seq)))
         vols = {j: [pos_of[items[0]], pos_of[items[-1]] + 1] for j, items in vol_spans.items() if items}
+        db = sqlite3.connect(DB)
+        try:
+            page_idx = {p['n']: i for i, p in enumerate(pages)}
+            matched = 0
+            total = 0
+            exact_vols: dict[str, list[int]] = {}
+            for juan, raw in db.execute('SELECT juan_no, raw FROM volumes WHERE text_id=? ORDER BY juan_no', (tid,)):
+                lbs = PAGE_RE.findall(raw or '')
+                total += len(lbs)
+                idxs = [page_idx[x] for x in lbs if x in page_idx]
+                matched += len(idxs)
+                if idxs:
+                    exact_vols[str(juan)] = [min(idxs), max(idxs) + 1]
+        finally:
+            db.close()
+        for j_s, r in exact_vols.items():
+            vols[j_s] = r
+        is_exact = total > 0 and matched == total
         manifest = {
             'edition': 'self', 'edition_name': cfg['name'], 'label': '第{n}页',
-            'exact': False, 'unanchored': True, 'text': tid,
+            'exact': is_exact, 'text': tid,
             'pages': pages, 'vols': vols,
         }
+        if total == 0:
+            manifest['unanchored'] = True
         (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-        print(f'  {tid}  {len(pages)} 页（NDL IIIF pid/{cfg["pid"]}，exact=false，{len(vols)} 卷）')
+        print(f'  {tid}  {len(pages)} 页（NDL IIIF pid/{cfg["pid"]}，正文锚点 {matched}/{total}，exact={is_exact}，{len(vols)} 卷）')
         n += 1
     return n
 
