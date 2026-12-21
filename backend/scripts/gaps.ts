@@ -1283,7 +1283,7 @@ const scanUnexactRow = scanUnexactRows
   ? (() => {
       const iFill = readCsvRecords(path.join(OUT, SCAN_UNEXACT_GAPS)).head.indexOf('处理（填）');
       const done = scanUnexactRows.filter((r) => (r[iFill] ?? '').trim()).length;
-      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 2026-12-20 升级 103 部（98 部 \`KR5I*\` + 改配浙大 \`WYG\` 的 \`DZ0704\`/\`DZ0730\` + 修正切片后的 \`KR5C0094\` + 补标锚点的 \`ZW0025\`/\`ZW0275\`）为 \`exact: true\` 后，\`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐面原文跟随高亮的书影（人工整理，不由 \`npm run gaps\` 生成）：仅剩原有 8 部自录经（仅章节开头记部分 \`[页:]\`）。另注：已升级的 98 部 \`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | 逐部补标逐页 \`[页:]\` 锚点后重跑 \`scans:build\` 升级 \`exact: true\`，并在「处理（填）」登记 |\n`;
+      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 已有书影但 \`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐幅原文跟随高亮的经（人工整理，不由 \`npm run gaps\` 生成）：含原有 8 部自录 \`DZ\` 经（仅章节开头记部分 \`[页:]\`）、2 部三家本异版 \`DZ\`（\`DZ1262\`/\`DZ1475\`，底本分卷不同暂不强标），以及 2026-12-21 新增的 48 部 IDP 敦煌写本（\`OT0034\`–\`OT0079\`、\`OT0147\`、\`OT0161\`，原稿无分幅 \`[页:]\` 锚点）。另注：\`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | 敦煌写本与自录经逐部补标逐页/逐幅 \`[页:]\` 锚点后重导并重跑 \`scans:build\` 升级 \`exact: true\`（异版待另配同版影印），并在「处理（填）」登记 |\n`;
     })()
   : '';
 

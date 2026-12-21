@@ -423,6 +423,10 @@ def build_sjb(out_root: Path, only: set[str], force: bool) -> int:
         m = re.search(r'KR5[a-j]\d{4}', json.loads(source).get('digital', ''))
         if m:
             kr_of.setdefault(m.group(0), []).append(tid)
+    # 维基文库补全的正统道藏缺残本（source.digital 标维基文库而非 KR5），显式绑定三家本对应的 KR 编号
+    for kr_id, tid in (('KR5a0061', 'DZ0061'), ('KR5b0020', 'DZ0336')):
+        if tid not in kr_of.get(kr_id, []):
+            kr_of.setdefault(kr_id, []).append(tid)
     write_sjb_gaps(plan, align, segs, db, kr_of, lost)
     n = 0
     built_tids: set[str] = set()
@@ -991,6 +995,142 @@ def build_djy(out_root: Path, only: set[str], force: bool) -> int:
     return n
 
 
+def build_idp(out_root: Path, only: set[str], force: bool) -> int:
+    """国际敦煌项目（IDP data.idp.bl.uk IIIF 3.0）：按 idp-books.json 的 GUID 拉取敦煌写本彩图（默认只取正面 Recto 分幅，跳过 Stitched 拼接长条）"""
+    cfg_f = Path(__file__).with_name('idp-books.json')
+    if not cfg_f.exists():
+        return 0
+    books = json.loads(cfg_f.read_text(encoding='utf-8'))
+    targets = [(tid, cfg) for tid, cfg in books.items() if not only or tid in only]
+    if not targets:
+        return 0
+    import time
+
+    ua = {'User-Agent': 'Mozilla/5.0 (compatible; shouzangshi-archive/1.0)'}
+
+    def fetch_bytes(url: str, retries: int = 3) -> bytes:
+        for attempt in range(retries):
+            try:
+                req = urllib.request.Request(url, headers=ua)
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    return r.read()
+            except Exception:
+                if attempt + 1 >= retries:
+                    raise
+                time.sleep(1.5 * (attempt + 1))
+        raise RuntimeError(f'fetch failed: {url}')
+
+    db = sqlite3.connect(DB)
+    n = 0
+    try:
+        for tid, cfg in targets:
+            base = SC / 'src' / tid
+            raw_dir = base / 'raw'
+            raw_dir.mkdir(parents=True, exist_ok=True)
+            mf_path = base / 'manifest.json'
+            if not mf_path.exists():
+                mf_url = f'https://data.idp.bl.uk/iiif/3/manifest/{cfg["guid"]}'
+                mf_path.write_bytes(fetch_bytes(mf_url))
+            manifests = [json.loads(mf_path.read_text(encoding='utf-8'))]
+            for ei, eguid in enumerate(cfg.get('extra_guids', []), 1):
+                ep = base / f'manifest_{ei}.json'
+                if not ep.exists():
+                    ep.write_bytes(fetch_bytes(f'https://data.idp.bl.uk/iiif/3/manifest/{eguid}'))
+                manifests.append(json.loads(ep.read_text(encoding='utf-8')))
+            want_side = str(cfg.get('side', 'recto')).lower()
+            canvases: list[tuple[int, str, str]] = []
+            for manifest_src in manifests:
+                for idx, it in enumerate(manifest_src.get('items', [])):
+                    grp = ''
+                    for md in it.get('metadata', []):
+                        if 'Group' in str(md.get('label', '')):
+                            vals = md.get('value', {}).get('en', [])
+                            if vals:
+                                grp = str(vals[0])
+                    gl = grp.lower()
+                    if 'stitched' in gl:
+                        continue
+                    if want_side and want_side != 'all':
+                        if want_side not in gl:
+                            continue
+                    body = it['items'][0]['items'][0]['body']
+                    svc = body.get('service') or []
+                    img_url = f"{svc[0]['id'].rstrip('/')}/full/max/0/default.jpg" if svc else body['id']
+                    canvases.append((idx, img_url, grp))
+            if cfg.get('group1_first'):
+                # 法藏 Pelliot chinois 清单中 "1 - ... - Recto"（带色卡的首幅）被排在 "0 - ... - RECTO" 之后
+                g1 = [c for c in canvases if c[2].startswith('1 -')]
+                g0 = [c for c in canvases if not c[2].startswith('1 -')]
+                if g1 and g0:
+                    canvases = g1 + g0
+            if not canvases:
+                print(f'  ! {tid}  IDP manifest {cfg["guid"]} 无匹配 {want_side} 分幅，跳过', file=sys.stderr)
+                continue
+            dest = out_root / 'self' / tid
+            dest.mkdir(parents=True, exist_ok=True)
+            # 先按清单原序缓存到 raw/（避免重排触发重复下载），再按可选 order（1-based）重排输出
+            raw_files: list[Path] = []
+            for k, (_, img_url, _) in enumerate(canvases, 1):
+                src_f = raw_dir / f'{k:04d}.jpg'
+                if not src_f.exists() or src_f.stat().st_size == 0:
+                    src_f.write_bytes(fetch_bytes(img_url))
+                    time.sleep(0.1)
+                raw_files.append(src_f)
+            if 'order' in cfg:
+                ordered = [raw_files[int(idx) - 1] for idx in cfg['order']]
+                force_out = True
+            else:
+                ordered = raw_files
+                force_out = force
+            pages = []
+            for k, src_f in enumerate(ordered, 1):
+                name = f'{k:04d}.webp'
+                w, h = write_image(src_f, dest / name, MAX_EDGE, 82, force_out)
+                write_image(src_f, dest / 'thumb' / name, THUMB_EDGE, 70, force_out)
+                pages.append({'n': str(k), 'f': name, 'w': w, 'h': h})
+            valid_files = {p['f'] for p in pages}
+            for sub in (dest, dest / 'thumb'):
+                if sub.exists():
+                    for old_f in sub.glob('*.webp'):
+                        if old_f.name not in valid_files:
+                            old_f.unlink()
+            page_idx = {p['n']: i for i, p in enumerate(pages)}
+            db_vols = db.execute('SELECT juan_no, raw FROM volumes WHERE text_id=? ORDER BY juan_no', (tid,)).fetchall()
+            matched = 0
+            total = 0
+            vols: dict[str, list[int]] = {}
+            for juan, raw in db_vols:
+                lbs = PAGE_RE.findall(raw or '')
+                total += len(lbs)
+                idxs = [page_idx[x] for x in lbs if x in page_idx]
+                matched += len(idxs)
+                if idxs:
+                    vols[str(juan)] = [min(idxs), max(idxs) + 1]
+            if not vols and len(db_vols) == 1:
+                vols[str(db_vols[0][0])] = [0, len(pages)]
+            elif not vols and db_vols:
+                for juan, _ in db_vols:
+                    vols[str(juan)] = [0, len(pages)]
+            is_exact = total > 0 and matched == total
+            manifest = {
+                'edition': 'self',
+                'edition_name': cfg['name'],
+                'label': cfg.get('label', '第{n}幅'),
+                'exact': is_exact,
+                'text': tid,
+                'pages': pages,
+                'vols': vols,
+            }
+            if total == 0:
+                manifest['unanchored'] = True
+            (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+            print(f'  {tid}  {len(pages)} 幅（IDP {cfg["pressmark"]}，正文锚点 {matched}/{total}，exact={is_exact}，{len(vols)} 卷）', flush=True)
+            n += 1
+    finally:
+        db.close()
+    return n
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description='生成书影图片与清单')
     ap.add_argument('--out', default=str(ROOT / '.scans' / 'site'))
@@ -1006,6 +1146,7 @@ def main() -> None:
     n += build_ndl(out_root, only, a.force)
     n += build_wyg(out_root, only, a.force)
     n += build_djy(out_root, only, a.force)
+    n += build_idp(out_root, only, a.force)
     n += build_sjb(out_root, only, a.force)
     texts = write_index(out_root)
     pages = sum(len(json.loads(f.read_text(encoding='utf-8'))['pages']) for f in out_root.glob('*/*/index.json'))

@@ -1,0 +1,407 @@
+{
+  "OT0034": {
+    "guid": "BEA1AB084F886A49B8F5C3658E23F638",
+    "pressmark": "Pelliot chinois 2002",
+    "side": "recto",
+    "order": [
+      20,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2002，经国际敦煌项目 IDP IIIF；前 12 幅经文，后 8 幅卷背白描）",
+    "label": "第{n}幅"
+  },
+  "OT0035": {
+    "guid": "07882F9C0D192647AE9FDB67FB004C16",
+    "pressmark": "Pelliot chinois 2004",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2004，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0036": {
+    "guid": "A6DE0D85B61CC04EB3F395E0ADB90D92",
+    "pressmark": "Pelliot chinois 2007",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2007，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0037": {
+    "guid": "4D8737C691AF944F9F301B453EC8DEE5",
+    "pressmark": "Pelliot chinois 2337",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2337，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0038": {
+    "guid": "466D119153A3B54C8533DE83BCE57BA1",
+    "pressmark": "Pelliot chinois 2348",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2348，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0039": {
+    "guid": "8CF2A3A81C3D1946B8B2413D55DD1309",
+    "pressmark": "Pelliot chinois 2353",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2353，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0040": {
+    "guid": "F181B8FFCDF7164D98A2A1958233DA45",
+    "pressmark": "Pelliot chinois 2359",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2359，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0041": {
+    "guid": "8D261C731D1B554A8C1106668A2CDF67",
+    "pressmark": "Pelliot chinois 2363",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2363，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0042": {
+    "guid": "0C5887E369706C4FB0BB18201417A601",
+    "pressmark": "Pelliot chinois 2391",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2391，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0043": {
+    "guid": "96D7E9B0C442BD47AD66383CCC55A153",
+    "pressmark": "Pelliot chinois 2392",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2392，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0044": {
+    "guid": "19EE31FA5254AA418FF9A0BC2CF28002",
+    "pressmark": "Pelliot chinois 2402",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2402，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0045": {
+    "guid": "AA18FB3A5C67A349943254A6246666F3",
+    "pressmark": "Pelliot chinois 2410",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2410，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0046": {
+    "guid": "19918130E5EADF43892672D108123890",
+    "pressmark": "Pelliot chinois 2433",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2433，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0047": {
+    "guid": "2C2322792506DA4096151B7A2D91964E",
+    "pressmark": "Pelliot chinois 2440",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2440，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0048": {
+    "guid": "44CE4C91BAFBEA45BAC4B9E2EDAE6145",
+    "pressmark": "Pelliot chinois 2444",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2444，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0049": {
+    "guid": "783AEEB78A1F4047986E92D894FD1CFD",
+    "pressmark": "Pelliot chinois 2449",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2449，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0050": {
+    "guid": "68E71A59E3843340833E3D8871E1C8FE",
+    "pressmark": "Pelliot chinois 2452",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2452，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0051": {
+    "guid": "C23F9E6F971CAC4B91A688F2F131DB06",
+    "pressmark": "Pelliot chinois 2456",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2456，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0052": {
+    "guid": "BB41696D2A9D3C4BB1E631FEDBEE992F",
+    "pressmark": "Pelliot chinois 2458",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2458，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0053": {
+    "guid": "F807DE1B25E021479D26577A7DEC4CD3",
+    "pressmark": "Pelliot chinois 2466",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2466，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0054": {
+    "guid": "914E041C42A1BA46A23E8D3BBFB474A6",
+    "pressmark": "Pelliot chinois 2467",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2467，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0055": {
+    "guid": "9E43821D06A2234E8C66F95B3663C84D",
+    "pressmark": "Pelliot chinois 2471",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2471，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  },
+  "OT0056": {
+    "guid": "B71AE0FA83C12842AC923262E0B8698C",
+    "pressmark": "Pelliot chinois 2474",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2474，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0057": {
+    "guid": "322944BC3A7E334597E4FF87A5778885",
+    "pressmark": "Pelliot chinois 2517",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2517，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0058": {
+    "guid": "B07A0EFB4EE7594FBC3F2E7C31C350A5",
+    "pressmark": "Pelliot chinois 2560",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2560，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0059": {
+    "guid": "D3C90AEDC31EF24BB3AA4F62388B42F6",
+    "pressmark": "Pelliot chinois 2594",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2594，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0060": {
+    "guid": "18C0252A5E8ED448857D78C82AF8574A",
+    "pressmark": "Pelliot chinois 2599",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2599，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0061": {
+    "guid": "6BC77E4C8FFD024D9E75DEABE50AB577",
+    "pressmark": "Pelliot chinois 2792",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2792，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0062": {
+    "guid": "937551B9D12C0546A231F68F62D080E0",
+    "pressmark": "Pelliot chinois 2793",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2793，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0063": {
+    "guid": "A8ADBE591D5B914EA987CF580430095F",
+    "pressmark": "Pelliot chinois 2818",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2818，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0064": {
+    "guid": "568E89052A53AE41B4B9A2831ADE227B",
+    "pressmark": "Pelliot chinois 2868",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 2868，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0065": {
+    "guid": "C0D8BB55B9048C48A7A3C1184C65EF2B",
+    "pressmark": "Pelliot chinois 3043",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3043，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  },
+  "OT0066": {
+    "guid": "573CDAA32C6A7345BF37E80BF1CE1B84",
+    "pressmark": "Pelliot chinois 3237",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3237，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0067": {
+    "guid": "7659A716708CCE4AA3DF7E3D56343598",
+    "pressmark": "Pelliot chinois 3299",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3299，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0068": {
+    "guid": "EF6D1AAF36B4B3498AA52376B3C594DB",
+    "pressmark": "Pelliot chinois 3341",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3341，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0069": {
+    "guid": "DF7AA6F746C151429EA1DB352049E80B",
+    "extra_guids": [
+      "23E6A2FE00BD4B4C9C401598BC9A87A9",
+      "9F2CA209518EFB4195578F0CD2E6DDEF"
+    ],
+    "pressmark": "Pelliot chinois 3468",
+    "side": "recto",
+    "order": [
+      2,
+      1,
+      3,
+      4
+    ],
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3468 及 Pièce 1–2，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  },
+  "OT0070": {
+    "guid": "1DE1F6E142651A489A02EA0017164125",
+    "pressmark": "Pelliot chinois 3473",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3473，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  },
+  "OT0071": {
+    "guid": "A6B14E79C7D3734FAD78105B92434809",
+    "pressmark": "Pelliot chinois 3484",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3484，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0072": {
+    "guid": "BC69B4BB30C3F244AB22103EA5FD495A",
+    "pressmark": "Pelliot chinois 3682",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3682，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0073": {
+    "guid": "AF68E089E3F44E46B123C5AE8741854C",
+    "pressmark": "Pelliot chinois 3768",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3768，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0074": {
+    "guid": "0354D59F440A8F4C82B07FBACE6D7CF3",
+    "pressmark": "Pelliot chinois 3810",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3810，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0075": {
+    "guid": "B0CC89D0EC9CF945BA3310CA2B552DCF",
+    "pressmark": "Pelliot chinois 4038",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 4038，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅",
+    "group1_first": true
+  },
+  "OT0076": {
+    "guid": "AC6816423AF7364EA1AC69FC01423E56",
+    "pressmark": "Pelliot chinois 4559",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 4559，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  },
+  "OT0077": {
+    "guid": "5ADD60EBCB2DBA4BBBDFEB9E1A6CE0ED",
+    "pressmark": "Pelliot chinois 4562",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 4562，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  },
+  "OT0078": {
+    "guid": "5C8A32AD1A6288479B08A1519278F8E3",
+    "pressmark": "Pelliot chinois 4730",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 4730，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  },
+  "OT0079": {
+    "guid": "3D50416B922D1F4896771F4881509FB4",
+    "pressmark": "Pelliot chinois 4793",
+    "side": "recto",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 4793，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  },
+  "OT0147": {
+    "guid": "90F6D11F2D374603BF653F51ED4ABEF7",
+    "pressmark": "Or.8210/S.6825",
+    "side": "recto",
+    "name": "英国国家图书馆藏敦煌写本（Or.8210/S.6825，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  },
+  "OT0161": {
+    "guid": "D7A5116EC9D7413A8E3F06AB0B71EC18",
+    "pressmark": "Or.8210/S.6836",
+    "side": "recto",
+    "name": "英国国家图书馆藏敦煌写本（Or.8210/S.6836，经国际敦煌项目 IDP IIIF）",
+    "label": "第{n}幅"
+  }
+}
