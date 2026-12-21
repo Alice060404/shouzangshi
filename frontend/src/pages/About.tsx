@@ -5,6 +5,7 @@ import { Check, ChevronRight, Copy } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api } from '../lib/api';
+import { scanIndex } from '../lib/scans';
 import { CONTACT_EMAIL } from '../lib/contact';
 import { CONTRIBUTORS } from '../data/contributors';
 import { GROUP_INFO } from '../lib/format';
@@ -437,6 +438,14 @@ export default function About() {
   useEffect(() => {
     api.catalog().then(setCatalog, () => undefined);
   }, []);
+  // 书影几何：总索引里有几部经、共几幅影像（取不到或旧版索引没有总数时不显示这一行）
+  const [scans, setScans] = useState<{ texts: number; pages: number } | null>(null);
+  useEffect(() => {
+    scanIndex().then((ix) => {
+      const n = Object.keys(ix.texts).length;
+      if (n && ix.pages) setScans({ texts: n, pages: ix.pages });
+    });
+  }, []);
 
   // 从别处链接到 /about#known-issues 时滚到对应小节
   useEffect(() => {
@@ -518,6 +527,14 @@ export default function About() {
                     };
                     return t.chars >= 10000 ? tn('今收经 {a} 部，分 {b} 卷，全文约 {c} 字', v) : tn('今收经 {a} 部，分 {b} 卷，全文 {c} 字', v);
                   })()}
+                  {scans && (
+                    <span className="mt-1 block text-sm text-ink-soft sm:text-base">
+                      {tn('其中 {a} 部配有原书书影，计 {b} 幅', {
+                        a: <span className="text-cinnabar tabular-nums">{scans.texts.toLocaleString()}</span>,
+                        b: <span className="text-cinnabar tabular-nums">{scans.pages.toLocaleString()}</span>,
+                      })}
+                    </span>
+                  )}
                 </span>
               </p>
             )}

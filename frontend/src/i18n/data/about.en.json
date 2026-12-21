@@ -153,7 +153,7 @@
                 "the 8 texts entered by this site, and books transcribed from facsimiles such as _Laozi benyi_ 老子本义, _Zhuangzi jijie_ 庄子集解 and _Yaodi pao Zhuang_ 药地炮庄, use the images of the books they were transcribed from; texts of the _Zhengtong Daozang_ mainly use scans of the Sanjiaben _Daozang_ 三家本道藏 (a reduced reprint of the Hanfenlou edition), while texts of the _Daozang jiyao_ and certain other works use the _Chongkan Daozang jiyao_ 重刊道藏辑要, Zhejiang University Library’s _Wenyuange Siku Quanshu_ 文渊阁四库全书, the National Diet Library’s _Baiyunguan zhi_ 白云观志, and Dunhuang manuscripts held by the Bibliothèque nationale de France and the British Library (via the International Dunhuang Programme, IDP), with the vast majority matched leaf by leaf to the folio numbers of the text;",
                 "the scans turn with your reading position; select a sentence and click “View scan” to turn to the side it is on; the link button above the scans copies the address of that leaf;",
                 "click an image for full screen: zoom with the wheel, two fingers or a double-click, and drag to move; on the keyboard ← is the next page and → the previous (old books turn from right to left), and Esc closes;",
-                "some juan have no scans yet (the position could not be matched, or the scan is missing or damaged); page numbers for the 8 texts entered by this site, the 48 Dunhuang manuscripts and the alternate-edition _Yilin_ 意林 and _Yilin_ 易林 are not yet marked page by page and are estimates, marked ≈; scans are not saved for offline reading and cannot be seen without a connection."
+                "some juan have no scans yet (the position could not be matched, or the scan is missing or damaged); page numbers for the 8 texts entered by this site and the alternate-edition _Yilin_ 意林 and _Yilin_ 易林 are not yet marked page by page and are estimates, marked ≈; scans are not saved for offline reading and cannot be seen without a connection."
               ]
             }
           ]
@@ -343,8 +343,9 @@
   ],
   "changelog": [
     ["2026-12-21", [
+        "The top of the About page now also gives a count of scans: how many texts have scans of the original books, and how many images there are in all",
         "All 1,526 texts in the _Zhengtong Daozang_ and _Wanli Xu Daozang_ now have scans: _Taishang dongzhen xianmen jing_ 太上洞真贤门经 (DZ0061) and _Taishang dongxuan lingbao yebao yinyuan jing_ 太上洞玄灵宝业报因缘经 (DZ0336) follow and highlight the text leaf by leaf, while _Yilin_ 意林 (DZ1262) and _Yilin shangxia jing_ 易林上下经 (DZ1475) now carry alternate-edition Sanjiaben scans",
-        "Added colour images of all 48 Dunhuang manuscripts in the collection (46 Pelliot chinois scrolls from the Bibliothèque nationale de France and 2 Stein scrolls, _Laozi Xiang’er zhu_ 老子想尔注 and _Ye Jingneng shi_ 叶净能诗, from the British Library, via the International Dunhuang Programme), ordered from the scroll opening (frame-level anchors to be added later)"
+        "Added colour images of all 48 Dunhuang manuscripts in the collection (46 Pelliot chinois scrolls from the Bibliothèque nationale de France and 2 Stein scrolls, _Laozi Xiang’er zhu_ 老子想尔注 and _Ye Jingneng shi_ 叶净能诗, from the British Library, via the International Dunhuang Programme), ordered from the scroll opening and matched to the text frame by frame, with the text following the scan"
     ]],
     ["2026-12-20", [
         "Added scans from the _Chongkan Daozang jiyao_ 重刊道藏辑要, the _Baiyunguan zhi_ 白云观志 and the _Zhong Lü erxian chuandao ji_ 钟吕二仙传道集; all now follow and highlight the text leaf by leaf (extra preface and postscript leaves were trimmed from the _Zhong Lü erxian chuandao ji_)",

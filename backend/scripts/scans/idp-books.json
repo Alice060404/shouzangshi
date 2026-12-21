@@ -350,9 +350,22 @@
     "guid": "0354D59F440A8F4C82B07FBACE6D7CF3",
     "pressmark": "Pelliot chinois 3810",
     "side": "recto",
-    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3810，经国际敦煌项目 IDP IIIF）",
+    "name": "法国国家图书馆藏敦煌写本（Pelliot chinois 3810，经国际敦煌项目 IDP IIIF；仅收含字正幅 11 幅，略去透墨空白背面）",
     "label": "第{n}幅",
-    "group1_first": true
+    "group1_first": true,
+    "order": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21
+    ]
   },
   "OT0075": {
     "guid": "B0CC89D0EC9CF945BA3310CA2B552DCF",

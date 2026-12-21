@@ -1,7 +1,7 @@
 /**
  * 书影（原书影像）：清单由 npm run scans:build 生成，放在静态资源域名（本地 /mock-assets/scans，生产 R2 static.litcheng.com/scans）。
  *
- *   scans/index.json                 总索引：{ editions: { self: '本站录入所据原书影像' }, texts: { DZ0080: ['self'] } }
+ *   scans/index.json                 总索引：{ editions: { self: '本站录入所据原书影像' }, texts: { DZ0080: ['self'] }, pages: 影像总数 }
  *   scans/{版本}/{经编号}/index.json  一部经的清单（ScanManifest）
  *
  * 图文对照的锚点是正文里的页码 [页:…]（AST 的 { k: '页' }）。自录经多只在每章开头记了页，
@@ -44,6 +44,8 @@ export interface ScanManifest {
 interface ScanIndex {
   editions: Record<string, string>;
   texts: Record<string, string[]>;
+  /** 全部书影的影像总数（关于页统计用；旧版总索引没有） */
+  pages?: number;
 }
 
 const EMPTY: ScanIndex = { editions: {}, texts: {} };

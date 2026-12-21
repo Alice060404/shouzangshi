@@ -808,6 +808,7 @@
   "收经 {n} 部": "{n} texts",
   "今收经 {a} 部，分 {b} 卷，全文约 {c} 字": "{a} texts in {b} juan, about {c} characters in all",
   "今收经 {a} 部，分 {b} 卷，全文 {c} 字": "{a} texts in {b} juan, {c} characters in all",
+  "其中 {a} 部配有原书书影，计 {b} 幅": "{a} of them with scans of the original books, {b} images in all",
   "再列 {n} 条": "Show {n} more",
   "进度与书签": "Progress and bookmarks",
   "导出": "Export",

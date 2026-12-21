@@ -1283,7 +1283,18 @@ const scanUnexactRow = scanUnexactRows
   ? (() => {
       const iFill = readCsvRecords(path.join(OUT, SCAN_UNEXACT_GAPS)).head.indexOf('处理（填）');
       const done = scanUnexactRows.filter((r) => (r[iFill] ?? '').trim()).length;
-      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 已有书影但 \`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐幅原文跟随高亮的经（人工整理，不由 \`npm run gaps\` 生成）：含原有 8 部自录 \`DZ\` 经（仅章节开头记部分 \`[页:]\`）、2 部三家本异版 \`DZ\`（\`DZ1262\`/\`DZ1475\`，底本分卷不同暂不强标），以及 2026-12-21 新增的 48 部 IDP 敦煌写本（\`OT0034\`–\`OT0079\`、\`OT0147\`、\`OT0161\`，原稿无分幅 \`[页:]\` 锚点）。另注：\`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | 敦煌写本与自录经逐部补标逐页/逐幅 \`[页:]\` 锚点后重导并重跑 \`scans:build\` 升级 \`exact: true\`（异版待另配同版影印），并在「处理（填）」登记 |\n`;
+      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 已有书影但 \`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐幅原文跟随高亮的经（人工整理，不由 \`npm run gaps\` 生成）：含原有 8 部自录 \`DZ\` 经（仅章节开头记部分 \`[页:]\`）、2 部三家本异版 \`DZ\`（\`DZ1262\`/\`DZ1475\`，底本分卷不同暂不强标）。2026-12-21 新增的 48 部 IDP 敦煌写本（\`OT0034\`–\`OT0079\`、\`OT0147\`、\`OT0161\`）已全部补齐 \`[页:]\` 锚点升级 \`exact: true\`。另注：\`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | 8 部自录经补标逐页 \`[页:]\` 锚点后重导并重跑 \`scans:build\` 升级 \`exact: true\`（2 部异版待另配同版影印），并在「处理（填）」登记 |\n`;
+    })()
+  : '';
+
+// 整理稿里疑为识读幻觉、循环输出的整段文字：人工整理登记
+const GARBLE_GAPS = '40-疑似识读伪文.csv';
+const garbleRows = auCount(GARBLE_GAPS);
+const garbleRow = garbleRows
+  ? (() => {
+      const iFill = readCsvRecords(path.join(OUT, GARBLE_GAPS)).head.indexOf('处理（填）');
+      const done = garbleRows.filter((r) => (r[iFill] ?? '').trim()).length;
+      return `| [${GARBLE_GAPS}](${GARBLE_GAPS}) | ${garbleRows.length}（已处理 ${done}） | 自行整理的经里疑为识读幻觉或循环输出的整段文字（人工整理，不由 \`npm run gaps\` 生成）：2026-12-21 为敦煌写本补分幅锚点时在 \`OT0049\`（P.2449）卷末发现，一段与原卷无关的《钱镠传》文字后接一字一逗号的碎片，可确定不是原卷；另两处是同一句话只差形近字地重复两遍，待核。不同于第 23、24 项的零星错字，这里是成段的文字不可靠 | 对照原卷书影（「原卷位置」列）：确非原卷的整段删去，重复的定下保留哪一遍、改正字，在「处理（填）」写「删去」「保留第一遍」等，交给 Claude 改进库并重导那部经 |\n`;
     })()
   : '';
 
@@ -1318,7 +1329,7 @@ ${glyphRows}${cxRow}| [4-外字.csv](4-外字.csv) | ${n4} | 源文件中的外�
 | [5-缺字.csv](5-缺字.csv) | ${n5} 卷 | 缺字：□ ${boxes} 处（原文缺字，${kindTexts[0].size} 部）；⬤ ${dots} 处（录入时未能识别的字，${kindTexts[1].size} 部）；[缺] ${ques} 处（录不进来的字，多为外字、私用区字符与转换不了的组字式，见第 4 项与无法转换清单；${kindTexts[2].size} 部） | ⬤ 多可对照影印本认出；□ 多为底本本身漫漶，需对照其他版本（如《中华道藏》、藏外刊本）补正，并在校记中注明出处 |
 ${selfRow}${shRow}${lrRow}| [9-时代不详.csv](9-时代不详.csv) | ${n9 - n9Done}${n9Done ? `（另有已填、导入后已改正的 ${n9Done} 部留在表末）` : ''}${shidian.length ? `（识典书目有朝代的 ${n9Hint}，可作「建议时代」的 ${eraRows.filter((r) => r[9]).length}，其中存疑 ${n9Doubt}）` : ''} | 目录没写时代、撰者也没有朝代的经（检索的「朝代」筛选里归入「不详」）。「朝代（识典）」起各列取自识典古籍书目，见说明 | 据《道藏通考》《中华道藏》提要等查成书时代，填「时代（填）」（如「唐」「北宋」）；托名、说法不一等给读者的话填「时代说明（填）」（经目信息页显示在朝代下面）。「建议时代」「建议说明」据识典书目按规则生成，2026-12-04 已全部照抄进两个「填」列并导入，可逐条改。填好后重新导入那部经（\`npm run import -- .kanripo/data --only 编号\`；自行整理的经导入 \`data\`）即改正；已改正的行标「已改正」，不要删 |
 ${n10 === null ? '' : `| [10-识典书目未收.csv](10-识典书目未收.csv) | ${n10}（未收 ${n10By((r) => r.verdict === '未收')}；有相近的经、待核 ${n10By((r) => r.verdict !== '未收')}） | 识典古籍「道教部」书目（项目负责人整理，\`docs/gaps/file/道教部书目\`）中有、本站没有的书，同名的合成一行。按出处排：中华续道藏 ${n10By((r) => r.src === '中华续道藏')}、藏外道书 ${n10By((r) => r.src === '藏外道书')}、其他 ${n10By((r) => r.src === '其他')}、敦煌吐鲁番写本 ${n10By((r) => r.src === '敦煌吐鲁番写本')} | 「判断」不是「未收」的先看「本站相近的经」，确是同一部的在「处理（填）」填「已收」；要收的找底本按数据规范整理导入，填「待收」或「不收」。重跑时已填的保留 |
-`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${proofRow}${auRows}${sumRow}${djyRow}${spanRow}${browRow}${fumoRow}${mispackRow}${scanMissRow}${scanUnexactRow}
+`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${proofRow}${auRows}${sumRow}${djyRow}${spanRow}${browRow}${fumoRow}${mispackRow}${scanMissRow}${scanUnexactRow}${garbleRow}
 说明
 ${shidian.length ? `- 识典古籍书目共 ${shidian.length} 条，本站已收的 ${shidianCovered} 条（DZ 编号相同，或经名相同；《道藏》的另一份目录、《道藏辑要》经名相近的也算，本站 DZ 1–1487 俱全，对不上的只是写法不同）。
   出处是据识典编号的前缀推断的：DZ《道藏》，LSDZ 等《道藏》的另一份目录，JYH、JYJ《道藏辑要》，ZWDS 藏外道书，ZHXDZ 中华续道藏，PC 与 Or.、LM、Дх 敦煌吐鲁番写本。

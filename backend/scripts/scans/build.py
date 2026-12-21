@@ -623,10 +623,13 @@ def write_sjb_gaps(plan: list, align: dict, segs: dict, db: sqlite3.Connection, 
 def write_index(out_root: Path) -> dict[str, list[str]]:
     """按已生成的各部清单重写总索引"""
     texts: dict[str, list[str]] = {}
+    pages = 0
     for f in sorted(out_root.glob('*/*/index.json')):
         texts.setdefault(f.parent.name, []).append(f.parent.parent.name)
+        pages += len(json.loads(f.read_text(encoding='utf-8'))['pages'])
     used = {e for eds in texts.values() for e in eds}
-    index = {'editions': {k: v for k, v in EDITIONS.items() if k in used}, 'texts': texts}
+    # pages：全部书影的影像总数（关于页统计「计 … 幅」用；一部经配了两个版本的两边都算）
+    index = {'editions': {k: v for k, v in EDITIONS.items() if k in used}, 'texts': texts, 'pages': pages}
     (out_root / 'index.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return texts
 
@@ -1149,7 +1152,7 @@ def main() -> None:
     n += build_idp(out_root, only, a.force)
     n += build_sjb(out_root, only, a.force)
     texts = write_index(out_root)
-    pages = sum(len(json.loads(f.read_text(encoding='utf-8'))['pages']) for f in out_root.glob('*/*/index.json'))
+    pages = json.loads((out_root / 'index.json').read_text(encoding='utf-8'))['pages']
     size = sum(f.stat().st_size for f in out_root.rglob('*.webp'))
     print(f'[scans] 本次处理 {n} 部；共 {len(texts)} 部、{pages} 页，图片合计 {size / 1048576:.1f} MB')
 
