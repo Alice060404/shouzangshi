@@ -20,7 +20,7 @@ import { coarseEra, mapEntry, parseCatalog, type CatalogEntry } from '../kanripo
 import { csvCell } from '../glyphs/csv.js';
 import { readCsvRecords } from '../glyphs/recognized.js';
 import { eraAdvice, eraOf, sourceOf, type ShidianBook } from '../catalog/shidian.js';
-import { BOOKS, convertBook, formatCredits, fixAuthorText, parseAuthors, type Book, type BookConfig, type Credit } from './lib.js';
+import { BOOKS, applyPageAnchors, convertBook, formatCredits, fixAuthorText, parseAuthors, type Book, type BookConfig, type Credit, type PageAnchor } from './lib.js';
 import { assignIds, describeVolumes, detectPunctuation, formatIdTable, parseIdTable, parseVolumeOverride, planVolumes } from './shidian.js';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -44,6 +44,17 @@ const PLAN_CSV = path.join(GAPS, '18-识典经分卷.csv');
 const CATALOG = path.join(srcDir, '道教部书目', '道教部书目.json');
 const OVERVIEW = path.join(srcDir, '书目总览.html');
 const ID_TSV = path.join(path.dirname(fileURLToPath(import.meta.url)), 'shidian-ids.tsv');
+const ANCHORS_JSON = path.join(path.dirname(fileURLToPath(import.meta.url)), 'page-anchors.json');
+const PAGE_ANCHORS: Record<string, Record<string, PageAnchor[]>> = fs.existsSync(ANCHORS_JSON)
+  ? JSON.parse(fs.readFileSync(ANCHORS_JSON, 'utf8'))
+  : {};
+// 这几部已据 Wikimedia Commons 公开扫描本重录/校改或注入逐页锚点并直接维护在 data/（含元数据、经文修订与页注），全量转换时不覆盖（显式 --only 点名才重转）：
+// 全书重录：OT0089、OT0099、ZW0236；局部校卷/串珠重排/元数据更正：OT0084、OT0098、ZW0134、ZW0241、ZW0274；
+// 逐页锚点注入（含原阙/牌记/校记注）：OT0087、OT0092、OT0096、OT0097、OT0105、OT0110、ZW0009、ZW0135、ZW0231
+const REOCR_PROTECTED = new Set([
+  'OT0084', 'OT0087', 'OT0089', 'OT0092', 'OT0096', 'OT0097', 'OT0098', 'OT0099',
+  'OT0105', 'OT0110', 'ZW0009', 'ZW0134', 'ZW0135', 'ZW0231', 'ZW0236', 'ZW0241', 'ZW0274',
+]);
 
 const { Converter } = await import('opencc-js/t2cn');
 const toS = Converter({ from: 't', to: 'cn' });
@@ -97,7 +108,11 @@ function writeBook(dirName: string, book: Book, cfg: BookConfig, meta: Omit<Meta
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'text.json'), JSON.stringify(textJson, null, 2) + '\n');
-  for (const v of volumes) fs.writeFileSync(path.join(dir, `${String(v.juan).padStart(3, '0')}.txt`), v.markup);
+  for (const v of volumes) {
+    const anchors = PAGE_ANCHORS[meta.id]?.[String(v.juan)];
+    const markup = anchors ? applyPageAnchors(v.markup, anchors, `${meta.id}/${v.juan}`) : v.markup;
+    fs.writeFileSync(path.join(dir, `${String(v.juan).padStart(3, '0')}.txt`), markup);
+  }
   const url = (j: number) => `https://dao.litcheng.com/daozang/${meta.id.toLowerCase()}/${j}`;
   for (const g of gaps) gapRows.push([meta.id, meta.title, g.juan === 0 ? '卷首' : String(g.juan), url(g.juan), `${dirName}/book.json`, g.page, g.kind, g.context, '']);
   for (const h of headings) headRows.push([meta.id, meta.title, h.juan === 0 ? '卷首' : String(h.juan), url(h.juan), h.text, h.next, h.taken ? '作小标题' : '不作', h.why]);
@@ -231,7 +246,7 @@ if (!flag('--no-shidian') && fs.existsSync(LIST10)) {
     const title = toS(book.title.trim());
     planRows.push([id, title, row.codes.join('、'), dir, level.get(dir) ?? '', `https://dao.litcheng.com/daozang/${id.toLowerCase()}/${volumes[0].juan}`, String(book.chapters.length), String(chars),
       auto.basis, String(auto.volumes.length), describeVolumes(auto.volumes), auto.flags.join('；'), fill ?? '']);
-    if (planOnly || (only && !only.includes(code) && !only.includes(id))) continue;
+    if (planOnly || (only && !only.includes(code) && !only.includes(id)) || (!only && REOCR_PROTECTED.has(id))) continue;
 
     const cat = catalog.get(code) ?? row.codes.map((c) => catalog.get(c)).find(Boolean);
     const collection = id.startsWith('ZW') ? '藏外道书' : '其他';

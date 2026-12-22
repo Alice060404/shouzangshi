@@ -13,7 +13,7 @@
   ],
   "dynasty": "民国",
   "script": "simp",
-  "punctuation": "judou",
+  "punctuation": "none",
   "volumes": [
     {
       "juan_no": 1,
@@ -62,8 +62,8 @@
   ],
   "source": {
     "base_edition": "民国二十五年排印本",
-    "digital": "项目负责人自行录入校对（据原书影像）",
+    "digital": "据 Wikimedia Commons 公开扫描本重录（PaddleOCR-VL-1.8）",
     "license": "CC-BY-SA-4.0",
-    "notes": "识典编号 ZHXDZ034、ZWDS0450（出处据编号推断：中华续道藏、藏外道书）；项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序；本站修改：自动分卷（见 docs/gaps/18-识典经分卷.csv），删去各卷卷首题；整理稿中代替未录字的「1」、句中空格与乱码改为 [缺]（见 docs/gaps/6-自录经待核.csv），名号列表间的空格改为全角空格；删去整理稿中混入的「校订质量问题反馈」行"
+    "notes": "识典编号 ZHXDZ034、ZWDS0450（出处据编号推断：中华续道藏、藏外道书）；原整理稿整部严重乱码，现据 Wikimedia Commons 公开扫描本（File:CADAL06030040 長春觀志：四卷.djvu，417 页，标示 Public domain）用 PaddleOCR-VL-1.8 全量重新识别，经 opencc-js（t2cn）转为简体并剔除卷中页首版心；[页:N] 为该 DjVu 的页序（封面 p1 及空白叶背 p7、p9、p13、p15、p17、p91、p363 略去；p19 地基图仅记说明；p364–p417 所附抄本《李卫公望江南》与五音姓氏表因与卷七–八重复暂未重复录入）。目前尚未逐字人工精校，若见个别识读误字，欢迎勘误"
   }
 }

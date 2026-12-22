@@ -4,10 +4,16 @@
   "collection": "其他",
   "bu": null,
   "lei": null,
-  "authors": [],
-  "dynasty": "民国",
+  "authors": [
+    {
+      "name": "顾沅",
+      "role": "编",
+      "dynasty": "清"
+    }
+  ],
+  "dynasty": "清",
   "script": "simp",
-  "punctuation": "judou",
+  "punctuation": "none",
   "volumes": [
     {
       "juan_no": 1,
@@ -79,9 +85,9 @@
     }
   ],
   "source": {
-    "base_edition": "清道光刊本",
-    "digital": "项目负责人自行录入校对（据原书影像）",
+    "base_edition": "清道光刊本（民国十六年聚珍板重印）",
+    "digital": "据 Wikimedia Commons 公开扫描本重录（PaddleOCR-VL-1.8）",
     "license": "CC-BY-SA-4.0",
-    "notes": "识典编号 ZHXDZ033（出处据编号推断：中华续道藏）；另有 [民国] 李理安 辑；项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序；本站修改：自动分卷（见 docs/gaps/18-识典经分卷.csv），删去各卷卷首题；整理稿中代替未录字的「1」、句中空格与乱码改为 [缺]（见 docs/gaps/6-自录经待核.csv），名号列表间的空格改为全角空格；删去整理稿中混入的「校订质量问题反馈」行"
+    "notes": "识典编号 ZHXDZ033（出处据编号推断：中华续道藏）；原整理稿多卷识读错误严重，现据 Wikimedia Commons 公开扫描本（File:06-04玄妙觀志.pdf，235 页，标示 Public domain / PD-old-70）用 PaddleOCR-VL-1.8 全量重新识别，经 opencc-js（t2cn）转为简体并剔除卷中页首版心；[页:N] 为该 PDF 的页序（封面 p1 及空白叶背 p19、p63、p129、p147、p231 略去；p11–p14 观图仅记说明）。原注误作「李理安 辑」，据原书题署与民国十六年跋改正为清顾沅辑（庞中行、邹登鉴、沈敬德重印）。目前尚未逐字人工精校，若见个别识读误字，欢迎勘误"
   }
 }

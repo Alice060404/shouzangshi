@@ -187,6 +187,13 @@ def self_books() -> list[tuple[str, Path, list[str]]]:
     return out
 
 
+# 自录经中确为空白叶背、无经文可锚的页（与 page-anchors.json 同步略去，避免出现虚假「约」标）
+SELF_SKIP_PAGES: dict[str, set[str]] = {
+    'DZ0914A': {'10'},
+    'DZ1050': {'2', '42', '64'},
+}
+
+
 def build_self(out_root: Path, only: set[str], force: bool) -> int:
     n = 0
     for tid, book_dir, labels in self_books():
@@ -194,12 +201,13 @@ def build_self(out_root: Path, only: set[str], force: bool) -> int:
             continue
         book = json.loads((book_dir / 'book.json').read_text(encoding='utf-8'))
         # pageNum → 图片；同一页的图在两章里各放一份的（金华冲碧丹经秘旨传第 11 页），取先出现的
+        skip = SELF_SKIP_PAGES.get(tid, set())
         images: dict[str, Path] = {}
         for ch in book['chapters']:
             ch_dirs = list((book_dir / 'chapters').glob(f'{int(ch["order"]):04d}_*'))
             for p in ch.get('pages') or []:
                 label = str(int(p['pageNum']))
-                if label in images or not ch_dirs:
+                if label in skip or label in images or not ch_dirs:
                     continue
                 f = ch_dirs[0] / p['image']
                 if f.exists():
@@ -1134,6 +1142,480 @@ def build_idp(out_root: Path, only: set[str], force: bool) -> int:
     return n
 
 
+def build_commons(out_root: Path, only: set[str], force: bool) -> int:
+    """Wikimedia Commons 公开扫描本（PDF / DjVu）：按正文 [页:N] 逐页渲染为 WebP 与缩略图，出 exact:true 清单"""
+    import hashlib
+    import subprocess
+
+    COMMONS_BOOKS: dict[str, dict] = {
+        'OT0099': {
+            'name': '民国十四年无锡黄氏藏版（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0099_10-15老子玄玄解.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/e/e0/10-15%E8%80%81%E5%AD%90%E7%8E%84%E7%8E%84%E8%A7%A3.pdf',
+            'sha1': '87cd59d2fd16488478e9decdffe4cf7c50566c64',
+        },
+        'OT0089': {
+            'name': '清道光刊本、民国十六年聚珍板重印（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0089_06-04玄妙觀志.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/c/c1/06-04%E7%8E%84%E5%A6%99%E8%A7%80%E5%BF%97.pdf',
+            'sha1': '41c0a068a08ed9390d5b56eba5ad1ce40ef1a45c',
+        },
+        'ZW0236': {
+            'name': '民国二十五年排印本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0236_CADAL06030040_長春觀志：四卷.djvu',
+            'kind': 'djvu',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/d/d0/CADAL06030040_%E9%95%B7%E6%98%A5%E8%A7%80%E5%BF%97%EF%BC%9A%E5%9B%9B%E5%8D%B7.djvu',
+            'sha1': 'de60d518b7f49d6e6cf3e99b7e8728ed8207546c',
+        },
+        # 2026-12-22 核验接入：38-书影暂缺经命中 3 部（KR5D0038 同版精确对齐；KR5C0077/KR5C0076 同书异版）+ 本地已核 3 部同版
+        'KR5D0038': {
+            'name': '文渊阁四库全书（Wikimedia Commons 公版扫描本）',
+            'file': 'KR5D0038_17-07亢倉子注.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/c/ce/17-07%E4%BA%A2%E5%80%89%E5%AD%90%E6%B3%A8.pdf',
+            'sha1': '37c6ec9d466395f270049a9f5d63f15e617e9215',
+            'source': 'db',
+            'label': '{juan}第{l}叶',
+            # p2..p81 对应 1-1a..1-40b（80 面），p82..p83 对应 2-1a..2-1b（後跋 2 面），p1 为题签页跳过
+            'page_map': {
+                **{2 * k: f'1-{k}a' for k in range(1, 41)},
+                **{2 * k + 1: f'1-{k}b' for k in range(1, 41)},
+                82: '2-1a',
+                83: '2-1b',
+            },
+        },
+        'KR5C0077': {
+            'name': '清乾隆二十五年洄溪徐大椿注原刻本（异版，Wikimedia Commons 公版扫描本）',
+            'file': 'KR5C0077_09-15道德經注.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/a/af/09-15%E9%81%93%E5%BE%B7%E7%B6%93%E6%B3%A8.pdf',
+            'sha1': '53fce4ba40ff429f3ae8a05b15e906d4372441c8',
+            'source': 'db',
+            'unanchored': True,
+            # 仅取清代原刻本 p2..p86，严格剔除 p1 题签、p5/p45/p87 空白叶背及 p88..p91 1999 新文丰版权/CIP/封底
+            'page_range': (2, 86),
+            'skip_pages': {5, 45},
+            'vol_pages': {'0': [2, 9], '1': [10, 44], '2': [46, 86]},
+        },
+        'KR5C0076': {
+            'name': '元赵孟頫书刻本（异版，Wikimedia Commons 公版扫描本）',
+            'file': 'KR5C0076_07-12道德寶章.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/c/cb/07-12%E9%81%93%E5%BE%B7%E5%AF%B6%E7%AB%A0.pdf',
+            'sha1': '0aafec0efc10f5a296d8af14345c035d40e28825',
+            'source': 'db',
+            'unanchored': True,
+            'page_range': (2, 120),
+            'vol_pages': {'1': [2, 120]},
+        },
+        'OT0084': {
+            'name': '民国甲子东陆书局出版江左书林顺记发行本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0084_01-06歷代神仙史.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/9/9b/01-06%E6%AD%B7%E4%BB%A3%E7%A5%9E%E4%BB%99%E5%8F%B2.pdf',
+            'sha1': '8a17f0c348d2e09ebb55d10c39e67febf3ad5071',
+        },
+        'OT0098': {
+            'name': '民国十一年刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0098_10-13老解老.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/5/56/10-13%E8%80%81%E8%A7%A3%E8%80%81.pdf',
+            'sha1': '80dd16d3ccb2bb137fce0db5bd05a647aff667d3',
+            'unanchored': True,
+            'page_range': (2, 419),
+            'skip_pages': {5, 27, 415},
+            'vol_pages': {
+                '1': [2, 15], '2': [16, 21], '3': [22, 26], '4': [28, 69],
+                '5': [70, 397], '6': [398, 411], '7': [412, 419],
+            },
+        },
+        'ZW0134': {
+            'name': '清嘉庆丁卯开雕光绪己卯重梓本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0134_05-06金鼓洞志.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/e/e5/05-06%E9%87%91%E9%BC%93%E6%B4%9E%E5%BF%97.pdf',
+            'sha1': 'c84313aa398a907d200ad25dd4824eb2cbc94c95',
+        },
+        # 2026-12-22 核验接入：OT0173（清王夫之《庄子通》43 页）+ OT0176（明万历刻本《南华真经副墨》1,472 页，GPU 右缘 OCR 精确对齐 exact:true）
+        'OT0173': {
+            'name': '清同治刻《船山遗书》本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0173_14-07莊子通.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/c/c8/14-07%E8%8E%8A%E5%AD%90%E9%80%9A.pdf',
+            'sha1': '810ec8b4f686d3378643969d131fc1824ae66eb0',
+        },
+        'OT0176': {
+            'name': '明万历刻本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0176_11-04南華真經副墨.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/c/c9/11-04%E5%8D%97%E8%8F%AF%E7%9C%9F%E7%B6%93%E5%89%AF%E5%A2%A8.pdf',
+            'sha1': 'a3eb5c1f0944536b23f30534c514a228066f0716',
+        },
+        # 2026-12-22 第五批续道藏公版核验接入：5 部 exact:true（OT0087/OT0096/OT0097/ZW0009/ZW0135，共 386 页）+ 2 部同版暂 exact:false（OT0100/ZW0008，共 165 页）
+        'OT0087': {
+            'name': '明万历丙戌钞本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0087_03-04閤皁山志.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/b/b6/03-04%E9%96%A4%E7%9A%81%E5%B1%B1%E5%BF%97.pdf',
+            'sha1': '87bdf33941f290144f573fe8ac13e93d55eb332c',
+        },
+        'OT0096': {
+            'name': '清光绪间求盛斋刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0096_10-08道德經經問.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/8/8a/10-08%E9%81%93%E5%BE%B7%E7%B6%93%E7%B6%93%E5%95%8F.pdf',
+            'sha1': 'b936c81eac93ab0666b3069f3d75b2d763fcabf5',
+        },
+        'OT0097': {
+            'name': '民国九年玉津阁丛书甲集本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0097_10-11道德經達詁.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/d/db/10-11%E9%81%93%E5%BE%B7%E7%B6%93%E9%81%94%E8%A9%81.pdf',
+            'sha1': 'fd435cb3abf82df2537e80b5afe3d78de3f23489',
+        },
+        'OT0100': {
+            'name': '民国十五年上海医学书局刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0100_10-16老子道德經箋注.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/0/02/10-16%E8%80%81%E5%AD%90%E9%81%93%E5%BE%B7%E7%B6%93%E7%AE%8B%E6%B3%A8.pdf',
+            'sha1': 'ebbd3c1439f868088fc3a2da22c1f46888133bc1',
+            'unanchored': True,
+            'page_range': (2, 113),
+            'vol_pages': {'1': [2, 9], '2': [10, 113]},
+        },
+        'ZW0008': {
+            'name': '民国刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0008_17-17陰符經真詮.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/c/c1/17-17%E9%99%B0%E7%AC%A6%E7%B6%93%E7%9C%9F%E8%A9%AE.pdf',
+            'sha1': 'bfdf7a64f52b6c49c8df5eec251fca1a88394b8e',
+            'unanchored': True,
+            'page_range': (2, 55),
+            'skip_pages': {9},
+            'vol_pages': {'1': [2, 55]},
+        },
+        'ZW0009': {
+            'name': '民国刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0009_17-18補過齋讀陰符經日記.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/5/5e/17-18%E8%A3%9C%E9%81%8E%E9%BD%8B%E8%AE%80%E9%99%B0%E7%AC%A6%E7%B6%93%E6%97%A5%E8%A8%98.pdf',
+            'sha1': '61a7d83e6e2f9b8bb2553deee39ad318b0a24140',
+        },
+        'ZW0135': {
+            'name': '清光绪辛巳钱塘丁氏刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0135_05-07城北天后宫志.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/8/82/05-07%E5%9F%8E%E5%8C%97%E5%A4%A9%E5%90%8E%E5%AE%AB%E5%BF%97.pdf',
+            'sha1': '083371f153fee2d06480de57c7b69229910d048d',
+        },
+        # 2026-12-22 第六批续道藏公版核验接入：2 部 exact:true（OT0149/OT0110，共 208 页）+ 8 部暂 exact:false（7 部同版旧录待整、ZW0080 道藏辑要异版，共 1,189 页）
+        'OT0149': {
+            'name': '清同治刻《船山遗书》本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0149a_09-03老子衍.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/4/48/09-03%E8%80%81%E5%AD%90%E8%A1%8D.pdf',
+            'sha1': 'f566339aecdf7828f8c42bdbae009664209a04a7',
+        },
+        'OT0110': {
+            'name': '清光绪丁丑年桂林唐文光堂刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0110_18-02清微三品真經.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/8/8a/18-02%E6%B8%85%E5%BE%AE%E4%B8%89%E5%93%81%E7%9C%9F%E7%B6%93.pdf',
+            'sha1': '47149f200f70ac0fef886c96a42578e88bee32e0',
+        },
+        'OT0094': {
+            'name': '清康熙四十三年乐善堂刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0094_09-06道德眼.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/d/d3/09-06%E9%81%93%E5%BE%B7%E7%9C%BC.pdf',
+            'sha1': '1a057632c434be260cb4901fe64f6d0108107bde',
+            'unanchored': True,
+            'page_range': (2, 191),
+            'skip_pages': {17, 31},
+            'vol_pages': {'1': [2, 57], '2': [58, 111], '3': [112, 191]},
+        },
+        'OT0095': {
+            'name': '清嘉庆十二年南城遇安居刊老佛五经同函本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0095_09-12道德經輯注.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/6/6b/09-12%E9%81%93%E5%BE%B7%E7%B6%93%E8%BC%AF%E6%B3%A8.pdf',
+            'sha1': '646290270eaaed757fa4b1c83fd8dfd9454b88f4',
+            'unanchored': True,
+            'page_range': (2, 183),
+            'vol_pages': {'1': [2, 13], '2': [14, 15], '3': [16, 51], '4': [52, 113], '5': [114, 183]},
+        },
+        'ZW0080': {
+            'name': '《道藏辑要·空集二》本（异版，Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0080_18-10金華宗旨.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/e/e4/18-10%E9%87%91%E8%8F%AF%E5%AE%97%E6%97%A8.pdf',
+            'sha1': '4994a820f5e168625ad916db0109b3f116ac3827',
+            'unanchored': True,
+            'page_range': (2, 131),
+            'vol_pages': {'1': [2, 131]},
+        },
+        'ZW0133': {
+            'name': '民国即墨黄于斯堂刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0133_03-07嶗山志.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/a/a8/03-07%E5%B6%97%E5%B1%B1%E5%BF%97.pdf',
+            'sha1': 'a92e66229b8e6366d0a1c359969a7f3295f25fd4',
+            'unanchored': True,
+            'page_range': (2, 176),
+            'skip_pages': {12, 14, 16, 22, 70, 108},
+            'vol_pages': {'0': [2, 18], '1': [19, 21], '2': [23, 64], '3': [65, 176]},
+        },
+        'ZW0226': {
+            'name': '清道光二十八年戊申刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0226_01-09白雲仙表.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/1/1c/01-09%E7%99%BD%E9%9B%B2%E4%BB%99%E8%A1%A8.pdf',
+            'sha1': '6d97915a614ed8e99d61f389d7006ec9adb1a66e',
+            'unanchored': True,
+            'page_range': (2, 131),
+            'skip_pages': {9, 21, 77},
+            'vol_pages': {'1': [2, 8], '2': [10, 131]},
+        },
+        'ZW0233': {
+            'name': '明宣德七年刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0233_04-04武當嘉慶圖.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/b/b3/04-04%E6%AD%A6%E7%95%B6%E5%98%89%E6%85%B6%E5%9C%96.pdf',
+            'sha1': '7474936d8140691b31d83025b36677ccf692920a',
+            'unanchored': True,
+            'page_range': (2, 166),
+            'vol_pages': {'1': [2, 6], '2': [7, 166]},
+        },
+        'ZW0256': {
+            'name': '明刻本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0256_17-21清静經圖注.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/c/ce/17-21%E6%B8%85%E9%9D%99%E7%B6%93%E5%9C%96%E6%B3%A8.pdf',
+            'sha1': '62b67e5d5355b11b7332afede74a61d64b9b9c1e',
+            'unanchored': True,
+            'page_range': (2, 113),
+            'vol_pages': {'1': [2, 113]},
+        },
+        'ZW0258': {
+            'name': '清抄本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0258_18-03吕注北斗九皇丹經.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/2/22/18-03%E5%90%95%E6%B3%A8%E5%8C%97%E6%96%97%E4%B9%9D%E7%9A%87%E4%B8%B9%E7%B6%93.pdf',
+            'sha1': '7665b79639a5097a49f6f3c8dd7c882a3daad2b9',
+            'unanchored': True,
+            'page_range': (2, 117),
+            'vol_pages': {'1': [2, 117]},
+        },
+        # 2026-12-22 第七批续道藏公版核验接入：3 部 exact:true（OT0105/OT0092/ZW0231，共 895 页）+ 2 部同版暂 exact:false（OT0093/OT0091，共 646 页）；ZW0262（07-06）核验非同书未接入
+        'OT0105': {
+            'name': '清道光十五年刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0105_13-05南華本義附録.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/0/02/13-05%E5%8D%97%E8%8F%AF%E6%9C%AC%E7%BE%A9%E9%99%84%E9%8C%B2.pdf',
+            'sha1': '57b053a2afd73c8f674600963659e4b3df18fec5',
+        },
+        'OT0092': {
+            'name': '明吉水罗栋刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0092_08-15老子或問.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/d/dc/08-15%E8%80%81%E5%AD%90%E6%88%96%E5%95%8F.pdf',
+            'sha1': 'f0ce9fc0186903d16fc541813a78e10182be53ea',
+        },
+        'OT0093': {
+            'name': '民国刊本（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0093_09-05太上道德經講義.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/4/41/09-05%E5%A4%AA%E4%B8%8A%E9%81%93%E5%BE%B7%E7%B6%93%E8%AC%9B%E7%BE%A9.pdf',
+            'sha1': 'ad51e48a0974c803b8ab82f1d82ccb684afe1864',
+            'unanchored': True,
+            'page_range': (2, 278),
+            'vol_pages': {'1': [2, 5], '2': [6, 69], '3': [70, 278]},
+        },
+        'OT0091': {
+            'name': '中华续道藏公版扫描本（Wikimedia Commons）',
+            'file': 'OT0091_07-09孚佑帝君淺註道德經.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/1/18/07-09%E5%AD%9A%E4%BD%91%E5%B8%9D%E5%90%9B%E6%B7%BA%E8%A8%BB%E9%81%93%E5%BE%B7%E7%B6%93.pdf',
+            'sha1': '8f3307da798b201c71b7d3905e5cdd5b4948ba83',
+            'unanchored': True,
+            'page_range': (2, 371),
+            'skip_pages': {86},
+            'vol_pages': {'1': [2, 76], '2': [77, 89], '3': [90, 91], '4': [92, 236], '5': [237, 364], '6': [365, 371]},
+        },
+        'ZW0231': {
+            'name': '民国间东莞陈氏聚德堂丛书本（Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0231_05-04浮山志.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/3/31/05-04%E6%B5%AE%E5%B1%B1%E5%BF%97.pdf',
+            'sha1': '47c39242a90ffc58868e31b8426caeea1aa327e7',
+        },
+    }
+    ddjvu_candidates = [
+        Path(r'C:\Program Files (x86)\DjVuLibre\ddjvu.exe'),
+        Path(r'C:\Program Files\DjVuLibre\ddjvu.exe'),
+    ]
+    src_dir = SC / 'src' / 'commons_verify'
+    src_dir.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for tid, cfg in COMMONS_BOOKS.items():
+        if only and tid not in only:
+            continue
+        is_unanchored = bool(cfg.get('unanchored'))
+        page_map: dict[int, str] | None = cfg.get('page_map')
+        if is_unanchored:
+            p0, p1 = cfg['page_range']
+            skip_p = set(cfg.get('skip_pages', ()))
+            items = [(p, str(p)) for p in range(p0, p1 + 1) if p not in skip_p]
+        elif page_map:
+            items = sorted((int(p), str(lbl)) for p, lbl in page_map.items())
+        else:
+            labels = page_labels(DATA / tid)
+            if not labels:
+                print(f'  ! {tid}：正文没有 [页:N] 锚点，跳过', file=sys.stderr)
+                continue
+            items = [(int(lb), lb) for lb in labels]
+        src_file = src_dir / cfg['file']
+        if not src_file.exists():
+            req = urllib.request.Request(cfg['url'], headers={'User-Agent': 'QingweiArchiveScans/1.0 (https://dao.litcheng.com)'})
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                raw = resp.read()
+            if hashlib.sha1(raw).hexdigest() != cfg['sha1']:
+                raise RuntimeError(f'{tid} SHA1 不符：{src_file.name}')
+            src_file.write_bytes(raw)
+        dest = out_root / 'self' / tid
+        thumb_dir = dest / 'thumb'
+        dest.mkdir(parents=True, exist_ok=True)
+        thumb_dir.mkdir(parents=True, exist_ok=True)
+        pages: list[dict] = []
+        valid_files: set[str] = set()
+        if cfg['kind'] == 'pdf':
+            import pymupdf
+            doc = pymupdf.open(str(src_file))
+            def save_pdf_job(job: tuple[int, str, str, int, int, bytes]) -> dict:
+                pno, label, name, pw, ph, samples = job
+                out_f = dest / name
+                t_f = thumb_dir / name
+                im = Image.frombytes('RGB', [pw, ph], samples)
+                if max(im.size) > MAX_EDGE:
+                    im.thumbnail((MAX_EDGE, MAX_EDGE), Image.Resampling.LANCZOS)
+                im.save(out_f, 'WEBP', quality=78, method=4)
+                w, h = im.size
+                im.thumbnail((THUMB_EDGE, THUMB_EDGE), Image.Resampling.LANCZOS)
+                im.save(t_f, 'WEBP', quality=68, method=4)
+                return {'n': label, 'f': name, 'w': w, 'h': h}
+
+            pending: list[tuple[int, str, str, int, int, bytes]] = []
+            by_pno: dict[int, dict] = {}
+            for pno, label in items:
+                name = f'{pno:04d}.webp'
+                out_f = dest / name
+                t_f = thumb_dir / name
+                valid_files.add(name)
+                if not force and out_f.exists() and t_f.exists():
+                    with Image.open(out_f) as im_done:
+                        by_pno[pno] = {'n': label, 'f': name, 'w': im_done.size[0], 'h': im_done.size[1]}
+                else:
+                    pix = doc[pno - 1].get_pixmap(dpi=150)
+                    pending.append((pno, label, name, pix.width, pix.height, pix.samples))
+            doc.close()
+            if pending:
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    for job, rec in zip(pending, pool.map(save_pdf_job, pending)):
+                        by_pno[job[0]] = rec
+            pages = [by_pno[pno] for pno, _ in items]
+        else:
+            import tempfile
+            ddjvu = next((p for p in ddjvu_candidates if p.exists()), None)
+            if ddjvu is None:
+                print(f'  ! {tid}：未找到 ddjvu.exe（可运行 winget install DjVuLibre.DjView），跳过', file=sys.stderr)
+                continue
+            # Windows 版 ddjvu 对含零宽字符/中文的路径会报 Cannot create djvu context，改用纯 ASCII 临时副本与工作目录
+            with tempfile.TemporaryDirectory(prefix='djvu_') as tmp:
+                tmp_dir = Path(tmp)
+                ascii_src = tmp_dir / f'{tid}.djvu'
+                shutil.copy2(src_file, ascii_src)
+
+                def render_one(item: tuple[int, str]) -> dict:
+                    pno, label = item
+                    name = f'{pno:04d}.webp'
+                    out_f = dest / name
+                    t_f = thumb_dir / name
+                    if not force and out_f.exists() and t_f.exists():
+                        with Image.open(out_f) as im_done:
+                            return {'n': label, 'f': name, 'w': im_done.size[0], 'h': im_done.size[1]}
+                    ppm = tmp_dir / f'p{pno:04d}.ppm'
+                    r = subprocess.run([str(ddjvu), '-format=ppm', f'-page={pno}', '-size=1200x1700', str(ascii_src), str(ppm)],
+                                       capture_output=True, cwd=str(ddjvu.parent))
+                    if r.returncode != 0:
+                        raise RuntimeError(f'{tid} ddjvu p{pno} 失败：{r.stderr.decode(errors="ignore")}')
+                    with Image.open(ppm) as im:
+                        im = im.convert('RGB')
+                        if max(im.size) > MAX_EDGE:
+                            im.thumbnail((MAX_EDGE, MAX_EDGE), Image.Resampling.LANCZOS)
+                        im.save(out_f, 'WEBP', quality=78, method=4)
+                        w, h = im.size
+                        im.thumbnail((THUMB_EDGE, THUMB_EDGE), Image.Resampling.LANCZOS)
+                        im.save(t_f, 'WEBP', quality=68, method=4)
+                    ppm.unlink(missing_ok=True)
+                    return {'n': label, 'f': name, 'w': w, 'h': h}
+
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    pages = list(pool.map(render_one, items))
+                valid_files = {p['f'] for p in pages}
+        for sub in (dest, thumb_dir):
+            for old_f in sub.glob('*.webp'):
+                if old_f.name not in valid_files:
+                    old_f.unlink()
+        index = {p['n']: i for i, p in enumerate(pages)}
+        if is_unanchored:
+            pos_of = {pno: i for i, (pno, _) in enumerate(items)}
+            vols: dict[str, list[int]] = {}
+            for j_s, (vp0, vp1) in cfg['vol_pages'].items():
+                idxs = [pos_of[p] for p in range(vp0, vp1 + 1) if p in pos_of]
+                if idxs:
+                    vols[str(j_s)] = [min(idxs), max(idxs) + 1]
+            manifest = {
+                'edition': 'self', 'edition_name': cfg['name'], 'label': cfg.get('label', '第{n}页'),
+                'exact': False, 'unanchored': True, 'text': tid, 'pages': pages, 'vols': vols,
+            }
+            (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+            print(f'  {tid}  {len(pages)} 页（Commons {cfg["kind"].upper()}，exact=False，unanchored=True，{len(vols)} 卷）', flush=True)
+        elif cfg.get('source') == 'db':
+            db = sqlite3.connect(DB)
+            total_anc = 0
+            matched_anc = 0
+            vols = {}
+            try:
+                for juan, raw in db.execute('SELECT juan_no, raw FROM volumes WHERE text_id=? ORDER BY juan_no', (tid,)):
+                    lbs = PAGE_RE.findall(raw or '')
+                    total_anc += len(lbs)
+                    hits = [index[x] for x in lbs if x in index]
+                    matched_anc += len(hits)
+                    if hits:
+                        vols[str(juan)] = [min(hits), max(hits) + 1]
+            finally:
+                db.close()
+            exact = total_anc > 0 and matched_anc == total_anc
+            manifest = {
+                'edition': 'self', 'edition_name': cfg['name'], 'label': cfg.get('label', '第{n}页'),
+                'exact': exact, 'text': tid, 'pages': pages, 'vols': vols,
+            }
+            (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+            print(f'  {tid}  {len(pages)} 页（Commons {cfg["kind"].upper()}，DB 锚点 {matched_anc}/{total_anc}，exact={exact}，{len(vols)} 卷）', flush=True)
+        else:
+            exact = len(pages) == len(items)
+            manifest = {
+                'edition': 'self', 'edition_name': cfg['name'], 'label': cfg.get('label', '第{n}页'), 'exact': exact, 'text': tid,
+                'pages': pages, 'vols': volume_ranges(DATA / tid, index, len(pages)),
+            }
+            (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+            print(f'  {tid}  {len(pages)} 页（Commons {cfg["kind"].upper()}，正文页码 {len(items)} 处，exact={exact}）', flush=True)
+        n += 1
+    return n
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description='生成书影图片与清单')
     ap.add_argument('--out', default=str(ROOT / '.scans' / 'site'))
@@ -1150,6 +1632,7 @@ def main() -> None:
     n += build_wyg(out_root, only, a.force)
     n += build_djy(out_root, only, a.force)
     n += build_idp(out_root, only, a.force)
+    n += build_commons(out_root, only, a.force)
     n += build_sjb(out_root, only, a.force)
     texts = write_index(out_root)
     pages = json.loads((out_root / 'index.json').read_text(encoding='utf-8'))['pages']

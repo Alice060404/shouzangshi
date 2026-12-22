@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { convertBook, fixAuthorText, formatCredits, parseAuthors, type Book } from '../scripts/books/lib.js';
+import { applyPageAnchors, convertBook, fixAuthorText, formatCredits, parseAuthors, type Book } from '../scripts/books/lib.js';
 import { assignIds, describeVolumes, isJuanTitle, juanNumber, detectPunctuation, formatIdTable, parseIdTable, parseVolumeOverride, planVolumes } from '../scripts/books/shidian.js';
 import { htmlToSpecLines } from '../scripts/wikisource/lib.js';
 
@@ -309,5 +309,12 @@ describe('整理者署名', () => {
     assert.equal(out.volumes.length, 2);
     assert.equal(out.volumes[0].markup, '[页:1]竊以金書玉笈。為入道之門牆。\n[页:2]功課者。課功也。\n');
     assert.equal(out.volumes[1].markup, '[页:3]琳琅振響。十方肅清。\n萬靈鎮伏。招集群仙。\n');
+  });
+
+  it('applyPageAnchors 按顺序重插 [页:N]、将页锚插进段落级标题内，且缺锚点时报错', () => {
+    const raw = '[页:1]首段乙乙。\n[题2:小节]\n丙丙乙乙。\n';
+    const out = applyPageAnchors(raw, [[1, '首段'], [2, '[题2:小节]'], [3, '乙乙', 1]], 'T/1');
+    assert.equal(out, '[页:1]首段乙乙。\n[题2:[页:2]小节]\n丙丙[页:3]乙乙。\n');
+    assert.throws(() => applyPageAnchors(raw, [[1, '不存在']], 'T/1'), /未找到/);
   });
 });

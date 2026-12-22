@@ -1052,7 +1052,7 @@ const susNoChange = susRows.filter((r) => String(r[12]).startsWith('不改')).le
 const n23 = csv(SUS_FILE, ['编号', '字', '疑为', '本站编号', '经名', '卷', '网址', 'KR 编号', '源文件或整理稿', '页（[页:N]）', '上下文（【】为该字）', '说明', '改为（填）', '状态'], [...susRows, ...susDone]);
 const susBy = Object.keys(SUSPECT).map((c) => [c, susRows.filter((r) => r[1] === c && !String(r[12]).startsWith('不改')).length] as const).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
 const susRow = `| [${SUS_FILE}](${SUS_FILE}) | ${n23}（待核 ${susRows.length - susNoChange}；已改 ${susDone.length}、已标不改 ${susNoChange}：${susBy.map(([c, n]) => `${c} ${n}`).join('、')}） | 不是异体、而是录入或识读时的错字（2026-12-10 异体字第三批摸底时看出，见 \`.kanripo/variant-review-3.md\`），每处一行；「疑为」是据上下文的推测，空着的是字不可辨。多在自行整理与网上来的经文里，「冇」「伹」漢籍リポジトリ的经里也有。第 24 项整部待核的经不再逐字列 | 对照原书（自行整理的经看整理稿那一页的影像，漢籍リポジトリ的经看《中华道藏》或涵芬楼本）核实，在「改为（填）」写正字（原字不误的写「不改」），交给 Claude 改整理稿或加进转换时的改字表，再导入那部经。重跑时已填的保留，改好的标「已改」留在表末 |\n`;
-const ocrRow = `| [${OCR_FILE}](${OCR_FILE}) | ${n24} 卷（${ocrTexts} 部；整部都在内的 ${wholeText.size} 部：${[...wholeText].map((id) => textById.get(id)!.title_s).join('、') || '无'}） | 不是取自漢籍リポジトリ的卷里，识读错误明显偏多的：笔画碎片字（丨凵乂亅⺀等）每千字 2 个以上，或「山川小下八」这几个常被误识出的字占 5% 以上（全库中位数约 0.8%；山志等本来就多「山」字，所以同时要有碎片字）。前者多是 OCR 把一个字拆成了几笔，后者多是整段识读失败。《长春观志》整部读不通 | 对照原书影像看那一卷：错得多的重新录入或重新识读，零星的照第 23 项逐字改。在「处理（填）」写「重录」「逐字改」或「不改」。重跑时已填的保留 |\n`;
+const ocrRow = `| [${OCR_FILE}](${OCR_FILE}) | ${n24} 卷（${ocrTexts} 部；整部都在内的 ${wholeText.size} 部：${[...wholeText].map((id) => textById.get(id)!.title_s).join('、') || '无'}） | 不是取自漢籍リポジトリ的卷里，识读错误明显偏多的：笔画碎片字（丨凵乂亅⺀等）每千字 2 个以上，或「山川小下八」这几个常被误识出的字占 5% 以上（全库中位数约 0.8%；山志等本来就多「山」字，所以同时要有碎片字）。前者多是 OCR 把一个字拆成了几笔，后者多是整段识读失败（原《长春观志》《重印玄妙观志》《老子玄玄解》已据公版影印重录） | 对照原书影像看那一卷：错得多的重新录入或重新识读，零星的照第 23 项逐字改。在「处理（填）」写「重录」「逐字改」或「不改」。重跑时已填的保留 |\n`;
 
 /* ---------- 25. 读者勘误（线上 errata.db，由 deploy/errata-pull.ps1 取回到 backend/data/errata-server.db） ---------- */
 // 清单随仓库提交，读者留的称呼与联系方式（站上承诺不公开）、IP 摘要都不写进来，要看去 Telegram 消息或 errata 库里看
@@ -1249,8 +1249,10 @@ const fumoRows = auCount(FUMO_GAPS);
 const fumoRow = fumoRows
   ? (() => {
       const iFill = readCsvRecords(path.join(OUT, FUMO_GAPS)).head.indexOf('补文（填）');
+      const iNote = readCsvRecords(path.join(OUT, FUMO_GAPS)).head.indexOf('备注（填）');
       const done = fumoRows.filter((r) => (r[iFill] ?? '').trim()).length;
-      return `| ↳ [${FUMO_GAPS}](${FUMO_GAPS}) | ${fumoRows.length}（已补 ${done}） | 《南华真经副墨》（OT0176）所录《庄子》经文比通行本连少两字以上的地方（逐段比对得出，不由 \`npm run gaps\` 生成）。维基文库录文如此，多半是录入脱字，也可能陆西星所据的本子本来就没有；最长的一处在《庚桑楚》，缺 140 字；只少一字的没有列 | 查明刻本影印：原书有的，把脱字填进「补文（填）」；原书就没有的，在「备注（填）」写「原书如此」 |\n`;
+      const orig = fumoRows.filter((r) => !(r[iFill] ?? '').trim() && (r[iNote] ?? '').includes('原书如此')).length;
+      return `| ↳ [${FUMO_GAPS}](${FUMO_GAPS}) | ${fumoRows.length}（已补 ${done}；原书如此 ${orig}） | 《南华真经副墨》（OT0176）所录《庄子》经文比通行本连少两字以上的地方（逐段比对得出，不由 \`npm run gaps\` 生成；最长一处《庚桑楚》 \`p1025–p1027\` 缺经文及两段陆注）。2026-12-22 已据明万历刻本 \`exact: true\` 书影完成 GPU OCR + 逐条核图收口（60 条据原刻补入正文，含 \`OT0176/6/45\` 全文；15 条确为原书如此） | —（已全部核校；\`OT0176/7/56\` 原书无「由重生惡之也」，另顺手补齐同句漏字「者」「還」） |\n`;
     })()
   : '';
 
@@ -1272,7 +1274,7 @@ const scanMissRow = scanMissRows
   ? (() => {
       const iFill = readCsvRecords(path.join(OUT, SCAN_MISS_GAPS)).head.indexOf('处理（填）');
       const done = scanMissRows.filter((r) => (r[iFill] ?? '').trim()).length;
-      return `| [${SCAN_MISS_GAPS}](${SCAN_MISS_GAPS}) | ${scanMissRows.length}（已处理 ${done}） | 2026-12-20 批量配齐 \`重刊道藏辑要\` 与 \`WYG\` 四库书影后仍暂缺公开影像的经（人工整理，不由 \`npm run gaps\` 生成）：11 部 \`KR5I*\` 未见于 1906 重刊 28 集 PDF、18 部 \`ZW*\` 辑要底本经不在主目、7 部 \`WYG\` 四库经未见于浙大 \`060*.cn\` | 另寻续刻本、单行刊本或他馆文渊阁四库扫描本后接入 \`build.py\`，并在「处理（填）」登记 |\n`;
+      return `| [${SCAN_MISS_GAPS}](${SCAN_MISS_GAPS}) | ${scanMissRows.length}（已处理 ${done}） | 2026-12-20 批量配齐 \`重刊道藏辑要\` 与 \`WYG\` 四库书影后仍暂缺公开影像的经（人工整理，不由 \`npm run gaps\` 生成）：11 部 \`KR5I*\` 未见于 1906 重刊 28 集 PDF、18 部 \`ZW*\` 辑要底本经不在主目、7 部 \`WYG\` 四库经未见于浙大 \`060*.cn\`（2026-12-22 已从 Wikimedia Commons 续道藏公版补齐 \`KR5D0038\` 同版与 \`KR5C0076\`/\`KR5C0077\` 异版，\`KR5C0384\`/\`KR5D0037\` 核验不匹配仍暂缺） | 另寻续刻本、单行刊本或他馆文渊阁四库扫描本后接入 \`build.py\`，并在「处理（填）」登记 |\n`;
     })()
   : '';
 
@@ -1283,7 +1285,7 @@ const scanUnexactRow = scanUnexactRows
   ? (() => {
       const iFill = readCsvRecords(path.join(OUT, SCAN_UNEXACT_GAPS)).head.indexOf('处理（填）');
       const done = scanUnexactRows.filter((r) => (r[iFill] ?? '').trim()).length;
-      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 已有书影但 \`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐幅原文跟随高亮的经（人工整理，不由 \`npm run gaps\` 生成）：含原有 8 部自录 \`DZ\` 经（仅章节开头记部分 \`[页:]\`）、2 部三家本异版 \`DZ\`（\`DZ1262\`/\`DZ1475\`，底本分卷不同暂不强标）。2026-12-21 新增的 48 部 IDP 敦煌写本（\`OT0034\`–\`OT0079\`、\`OT0147\`、\`OT0161\`）已全部补齐 \`[页:]\` 锚点升级 \`exact: true\`。另注：\`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | 8 部自录经补标逐页 \`[页:]\` 锚点后重导并重跑 \`scans:build\` 升级 \`exact: true\`（2 部异版待另配同版影印），并在「处理（填）」登记 |\n`;
+      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 已有书影但 \`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐幅原文跟随高亮的经（人工整理，不由 \`npm run gaps\` 生成）：未处理 **17 部**——2 部三家本异版 \`DZ\`（\`DZ1262\`/\`DZ1475\`）、3 部续道藏公版异版（\`KR5C0076\`/\`KR5C0077\`/\`ZW0080\`）及 12 部同版旧录待整/多图本（\`OT0091\`/\`OT0093\`/\`OT0094\`/\`OT0095\`/\`OT0098\`/\`OT0100\`/\`ZW0008\`/\`ZW0133\`/\`ZW0226\`/\`ZW0233\`/\`ZW0256\`/\`ZW0258\`）。2026-12-21 48 部 IDP 敦煌写本与 8 部自录 \`DZ\` 经（720 页/锚点）、2026-12-22 \`OT0099\`/\`OT0089\`/\`ZW0236\`/\`KR5D0038\`/\`OT0084\`/\`ZW0134\`/\`OT0173\`/\`OT0176\`、第五批（386 页）、第六批 \`OT0149\`/\`OT0110\`（208 页）及第七批 \`OT0105\`/\`OT0092\`/\`ZW0231\`（895 页）均已升级 \`exact: true\`。另注：\`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | 5 部异版待另配同版影印后补标；12 部同版待核校重录或图文逐页标位后再补页锚，并在「处理（填）」登记 |\n`;
     })()
   : '';
 
@@ -1295,6 +1297,19 @@ const garbleRow = garbleRows
       const iFill = readCsvRecords(path.join(OUT, GARBLE_GAPS)).head.indexOf('处理（填）');
       const done = garbleRows.filter((r) => (r[iFill] ?? '').trim()).length;
       return `| [${GARBLE_GAPS}](${GARBLE_GAPS}) | ${garbleRows.length}（已处理 ${done}） | 自行整理的经里疑为识读幻觉或循环输出的整段文字（人工整理，不由 \`npm run gaps\` 生成）：2026-12-21 为敦煌写本补分幅锚点时在 \`OT0049\`（P.2449）卷末发现，一段与原卷无关的《钱镠传》文字后接一字一逗号的碎片，可确定不是原卷；另两处是同一句话只差形近字地重复两遍，待核。不同于第 23、24 项的零星错字，这里是成段的文字不可靠 | 对照原卷书影（「原卷位置」列）：确非原卷的整段删去，重复的定下保留哪一遍、改正字，在「处理（填）」写「删去」「保留第一遍」等，交给 Claude 改进库并重导那部经 |\n`;
+    })()
+  : '';
+
+// Wikimedia Commons Category:Zhonghua_Xudaozang 公版 PDF 与无书影经文比对清单：人工整理登记
+const ZHXDZ_SCANS = '41-续道藏公版书影待配.csv';
+const zhxdzRows = auCount(ZHXDZ_SCANS);
+const zhxdzRow = zhxdzRows
+  ? (() => {
+      const iKind = readCsvRecords(path.join(OUT, ZHXDZ_SCANS)).head.indexOf('匹配等级');
+      const iDone = readCsvRecords(path.join(OUT, ZHXDZ_SCANS)).head.indexOf('当前状态');
+      const exact = zhxdzRows.filter((r) => r[iKind] === '精确同名').length;
+      const done = zhxdzRows.filter((r) => (r[iDone] ?? '').startsWith('已接入')).length;
+      return `| [${ZHXDZ_SCANS}](${ZHXDZ_SCANS}) | ${zhxdzRows.length}（精确同名 ${exact}；已接入书影 ${done}） | 2026-12-22 盘点 Wikimedia Commons \`Category:Zhonghua_Xudaozang\` 全部 180 部 \`Public domain\` PDF 与本站 408 部无书影经文的比对结果（人工整理，不由 \`npm run gaps\` 生成；另附已验版的 \`ZW0236\` CADAL DjVu）：18 部已接入 \`exact: true\`（\`OT0099\`/\`OT0089\`/\`ZW0236\`/\`KR5D0038\`/\`OT0084\`/\`ZW0134\`/\`OT0173\`/\`OT0176\`/\`OT0087\`/\`OT0096\`/\`OT0097\`/\`ZW0009\`/\`ZW0135\`/\`OT0149\`/\`OT0110\`/\`OT0105\`/\`OT0092\`/\`ZW0231\`），15 部接入 \`exact: false\`（异版 \`KR5C0076\`/\`KR5C0077\`/\`ZW0080\`；同版旧录待整/多图本 \`OT0091\`/\`OT0093\`/\`OT0094\`/\`OT0095\`/\`OT0098\`/\`OT0100\`/\`ZW0008\`/\`ZW0133\`/\`ZW0226\`/\`ZW0233\`/\`ZW0256\`/\`ZW0258\`；已严格剔除 \`09-15\` 与 \`05-07\` 的新文丰 1999 版权/CIP 页）；\`KR5C0384\`/\`KR5D0037\`/\`ZW0270\`/\`ZW0262\` 经核不匹配 | 逐本核对首页版本与版权标示后，接进 \`backend/scripts/scans/build.py\` 的 \`COMMONS_BOOKS\`（已有 \`[页:N]\` 锚点的直接出 \`exact: true\`，无锚点的先补标或出 \`exact: false\`）；核完结果填「核验与处理（填）」 |\n`;
     })()
   : '';
 
@@ -1329,7 +1344,7 @@ ${glyphRows}${cxRow}| [4-外字.csv](4-外字.csv) | ${n4} | 源文件中的外�
 | [5-缺字.csv](5-缺字.csv) | ${n5} 卷 | 缺字：□ ${boxes} 处（原文缺字，${kindTexts[0].size} 部）；⬤ ${dots} 处（录入时未能识别的字，${kindTexts[1].size} 部）；[缺] ${ques} 处（录不进来的字，多为外字、私用区字符与转换不了的组字式，见第 4 项与无法转换清单；${kindTexts[2].size} 部） | ⬤ 多可对照影印本认出；□ 多为底本本身漫漶，需对照其他版本（如《中华道藏》、藏外刊本）补正，并在校记中注明出处 |
 ${selfRow}${shRow}${lrRow}| [9-时代不详.csv](9-时代不详.csv) | ${n9 - n9Done}${n9Done ? `（另有已填、导入后已改正的 ${n9Done} 部留在表末）` : ''}${shidian.length ? `（识典书目有朝代的 ${n9Hint}，可作「建议时代」的 ${eraRows.filter((r) => r[9]).length}，其中存疑 ${n9Doubt}）` : ''} | 目录没写时代、撰者也没有朝代的经（检索的「朝代」筛选里归入「不详」）。「朝代（识典）」起各列取自识典古籍书目，见说明 | 据《道藏通考》《中华道藏》提要等查成书时代，填「时代（填）」（如「唐」「北宋」）；托名、说法不一等给读者的话填「时代说明（填）」（经目信息页显示在朝代下面）。「建议时代」「建议说明」据识典书目按规则生成，2026-12-04 已全部照抄进两个「填」列并导入，可逐条改。填好后重新导入那部经（\`npm run import -- .kanripo/data --only 编号\`；自行整理的经导入 \`data\`）即改正；已改正的行标「已改正」，不要删 |
 ${n10 === null ? '' : `| [10-识典书目未收.csv](10-识典书目未收.csv) | ${n10}（未收 ${n10By((r) => r.verdict === '未收')}；有相近的经、待核 ${n10By((r) => r.verdict !== '未收')}） | 识典古籍「道教部」书目（项目负责人整理，\`docs/gaps/file/道教部书目\`）中有、本站没有的书，同名的合成一行。按出处排：中华续道藏 ${n10By((r) => r.src === '中华续道藏')}、藏外道书 ${n10By((r) => r.src === '藏外道书')}、其他 ${n10By((r) => r.src === '其他')}、敦煌吐鲁番写本 ${n10By((r) => r.src === '敦煌吐鲁番写本')} | 「判断」不是「未收」的先看「本站相近的经」，确是同一部的在「处理（填）」填「已收」；要收的找底本按数据规范整理导入，填「待收」或「不收」。重跑时已填的保留 |
-`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${proofRow}${auRows}${sumRow}${djyRow}${spanRow}${browRow}${fumoRow}${mispackRow}${scanMissRow}${scanUnexactRow}${garbleRow}
+`}${hzMd}${hzTodoRow}${coreRow}${srcRow}${sdRow}${resRow}${planRow}${popRow}${hzCheckRow}${hz21Row}${dsRow}${dsReportRow}${eraReportRow}${eraDraftRow}${eraDraftReportRow}${susRow}${ocrRow}${errRow}${pgRow}${sjbRow}${proofRow}${auRows}${sumRow}${djyRow}${spanRow}${browRow}${fumoRow}${mispackRow}${scanMissRow}${scanUnexactRow}${garbleRow}${zhxdzRow}
 说明
 ${shidian.length ? `- 识典古籍书目共 ${shidian.length} 条，本站已收的 ${shidianCovered} 条（DZ 编号相同，或经名相同；《道藏》的另一份目录、《道藏辑要》经名相近的也算，本站 DZ 1–1487 俱全，对不上的只是写法不同）。
   出处是据识典编号的前缀推断的：DZ《道藏》，LSDZ 等《道藏》的另一份目录，JYH、JYJ《道藏辑要》，ZWDS 藏外道书，ZHXDZ 中华续道藏，PC 与 Or.、LM、Дх 敦煌吐鲁番写本。

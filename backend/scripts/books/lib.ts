@@ -88,7 +88,17 @@ export const BOOKS: Record<string, BookConfig> = {
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ juan: n, title: `卷之${'一二三四五六七八'[n - 1]}`, chapters: [n + 2] })),
     ],
   },
-  DZ0366_太上说牛癀妙经: { kr: 'KR5b0050', volumes: [{ juan: 1, chapters: [1] }] },
+  DZ0366_太上说牛癀妙经: {
+    kr: 'KR5b0050',
+    volumes: [{ juan: 1, chapters: [1] }],
+    // 据自录书影 p1–p3 补齐 p2 漏录三处并改正二字（2026-12-22，见 docs/gaps/34-缺段.csv DZ0366/1/1）
+    fixes: [
+      { from: '吉曰', to: '吉日' },
+      { from: '铺舒玄恩，而作颂曰：', to: '铺舒宝座，然灯焚香，转诵灵文，禳谢神杀，能消灾祸，涤除时瘟，永不为害。真人普善仰谢玄恩，而作颂曰：' },
+      { from: '而作颂曰：莫越大乘经。', to: '而作颂曰：天尊恩如海，普救世间人。若要除毒害，莫越大乘经。' },
+      { from: '唯凭真经力，太上说牛广妙经终。', to: '唯凭真经力，须赖圣威光，龙神常拥护，蹄角永繁昌。真人说是颂毕，及诸仙众各各作礼而退。太上说牛癀妙经终。' },
+    ],
+  },
   DZ0914_金华冲碧丹经秘旨传: {
     kr: 'KR5c0312',
     volumes: [
@@ -368,4 +378,33 @@ export function parseAuthors(authorText: string, toS: (s: string) => string) {
     else if (!r) others.push(`${dyn ? `[${toS(dyn)}] ` : ''}${n} ${toS(role)}`);
   }
   return { authors, others };
+}
+
+/** 经文逐页锚点：[页序, 锚点片段, 第几次出现（默认 1）]；在去掉旧 [页:…] 的正文中按顺序匹配 */
+export type PageAnchor = [number, string] | [number, string, number];
+
+/** 去掉已有 [页:…] 后按 verified anchors 重新插入；遇 [题:/[题2: 开头时插到标记内，避免破坏段落级标记独占一行 */
+export function applyPageAnchors(markup: string, anchors: PageAnchor[], label = ''): string {
+  const clean = markup.replace(/\[页:[^\]]+\]/g, '');
+  const marks: { at: number; page: number }[] = [];
+  let pos = 0;
+  for (const [page, pat, occ = 1] of anchors) {
+    let sf = pos;
+    let idx = -1;
+    for (let k = 0; k < occ; k++) {
+      idx = clean.indexOf(pat, sf);
+      if (idx < 0) throw new Error(`${label} 第 ${page} 页锚点未找到（第 ${k + 1}/${occ} 次，自偏移 ${pos}）：${JSON.stringify(pat)}`);
+      sf = idx + 1;
+    }
+    const hm = clean.slice(idx).match(/^\[(?:题\d*|偈|诗|赞|咒|标):/);
+    marks.push({ at: hm ? idx + hm[0].length : idx, page });
+    pos = idx + 1;
+  }
+  let out = '';
+  let last = 0;
+  for (const m of marks) {
+    out += clean.slice(last, m.at) + `[页:${m.page}]`;
+    last = m.at;
+  }
+  return out + clean.slice(last);
 }
