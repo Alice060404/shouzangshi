@@ -13,7 +13,7 @@
   ],
   "dynasty": "清",
   "script": "simp",
-  "punctuation": "modern",
+  "punctuation": "none",
   "volumes": [
     {
       "juan_no": 1,
@@ -30,8 +30,8 @@
   ],
   "source": {
     "base_edition": "清康熙四十三年乐善堂刊本",
-    "digital": "项目负责人自行录入校对（据原书影像）",
+    "digital": "据 Wikimedia Commons 公开扫描本重录（PaddleOCR-VL-1.8）",
     "license": "CC-BY-SA-4.0",
-    "notes": "识典编号 ZHXDZ071（出处据编号推断：中华续道藏）；项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序；本站修改：自动分卷（见 docs/gaps/18-识典经分卷.csv），删去各卷卷首题；整理稿中代替未录字的「1」、句中空格与乱码改为 [缺]（见 docs/gaps/6-自录经待核.csv），名号列表间的空格改为全角空格；删去整理稿中混入的「校订质量问题反馈」行"
+    "notes": "识典编号 ZHXDZ071（出处据编号推断：中华续道藏）；原整理稿双行注文脱漏颇多且无页锚，2026-12-23 据 Wikimedia Commons 公版扫描本 File:09-06道德眼.pdf（清康熙四十三年乐善堂刊本，共 191 页，剔除 p1 封面及空白叶背 p17/p31/p129，余 187 页，保留标「原阙」之 p128）按栏间白沟左右半页切分用 GPU PaddleOCR-VL-1.8 全量重录（经 opencc-js t2cn 转简体并统一异体，剔除 p41 左半重复误识及 p53 钤印误字，校回 p52/p58/p112 门人蒙翮图、康熙及 p58 徼、赐如，标注 p128「原阙」），[页:N] 注入 187/187 处锚点并升级 exact:true；尚未逐字人工精校，欢迎勘误（docs/gaps/39-书影未逐叶高亮.csv OT0094 已处理）"
   }
 }

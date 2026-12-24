@@ -6,14 +6,14 @@
   "lei": null,
   "authors": [
     {
-      "name": "登暄",
+      "name": "邓暄",
       "role": "撰",
       "dynasty": "清"
     }
   ],
   "dynasty": "清",
   "script": "simp",
-  "punctuation": "modern",
+  "punctuation": "none",
   "volumes": [
     {
       "juan_no": 1,
@@ -38,8 +38,8 @@
   ],
   "source": {
     "base_edition": "清嘉庆十二年南城遇安居刊老佛五经同函本",
-    "digital": "项目负责人自行录入校对（据原书影像）",
+    "digital": "据 Wikimedia Commons 公开扫描本重录（PaddleOCR-VL-1.8）",
     "license": "CC-BY-SA-4.0",
-    "notes": "识典编号 ZHXDZ077（出处据编号推断：中华续道藏）；项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序；本站修改：自动分卷（见 docs/gaps/18-识典经分卷.csv），删去各卷卷首题；整理稿中代替未录字的「1」、句中空格与乱码改为 [缺]（见 docs/gaps/6-自录经待核.csv），名号列表间的空格改为全角空格；删去整理稿中混入的「校订质量问题反馈」行"
+    "notes": "识典编号 ZHXDZ077（出处据编号推断：中华续道藏）；撰者据原书序文「南城邓君葵卿」及卷首题署「南城葵乡邓晅辑注」由误作「登暄」更正为「邓暄」（亦作「邓晅」）；原整理稿脱漏部分双行注文且无页锚，2026-12-23 据 Wikimedia Commons 公版扫描本 File:09-12道德經輯注.pdf（清嘉庆十二年南城遇安居刊老佛五经同函本，共 183 页，剔除 p1 封面及空白叶背 p7/p15，余 180 页）按栏间白沟左右半页切分用 GPU PaddleOCR-VL-1.8 全量重录（经 opencc-js t2cn 转简体并统一异体，81 章全齐，校回 p94「右第二十四章」），[页:N] 注入 180/180 处锚点并升级 exact:true；尚未逐字人工精校，欢迎勘误（docs/gaps/39-书影未逐叶高亮.csv OT0095 已处理）"
   }
 }
