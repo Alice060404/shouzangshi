@@ -12,6 +12,7 @@ backend/data/
 fonts-src/
 frontend/public/mock-assets/fonts/
 frontend/public/mock-assets/glyphs/
+frontend/public/mock-assets/figures/
 # 书影旧输出位置（现在 npm run scans:build 输出到 .scans/site）
 frontend/public/mock-assets/scans/
 import-report-*.md

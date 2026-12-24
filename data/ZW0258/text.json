@@ -13,12 +13,12 @@
   ],
   "dynasty": "清",
   "script": "simp",
-  "punctuation": "modern",
+  "punctuation": "none",
   "volumes": [],
   "source": {
     "base_edition": "抄本（清）",
-    "digital": "项目负责人自行录入校对（据原书影像）",
+    "digital": "据 Wikimedia Commons 公开扫描本重录（PaddleOCR-VL-1.8）",
     "license": "CC-BY-SA-4.0",
-    "notes": "识典编号 ZHXDZ160、ZWDS0309（出处据编号推断：中华续道藏、藏外道书）；时代：旧题清孚祐帝君注，或系依托。；项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序；本站修改：自动分卷（见 docs/gaps/18-识典经分卷.csv），删去各卷卷首题；整理稿中代替未录字的「1」、句中空格与乱码改为 [缺]（见 docs/gaps/6-自录经待核.csv），名号列表间的空格改为全角空格；删去整理稿中混入的「校订质量问题反馈」行"
+    "notes": "识典编号 ZHXDZ052（出处据编号推断：中华续道藏）；上下两栏密写清抄本，原整理稿脱漏错排严重且无页锚，2026-12-24 据 Wikimedia Commons 公版扫描本 File:18-03吕注北斗九皇丹經.pdf（清抄本，共 116 页 p2–p117）按 2×2 网格（右上→左上→右下→左下）切分用 GPU PaddleOCR-VL-1.8 全量重录（经 opencc-js t2cn 转简体并统一异体，核图修正 p64/p82/p100 篇题叶与 p117 末附记），[页:N] 注入 116/116 处锚点并升级 exact:true；抄本字迹较密尚未逐字人工精校，欢迎勘误（docs/gaps/39-书影未逐叶高亮.csv ZW0258 已处理）"
   }
 }
