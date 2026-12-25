@@ -1622,7 +1622,7 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
                 '3': [188, 403], '4': [404, 554],
             },
         },
-        # 2026-12-24 增补 4 部 Wikimedia Commons 公版扫描本：2 部 exact:true（OT0088/OT0111，共 631 页）+ 2 部同版暂 exact:false（ZW0044/ZW0123，共 517 页）
+        # 2026-12-24 增补 4 部 Wikimedia Commons 公版扫描本并全部升级 exact:true（OT0088/OT0111/ZW0044/ZW0123，共 1,139 页）
         'OT0088': {
             'name': '中华续道藏公版扫描本（Wikimedia Commons）',
             'file': 'OT0088_03-09岷陽前後志.pdf',
@@ -1643,23 +1643,38 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
             'kind': 'djvu',
             'url': 'https://upload.wikimedia.org/wikipedia/commons/6/65/CADAL06030403_%E6%82%9F%E7%9C%9F%E7%9B%B4%E6%8C%87.djvu',
             'sha1': '5e627430c3ee6f75e7e195d59477de292af5d953',
-            'unanchored': True,
-            'page_range': (2, 299),
-            'vol_pages': {
-                '0': [2, 26], '1': [27, 140], '2': [141, 204],
-                '3': [205, 251], '4': [252, 299],
-            },
         },
         'ZW0123': {
-            'name': '清光绪三年刻本（Wikimedia Commons 公版扫描本）',
+            'name': '清光绪三年刻本（光绪十六年李经述石印重序，Wikimedia Commons 公版扫描本）',
             'file': 'ZW0123_CADAL06030574_玉歷至寶鈔.djvu',
             'kind': 'djvu',
             'url': 'https://upload.wikimedia.org/wikipedia/commons/b/b5/CADAL06030574_%E7%8E%89%E6%AD%B7%E8%87%B3%E5%AF%B6%E9%88%94.djvu',
             'sha1': '9dcc660897402d745b05e100df207a77dbaeed83',
-            'unanchored': True,
-            'page_range': (2, 223),
-            'skip_pages': {33, 211, 221},
-            'vol_pages': {'1': [2, 223]},
+        },
+        # 2026-12-24 华盛顿大学图书馆藏清康熙刻本《历代神仙通鉴三集》（多册 PDF，整叶双面 faces:true；全本卷首序目与 119 幅版画 + 首集卷一至八 + 二集卷九至十六 + 三集卷十七至二十二：v01 p1–127 至 v15 p1–85，跳过 v08 p106 重复扫描页，共 1,851 跨页）
+        'ZW0274': {
+            'name': '清康熙刻本《历代神仙通鉴三集》（华盛顿大学图书馆藏，Wikimedia Commons 公版扫描本）',
+            'kind': 'multi_pdf',
+            'src_subdir': 'commons-verify',
+            'faces': True,
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'ZW0274_UW_01_歷代神仙通鑑三集.pdf', 'range': (1, 127)},
+                {'vol': 2, 'file': 'ZW0274_UW_02_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 3, 'file': 'ZW0274_UW_03_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 4, 'file': 'ZW0274_UW_04_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 5, 'file': 'ZW0274_UW_05_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 6, 'file': 'ZW0274_UW_06_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 7, 'file': 'ZW0274_UW_07_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 8, 'file': 'ZW0274_UW_08_歷代神仙通鑑三集.pdf', 'range': (1, 128), 'skip_pages': (106,)},
+                {'vol': 9, 'file': 'ZW0274_UW_09_歷代神仙通鑑三集.pdf', 'range': (1, 125)},
+                {'vol': 10, 'file': 'ZW0274_UW_10_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 11, 'file': 'ZW0274_UW_11_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 12, 'file': 'ZW0274_UW_12_歷代神仙通鑑三集.pdf', 'range': (1, 127)},
+                {'vol': 13, 'file': 'ZW0274_UW_13_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 14, 'file': 'ZW0274_UW_14_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
+                {'vol': 15, 'file': 'ZW0274_UW_15_歷代神仙通鑑三集.pdf', 'range': (1, 85)},
+            ],
         },
     }
     ddjvu_candidates = [
@@ -1671,6 +1686,104 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
     n = 0
     for tid, cfg in COMMONS_BOOKS.items():
         if only and tid not in only:
+            continue
+        if cfg['kind'] == 'multi_pdf':
+            import pymupdf
+            base_dir = SC / 'src' / cfg.get('src_subdir', 'commons_verify')
+            dest = out_root / 'self' / tid
+            thumb_dir = dest / 'thumb'
+            dest.mkdir(parents=True, exist_ok=True)
+            thumb_dir.mkdir(parents=True, exist_ok=True)
+            pages = []
+            valid_files = set()
+            is_faces = bool(cfg.get('faces'))
+
+            def save_spread(job: tuple[str, str, int, int, bytes]) -> dict:
+                label, name, pw, ph, samples = job
+                out_f = dest / name
+                t_f = thumb_dir / name
+                im = Image.frombytes('RGB', [pw, ph], samples)
+                if max(im.size) > MAX_EDGE:
+                    im.thumbnail((MAX_EDGE, MAX_EDGE), Image.Resampling.LANCZOS)
+                im.save(out_f, 'WEBP', quality=78, method=4)
+                w, h = im.size
+                im.thumbnail((THUMB_EDGE, THUMB_EDGE), Image.Resampling.LANCZOS)
+                im.save(t_f, 'WEBP', quality=68, method=4)
+                return {'n': label, 'f': name, 'w': w, 'h': h}
+
+            all_items: list[tuple[str, str]] = []
+            by_name: dict[str, dict] = {}
+            for part in cfg['parts']:
+                pv = int(part['vol'])
+                p0, p1 = part['range']
+                skip_p = set(part.get('skip_pages', ()))
+                src_file = base_dir / part['file']
+                if not src_file.exists():
+                    raise FileNotFoundError(f'{tid} 缺少分册 PDF：{src_file}')
+                doc = pymupdf.open(str(src_file))
+                pending: list[tuple[str, str, int, int, bytes]] = []
+                for pno in range(p0, p1 + 1):
+                    if pno in skip_p:
+                        continue
+                    label = f'{pv}-{pno}'
+                    name = f'v{pv:02d}_{pno:04d}.webp'
+                    all_items.append((label, name))
+                    valid_files.add(name)
+                    out_f = dest / name
+                    t_f = thumb_dir / name
+                    if not force and out_f.exists() and t_f.exists():
+                        with Image.open(out_f) as im_done:
+                            by_name[name] = {'n': label, 'f': name, 'w': im_done.size[0], 'h': im_done.size[1]}
+                    else:
+                        pix = doc[pno - 1].get_pixmap(dpi=150)
+                        pending.append((label, name, pix.width, pix.height, pix.samples))
+                doc.close()
+                if pending:
+                    with ThreadPoolExecutor(max_workers=8) as pool:
+                        for rec in pool.map(save_spread, pending):
+                            by_name[rec['f']] = rec
+            pages = [by_name[nm] for _, nm in all_items]
+            for sub in (dest, thumb_dir):
+                for old_f in sub.glob('*.webp'):
+                    if old_f.name not in valid_files:
+                        old_f.unlink()
+            index = {p['n']: i for i, p in enumerate(pages)}
+            total_anc = 0
+            matched_anc = 0
+            vols: dict[str, list[int]] = {}
+            missing_anc: list[str] = []
+            for p_txt in sorted((DATA / tid).glob('[0-9][0-9][0-9].txt')):
+                juan = int(p_txt.stem)
+                raw = p_txt.read_text(encoding='utf-8')
+                lbs = PAGE_RE.findall(raw)
+                total_anc += len(lbs)
+                hits = []
+                for lb in lbs:
+                    k = re.sub(r'[ab]$', '', lb) if is_faces else lb
+                    if k in index:
+                        hits.append(index[k])
+                    else:
+                        missing_anc.append(f'{juan}:{lb}')
+                matched_anc += len(hits)
+                if hits:
+                    vols[str(juan)] = [min(hits), max(hits) + 1]
+            exact = total_anc > 0 and matched_anc == total_anc
+            if missing_anc:
+                print(f'  ! {tid} 未命中锚点 {len(missing_anc)}：{missing_anc[:10]}', file=sys.stderr)
+            manifest = {
+                'edition': 'self',
+                'edition_name': cfg['name'],
+                'label': cfg.get('label', '第{v}册第{l}叶'),
+                'exact': exact,
+                'text': tid,
+                'pages': pages,
+                'vols': vols,
+            }
+            if is_faces:
+                manifest['faces'] = True
+            (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+            print(f'  {tid}  {len(pages)} 跨页（Commons 多册 PDF，faces={is_faces}，正文锚点 {matched_anc}/{total_anc}，exact={exact}，{len(vols)} 卷）', flush=True)
+            n += 1
             continue
         is_unanchored = bool(cfg.get('unanchored'))
         page_map: dict[int, str] | None = cfg.get('page_map')

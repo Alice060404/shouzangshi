@@ -780,15 +780,20 @@ export function ScriptureReader({
     }
   };
 
-  // 卷内目录跳转：目标标题可能尚未挂载，先挂载到该处，挂载后再滚动
+  // 卷内目录跳转：目标标题可能尚未挂载，先挂载到该处，挂载后再滚动。
+  // 横排须让开吸顶工具栏（及窄屏时吸顶在工具栏下方的书影面板），免得标题滚到面板后面
   const [jumpIdx, setJumpIdx] = useState<number | null>(null);
   useLayoutEffect(() => {
     if (jumpIdx === null) return;
     const el = document.getElementById(`h-${jumpIdx}`);
     if (!el) return;
-    el.scrollIntoView({ block: 'start', inline: 'end', behavior: 'smooth' });
+    if (vertical) el.scrollIntoView({ block: 'start', inline: 'end', behavior: 'smooth' });
+    else {
+      const top = el.getBoundingClientRect().top + window.scrollY - lineY() - 16;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
     setJumpIdx(null);
-  }, [jumpIdx, nodes]);
+  }, [jumpIdx, nodes, vertical]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <LoadError message={error} />;
   if (!vol) return <ReaderSkeleton />;

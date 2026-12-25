@@ -1285,7 +1285,7 @@ const scanUnexactRow = scanUnexactRows
   ? (() => {
       const iFill = readCsvRecords(path.join(OUT, SCAN_UNEXACT_GAPS)).head.indexOf('处理（填）');
       const done = scanUnexactRows.filter((r) => (r[iFill] ?? '').trim()).length;
-      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 已有书影但 \`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐幅原文跟随高亮的经（人工整理，不由 \`npm run gaps\` 生成）：未处理 **7 部**——2 部三家本异版 \`DZ\`（\`DZ1262\`/\`DZ1475\`）、3 部续道藏公版异版（\`KR5C0076\`/\`KR5C0077\`/\`ZW0080\`）及 2 部同版暂按估算页码（\`ZW0044\`/\`ZW0123\`）。2026-12-21 48 部 IDP 敦煌写本与 8 部自录 \`DZ\` 经、2026-12-22 \`OT0099\`/\`OT0089\`/\`ZW0236\`/\`KR5D0038\`/\`OT0084\`/\`ZW0134\`/\`OT0173\`/\`OT0176\`、第五至十批及 2026-12-24 \`OT0091\`/\`ZW0139\`/\`OT0106\`/\`ZW0226\`/\`ZW0258\`/\`OT0098\`/\`ZW0233\`/\`ZW0227\`/\`ZW0273\` 均已升级 \`exact: true\`。另注：\`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | 5 部异版待另配同版影印后补标，2 部同版（\`ZW0044\`/\`ZW0123\`）待修卷界/补录跳段或图注后注入页锚，并在「处理（填）」登记 |\n`;
+      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 已有书影但 \`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐幅原文跟随高亮的经（人工整理，不由 \`npm run gaps\` 生成）：未处理 **5 部**——2 部三家本异版 \`DZ\`（\`DZ1262\`/\`DZ1475\`）及 3 部续道藏公版异版（\`KR5C0076\`/\`KR5C0077\`/\`ZW0080\`）；全站同版书影已 100% 升级 \`exact: true\`。2026-12-21 48 部 IDP 敦煌写本与 8 部自录 \`DZ\` 经、2026-12-22 \`OT0099\`/\`OT0089\`/\`ZW0236\`/\`KR5D0038\`/\`OT0084\`/\`ZW0134\`/\`OT0173\`/\`OT0176\`、第五至十批及 2026-12-24 \`OT0091\`/\`ZW0139\`/\`OT0106\`/\`ZW0226\`/\`ZW0258\`/\`OT0098\`/\`ZW0233\`/\`ZW0227\`/\`ZW0273\`/\`OT0088\`/\`OT0111\`/\`ZW0044\`/\`ZW0123\` 均已升级 \`exact: true\`。另注：\`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | 5 部异版待另配同版影印后补标，并在「处理（填）」登记 |\n`;
     })()
   : '';
 
