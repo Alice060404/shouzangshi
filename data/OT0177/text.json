@@ -1,0 +1,37 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0177",
+  "title": "清微十王轉案儀制全集",
+  "title_alt": [
+    "清微十王转案仪制全集",
+    "十王转案仪制",
+    "十王转案科",
+    "十王过幽科",
+    "转案放赦科仪"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "佚名",
+      "role": "撰"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "none",
+  "summary": "清代清微派度亡科仪抄本《清微十王转案仪制全集》一卷，收设坛启请、申供香仪、十王转案宝诰与各殿宣扬科白、安灵回向及回坛仪节，附原抄本行间批注与「随意」按语。本版据公版古籍抄本影像识别整理，尚未逐字精校，欢迎勘误。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "全一卷"
+    }
+  ],
+  "source": {
+    "base_edition": "清代抄本《清微十王轉案儀制全集》（一卷）",
+    "digital": "Wikimedia Commons（CADAL06030759 清微十王轉案儀制全集.djvu）：https://commons.wikimedia.org/wiki/File:CADAL06030759_%E6%B8%85%E5%BE%AE%E5%8D%81%E7%8E%8B%E8%BD%89%E6%A1%88%E5%84%80%E5%88%B6%E5%85%A8%E9%9B%86.djvu",
+    "license": "CC-BY-SA-4.0",
+    "notes": "2026-12-24 补收 19-清末民国流行经文 P018；据 Commons 公版抄本影印第 2–13 页（剔除第 1 页现代丛书封面）以 GPU PaddleOCR-VL-1.8 上下半叶切分识别整理，去掉底本原标点统一为白文格式并保留 [页:2]–[页:13] 页锚；尚未逐字精校，请对照书影阅读。"
+  }
+}

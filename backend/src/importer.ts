@@ -14,8 +14,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  type Block,
   checkPunct,
   type Doc,
+  type Inline,
   type Issue,
   mapText,
   normalizePunct,
@@ -121,6 +123,68 @@ function volTitlePair(pair: (s: string) => { s: string; t: string }, title: stri
     return dst.map((ch, i) => (src[i] === '卷' ? '卷' : ch)).join('');
   };
   return { s: keep(r.s), t: keep(r.t) };
+}
+
+/**
+ * 繁体转简体时保留卦名 / 专名中的「乾」：
+ * opencc-js t2cn 默认把孤立「乾」及未收录的易学短语转作「干」（如《易林》卦名「乾　金柱铁关」→「干　金柱铁关」），
+ * 仅在有明确语境、零误伤医书药名（「乾薑」「唇乾」「煎而乾之」「乾[页]地黄」）的位置还原为「乾」。
+ */
+const HEXAGRAMS =
+  '(?:坤|屯|蒙|需|訟|師|比|小畜|履|泰|否|同人|大有|謙|豫|隨|蠱|臨|觀|噬嗑|賁|剝|復|無妄|大畜|頤|大過|坎|離|咸|恆|遯|大壯|晉|明夷|家人|睽|蹇|解|損|益|夬|姤|萃|升|困|井|革|鼎|震|艮|漸|歸妹|豐|旅|巽|兌|渙|節|中孚|小過|既濟|未濟)';
+const QIAN_AFTER_RE = new RegExp(`^(?:之(?:${HEXAGRAMS}|第[一二三四五六七八九十])|溪|侯|位|龍|行|一畫)`);
+const QIAN_BEFORE_RE = new RegExp(`(?:(?:${HEXAGRAMS}|秦)之|三三為)$`);
+
+function restoreQianInText(src: string, dst: string, allowBlockStart: boolean, isStandalone: boolean): string {
+  if (!src.includes('乾') || !dst.includes('干')) return dst;
+  const s = [...src];
+  const d = [...dst];
+  if (s.length !== d.length) return dst;
+  let changed = false;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] !== '乾' || d[i] !== '干') continue;
+    const pre = s.slice(Math.max(0, i - 4), i).join('');
+    const post = s.slice(i + 1, i + 5).join('');
+    const blockStartHit =
+      allowBlockStart && i === 0 && ((s.length === 1 && isStandalone) || s[1] === '\u3000' || s[1] === ' ');
+    if (blockStartHit || QIAN_AFTER_RE.test(post) || QIAN_BEFORE_RE.test(pre)) {
+      d[i] = '乾';
+      changed = true;
+    }
+  }
+  return changed ? d.join('') : dst;
+}
+
+export function fixQianInDoc(srcDoc: Doc, dstDoc: Doc): Doc {
+  const walkInline = (sl: Inline[], dl: Inline[], blockStart: boolean): Inline[] => {
+    let seenNonPage = false;
+    return sl.map((sn, i) => {
+      const dn = dl[i];
+      if (typeof sn === 'string' && typeof dn === 'string') {
+        const allowStart = blockStart && !seenNonPage;
+        const hasTrailingText = sl.slice(i + 1).some((x) => typeof x === 'string' && x.length > 0);
+        seenNonPage = true;
+        return restoreQianInText(sn, dn, allowStart, !hasTrailingText);
+      }
+      if (typeof sn !== 'string' && typeof dn !== 'string') {
+        if (sn.k === '页') return dn;
+        seenNonPage = true;
+        if (sn.k === '注' || sn.k === '疏' || sn.k === '校' || sn.k === '圈' || sn.k === '框') {
+          return { k: dn.k, c: walkInline(sn.c, (dn as typeof sn).c, false) } as Inline;
+        }
+      }
+      return dn;
+    });
+  };
+  return srcDoc.map((sb, i) => {
+    const db = dstDoc[i];
+    if (sb.k === '图' && db.k === '图') return { ...db, cap: walkInline(sb.cap, db.cap, false) } as Block;
+    if (sb.k !== '图' && db.k !== '图') {
+      const blockStart = sb.k === 'p' || sb.k === '题' || sb.k === '偈';
+      return { ...db, c: walkInline(sb.c, db.c, blockStart) } as Block;
+    }
+    return db;
+  });
 }
 
 /** 找出待导入的经目录：root 本身含 text.json 时只导入它，否则取其下一层子目录 */
@@ -430,7 +494,8 @@ export async function importData(db: Database.Database, root: string, opts: Impo
           }
           continue;
         }
-        const docOther = mapText(v.doc, toOther);
+        const convDoc = mapText(v.doc, toOther);
+        const docOther = meta.script === 'trad' ? fixQianInDoc(v.doc, convDoc) : convDoc;
         const docS = meta.script === 'simp' ? v.doc : docOther;
         const docT = meta.script === 'simp' ? docOther : v.doc;
         const plain = toPlain(docS, glyphIndex);
@@ -511,7 +576,8 @@ export async function updateVolumeRaw(
   const raw = stringify(doc);
   const conv = await loadConverters();
   const toOther = t.script === 'simp' ? conv.toT : conv.toS;
-  const docOther = mapText(doc, toOther);
+  const convDoc = mapText(doc, toOther);
+  const docOther = t.script === 'trad' ? fixQianInDoc(doc, convDoc) : convDoc;
   const docS = t.script === 'simp' ? doc : docOther;
   const docT = t.script === 'simp' ? docOther : doc;
   const plain = toPlain(docS, glyphIndex);

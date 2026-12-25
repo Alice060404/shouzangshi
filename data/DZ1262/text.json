@@ -1,0 +1,31 @@
+{
+  "id": "DZ1262",
+  "dz_no": 1262,
+  "title": "意林",
+  "collection": "正统道藏",
+  "bu": "正一部",
+  "lei": null,
+  "authors": [
+    {
+      "name": "馬總",
+      "role": "撰"
+    }
+  ],
+  "dynasty": "隋唐五代",
+  "script": "trad",
+  "punctuation": "none",
+  "volumes": [
+    { "juan_no": 0, "title": "卷首（序、目錄）" },
+    { "juan_no": 1, "title": "卷之一" },
+    { "juan_no": 2, "title": "卷之二" },
+    { "juan_no": 3, "title": "卷之三" },
+    { "juan_no": 4, "title": "卷之四" },
+    { "juan_no": 5, "title": "卷之五" }
+  ],
+  "source": {
+    "base_edition": "正统道藏本（三家本影印涵芬楼本，五卷）",
+    "digital": "漢籍リポジトリ（Kanseki Repository）KR5g0071（原四部丛刊本参考）；三家本《道藏》第 32 册第 477–522 页（138 栏）",
+    "license": "CC-BY-SA-4.0",
+    "notes": "中华道藏位置 ZHDZ25p0277；2026-12-24 由原四部丛刊七卷本改为据三家本《正统道藏》五卷本（卷首序目及卷一至卷五，138 栏）GPU PaddleOCR-VL-1.8 左右半叶切分全量重录，清除原录 174 处未识别字「⬤」与篇序不合问题，补标 [页:477-上a]–[页:522-下b] 锚点并升级 exact:true；尚未逐字精校，欢迎勘误。"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "KR5C0076",
+  "title": "道德寶章",
+  "collection": "正统道藏",
+  "bu": "洞神部",
+  "lei": "玉诀类",
+  "authors": [
+    {
+      "name": "葛長庚",
+      "role": "撰",
+      "dynasty": "宋"
+    }
+  ],
+  "dynasty": "宋",
+  "script": "trad",
+  "punctuation": "none",
+  "volumes": [
+    {
+      "juan_no": 0,
+      "title": "卷首"
+    },
+    {
+      "juan_no": 1,
+      "title": "卷一"
+    }
+  ],
+  "source": {
+    "base_edition": "文渊阁四库全书",
+    "digital": "漢籍リポジトリ（Kanseki Repository）KR5c0076：https://github.com/kanripo/KR5c0076",
+    "license": "CC-BY-SA-4.0",
+    "notes": "本站修改：由漢籍リポジトリ数据自动转换为本站格式，删去卷首卷末题、撰者题署与帙号目次，段落据底本行款推断，低格的注文作整段注。2026-12-24 对照 Wikimedia Commons 公版元赵孟頫书刻本「07-12道德寶章.pdf」（p2–p120 共 119 页，与四库本同书同注、仅省章题序号），经 GPU PaddleOCR-VL-1.8 右缘识别与单调对齐无损注入 [页:2]–[页:120] 锚点，替换原四库页码并升级 exact:true（卷首四库提要不在该刻本内）"
+  }
+}

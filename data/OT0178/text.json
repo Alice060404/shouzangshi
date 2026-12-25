@@ -1,0 +1,40 @@
+{
+  "$schema": "../../docs/text.schema.json",
+  "id": "OT0178",
+  "title": "泰山東嶽十王寶卷",
+  "title_alt": [
+    "泰山东岳十王宝卷",
+    "十王宝卷",
+    "东岳十王宝卷",
+    "泰山十王宝卷"
+  ],
+  "collection": "其他",
+  "bu": null,
+  "lei": null,
+  "authors": [
+    {
+      "name": "佚名",
+      "role": "撰"
+    }
+  ],
+  "dynasty": "清",
+  "script": "trad",
+  "punctuation": "none",
+  "summary": "清康熙三十九年（1700）刻本《泰山东岳十王宝卷》二卷（卷上、卷下），卷首冠诸佛圣像、御制牌位与举香赞、开经偈，卷末附「大清康熙叁拾玖年十月吉旦」施刻牌记。全书以韵散相间之宝卷体裁演绎东岳泰山与冥府十王因果报应及超度劝善故事，是明清以来民间流行最广的十王宝卷之一。本版据国图藏康熙刻本公版影像识别整理，尚未逐字精校，欢迎勘误。",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "卷上"
+    },
+    {
+      "juan_no": 2,
+      "title": "卷下"
+    }
+  ],
+  "source": {
+    "base_edition": "清康熙三十九年（1700）刊本《泰山東嶽十王寶卷》（二卷，中国国家图书馆藏）",
+    "digital": "Wikimedia Commons（NLC892-GBZX0301011077-254183 / 254184）：https://commons.wikimedia.org/wiki/File:NLC892-GBZX0301011077-254183_%E6%B3%B0%E5%B1%B1%E6%9D%B1%E5%B6%BD%E5%8D%81%E7%8E%8B%E5%AF%B6%E5%8D%B7_%E4%BA%8C%E5%8D%B7_%E7%AC%AC1%E5%86%8A.pdf",
+    "license": "CC-BY-SA-4.0",
+    "notes": "2026-12-24 补收 19-清末民国流行经文 P064；据国图藏清康熙三十九年刊本二册（剔除首尾封面封底，第 1 册 p2–p76、第 2 册 p2–p73，共 147 跨页）以 GPU PaddleOCR-VL-1.8 左右半叶切分识别整理，保留整叶双面 [页:册-叶a/b] 锚点；尚未逐字精校，请对照书影阅读。"
+  }
+}

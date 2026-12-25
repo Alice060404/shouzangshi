@@ -5,7 +5,8 @@ import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from '../src/database.js';
-import { defaultVolumeTitle, importData } from '../src/importer.js';
+import { defaultVolumeTitle, fixQianInDoc, importData } from '../src/importer.js';
+import { mapText, parseVolume, stringify } from '../src/markup.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXAMPLES = path.resolve(__dirname, '../../docs/data-example');
@@ -93,6 +94,29 @@ describe('导入规范示例与演示经文', () => {
   it('卷名中的「卷」不被转成「捲」', () => {
     const v = db.prepare("SELECT title_t FROM volumes WHERE text_id = 'OT0001' AND juan_no = 1").get() as { title_t: string };
     assert.equal(v.title_t, '卷上');
+  });
+
+  it('繁体转简体保留卦名与专名中的「乾」，不误伤「唇乾」「煎而乾之」「乾[页]地黄」', () => {
+    const src = parseVolume(
+      '[页:168-中b]乾\u3000金柱鐵關\n乾 汎汎栢舟\n[页:117-中b]乾\n乾之師泰之乾\n三三為乾 乾溪 乾侯 乾位 乾龍 乾行\n唇乾 乾薑 煎而乾之 乾[页:74-15b]地黄'
+    ).doc;
+    const conv = mapText(src, (s) =>
+      s
+        .replaceAll('乾', '干')
+        .replaceAll('鐵', '铁')
+        .replaceAll('關', '关')
+        .replaceAll('師', '师')
+        .replaceAll('為', '为')
+        .replaceAll('龍', '龙')
+        .replaceAll('薑', '姜')
+    );
+    const out = stringify(fixQianInDoc(src, conv));
+    assert.match(out, /\[页:168-中b\]乾\u3000金柱铁关/);
+    assert.match(out, /\n乾 汎汎栢舟\n/);
+    assert.match(out, /\[页:117-中b\]乾\n/);
+    assert.match(out, /乾之师泰之乾/);
+    assert.match(out, /三三为乾 乾溪 乾侯 乾位 乾龙 乾行/);
+    assert.match(out, /唇干 干姜 煎而干之 干\[页:74-15b\]地黄/);
   });
 
   it('演示经文可导入', async () => {

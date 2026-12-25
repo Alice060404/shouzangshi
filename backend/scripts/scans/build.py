@@ -416,12 +416,15 @@ def build_sjb(out_root: Path, only: set[str], force: bool) -> int:
             leaf_no = base + L - 1
             scan, page, tier = scan_of(v, rec['start'] + L - 1)
             src = SC / 'tiers' / f'{v:02d}' / f'{scan:04d}-{tier}.webp' if scan is not None else None
+            alt = SC / 'tiers' / f'{v:02d}' / f'p{page:04d}-{tier}.webp'
             if L > u['leaves'] - rec.get('trim', 0):
                 lost.setdefault((u['kr'], u['hjuan']), []).append(f"{u['hjuan']}-{leaf_no}（{v}-{page}-{'上中下'[tier]}，与下一卷起处重叠，分不清是哪一卷的）")
             elif scan is not None and (v, scan, tier) in black:
                 lost.setdefault((u['kr'], u['hjuan']), []).append(f"{u['hjuan']}-{leaf_no}（{v}-{page}-{'上中下'[tier]}，扫描页全黑）")
             elif src and src.exists():
                 leaves.setdefault(u['kr'], []).append((f"{u['hjuan']}-{leaf_no}", src))
+            elif scan is None and alt.exists():
+                leaves.setdefault(u['kr'], []).append((f"{u['hjuan']}-{leaf_no}", alt))
             else:
                 why = '扫描缺此页' if scan is None else f'扫描第 {scan} 张认不出页框'
                 lost.setdefault((u['kr'], u['hjuan']), []).append(f"{u['hjuan']}-{leaf_no}（{v}-{page}-{'上中下'[tier]}，{why}）")
@@ -507,8 +510,8 @@ def build_sjb(out_root: Path, only: set[str], force: bool) -> int:
             slot_idx: dict[int, int] = {}
             for slot in range(s_start, s_end + 1):
                 scan, page, tier = scan_of(v0, slot)
-                src = SC / 'tiers' / f'{v0:02d}' / f'{scan:04d}-{tier}.webp' if scan is not None else None
-                if scan is None or (v0, scan, tier) in black or not src or not src.exists():
+                src = SC / 'tiers' / f'{v0:02d}' / f'{scan:04d}-{tier}.webp' if scan is not None else SC / 'tiers' / f'{v0:02d}' / f'p{page:04d}-{tier}.webp'
+                if (scan is not None and (v0, scan, tier) in black) or not src.exists():
                     continue
                 slot_idx[slot] = len(items_u)
                 items_u.append((f"{page}-{'上中下'[tier]}", f'{page}-{tier}.webp', src))
@@ -543,16 +546,39 @@ def build_sjb(out_root: Path, only: set[str], force: bool) -> int:
                 idx = [slot_idx[s] for s in range(sa, sb + 1) if s in slot_idx]
                 if idx:
                     ranges[str(juan_s)] = [min(idx), max(idx) + 1]
-            manifest = {
-                'edition': 'sjb', 'edition_name': EDITIONS['sjb'], 'label': f'第{v0}册{{v}}页{{l}}栏',
-                'faces': True, 'exact': False, 'unanchored': True, 'text': tid,
-                'pages': pages, 'vols': ranges,
-            }
+            is_anchored = bool(cfg.get('anchored'))
+            if is_anchored:
+                total_anc = 0
+                matched_anc = 0
+                ranges_a: dict[str, list[int]] = {}
+                page_idx = {p['n']: i for i, p in enumerate(pages)}
+                for juan, raw in db.execute('select juan_no, raw from volumes where text_id = ? order by juan_no', (tid,)):
+                    lbs = PAGE_RE.findall(raw or '')
+                    total_anc += len(lbs)
+                    hits = [page_idx[re.sub(r'[ab]$', '', x)] for x in lbs if re.sub(r'[ab]$', '', x) in page_idx]
+                    matched_anc += len(hits)
+                    if hits:
+                        ranges_a[str(juan)] = [min(hits), max(hits) + 1]
+                exact = total_anc > 0 and matched_anc == total_anc
+                manifest = {
+                    'edition': 'sjb', 'edition_name': EDITIONS['sjb'], 'label': f'第{v0}册{{v}}页{{l}}栏',
+                    'faces': True, 'exact': exact, 'text': tid,
+                    'pages': pages, 'vols': ranges_a,
+                }
+            else:
+                manifest = {
+                    'edition': 'sjb', 'edition_name': EDITIONS['sjb'], 'label': f'第{v0}册{{v}}页{{l}}栏',
+                    'faces': True, 'exact': False, 'unanchored': True, 'text': tid,
+                    'pages': pages, 'vols': ranges,
+                }
             if mark_hd(dest, pages):
                 manifest['hd'] = True
             (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
             n += 1
-            print(f'  {tid}  {cfg.get("kr", "")}  {len(pages)} 栏（无涵芬楼叶码，exact=false，{len(ranges)} 卷）', flush=True)
+            if is_anchored:
+                print(f'  {tid}  {cfg.get("kr", "")}  {len(pages)} 栏（三家本锚点 {matched_anc}/{total_anc}，exact={exact}，{len(ranges_a)} 卷）', flush=True)
+            else:
+                print(f'  {tid}  {cfg.get("kr", "")}  {len(pages)} 栏（无涵芬楼叶码，exact=false，{len(ranges)} 卷）', flush=True)
     # 清理不再有任何有效叶（例如全部为黑页）的旧目录，免得总索引里留着旧黑图
     sjb_dir = out_root / 'sjb'
     if sjb_dir.exists():
@@ -1187,28 +1213,18 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
             },
         },
         'KR5C0077': {
-            'name': '清乾隆二十五年洄溪徐大椿注原刻本（异版，Wikimedia Commons 公版扫描本）',
+            'name': '清乾隆二十五年洄溪徐大椿注原刻本（Wikimedia Commons 公版扫描本）',
             'file': 'KR5C0077_09-15道德經注.pdf',
             'kind': 'pdf',
             'url': 'https://upload.wikimedia.org/wikipedia/commons/a/af/09-15%E9%81%93%E5%BE%B7%E7%B6%93%E6%B3%A8.pdf',
             'sha1': '53fce4ba40ff429f3ae8a05b15e906d4372441c8',
-            'source': 'db',
-            'unanchored': True,
-            # 仅取清代原刻本 p2..p86，严格剔除 p1 题签、p5/p45/p87 空白叶背及 p88..p91 1999 新文丰版权/CIP/封底
-            'page_range': (2, 86),
-            'skip_pages': {5, 45},
-            'vol_pages': {'0': [2, 9], '1': [10, 44], '2': [46, 86]},
         },
         'KR5C0076': {
-            'name': '元赵孟頫书刻本（异版，Wikimedia Commons 公版扫描本）',
+            'name': '元赵孟頫书刻本（Wikimedia Commons 公版扫描本）',
             'file': 'KR5C0076_07-12道德寶章.pdf',
             'kind': 'pdf',
             'url': 'https://upload.wikimedia.org/wikipedia/commons/c/cb/07-12%E9%81%93%E5%BE%B7%E5%AF%B6%E7%AB%A0.pdf',
             'sha1': '0aafec0efc10f5a296d8af14345c035d40e28825',
-            'source': 'db',
-            'unanchored': True,
-            'page_range': (2, 120),
-            'vol_pages': {'1': [2, 120]},
         },
         'OT0084': {
             'name': '民国甲子东陆书局出版江左书林顺记发行本（Wikimedia Commons 公版扫描本）',
@@ -1674,6 +1690,33 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
                 {'vol': 13, 'file': 'ZW0274_UW_13_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
                 {'vol': 14, 'file': 'ZW0274_UW_14_歷代神仙通鑑三集.pdf', 'range': (1, 126)},
                 {'vol': 15, 'file': 'ZW0274_UW_15_歷代神仙通鑑三集.pdf', 'range': (1, 85)},
+            ],
+        },
+        # 2026-12-24 补收 19-清末民国流行经文 中优先级三部公版新经（P018 / P064 / P022）
+        'OT0177': {
+            'name': '清抄本影印（CADAL06030759，Wikimedia Commons 公版扫描本，剔除第1页现代封面）',
+            'file': 'OT0177_CADAL06030759_清微十王轉案儀制全集.djvu',
+            'kind': 'djvu',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/f/f5/CADAL06030759_%E6%B8%85%E5%BE%AE%E5%8D%81%E7%8E%8B%E8%BD%89%E6%A1%88%E5%84%80%E5%88%B6%E5%85%A8%E9%9B%86.djvu',
+            'sha1': '285a55dd774fab955abf1ec403e613417e42a206',
+        },
+        'OT0178': {
+            'name': '清康熙三十九年（1700）刊本（国图藏 NLC892，Wikimedia Commons 公版扫描本）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0178_NLC892_泰山東嶽十王寶卷_第1冊.pdf', 'range': (2, 76)},
+                {'vol': 2, 'file': 'OT0178_NLC892_泰山東嶽十王寶卷_第2冊.pdf', 'range': (2, 73)},
+            ],
+        },
+        'OT0179': {
+            'name': '明天顺七年（1463）刊本（国图藏 NLC892，Wikimedia Commons 公版扫描本）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0179_NLC892_佛說壽生經.pdf', 'range': (2, 11)},
             ],
         },
     }

@@ -1,0 +1,37 @@
+{
+  "id": "DZ1475",
+  "dz_no": 1475,
+  "title": "易林上下經(焦氏易林)",
+  "collection": "万历续道藏",
+  "bu": "续道藏",
+  "lei": null,
+  "authors": [
+    {
+      "name": "焦贛",
+      "role": "撰"
+    }
+  ],
+  "dynasty": "秦汉",
+  "script": "trad",
+  "punctuation": "none",
+  "volumes": [
+    { "juan_no": 0, "title": "卷首（卦序、序、筮儀、目錄）" },
+    { "juan_no": 1, "title": "上經卷之一" },
+    { "juan_no": 2, "title": "上經卷之二" },
+    { "juan_no": 3, "title": "上經卷之三" },
+    { "juan_no": 4, "title": "上經卷之四" },
+    { "juan_no": 5, "title": "上經卷之五" },
+    { "juan_no": 6, "title": "下經卷之一" },
+    { "juan_no": 7, "title": "下經卷之二" },
+    { "juan_no": 8, "title": "下經卷之三" },
+    { "juan_no": 9, "title": "下經卷之四" },
+    { "juan_no": 10, "title": "下經卷之五" },
+    { "juan_no": 11, "title": "題識與後跋" }
+  ],
+  "source": {
+    "base_edition": "万历续道藏本（三家本影印涵芬楼本，上下经各五卷）",
+    "digital": "漢籍リポジトリ（Kanseki Repository）KR5h0044（原四部丛刊本参考）；三家本《道藏》第 36 册第 111–250 页（418 栏）",
+    "license": "CC-BY-SA-4.0",
+    "notes": "中华道藏位置 ZHDZ16p0351；2026-12-24 由原四部丛刊十六卷本改为据三家本《万历续道藏》十卷本（卷首卦序/序/筮仪/目录、上经五卷、下经五卷及嘉靖姜恩、马驎后跋，418 栏）GPU PaddleOCR-VL-1.8 左右半叶切分全量重录（168-中b 人工核图补录，178-下b 为空白叶背略去），清除原录 1,049 处未识别字「⬤」与异版不合问题，补标 [页:111-中a]–[页:250-中b] 锚点并升级 exact:true；尚未逐字精校，欢迎勘误。"
+  }
+}

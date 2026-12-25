@@ -217,5 +217,13 @@ export function plain(s: string) {
   }
   return out;
 }
+const safeSlice = (s: string, start: number, end: number) => {
+  let a = Math.max(0, start);
+  let b = Math.min(s.length, end);
+  // 避免把 UTF-16 代理对（扩展区生僻字）从中间切断成 U+FFFD，否则 CSV 回读后上下文对不上
+  if (a > 0 && a < s.length && s.charCodeAt(a) >= 0xdc00 && s.charCodeAt(a) <= 0xdfff) a++;
+  if (b > a && b < s.length && s.charCodeAt(b - 1) >= 0xd800 && s.charCodeAt(b - 1) <= 0xdbff) b--;
+  return s.slice(a, b);
+};
 export const around = (raw: string, i: number, len: number) =>
-  plain(raw.slice(Math.max(0, i - 24), i)) + '【' + raw.slice(i, i + len) + '】' + plain(raw.slice(i + len, i + len + 24));
+  plain(safeSlice(raw, i - 24, i)) + '【' + raw.slice(i, i + len) + '】' + plain(safeSlice(raw, i + len, i + len + 24));
