@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const PROOF_CSV = path.join(ROOT, 'docs/gaps/32-书影校字.csv');
+export const PROOF_SELF_CSV = path.join(ROOT, 'docs/gaps/42-自配书影校字.csv');
+export const proofCsvOf = (edition: string) => (edition === 'self' ? PROOF_SELF_CSV : PROOF_CSV);
 export const PROOF_HEAD = [
   '编号', '类型', '本站编号', '经名', '卷', '叶面', '行', '字', '上下文（【】为该字）', '本面录文（／分行）', '本面行数',
   '网址', '书影', 'KR 编号', '源文件', '《中华道藏》位置', 'DZ 编号', '改为（填）', '备注（填）', '状态',
@@ -29,12 +31,12 @@ export interface Cell {
   col: number;
 }
 
-/** 页码标记 id → 标签：KR5a0001_HFL_001-016b → 1-16b（同 kanripo/lib.ts） */
+/** 页码标记 id → 标签：KR5a0001_HFL_001-016b → 1-16b；CK-KZ_KR5i0061_02p001a → 2-1a（同 kanripo/lib.ts） */
 const pageLabel = (id: string) => {
-  const m = id.match(/_([0-9]+)-([0-9]+)([a-z]?)$/);
+  const m = id.match(/_([0-9]+)[p-]([0-9]+)([a-z]?)$/);
   return m ? `${Number(m[1])}-${Number(m[2])}${m[3]}` : id.replace(/^.*_/, '');
 };
-const PAGE_EDITIONS = new Set(['HFL', 'WYG', 'SBCK']);
+const PAGE_EDITIONS = new Set(['HFL', 'WYG', 'SBCK', 'CK-KZ']);
 
 /**
  * 一部经的源文件 → 各面（标签同正文的 [页:…]）。取哪种页码标记与转换程序一致：卷中有 <md:> 只取 <md:>，否则取与 BASEEDITION 同版本的 <pb:>。
@@ -50,7 +52,8 @@ export function readFaces(repoDir: string): Map<string, Face> {
       if (!m) return null;
       if (m[1] === 'md') return m[2];
       if (hasMd || !base || !PAGE_EDITIONS.has(base)) return null;
-      return m[2].match(/^KR5\w+?_([A-Z][A-Z-]*)_/)?.[1] === base ? m[2] : null;
+      const ed = m[2].match(/^(?:KR5\w+?_([A-Z][A-Z-]*)|([A-Z][A-Z-]*)_KR5\w+?)_/);
+      return (ed?.[1] ?? ed?.[2]) === base ? m[2] : null;
     };
     let face: Face | null = null;
     let line = '';

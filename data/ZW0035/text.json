@@ -4,15 +4,21 @@
   "collection": "藏外道书",
   "bu": null,
   "lei": null,
-  "authors": [],
+  "authors": [
+    {
+      "name": "王常月",
+      "role": "述",
+      "dynasty": "清"
+    }
+  ],
   "dynasty": "清",
   "script": "simp",
-  "punctuation": "modern",
+  "punctuation": "none",
   "volumes": [],
   "source": {
-    "base_edition": "刻本（清）",
-    "digital": "项目负责人自行录入校对（据原书影像）",
+    "base_edition": "清同治十年（1871）白云观藏板刻本",
+    "digital": "Wikimedia Commons（NCPSSD-71005127/71005128 公版全彩扫描，原识典编号 ZWDS0127）",
     "license": "CC-BY-SA-4.0",
-    "notes": "识典编号 ZWDS0127（出处据编号推断：藏外道书）；另有 [清] 王常月 订；项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序；本站修改：自动分卷（见 docs/gaps/18-识典经分卷.csv），删去各卷卷首题；整理稿中代替未录字的「1」、句中空格与乱码改为 [缺]（见 docs/gaps/6-自录经待核.csv），名号列表间的空格改为全角空格；删去整理稿中混入的「校订质量问题反馈」行"
+    "notes": "2026-12-26 核验旧识典录文存在多处脱漏及严重误识，遂据清同治十年白云观藏板《龍門心法》上下二卷全彩跨页（跳过空白衬叶与封底）重新全页识别并转为简体（保留 [页:册-叶a/b] 精确锚点，exact:true）；已列入 convert.ts REOCR_PROTECTED 防止重转覆盖。原识典编号：ZWDS0127"
   }
 }

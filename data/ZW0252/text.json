@@ -36,6 +36,6 @@
     "base_edition": "清嘉庆刻《道书十二种》本（《藏外道书》收）",
     "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E4%BF%AE%E7%9C%9F%E8%BE%AF%E9%9B%A3",
     "license": "CC-BY-SA-4.0",
-    "notes": "维基文库版本参考 rev.2245905（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+    "notes": "维基文库版本参考 rev.2245905（2026-12-06 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接；2026-12-26 据 Wikimedia Commons 清光绪六年上海翼化堂藏版《道书十二种》第11–12册（NCPSSD-71009439/71009440，Public domain）补配 101 跨页全彩书影（v1 p3–p55，v2 p2–p49，跳过空白叶背），注入 196/196 面精确锚点（exact:true）；已列入 convert.ts REOCR_PROTECTED 防止重转覆盖。"
   }
 }

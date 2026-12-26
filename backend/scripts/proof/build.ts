@@ -16,13 +16,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCsvRecords } from '../glyphs/recognized.js';
-import { around, dbUnits, FACE_LINES, KINDS, locate, PROOF_CSV, PROOF_HEAD, readFaces, type Kind } from './lib.js';
+import { around, dbUnits, FACE_LINES, KINDS, locate, PROOF_HEAD, proofCsvOf, readFaces, type Kind } from './lib.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const DB = process.env.DB_PATH ?? path.join(ROOT, 'backend/data/dao.db');
 const REPOS = path.join(ROOT, '.kanripo/src/repos');
 const SCANS = path.join(ROOT, '.scans/site');
 const SITE = 'https://dao.litcheng.com';
+const edArg = process.argv.indexOf('--edition');
+const EDITION = edArg >= 0 ? (process.argv[edArg + 1] ?? 'sjb') : 'sjb';
+if (EDITION !== 'sjb' && EDITION !== 'self') throw new Error(`不支持的 --edition：${EDITION}（仅 sjb / self）`);
+const CSV = proofCsvOf(EDITION);
 
 interface TextRow { id: string; dz_no: number | null; title_s: string; source: string }
 interface VolRow { juan_no: number; title_s: string; raw: string }
@@ -33,7 +37,7 @@ const volsOf = db.prepare('SELECT juan_no, title_s, raw FROM volumes WHERE text_
 const scanIndex = JSON.parse(fs.readFileSync(path.join(SCANS, 'index.json'), 'utf8')) as { texts: Record<string, string[]> };
 
 // 上次的清单：保留填过的列与「已改」的行
-const prev = readCsvRecords(PROOF_CSV);
+const prev = readCsvRecords(CSV);
 const pcol = (name: string) => prev.head.indexOf(name);
 const KEEP = ['改为（填）', '备注（填）', '状态'];
 const prevByKey = new Map(prev.rows.map((r) => [r[0], r]));
@@ -49,24 +53,24 @@ const zhdzOf = (t: TextRow) => {
 };
 
 const PAGE = /\[(?:页|頁):([^\]]*)\]/g;
-/** 行首单独的 ⬤ 是条目圈号（如《易林》），不算缺字（同 gaps.ts 第 5 项） */
-const isMark = (raw: string, i: number) => i === 0 || raw[i - 1] === '\n' || raw[i - 1] === ':';
 
 const rows: string[][] = [];
 const stats = { noFace: 0, noLine: 0, texts: new Set<string>() };
 
+const used = new Set<string>();
 for (const t of texts) {
-  if (!scanIndex.texts[t.id]?.includes('sjb')) continue;
+  if (!scanIndex.texts[t.id]?.includes(EDITION)) continue;
   const kr = krOf(t);
   if (!kr || !fs.existsSync(path.join(REPOS, kr))) continue;
   const vols = volsOf.all(t.id) as VolRow[];
   if (!vols.some((v) => /⬤|□|\[缺\]/.test(v.raw))) continue;
 
-  const manifest = JSON.parse(fs.readFileSync(path.join(SCANS, 'sjb', t.id, 'index.json'), 'utf8')) as {
+  const manifest = JSON.parse(fs.readFileSync(path.join(SCANS, EDITION, t.id, 'index.json'), 'utf8')) as {
     exact?: boolean;
+    faces?: boolean;
     pages: { n: string; f: string }[];
   };
-  if (manifest.exact === false) continue; // 无涵芬楼叶码、按卷范围估页的经，不可拿他本叶码去对三家本
+  if (manifest.exact === false) continue; // 无底本叶码、按卷范围估页的经，不可拿他本叶码去对
   const pageFile = new Map(manifest.pages.map((p) => [p.n, p.f]));
   const faces = readFaces(path.join(REPOS, kr));
 
@@ -80,13 +84,12 @@ for (const t of texts) {
       if (!/⬤|□|\[缺\]/.test(seg)) return;
       const units = dbUnits(v.raw, from, to);
       const face = faces.get(label);
-      const img = pageFile.get(label.replace(/[ab]$/, ''));
+      const img = pageFile.get(label) ?? (manifest.faces ? pageFile.get(label.replace(/[ab]$/, '')) : undefined);
       const seen: Record<string, number> = {};
       units.forEach((un, ti) => {
         const kind = (KINDS as readonly string[]).includes(un.u) ? (un.u as Kind) : null;
         if (!kind) return;
         seen[kind] = (seen[kind] ?? 0) + 1;
-        if (kind === '⬤' && isMark(v.raw, un.at)) return;
         if (!img) {
           stats.noFace++;
           return;
@@ -94,15 +97,18 @@ for (const t of texts) {
         stats.texts.add(t.id);
         const cell = face ? locate(units, ti, kind, face.cells) : null;
         if (!cell) stats.noLine++;
-        const key = `${t.id}/${v.juan_no}/${label}/${cell ? `${cell.line}:${cell.col}` : `#${kind}${seen[kind]}`}`;
+        const rawKey = `${t.id}/${v.juan_no}/${label}/${cell ? `${cell.line}:${cell.col}` : `#${kind}${seen[kind]}`}`;
+        // 同一格出现两次（源文件对位出错）的，后一处改用「#dup」编号，先去重再取上次填写，免得共用第一行的填写
+        const key = used.has(rawKey) ? `${rawKey}#dup` : rawKey;
+        used.add(key);
         rows.push([
           key, kind, t.id, t.title_s, v.title_s, label,
           cell ? String(cell.line) : '', cell ? String(cell.col) : '',
           around(v.raw, un.at, kind.length),
           face ? face.lines.join('／') : '',
-          String(Math.max(FACE_LINES, face?.lines.length ?? 0)),
+          String(EDITION === 'sjb' ? Math.max(FACE_LINES, face?.lines.length ?? 0) : (face?.lines.length ?? 0)),
           `${SITE}/daozang/${t.id.toLowerCase()}/${v.juan_no}?scan=${encodeURIComponent(label)}`,
-          `sjb/${t.id}/${img}`,
+          `${EDITION}/${t.id}/${img}`,
           kr, face?.file ?? '', zhdzOf(t), t.dz_no ? `DZ${String(t.dz_no).padStart(4, '0')}` : '',
           ...kept(key),
         ]);
@@ -111,12 +117,6 @@ for (const t of texts) {
   }
 }
 
-// 同一格出现两次（源文件对位出错）的，后一处改用「#」编号，免得共用一行的填写
-const used = new Set<string>();
-for (const r of rows) {
-  if (used.has(r[0])) r[0] = `${r[0]}#dup`;
-  used.add(r[0]);
-}
 // ⬤ 在前、[缺] 次之、□ 最后；同类按经序
 const order = (k: string) => KINDS.indexOf(k as Kind);
 rows.sort((a, b) => order(a[1]) - order(b[1]));
@@ -126,12 +126,12 @@ const fresh = new Set(rows.map((r) => r[0]));
 const done = prev.rows.filter((r) => r[pcol('状态')] === '已改' && !fresh.has(r[0]));
 
 const q = (s: string) => (/[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s);
-fs.writeFileSync(PROOF_CSV, '﻿' + [PROOF_HEAD, ...rows, ...done].map((r) => r.map(q).join(',')).join('\r\n') + '\r\n');
+fs.writeFileSync(CSV, '﻿' + [PROOF_HEAD, ...rows, ...done].map((r) => r.map(q).join(',')).join('\r\n') + '\r\n');
 
 const by = (k: string) => rows.filter((r) => r[1] === k).length;
 const filled = rows.filter((r) => r[PROOF_HEAD.indexOf('改为（填）')].trim()).length;
 console.log(
-  `书影校字：待认 ${rows.length} 处（⬤ ${by('⬤')}、[缺] ${by('[缺]')}、□ ${by('□')}；${stats.texts.size} 部；` +
+  `书影校字（${EDITION}）：待认 ${rows.length} 处（⬤ ${by('⬤')}、[缺] ${by('[缺]')}、□ ${by('□')}；${stats.texts.size} 部；` +
     `在源文件里没找到行、只能看整面的 ${stats.noLine}；已填 ${filled}），已改 ${done.length}；` +
-    `另有 ${stats.noFace} 处所在的面没有书影 → ${path.relative(ROOT, PROOF_CSV)}`
+    `另有 ${stats.noFace} 处所在的面没有书影 → ${path.relative(ROOT, CSV)}`
 );

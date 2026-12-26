@@ -17,15 +17,22 @@ import { rebuildHuiziOcc } from '../../src/huizi-occ.js';
 import { updateVolumeRaw } from '../../src/importer.js';
 import { normalizePunct, parseVolume, stringify } from '../../src/markup.js';
 import { readCsvRecords } from '../glyphs/recognized.js';
-import { around, NOT_A_FIX, PROOF_CSV, PUNCT } from './lib.js';
+import { around, NOT_A_FIX, proofCsvOf, PUNCT } from './lib.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const DATA_DIRS = ['.kanripo/data-punct', '.kanripo/data'].map((d) => path.join(ROOT, d));
 const dry = process.argv.includes('--dry-run');
+const edArg = process.argv.indexOf('--edition');
+const EDITION = edArg >= 0 ? (process.argv[edArg + 1] ?? 'sjb') : 'sjb';
+if (EDITION !== 'sjb' && EDITION !== 'self') throw new Error(`不支持的 --edition：${EDITION}（仅 sjb / self）`);
+const CSV = proofCsvOf(EDITION);
 
-const { head, rows } = readCsvRecords(PROOF_CSV);
+const { head, rows } = readCsvRecords(CSV);
 const c = (name: string) => head.indexOf(name);
 const [cKey, cKind, cText, cJuanName, cCtx, cFix, cState] = ['编号', '类型', '本站编号', '卷', '上下文（【】为该字）', '改为（填）', '状态'].map(c);
+if ([cKey, cKind, cText, cJuanName, cCtx, cFix, cState].some((i) => i < 0)) {
+  throw new Error(`清单缺少必要列：${CSV}（读到列名：${head.map((x) => JSON.stringify(x)).join(', ')}）`);
+}
 const juanOf = (r: string[]) => Number(r[cKey].split('/')[1]);
 
 /** 所填的字：一个字，或一个组字式 [⿰木咅] */
@@ -39,14 +46,25 @@ const glyphFile = path.join(ROOT, 'glyphs/index.json');
 const glyphIndex = fs.existsSync(glyphFile) ? (JSON.parse(fs.readFileSync(glyphFile, 'utf8')) as Record<string, string>) : {};
 const getRaw = db.prepare('SELECT raw FROM volumes WHERE text_id = ? AND juan_no = ?');
 
-/** 这一卷里某种缺字的每一处，按上下文找；返回唯一的位置（没有或不止一处时为 -1） */
-function find(raw: string, kind: string, ctx: string, loose = false) {
+/** 这一卷里某种缺字的每一处，按上下文找；多处重复（如咒文重复多次）且给了叶面时再按 [页:叶面] 段缩定；返回唯一的位置（没有或不止一处时为 -1） */
+function find(raw: string, kind: string, ctx: string, loose = false, pageLabel?: string) {
   const hits: number[] = [];
   for (let i = raw.indexOf(kind); i >= 0; i = raw.indexOf(kind, i + 1)) {
     const got = around(raw, i, kind.length);
     if (loose ? sameAround(got, ctx) : got === ctx) hits.push(i);
   }
-  return hits.length === 1 ? hits[0] : -1;
+  if (hits.length === 1) return hits[0];
+  if (hits.length > 1 && pageLabel) {
+    const tag = `[页:${pageLabel}]`;
+    const from = raw.indexOf(tag);
+    if (from >= 0) {
+      const next = raw.indexOf('[页:', from + tag.length);
+      const to = next >= 0 ? next : raw.length;
+      const inSeg = hits.filter((i) => i >= from + tag.length && i < to);
+      if (inSeg.length === 1) return inSeg[0];
+    }
+  }
+  return -1;
 }
 /**
  * 数据目录的文件与库里标点多少不同（.kanripo/data 没有标点），片段长短也就不同：去掉标点后，
@@ -66,6 +84,41 @@ function sameAround(a: string, b: string) {
   return l2.endsWith(l1) && r2.startsWith(r1) && l1.length + r1.length >= 8;
 }
 
+/** 去掉标点、页码与结构标记后的纯字符流，及每个字符在原字符串中的位置（用于 db 与无标点 data 文件精确映射） */
+function bareIndex(raw: string): { text: string; offsets: number[] } {
+  let text = '';
+  const offsets: number[] = [];
+  const stack: boolean[] = [];
+  for (let i = 0; i < raw.length; ) {
+    const ch = String.fromCodePoint(raw.codePointAt(i)!);
+    if (ch === '[') {
+      const pg = raw.slice(i).match(/^\[(?:页|頁):[^\]]*\]/);
+      if (pg) {
+        i += pg[0].length;
+        continue;
+      }
+      const kw = raw.slice(i + 1).match(/^(?:注|疏|校|偈|图|圖|字|题2?|題2?):/);
+      if (kw) {
+        stack.push(false);
+        i += 1 + kw[0].length;
+        continue;
+      }
+      stack.push(true);
+      text += ch;
+      offsets.push(i);
+    } else if (ch === ']') {
+      if (stack.pop()) {
+        text += ch;
+        offsets.push(i);
+      }
+    } else if (!/\s/.test(ch) && !PUNCT.test(ch)) {
+      text += ch;
+      offsets.push(i);
+    }
+    i += ch.length;
+  }
+  return { text, offsets };
+}
 /** 按位置从后往前替换 */
 const patch = (raw: string, edits: { at: number; len: number; to: string }[]) =>
   [...edits].sort((a, b) => b.at - a.at).reduce((s, e) => s.slice(0, e.at) + e.to + s.slice(e.at + e.len), raw);
@@ -91,7 +144,8 @@ for (const [k, list] of groups) {
   }
   const edits: { at: number; len: number; to: string; r: string[] }[] = [];
   for (const r of list) {
-    const at = find(row.raw, r[cKind], r[cCtx]);
+    const label = r[cKey].split('/')[2];
+    const at = find(row.raw, r[cKind], r[cCtx], false, label);
     if (at < 0) console.warn(`✗ ${r[cKey]}（${r[cJuanName]}）：按上下文在库里找不到或不止一处，跳过（重跑 proof:build 刷新上下文后再试）`);
     else edits.push({ at, len: r[cKind].length, to: r[cFix].trim(), r });
   }
@@ -107,14 +161,20 @@ for (const [k, list] of groups) {
     await updateVolumeRaw(db, tid, juan, next, glyphIndex);
     for (const e of edits) applied.add(e.r[cKey]);
   }
-  // 数据目录里的同一卷：上下文对得上的也改（data 没有标点，比时去掉标点）
+  // 数据目录里的同一卷：上下文对得上的也改（data 没有标点，比时去掉标点；若整卷纯字符流完全一致，按位置精确映射）
+  const dbBare = bareIndex(row.raw);
   for (const dir of DATA_DIRS) {
     const f = path.join(dir, tid, `${String(juan).padStart(3, '0')}.txt`);
     if (!fs.existsSync(f)) continue;
     const text = fs.readFileSync(f, 'utf8');
+    const fileBare = bareIndex(text);
+    const sameStream = fileBare.text === dbBare.text;
+    const offsetMap = sameStream ? new Map(dbBare.offsets.map((off, idx) => [off, fileBare.offsets[idx]])) : null;
     const fe = edits.flatMap((e) => {
-      const at = find(text, e.r[cKind], e.r[cCtx], true);
-      return at < 0 ? [] : [{ ...e, at }];
+      const label = e.r[cKey].split('/')[2];
+      const at = offsetMap?.get(e.at) ?? find(text, e.r[cKind], e.r[cCtx], true, label);
+      if (at < 0 || text.slice(at, at + e.len) !== e.r[cKind]) return [];
+      return [{ ...e, at }];
     });
     if (fe.length && !dry) {
       fs.writeFileSync(f, patch(text, fe));
@@ -129,15 +189,15 @@ if (!dry && applied.size) {
   db.pragma('wal_checkpoint(TRUNCATE)');
   for (const r of rows) if (applied.has(r[cKey])) r[cState] = '已改';
   const q = (s: string) => (/[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s);
-  fs.writeFileSync(PROOF_CSV, '﻿' + [head, ...rows].map((r) => r.map((x) => q(x ?? '')).join(',')).join('\r\n') + '\r\n');
+  fs.writeFileSync(CSV, '﻿' + [head, ...rows].map((r) => r.map((x) => q(x ?? '')).join(',')).join('\r\n') + '\r\n');
 }
 db.close();
 
 console.log(
-  `\n书影校字：要改 ${todo.length} 处，${dry ? `试运行，能改 ${planned} 处` : `改了 ${applied.size} 处（数据目录文件 ${files} 个）`}，跳过 ${todo.length - (dry ? planned : applied.size)} 处`
+  `\n书影校字（${EDITION}）：要改 ${todo.length} 处，${dry ? `试运行，能改 ${planned} 处` : `改了 ${applied.size} 处（数据目录文件 ${files} 个）`}，跳过 ${todo.length - (dry ? planned : applied.size)} 处`
 );
 if (!dry && applied.size) {
   console.log('重跑 proof:build……');
-  spawnSync('npm run proof:build', { cwd: path.join(ROOT, 'backend'), stdio: 'inherit', shell: true });
+  spawnSync(`npm run proof:build -- --edition ${EDITION}`, { cwd: path.join(ROOT, 'backend'), stdio: 'inherit', shell: true });
   console.log('所填的字若有生僻字，再跑 npm run fonts；发版后线上生效。');
 }

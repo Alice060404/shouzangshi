@@ -6,19 +6,33 @@
   "lei": null,
   "authors": [
     {
-      "name": "李贽",
-      "role": "撰",
+      "name": "白玉蟾",
+      "role": "注",
+      "dynasty": "南宋"
+    },
+    {
+      "name": "陈继儒",
+      "role": "校",
       "dynasty": "明"
     }
   ],
-  "dynasty": "明",
+  "dynasty": "宋",
   "script": "simp",
-  "punctuation": "modern",
-  "volumes": [],
+  "punctuation": "none",
+  "volumes": [
+    {
+      "juan_no": 1,
+      "title": "正文"
+    },
+    {
+      "juan_no": 2,
+      "title": "跋"
+    }
+  ],
   "source": {
-    "base_edition": "光绪吴江沈氏世楷堂补刊昭代丛书本（清）",
-    "digital": "项目负责人自行录入校对（据原书影像）",
+    "base_edition": "民国商务印书馆《丛书集成初编》0537 排印《宝颜堂秘笈》本《蟾仙解老》（白玉蟾注、陈继儒校）",
+    "digital": "Wikimedia Commons（File:叢書集成初編0537 老子解 蟾仙解老 道德真經集解.djvu，Public domain，SHA-1 59eb4f5f67e2ff7dcac01f99428db7c126d17064）",
     "license": "CC-BY-SA-4.0",
-    "notes": "识典编号 ZWDS0036（出处据编号推断：藏外道书）；项目负责人据原书影像录入、加标点并校对；[页:N] 为整理时原书影像的页序；本站修改：自动分卷（见 docs/gaps/18-识典经分卷.csv），删去各卷卷首题；整理稿中代替未录字的「1」、句中空格与乱码改为 [缺]（见 docs/gaps/6-自录经待核.csv），名号列表间的空格改为全角空格；删去整理稿中混入的「校订质量问题反馈」行"
+    "notes": "2026-12-26 核验旧识典录文（ZWDS0036）误标撰者为「李贽」且缺漏白玉蟾夹注、错讹甚多，遂据《丛书集成初编》0537 所据《宝颜堂秘笈》本 p72–p95 重新全页识别并转简体（含正文与白玉蟾简注及陆树声等跋，保留 [页:N] 精确锚点，exact:true），更正署名为南宋白玉蟾注；已列入 convert.ts REOCR_PROTECTED 防止重转覆盖。原识典编号：ZWDS0036"
   }
 }

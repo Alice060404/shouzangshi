@@ -229,6 +229,8 @@ export const KANRIPO_IDS_ALIASES: Readonly<Record<string, string>> = {
   '宴-女+夰': '⿱宀昦',
   '(宴-女)/(大/(介-人))': '⿱宀昦',
   '(宴-女)/大/(介-人)': '⿱宀昦',
+  // 列子 卷三 周穆王「[齊above合]𠜦為右」，全库唯一英文方位关键词组字式，已据 DZ0298/DZ0668/DZ0729/DZ0731/DZ0732/DZ0783 核定
+  '齊above合': '𧮼',
 };
 
 /**

@@ -787,6 +787,104 @@ def build_ndl(out_root: Path, only: set[str], force: bool) -> int:
     return n
 
 
+def build_naj(out_root: Path, only: set[str], force: bool) -> int:
+    """日本国立公文書館（NAJ digital.archives.go.jp IIIF v2）公版彩图跨页扫本：
+    源图存于 .scans/src/<src_dir>/（单册 p_0001.jpg 或多册 v1_0001.jpg），保留右下角馆藏水印，
+    按 naj-books.json 跳过封面/空白叶，faces=True 与 DB [页:...] 锚点 1:1 精确对齐。"""
+    cfg_f = Path(__file__).with_name('naj-books.json')
+    if not cfg_f.exists():
+        return 0
+    books = json.loads(cfg_f.read_text(encoding='utf-8'))
+    targets = [(tid, cfg) for tid, cfg in books.items() if not only or tid in only]
+    if not targets:
+        return 0
+    db = sqlite3.connect(DB)
+    n = 0
+    try:
+        for tid, cfg in targets:
+            src_dir = SC / 'src' / cfg['src_dir']
+            dest = out_root / 'self' / tid
+            thumb_dir = dest / 'thumb'
+            dest.mkdir(parents=True, exist_ok=True)
+            thumb_dir.mkdir(parents=True, exist_ok=True)
+            items: list[tuple[str, str, Path]] = []  # (label, out_name, src_path)
+            if 'parts' in cfg:
+                for part in cfg['parts']:
+                    pv = int(part['vol'])
+                    p0, p1 = part['range']
+                    skip = set(part.get('skip_pages', ()))
+                    for pno in range(p0, p1 + 1):
+                        if pno in skip:
+                            continue
+                        sp = src_dir / f'v{pv}_{pno:04d}.jpg'
+                        if not sp.exists():
+                            raise FileNotFoundError(f'{tid} 缺少 NAJ 源图：{sp}')
+                        items.append((f'{pv}-{pno}', f'v{pv:02d}_{pno:04d}.webp', sp))
+            else:
+                p0, p1 = cfg['range']
+                skip = set(cfg.get('skip_pages', ()))
+                for pno in range(p0, p1 + 1):
+                    if pno in skip:
+                        continue
+                    sp = src_dir / f'p_{pno:04d}.jpg'
+                    if not sp.exists():
+                        raise FileNotFoundError(f'{tid} 缺少 NAJ 源图：{sp}')
+                    items.append((str(pno), f'{pno:04d}.webp', sp))
+
+            def put_n(item: tuple[str, str, Path]) -> dict:
+                label, name, sp = item
+                w, h = write_image(sp, dest / name, MAX_EDGE, 78, force)
+                write_image(sp, thumb_dir / name, THUMB_EDGE, 68, force)
+                return {'n': label, 'f': name, 'w': w, 'h': h}
+
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                pages = list(pool.map(put_n, items))
+            valid_files = {p['f'] for p in pages}
+            for sub in (dest, thumb_dir):
+                for old_f in sub.glob('*.webp'):
+                    if old_f.name not in valid_files:
+                        old_f.unlink()
+            index = {p['n']: i for i, p in enumerate(pages)}
+            is_faces = bool(cfg.get('faces', True))
+            total_anc = 0
+            matched_anc = 0
+            vols: dict[str, list[int]] = {}
+            missing_anc: list[str] = []
+            for juan, raw in db.execute('SELECT juan_no, raw FROM volumes WHERE text_id=? ORDER BY juan_no', (tid,)):
+                lbs = PAGE_RE.findall(raw or '')
+                total_anc += len(lbs)
+                hits = []
+                for lb in lbs:
+                    k = re.sub(r'[ab]$', '', lb) if is_faces else lb
+                    if k in index:
+                        hits.append(index[k])
+                    else:
+                        missing_anc.append(f'{juan}:{lb}')
+                matched_anc += len(hits)
+                if hits:
+                    vols[str(juan)] = [min(hits), max(hits) + 1]
+            if missing_anc:
+                print(f'  ! {tid} 未命中锚点 {len(missing_anc)}：{missing_anc[:10]}', file=sys.stderr)
+            exact = total_anc > 0 and matched_anc == total_anc
+            manifest = {
+                'edition': 'self',
+                'edition_name': cfg['name'],
+                'label': cfg.get('label', '第{v}册第{l}叶' if 'parts' in cfg else '第{n}叶'),
+                'exact': exact,
+                'text': tid,
+                'pages': pages,
+                'vols': vols,
+            }
+            if is_faces:
+                manifest['faces'] = True
+            (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+            print(f'  {tid}  {len(pages)} 跨页（NAJ IIIF，faces={is_faces}，DB 锚点 {matched_anc}/{total_anc}，exact={exact}，{len(vols)} 卷）', flush=True)
+            n += 1
+    finally:
+        db.close()
+    return n
+
+
 def build_wyg(out_root: Path, only: set[str], force: bool) -> int:
     """清乾隆《文渊阁四库全书》（浙江大学图书馆 060*.cn _tif.zip）：单面一图，与 Kanripo 的 WYG [页:卷-叶a/b] 1:1 精确对齐"""
     cfg_f = Path(__file__).with_name('wyg-books.json')
@@ -1719,6 +1817,406 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
                 {'vol': 1, 'file': 'OT0179_NLC892_佛說壽生經.pdf', 'range': (2, 11)},
             ],
         },
+        # 2026-12-26 补齐 38-书影暂缺经 5 部 Wikimedia Commons 公版扫描本（3 部文渊阁四库全书同版 exact:true + 2 部国图藏 NLC892 善本）
+        'KR5C0384': {
+            'name': '清乾隆《文渊阁四库全书》本（浙江大学图书馆藏，Wikimedia Commons 公版扫描本）',
+            'file': 'KR5C0384_CADAL06048953.djvu',
+            'kind': 'djvu',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/6/64/CADAL06048953_%E5%BE%A1%E5%AE%9A%E9%81%93%E5%BE%B7%E7%B6%93%E8%A8%BB%C2%B7%E4%B8%8A%E7%AF%87~%E4%B8%8B%E7%AF%87.djvu',
+            'sha1': '193d89b4933e9dfa978221ea2139d217609e05df',
+            'source': 'db',
+            'label': '{juan}第{l}叶',
+            # p1 蓝皮封面、p2 上篇题页、p73 下篇题页跳过；p3..10=0-1a..0-4b，p11..72=1-1a..1-31b，p74..141=2-1a..2-34b
+            'page_map': {
+                **{2 + 2 * k - 1: f'0-{k}a' for k in range(1, 5)},
+                **{2 + 2 * k: f'0-{k}b' for k in range(1, 5)},
+                **{10 + 2 * k - 1: f'1-{k}a' for k in range(1, 32)},
+                **{10 + 2 * k: f'1-{k}b' for k in range(1, 32)},
+                **{73 + 2 * k - 1: f'2-{k}a' for k in range(1, 35)},
+                **{73 + 2 * k: f'2-{k}b' for k in range(1, 35)},
+            },
+        },
+        'KR5C0385': {
+            'name': '清乾隆《文渊阁四库全书》本（浙江大学图书馆藏，Wikimedia Commons 公版扫描本）',
+            'file': 'KR5C0385_CADAL06048954.djvu',
+            'kind': 'djvu',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/e/e1/CADAL06048954_%E8%80%81%E5%AD%90%E8%AA%AA%E7%95%A5%C2%B7%E5%8D%B7%E4%B8%8A~%E5%8D%B7%E4%B8%8B.djvu',
+            'sha1': '5ce3da42772ee02d48e59cf0f3f907255956faa5',
+            'source': 'db',
+            'label': '{juan}第{l}叶',
+            # p1 蓝皮封面、p2 题页跳过；p3..8=0-1a..0-3b，p9..74=1-1a..1-33b，p75..146=2-1a..2-36b
+            'page_map': {
+                **{2 + 2 * k - 1: f'0-{k}a' for k in range(1, 4)},
+                **{2 + 2 * k: f'0-{k}b' for k in range(1, 4)},
+                **{8 + 2 * k - 1: f'1-{k}a' for k in range(1, 34)},
+                **{8 + 2 * k: f'1-{k}b' for k in range(1, 34)},
+                **{74 + 2 * k - 1: f'2-{k}a' for k in range(1, 37)},
+                **{74 + 2 * k: f'2-{k}b' for k in range(1, 37)},
+            },
+        },
+        'KR5D0029': {
+            'name': '清乾隆《文渊阁四库全书》本（浙江大学图书馆藏，Wikimedia Commons 公版扫描本）',
+            'file': 'KR5D0029_CADAL06051373.djvu',
+            'kind': 'djvu',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/3/3c/CADAL06051373_%E5%B8%AD%E4%B8%8A%E8%85%90%E8%AB%87%C2%B7%E5%8D%B7%E4%B8%8A~%E5%8D%B7%E4%B8%8B.djvu',
+            'sha1': '7d7845c4329851f97f3770945f7a4d05aa9c0910',
+            'source': 'db',
+            'label': '{juan}第{l}叶',
+            # p1 蓝皮封面、p2 题页跳过；p3..6=0-1a..0-2b，p7..58=1-1a..1-26b，p59..118=2-1a..2-30b
+            'page_map': {
+                **{2 + 2 * k - 1: f'0-{k}a' for k in range(1, 3)},
+                **{2 + 2 * k: f'0-{k}b' for k in range(1, 3)},
+                **{6 + 2 * k - 1: f'1-{k}a' for k in range(1, 27)},
+                **{6 + 2 * k: f'1-{k}b' for k in range(1, 27)},
+                **{58 + 2 * k - 1: f'2-{k}a' for k in range(1, 31)},
+                **{58 + 2 * k: f'2-{k}b' for k in range(1, 31)},
+            },
+        },
+        # 2026-12-26 增补 OT0162《庄子翼附录（含庄子阙误）》文渊阁四库全书同版（Wikimedia Commons CADAL06048986，跳过 p1 封面、p2 衔名叶及 p24 空白叶）
+        'OT0162': {
+            'name': '清乾隆《文渊阁四库全书》本《庄子翼·阙误·附录》（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0162_CADAL06048986.djvu',
+            'kind': 'djvu',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/f/f0/CADAL06048986_%E8%8E%8A%E5%AD%90%E7%BF%BC%C2%B7%E9%97%95%E8%AA%A4%C2%B7%E9%99%84%E9%8C%B2.djvu',
+            'sha1': '143e3be4d9433899c38c87d651617d8214d21689',
+            'source': 'db',
+            'label': '第{n}页',
+            'page_map': {p: str(p) for p in list(range(3, 24)) + list(range(25, 105))},
+        },
+        # 2026-12-26 增补 OT0102《南华经大意解悬参注》清稿本（Wikimedia Commons CADAL06030114，无巴蜀包装，跳过 p1 题名页）
+        'OT0102': {
+            'name': '清稿本《藏云山房南华经大意解悬参注》（Wikimedia Commons 公版扫描本）',
+            'file': 'OT0102_CADAL06030114.djvu',
+            'kind': 'djvu',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/a/ab/CADAL06030114_%E5%8D%97%E8%8F%AF%E7%B6%93%E5%A4%A7%E6%84%8F%E8%A7%A3%E6%87%B8%E5%8F%83%E6%B3%A8%EF%BC%9A%E4%BA%94%E5%8D%B7.djvu',
+            'sha1': 'b7fabc42ca3026c1738874519c497d630662fec7',
+            'source': 'db',
+            'label': '第{n}页',
+            'page_map': {p: str(p) for p in range(2, 209)},
+        },
+        # 2026-12-26 增补 ZW0002《蟾仙解老》丛书集成初编0537排印《宝颜堂秘笈》本（白玉蟾注，p72-p95）
+        'ZW0002': {
+            'name': '民国商务印书馆《丛书集成初编》本《蟾仙解老》（白玉蟾注，Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0002_CSJC0537.djvu',
+            'kind': 'djvu',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/f/f0/%E5%8F%A2%E6%9B%B8%E9%9B%86%E6%88%90%E5%88%9D%E7%B7%A80537_%E8%80%81%E5%AD%90%E8%A7%A3_%E8%9F%BE%E4%BB%99%E8%A7%A3%E8%80%81_%E9%81%93%E5%BE%B7%E7%9C%9F%E7%B6%93%E9%9B%86%E8%A7%A3.djvu?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original',
+            'sha1': '59eb4f5f67e2ff7dcac01f99428db7c126d17064',
+            'source': 'db',
+            'label': '第{n}页',
+            'page_map': {p: str(p) for p in range(72, 96)},
+        },
+        'ZW0207': {
+            'name': '旧钞本《朱将军大法附高天丁秘旨》（国图藏 NLC892，Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0207_NLC892_165157.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/4/4e/NLC892-412000001155-165157_%E6%9C%B1%E5%B0%87%E8%BB%8D%E5%A4%A7%E6%B3%95.pdf',
+            'sha1': 'd9138b4f0fb3e8657f72a13e8ba28d7a2cd77956',
+            'source': 'db',
+            'label': '第{n}叶',
+            'page_map': {p: str(p) for p in range(2, 18)},
+        },
+        'ZW0208': {
+            'name': '旧钞本《诸阶火雷大法》（国图藏 NLC892，Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0208_NLC892_165266.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/9/99/NLC892-412000001157-165266_%E8%AB%B8%E9%9A%8E%E7%81%AB%E9%9B%B7%E5%A4%A7%E6%B3%95.pdf',
+            'sha1': '94c9b8bad1440852628335d0f7545f224119b6d7',
+            'source': 'db',
+            'label': '第{n}叶',
+            'page_map': {p: str(p) for p in range(2, 13)},
+        },
+        # 2026-12-26 续补 38-书影暂缺经 Wikimedia Commons 公版扫描本（ZW0036 明天顺四年刻本 exact:true + KR5D0037/KR5I0108；ZW0229 已升级为日本国立公文书馆完整七册并迁入 naj-books.json）
+        'ZW0036': {
+            'name': '明天顺四年（1460）序刊本《新刊道书全集》本（Wikimedia Commons 公版扫描本，NCL-09236-0013）',
+            'file': 'ZW0036_ncl.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/e/e8/NCL-09236-0013_%E7%8E%84%E5%AE%97%E5%85%A7%E5%85%B8%E8%AB%B8%E7%B6%93%E8%A8%BB.pdf',
+            'sha1': '5c53a5dcb44159d0cb6a7a2c7e7c48f7be0f2760',
+            'source': 'db',
+            'label': '第{n}叶',
+            # p4 为《青天歌注序》，跳过；p1–p3 正对玄宗内典诸经注序与目录
+            'page_map': {1: '1', 2: '2', 3: '3'},
+        },
+        'KR5D0037': {
+            'name': '清光绪元年（1875）湖北崇文书局刻本（国图藏 NLC892，Wikimedia Commons 公版扫描本，异版）',
+            'file': 'KR5D0037_NLC892_38308.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/3/38/NLC892-411999024386-38308_%E4%BA%A2%E5%80%89%E5%AD%90.pdf',
+            'sha1': 'eb88b9bccc1e08a8110226ce3634c9f69245890f',
+            'unanchored': True,
+            'label': '第{n}叶',
+            # p1 封面、p23 封底跳过；p2 扉叶、p3 序、p4–p21 全道至兵道九篇、p22 终
+            'page_range': (2, 22),
+            'vol_pages': {'1': (2, 22)},
+        },
+        'KR5I0108': {
+            'name': '民国二十四年（1935）玄学会重刊本（Wikimedia Commons 公版扫描本，太清十二部）',
+            'file': 'KR5I0108.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/2/2e/18-04%E5%A4%AA%E4%B8%8A%E7%84%A1%E6%A5%B5%E5%A4%A7%E9%81%93%E4%B8%89%E5%8D%81%E5%85%AD%E9%83%A8%E5%B0%8A%E7%B6%93.pdf',
+            'sha1': 'd06435ad4986d7becf6fe2e34d27e01edfbae7d2',
+            'source': 'db',
+            'label': '第{n}页',
+            # p268 圣像、p269 目录、p270–p335 卷上（太清经第一至真一经第六）、p336–p396 卷下（集灵经第七至小劫经第十二）及附赞
+            'page_map': {p: str(p) for p in range(268, 397)},
+        },
+        'ZW0240': {
+            'name': '清光绪刻本《清虚诗集》（国图藏 NLC892，Wikimedia Commons 公版扫描本）',
+            'file': 'ZW0240_NLC892_270414.pdf',
+            'kind': 'pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/5/50/NLC892-GBZX0301013638-270414_%E6%B8%85%E8%99%9B%E8%A9%A9%E9%9B%86_%E4%B8%80%E5%8D%B7.pdf',
+            'sha1': 'bed601fc8782befec47579f6265c38a3bf45bbe3',
+            'source': 'db',
+            'label': '第{n}叶',
+            # p1 封面、p52 封底跳过；p2–p10 序、p11 目次、p12–p51 卷一与跋
+            'page_range': (2, 51),
+            'vol_pages': {'0': (2, 10), '1': (11, 11), '2': (12, 51)},
+            'page_map': {p: str(p) for p in range(2, 52)},
+        },
+        'KR5C0142': {
+            'name': '《四部丛刊三编》景宋刊本《新雕洞灵真经》（常熟瞿氏铁琴铜剑楼藏，Wikimedia Commons 公版扫描本）',
+            'file': 'KR5C0142_SBCK393.djvu',
+            'kind': 'djvu',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/1/14/Sibu_Congkan_Sanbian393-%E7%8E%8B%E5%A3%AB%E5%85%83-%E6%96%B0%E9%9B%95%E6%B4%9E%E9%9D%88%E7%9C%9F%E7%B6%93-1-1.djvu',
+            'sha1': '6b1b03a57177a4f38bd973be17fc980cb3fc2e35',
+            'source': 'db',
+            'label': '{juan}第{l}叶',
+            # p1-p3 封面/题页/景印说明跳过；p76-p77=0-1a..0-1b（校记）；p4-p17=1-1a..1-7b；p18-p33=2-1a..2-8b；p34-p49=3-1a..3-8b；p50-p59=4-1a..4-5b；p60-p74=5-1a..5-8a
+            'page_map': {
+                76: '0-1a',
+                77: '0-1b',
+                **{3 + 2 * k - 1: f'1-{k}a' for k in range(1, 8)},
+                **{3 + 2 * k: f'1-{k}b' for k in range(1, 8)},
+                **{17 + 2 * k - 1: f'2-{k}a' for k in range(1, 9)},
+                **{17 + 2 * k: f'2-{k}b' for k in range(1, 9)},
+                **{33 + 2 * k - 1: f'3-{k}a' for k in range(1, 9)},
+                **{33 + 2 * k: f'3-{k}b' for k in range(1, 9)},
+                **{49 + 2 * k - 1: f'4-{k}a' for k in range(1, 6)},
+                **{49 + 2 * k: f'4-{k}b' for k in range(1, 6)},
+                **{59 + 2 * k - 1: f'5-{k}a' for k in range(1, 8)},
+                **{59 + 2 * k: f'5-{k}b' for k in range(1, 8)},
+                74: '5-8a',
+            },
+        },
+        # 2026-12-26 增补 OT0133《梵音斗科》清雍正时期四色套印刊本（Wikimedia Commons 公版扫描本，SHA-1 99bb64df49867436c21da1c0a19317b57e3904e6）
+        'OT0133': {
+            'name': '清雍正间四色套印刊本《梵音斗科》（Wikimedia Commons 公版扫描本）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0133_梵音斗科.pdf', 'range': (5, 82), 'skip_pages': (44, 45, 46, 47, 48, 49)},
+                {'vol': 2, 'file': 'OT0133_梵音斗科.pdf', 'range': (89, 167), 'skip_pages': (128, 129, 130, 131, 132, 133)},
+            ],
+        },
+        # 2026-12-26 增补 OT0155《御製周顛僊人傳》明《紀錄彙編》卷六刻本（Wikimedia Commons 公版扫描本 NCL-15264-0006）
+        'OT0155': {
+            'name': '明《纪录汇编》卷六刻本《御制周颠仙人传》（Wikimedia Commons 公版扫描本 NCL-15264-0006）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0155_NCL_15264.pdf', 'range': (1, 7)},
+            ],
+        },
+        # 2026-12-26 增补 OT0175《庄子内篇注》明天启元年姑苏毗耶室刻本（Wikimedia Commons 公版扫描本 NLC892-158543，SHA-1 20a2bfefd5ccd557d3382bc2b2c66e93890a2d69；跳过重拍 p12/p128 及缺叶占位 p154）
+        'OT0175': {
+            'name': '明天启元年姑苏毗耶室刻本《庄子内篇注》（Wikimedia Commons 公版扫描本 NLC892-158543）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0175_NLC892_158543.pdf', 'range': (3, 156), 'skip_pages': (12, 128, 154)},
+            ],
+        },
+        # 2026-12-26 增补 OT0118《太上感应篇直讲》民国十七年排印本（Wikimedia Commons 公版扫描本 NLC511-13056608-69054，SHA-1 b95c99b8d99bdfcf546de9c32d7d8857d01fe6f7）
+        'OT0118': {
+            'name': '民国十七年排印本《太上感应篇直讲》（Wikimedia Commons 公版扫描本 NLC511-13056608-69054）',
+            'kind': 'multi_pdf',
+            'faces': False,
+            'source': 'db',
+            'label': '第{l}页',
+            'parts': [
+                {'vol': 1, 'file': 'OT0118_NLC511_69054.pdf', 'range': (2, 87), 'skip_pages': tuple(range(5, 28))},
+            ],
+        },
+        # 2026-12-26 增补 OT0122《洞冥宝记》民国十八年己巳岁印行本（Wikimedia Commons 公版扫描本 SSID-13717785，SHA-1 96e5361dbf69aa0fcaf9914994f9394b79eafa96）
+        'OT0122': {
+            'name': '民国十八年己巳岁印行本《洞冥宝记》（Wikimedia Commons 公版扫描本 SSID-13717785）',
+            'kind': 'multi_pdf',
+            'faces': False,
+            'source': 'db',
+            'label': '第{l}页',
+            'parts': [
+                {'vol': 1, 'file': 'OT0122_SSID_13717785.pdf', 'range': (3, 450), 'skip_pages': (76, 112, 160, 248, 338, 390)},
+            ],
+        },
+        # 2026-12-26 增补 OT0123《八仙得道传》民国二十年（1931）天然书局初版八册（Wikimedia Commons 公版扫描本 NLC511，跳过封面/序目/封底及 55 处章末空白页）
+        'OT0123': {
+            'name': '民国二十年天然书局初版《八仙得道传》（Wikimedia Commons 公版扫描本 NLC511）',
+            'kind': 'multi_pdf',
+            'faces': False,
+            'source': 'db',
+            'label': '第{v}册第{l}页',
+            'parts': [
+                {'vol': 1, 'file': 'OT0123_v1.pdf', 'range': (12, 205), 'skip_pages': (29, 45, 79, 111, 127, 173, 191, 205)},
+                {'vol': 2, 'file': 'OT0123_v2.pdf', 'range': (4, 191), 'skip_pages': (23, 35, 67, 103, 179)},
+                {'vol': 3, 'file': 'OT0123_v3.pdf', 'range': (4, 181), 'skip_pages': (17, 45, 61, 75, 103, 117, 133)},
+                {'vol': 4, 'file': 'OT0123_v4.pdf', 'range': (4, 183), 'skip_pages': (47, 63, 79, 127, 141, 155, 171)},
+                {'vol': 5, 'file': 'OT0123_v5.pdf', 'range': (4, 243), 'skip_pages': (21, 37, 85, 115, 147, 161, 177, 225)},
+                {'vol': 6, 'file': 'OT0123_v6.pdf', 'range': (4, 199), 'skip_pages': (19, 53, 87, 107, 123, 199)},
+                {'vol': 7, 'file': 'OT0123_v7.pdf', 'range': (4, 213), 'skip_pages': (21, 37, 79, 97, 113, 147, 179, 213)},
+                {'vol': 8, 'file': 'OT0123_v8.pdf', 'range': (5, 206), 'skip_pages': (40, 58, 76, 94, 144, 176)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0023《华阳金仙证论》哈佛燕京图书馆藏清嘉庆四年（1799）补刊本（乾隆癸丑原刻，全彩跨页 faces:true，SHA-1 见 commons_batch2_meta）
+        'ZW0023': {
+            'name': '清嘉庆四年补刊本《华阳金仙证论》（哈佛燕京图书馆藏，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'ZW0023_v1.pdf', 'range': (3, 30)},
+                {'vol': 2, 'file': 'ZW0023_v2.pdf', 'range': (3, 31)},
+                {'vol': 3, 'file': 'ZW0023_v3.pdf', 'range': (3, 25)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0022《慧命经》哈佛燕京图书馆藏清嘉庆四年（1799）补刊本（乾隆甲寅原序，全彩跨页 faces:true，含 8 幅内丹木刻图）
+        'ZW0022': {
+            'name': '清嘉庆四年补刊本《慧命经》（哈佛燕京图书馆藏，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'ZW0022_v1.pdf', 'range': (3, 20)},
+                {'vol': 2, 'file': 'ZW0022_v2.pdf', 'range': (3, 30)},
+                {'vol': 3, 'file': 'ZW0022_v3.pdf', 'range': (3, 24)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0035《昆阳子龙门心法》清同治十年（1871）白云观藏板（NCPSSD / Wikimedia Commons 公版全彩跨页 faces:true）
+        'ZW0035': {
+            'name': '清同治十年白云观藏板《龙门心法》（NCPSSD，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'ZW0035_v1.pdf', 'range': (3, 62)},
+                {'vol': 2, 'file': 'ZW0035_v2.pdf', 'range': (3, 59)},
+            ],
+        },
+        # 2026-12-26 增补 OT0017《南宋初河北新道教考》民国三十年（1941）北平辅仁大学原刊铅印本（Wikimedia Commons NLC416-05jh000036-483，SHA-1 05c555c1ed008b6cef6d448669784d06fa2eba87）
+        'OT0017': {
+            'name': '民国三十年北平辅仁大学原刊本《南宋初河北新道教考》（Wikimedia Commons 公版扫描本）',
+            'kind': 'pdf',
+            'file': 'OT0017_NLC416_483.pdf',
+            'url': 'https://upload.wikimedia.org/wikipedia/commons/0/00/NLC416-05jh000036-483_%E5%8D%97%E5%AE%8B%E5%88%9D%E6%B2%B3%E5%8C%97%E6%96%B0%E9%81%93%E6%95%99%E8%80%83.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original',
+            'sha1': '05c555c1ed008b6cef6d448669784d06fa2eba87',
+            'label': '第{n}页',
+            'source': 'db',
+        },
+        # 2026-12-26 增补 ZW0250《性命圭旨》栋鄂堂藏板全四册（Harvard-Yenching drs 53691835，Wikimedia Commons 公版全彩跨页 faces:true，含 51 幅原刻内丹图示）
+        'ZW0250': {
+            'name': '栋鄂堂藏板《性命双修万神圭旨》（Harvard-Yenching / Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'ZW0250_v1.pdf', 'range': (3, 53)},
+                {'vol': 2, 'file': 'ZW0250_v2.pdf', 'range': (2, 58)},
+                {'vol': 3, 'file': 'ZW0250_v3.pdf', 'range': (2, 43)},
+                {'vol': 4, 'file': 'ZW0250_v4.pdf', 'range': (2, 33), 'skip_pages': (24,)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0253《神室八法》清光绪六年上海翼化堂藏版《道书十二种》第13册（NCPSSD-71009441，Wikimedia Commons 公版全彩跨页 faces:true）
+        'ZW0253': {
+            'name': '清光绪六年上海翼化堂藏版《神室八法》（NCPSSD，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'DS12_v13.pdf', 'range': (3, 18)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0252《修真辨难》清光绪六年上海翼化堂藏版《道书十二种》第11-12册（NCPSSD-71009439/40，Wikimedia Commons 公版全彩跨页 faces:true）
+        'ZW0252': {
+            'name': '清光绪六年上海翼化堂藏版《修真辨难》（NCPSSD，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'DS12_v11.pdf', 'range': (3, 55)},
+                {'vol': 2, 'file': 'DS12_v12.pdf', 'range': (2, 49)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0264《指南针》（七卷全辑）清光绪六年上海翼化堂藏版《道书十二种》第4、13、14、18册（NCPSSD，Wikimedia Commons 公版全彩跨页 faces:true）
+        'ZW0264': {
+            'name': '清光绪六年上海翼化堂藏版《指南针》七卷（NCPSSD《道书十二种》，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}部第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'DS12_v04.pdf', 'range': (9, 72), 'skip_pages': (27,)},
+                {'vol': 2, 'file': 'DS12_v13.pdf', 'range': (19, 39)},
+                {'vol': 3, 'file': 'DS12_v14.pdf', 'range': (2, 37)},
+                {'vol': 4, 'file': 'DS12_v18.pdf', 'range': (3, 49)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0045《指玄访道篇》清光绪六年上海翼化堂藏版《道书十二种》第4册（NCPSSD-71009432，Wikimedia Commons 公版全彩跨页 faces:true）
+        'ZW0045': {
+            'name': '清光绪六年上海翼化堂藏版《指玄访道篇》（NCPSSD《道书十二种》，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'DS12_v04.pdf', 'range': (7, 9)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0048《会心外集》清光绪六年上海翼化堂藏版《道书十二种》第5-6册（NCPSSD-71009433/34，Wikimedia Commons 公版全彩跨页 faces:true）
+        'ZW0048': {
+            'name': '清光绪六年上海翼化堂藏版《会心外集》（NCPSSD《道书十二种》，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'DS12_v05.pdf', 'range': (3, 37)},
+                {'vol': 2, 'file': 'DS12_v06.pdf', 'range': (2, 36)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0039《象言破疑》清光绪六年上海翼化堂藏版《道书十二种》第9册（NCPSSD-71009437，Wikimedia Commons 公版全彩跨页 faces:true）
+        'ZW0039': {
+            'name': '清光绪六年上海翼化堂藏版《象言破疑》（NCPSSD《道书十二种》，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'DS12_v09.pdf', 'range': (3, 76)},
+            ],
+        },
+        # 2026-12-26 增补 ZW0040《通关文》清光绪六年上海翼化堂藏版《道书十二种》第7-8册（NCPSSD-71009435/36，Wikimedia Commons 公版全彩跨页 faces:true）
+        'ZW0040': {
+            'name': '清光绪六年上海翼化堂藏版《通关文》（NCPSSD《道书十二种》，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'DS12_v07.pdf', 'range': (3, 49)},
+                {'vol': 2, 'file': 'DS12_v08.pdf', 'range': (2, 55)},
+            ],
+        },
     }
     ddjvu_candidates = [
         Path(r'C:\Program Files (x86)\DjVuLibre\ddjvu.exe'),
@@ -1778,7 +2276,9 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
                         with Image.open(out_f) as im_done:
                             by_name[name] = {'n': label, 'f': name, 'w': im_done.size[0], 'h': im_done.size[1]}
                     else:
-                        pix = doc[pno - 1].get_pixmap(dpi=150)
+                        pg = doc[pno - 1]
+                        scale = min(4.0, (MAX_EDGE * 1.15) / max(pg.rect.width, pg.rect.height))
+                        pix = pg.get_pixmap(matrix=pymupdf.Matrix(scale, scale))
                         pending.append((label, name, pix.width, pix.height, pix.samples))
                 doc.close()
                 if pending:
@@ -1791,6 +2291,23 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
                     if old_f.name not in valid_files:
                         old_f.unlink()
             index = {p['n']: i for i, p in enumerate(pages)}
+            if cfg.get('unanchored'):
+                manifest = {
+                    'edition': 'self',
+                    'edition_name': cfg['name'],
+                    'label': cfg.get('label', '第{v}册第{l}叶'),
+                    'exact': False,
+                    'unanchored': True,
+                    'text': tid,
+                    'pages': pages,
+                    'vols': {},
+                }
+                if is_faces:
+                    manifest['faces'] = True
+                (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+                print(f'  {tid}  {len(pages)} 跨页（Commons 多册 PDF，faces={is_faces}，exact=False，unanchored=True）', flush=True)
+                n += 1
+                continue
             total_anc = 0
             matched_anc = 0
             vols: dict[str, list[int]] = {}
@@ -1883,7 +2400,9 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
                     with Image.open(out_f) as im_done:
                         by_pno[pno] = {'n': label, 'f': name, 'w': im_done.size[0], 'h': im_done.size[1]}
                 else:
-                    pix = doc[pno - 1].get_pixmap(dpi=150)
+                    pg = doc[pno - 1]
+                    scale = min(4.0, (MAX_EDGE * 1.15) / max(pg.rect.width, pg.rect.height))
+                    pix = pg.get_pixmap(matrix=pymupdf.Matrix(scale, scale))
                     pending.append((pno, label, name, pix.width, pix.height, pix.samples))
             doc.close()
             if pending:
@@ -1995,6 +2514,7 @@ def main() -> None:
     n = build_self(out_root, only, a.force)
     n += build_ia(out_root, only, a.force)
     n += build_ndl(out_root, only, a.force)
+    n += build_naj(out_root, only, a.force)
     n += build_wyg(out_root, only, a.force)
     n += build_djy(out_root, only, a.force)
     n += build_idp(out_root, only, a.force)
