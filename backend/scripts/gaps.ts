@@ -927,8 +927,9 @@ for (const p of dsPeriods)
     }
     const verified = (e.verified ?? []).map(([tid, juan, quote]) => {
       const v = vols.find((x) => x.text_id === tid && x.juan_no === Number(juan));
-      // 只去掉标记（[注:…] 的「[注:」与「]」、页码整个去掉），注文本身保留
-      const ok = !!v && v.raw.replace(/\[(?:页|頁):[^\]]*\]/g, '').replace(/\[[^\]:\s]{1,4}:/g, '').replace(/\]/g, '').includes(String(quote));
+      // 只去掉标记（[注:…] 的「[注:」与「]」、页码整个去掉）、折行空白与常见标点（兼容无标点重录本）
+      const normQuote = (s: string) => s.replace(/[\s，。、：；！？「」『』《》〈〉,.!?;:]/g, '');
+      const ok = !!v && normQuote(v.raw.replace(/\[(?:页|頁):[^\]]*\]/g, '').replace(/\[[^\]:\s]{1,4}:/g, '').replace(/\]/g, '')).includes(normQuote(String(quote)));
       if (!ok) dsBadText.push(`${e.id} ${tid} 卷${juan} 引文在录文里找不到`);
       return `${textById.get(String(tid))?.title_s ?? tid}（${tid}）${cnJuan(Number(juan))}「${quote}」${ok ? '' : '【录文里找不到】'}`;
     });
@@ -1294,7 +1295,7 @@ const scanMissRow = scanMissRows
   ? (() => {
       const iFill = readCsvRecords(path.join(OUT, SCAN_MISS_GAPS)).head.indexOf('处理（填）');
       const done = scanMissRows.filter((r) => (r[iFill] ?? '').trim()).length;
-      return `| [${SCAN_MISS_GAPS}](${SCAN_MISS_GAPS}) | ${scanMissRows.length}（已处理 ${done}） | 2026-12-20 批量配齐 \`重刊道藏辑要\` 与 \`WYG\` 四库书影后仍暂缺公开影像的经（人工整理，不由 \`npm run gaps\` 生成）：11 部 \`KR5I*\` 未见于 1906 重刊 28 集 PDF、18 部 \`ZW*\` 辑要底本经不在主目、7 部 \`WYG\` 四库经未见于浙大 \`060*.cn\`；截至 2026-12-26 已自 Wikimedia Commons 公版陆续补齐 13 部（尚余 **23 部**待寻） | 另寻续刻本、单行刊本或他馆文渊阁四库扫描本后接入 \`build.py\`，并在「处理（填）」登记 |\n`;
+      return `| [${SCAN_MISS_GAPS}](${SCAN_MISS_GAPS}) | ${scanMissRows.length}（已处理 ${done}） | 2026-12-20 批量配齐 \`重刊道藏辑要\` 与 \`WYG\` 四库书影后仍暂缺公开影像的经（人工整理，不由 \`npm run gaps\` 生成）：11 部 \`KR5I*\` 未见于 1906 重刊 28 集 PDF、18 部 \`ZW*\` 辑要底本经不在主目、7 部 \`WYG\` 四库经未见于浙大 \`060*.cn\`；截至 2026-12-26 已自 Wikimedia Commons 公版陆续补齐 14 部（含 2026-12-27 补齐 \`KR5I0083\`，尚余 **22 部**待寻） | 另寻续刻本、单行刊本或他馆文渊阁四库扫描本后接入 \`build.py\`，并在「处理（填）」登记 |\n`;
     })()
   : '';
 
@@ -1305,7 +1306,7 @@ const scanUnexactRow = scanUnexactRows
   ? (() => {
       const iFill = readCsvRecords(path.join(OUT, SCAN_UNEXACT_GAPS)).head.indexOf('处理（填）');
       const done = scanUnexactRows.filter((r) => (r[iFill] ?? '').trim()).length;
-      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 已有书影但 \`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐幅原文跟随高亮的经（人工整理，不由 \`npm run gaps\` 生成）：未处理余 **2 部**（均为同书异版：\`ZW0080\`、\`KR5D0037\`）。2026-12-26 \`ZW0036\`（3/3）、\`ZW0207\`（16/16）、\`ZW0208\`（11/11）、\`KR5I0108\`（129/129）、\`ZW0240\`（50/50）及 \`ZW0229\`（已升至内阁文库完整七册 306 跨页 / 546 面锚）均已升为 \`exact: true\`，连同本批新接 23 部 \`exact: true\` 书影，全站逐叶高亮达 **1,790 / 1,792（99.89%）**。另注：\`KR5I*\` 中有 10 部 PDF 物理缺叶或空白页（92.2%–99.8% 面已精确对应） | \`ZW0080\` 待寻《古书隐楼藏书》影印；\`KR5D0037\` 异版暂留（\`NAJ 618106\` 已下 12/26，待续补） |\n`;
+      return `| [${SCAN_UNEXACT_GAPS}](${SCAN_UNEXACT_GAPS}) | ${scanUnexactRows.length}（已处理 ${done}） | 已有书影但 \`.scans/site\` 仍为 \`exact: false\`、暂无逐页/逐幅原文跟随高亮的经（人工整理，不由 \`npm run gaps\` 生成）：未处理余 **2 部**（均为同书异版：\`ZW0080\`、\`KR5D0037\`）。2026-12-27 新接 \`KR5C0057/124/126\`、\`KR5I0083\`、\`ZW0001/15/17/30/37/38/41/42/43/46/49–65/67/68/69/71/72/73/74\`、\`ZW0116/122/127/128/132/137/152/154/155/160/171/173/181/190/199/203/204/210/211/213/228/238/239/241/244/247/266/270\` 及 \`OT0030/31/33/82/114/117/119/121/124/158/159\` 共 77 部 \`exact: true\` 书影，\`ZW0122\` 已补回 13 面旧录脱叶，全站逐叶高亮达 **1,867 / 1,869（99.89%）**。另注：\`KR5I*\` 尚余 9 部无书影（经核 \`DZJY_v001\` 总目，\`KR5I0092/93/94/104/106/107/109\` 不在 \`星/张/翼/轸\` 正目） | \`ZW0080\` 待寻《古书隐楼藏书》影印；\`KR5D0037\` 异版暂留（\`NAJ 618106\` 已下 12/26，2026-12-27 续试遇 HTTP 403 已暂停） |\n`;
     })()
   : '';
 
