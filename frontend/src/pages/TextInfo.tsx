@@ -277,13 +277,13 @@ export default function TextInfo() {
         <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
           {facts.map(([k, v]) => (
             <div key={k} className={`flex gap-3 ${v.length > 20 ? 'sm:col-span-2' : ''}`}>
-              <dt className="w-[4em] shrink-0 text-ink-soft">{k}</dt>
+              <dt className="min-w-[4em] shrink-0 text-ink-soft">{k}</dt>
               <dd className="min-w-0 [overflow-wrap:anywhere]">{v}</dd>
             </div>
           ))}
           {hz && (
             <div className="flex gap-3">
-              <dt className="w-[4em] shrink-0 text-ink-soft">{tr('讳字')}</dt>
+              <dt className="min-w-[4em] shrink-0 text-ink-soft">{tr('讳字')}</dt>
               <dd>
                 <Link to={`/huizi?text=${t.id}`} className="text-cinnabar hover:underline">
                   {tr('本经讳字 {n} 个', { n: hz.count })}

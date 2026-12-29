@@ -13,12 +13,17 @@
       "name": "达摩（托名）",
       "role": "撰",
       "dynasty": "南北朝"
+    },
+    {
+      "name": "傅金铨",
+      "role": "校",
+      "dynasty": "清"
     }
   ],
   "dynasty": "明",
   "script": "trad",
   "punctuation": "modern",
-  "summary": "托名达摩，约出于明清，与《易筋经》相配。含总义、无始钟气至洗髓还原六篇及偈子，杂糅佛道炼气养神之说。",
+  "summary": "托名达摩，约出于明清，与《易筋经》相配。含总义、元始钟气至洗髓还原六篇及偈子，杂糅佛道炼气养神之说。",
   "volumes": [
     {
       "juan_no": 1,
@@ -26,9 +31,9 @@
     }
   ],
   "source": {
-    "base_edition": "明清以来传世《易筋》《洗髓》养生导引刻本",
-    "digital": "中文维基文库（Wikisource）：https://zh.wikisource.org/wiki/%E6%B4%97%E9%AB%93%E7%B6%93",
+    "base_edition": "清道光三年（1823）市隐斋藏板《易筋经·洗髓经》（济一子傅金铨较刊，SSID-13617977）",
+    "digital": "据公有领域原书影像重新识读并校补（Wikimedia Commons）",
     "license": "CC-BY-SA-4.0",
-    "notes": "维基文库版本参考 rev.465617（2026-12-18 拉取）；本站修改：据 MediaWiki 渲染结构转为本站正文标记，保留原小字夹注与章节标题，删去维基页眉、版权框与编辑链接"
+    "notes": "2026-12-29 接入清道光三年市隐斋藏板《易筋经·洗髓经》（Wikimedia Commons SSID-13617977，PD，p87–p109 共 23 单面，exact:true），取代原维基文库无书影录文（rev.465617），据原书全量重录总意、六篇、偈子、《洗髓经跋》及《续考释典翻译本经梵语字义》（补回跋文、梵语字释与「勾头草」注），补题校刊者清代傅金铨；已列入 convert.ts REOCR_PROTECTED 防止重转覆盖。"
   }
 }

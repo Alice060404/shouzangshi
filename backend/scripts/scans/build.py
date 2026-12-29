@@ -846,26 +846,31 @@ def build_naj(out_root: Path, only: set[str], force: bool) -> int:
                         old_f.unlink()
             index = {p['n']: i for i, p in enumerate(pages)}
             is_faces = bool(cfg.get('faces', True))
+            is_unanchored = bool(cfg.get('unanchored', False))
             total_anc = 0
             matched_anc = 0
             vols: dict[str, list[int]] = {}
             missing_anc: list[str] = []
-            for juan, raw in db.execute('SELECT juan_no, raw FROM volumes WHERE text_id=? ORDER BY juan_no', (tid,)):
-                lbs = PAGE_RE.findall(raw or '')
-                total_anc += len(lbs)
-                hits = []
-                for lb in lbs:
-                    k = re.sub(r'[ab]$', '', lb) if is_faces else lb
-                    if k in index:
-                        hits.append(index[k])
-                    else:
-                        missing_anc.append(f'{juan}:{lb}')
-                matched_anc += len(hits)
-                if hits:
-                    vols[str(juan)] = [min(hits), max(hits) + 1]
-            if missing_anc:
-                print(f'  ! {tid} 未命中锚点 {len(missing_anc)}：{missing_anc[:10]}', file=sys.stderr)
-            exact = total_anc > 0 and matched_anc == total_anc
+            if is_unanchored:
+                vols = {str(k): list(v) for k, v in cfg.get('vol_pages', {}).items()}
+                exact = False
+            else:
+                for juan, raw in db.execute('SELECT juan_no, raw FROM volumes WHERE text_id=? ORDER BY juan_no', (tid,)):
+                    lbs = PAGE_RE.findall(raw or '')
+                    total_anc += len(lbs)
+                    hits = []
+                    for lb in lbs:
+                        k = re.sub(r'[ab]$', '', lb) if is_faces else lb
+                        if k in index:
+                            hits.append(index[k])
+                        else:
+                            missing_anc.append(f'{juan}:{lb}')
+                    matched_anc += len(hits)
+                    if hits:
+                        vols[str(juan)] = [min(hits), max(hits) + 1]
+                if missing_anc:
+                    print(f'  ! {tid} 未命中锚点 {len(missing_anc)}：{missing_anc[:10]}', file=sys.stderr)
+                exact = total_anc > 0 and matched_anc == total_anc
             manifest = {
                 'edition': 'self',
                 'edition_name': cfg['name'],
@@ -875,10 +880,12 @@ def build_naj(out_root: Path, only: set[str], force: bool) -> int:
                 'pages': pages,
                 'vols': vols,
             }
+            if is_unanchored:
+                manifest['unanchored'] = True
             if is_faces:
                 manifest['faces'] = True
             (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-            print(f'  {tid}  {len(pages)} 跨页（NAJ IIIF，faces={is_faces}，DB 锚点 {matched_anc}/{total_anc}，exact={exact}，{len(vols)} 卷）', flush=True)
+            print(f'  {tid}  {len(pages)} 跨页（NAJ IIIF，faces={is_faces}，DB 锚点 {matched_anc}/{total_anc}，exact={exact}，unanchored={is_unanchored}，{len(vols)} 卷）', flush=True)
             n += 1
     finally:
         db.close()
@@ -1925,7 +1932,7 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
             'label': '第{n}叶',
             'page_map': {p: str(p) for p in range(2, 13)},
         },
-        # 2026-12-26 续补 38-书影暂缺经 Wikimedia Commons 公版扫描本（ZW0036 明天顺四年刻本 exact:true + KR5D0037/KR5I0108；ZW0229 已升级为日本国立公文书馆完整七册并迁入 naj-books.json）
+        # 2026-12-26 续补 38-书影暂缺经 Wikimedia Commons 公版扫描本（ZW0036 明天顺四年刻本 exact:true + KR5I0108；ZW0229 已迁入 naj-books.json，KR5D0037 已升级为日本国立公文书馆彩图《珠丛别录》本并迁入 naj-books.json）
         'ZW0036': {
             'name': '明天顺四年（1460）序刊本《新刊道书全集》本（Wikimedia Commons 公版扫描本，NCL-09236-0013）',
             'file': 'ZW0036_ncl.pdf',
@@ -1936,18 +1943,6 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
             'label': '第{n}叶',
             # p4 为《青天歌注序》，跳过；p1–p3 正对玄宗内典诸经注序与目录
             'page_map': {1: '1', 2: '2', 3: '3'},
-        },
-        'KR5D0037': {
-            'name': '清光绪元年（1875）湖北崇文书局刻本（国图藏 NLC892，Wikimedia Commons 公版扫描本，异版）',
-            'file': 'KR5D0037_NLC892_38308.pdf',
-            'kind': 'pdf',
-            'url': 'https://upload.wikimedia.org/wikipedia/commons/3/38/NLC892-411999024386-38308_%E4%BA%A2%E5%80%89%E5%AD%90.pdf',
-            'sha1': 'eb88b9bccc1e08a8110226ce3634c9f69245890f',
-            'unanchored': True,
-            'label': '第{n}叶',
-            # p1 封面、p23 封底跳过；p2 扉叶、p3 序、p4–p21 全道至兵道九篇、p22 终
-            'page_range': (2, 22),
-            'vol_pages': {'1': (2, 22)},
         },
         'KR5I0108': {
             'name': '民国二十四年（1935）玄学会重刊本（Wikimedia Commons 公版扫描本，太清十二部）',
@@ -2648,6 +2643,453 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
             'label': '第{l}页',
             'parts': [
                 {'vol': 1, 'file': '../ia_b36/OT0121_ia.pdf', 'range': [14, 203], 'skip_pages': [128, 129, 130, 131, 169]},
+            ],
+        },
+        # 2026-12-27 Batch 38: ZW0120《阴骘文图证》卷上（清道光甲辰刊、同治九年待鹤斋重刊本）
+        'ZW0120': {
+            'name': '清道光甲辰（1844）刊、同治九年（1870）待鹤斋重刊本《阴骘文图证》卷上（Wikimedia Commons 公版扫描本 CNTS-00115843112）',
+            'kind': 'multi_pdf',
+            'faces': False,
+            'label': '第{l}页',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b38/ZW0120_yinzhitu.pdf', 'range': [32, 146]},
+            ],
+        },
+        # 2026-12-27 Batch 38: ZW0235《穹窿山志》（民国三十二年重印全彩木刻本，四册）
+        'ZW0235': {
+            'name': '民国三十二年（1943）重印刻本《穹窿山志》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC403-312001072080）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b38/ZW0235_1.pdf', 'range': [2, 51]},
+                {'vol': 2, 'file': '../commons_b38/ZW0235_2.pdf', 'range': [1, 22]},
+                {'vol': 3, 'file': '../commons_b38/ZW0235_3.pdf', 'range': [1, 40]},
+                {'vol': 4, 'file': '../commons_b38/ZW0235_4.pdf', 'range': [1, 3]},
+            ],
+        },
+        # 2026-12-27 Batch 38: ZW0259《新刻修真秘要》（明正德十年王蔡序、钱塘胡文焕校刻本，二册）
+        'ZW0259': {
+            'name': '明刻《格致丛书》本《新刻修真秘要》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-411999031300）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b38/ZW0259_1.pdf', 'range': [3, 29]},
+                {'vol': 2, 'file': '../commons_b38/ZW0259_2.pdf', 'range': [2, 30]},
+            ],
+        },
+        # 2026-12-27 Batch 39: ZW0029《还金术》明万历彭好古《道言内外秘诀全书》第16册
+        'ZW0029': {
+            'name': '明万历圣益斋刻《道言内外秘诀全书》第十六册《还金术》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-411999032202-150648）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b39/DY_v16.pdf', 'range': [25, 32]},
+            ],
+        },
+        # 2026-12-27 Batch 39: ZW0031《答论神丹书》明万历彭好古《道言内外秘诀全书》第16册
+        'ZW0031': {
+            'name': '明万历圣益斋刻《道言内外秘诀全书》第十六册《答论神丹书》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-411999032202-150648）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b39/DY_v16.pdf', 'range': [48, 59]},
+            ],
+        },
+        # 2026-12-28 Batch 40: ZW0027《火莲经》明万历彭好古《道言内外秘诀全书》第10册
+        'ZW0027': {
+            'name': '明万历圣益斋刻《道言内外秘诀全书》第十册《火莲经》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-411999032202）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b39/DY_v10.pdf', 'range': [24, 28]},
+            ],
+        },
+        # 2026-12-28 Batch 40: ZW0248《列仙酒牌》清咸丰四年萧山蔡照初刻本（任熊绘、蔡照初镌）
+        'ZW0248': {
+            'name': '清咸丰四年（1854）萧山蔡照初刻本《列仙酒牌》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-411999028637-160337）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b38/ZW0248_liexianjiupai.pdf', 'range': [2, 56]},
+            ],
+        },
+        # 2026-12-28 Batch 40: ZW0129《群仙集》（《全真群仙集》）明成化十九年癸卯（1483）御制序刊插图本五册（按原文次序 4→1→2→5→3 编排）
+        'ZW0129': {
+            'name': '明成化十九年癸卯（1483）御制序刊插图本《全真群仙集》五册（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-411999020530）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 4, 'file': '../commons_b40/ZW0129_4.pdf', 'range': [2, 25]},
+                {'vol': 1, 'file': '../commons_b40/ZW0129_1.pdf', 'range': [2, 26], 'skip_pages': [4]},
+                {'vol': 2, 'file': '../commons_b40/ZW0129_2.pdf', 'range': [2, 31]},
+                {'vol': 5, 'file': '../commons_b40/ZW0129_5.pdf', 'range': [2, 38]},
+                {'vol': 3, 'file': '../commons_b40/ZW0129_3.pdf', 'range': [2, 17]},
+            ],
+        },
+        # 2026-12-28 Batch 41: ZW0028《古文参同契笺注》明万历圣益斋刻《道言内外秘诀全书》第十二册
+        'ZW0028': {
+            'name': '明万历圣益斋刻《道言内外秘诀全书》第十二册《古文参同契笺注》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-411999032202）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b39/DY_v12.pdf', 'range': [2, 43]},
+            ],
+        },
+        # 2026-12-28 Batch 41: ZW0237《陈眉公订正黄帝祠额解》明刻本（台湾「国家图书馆」藏 NCL-15308-0091，已还原第 12–14 跨页错叶）
+        'ZW0237': {
+            'name': '明刻本《陈眉公订正黄帝祠额解》（台湾「国家图书馆」藏，Wikimedia Commons 公版扫描本 NCL-15308-0091，已正错叶）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b41/ZW0237_repaired.pdf', 'range': [1, 16]},
+            ],
+        },
+        # 2026-12-28 Batch 42: ZW0209《天罡玄秘都雷法》旧钞本（国家图书馆藏 NLC892-412000000573-161983）
+        'ZW0209': {
+            'name': '旧钞本《天罡玄秘都雷法》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-412000000573-161983）',
+            'kind': 'multi_pdf',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b42/ZW0209_tiangang.pdf', 'range': [2, 14]},
+            ],
+        },
+        # 2026-12-28 Batch 42: ZW0167《听心斋客问》民国二十五年商务印书馆《丛书集成初编》排印《宝颜堂秘笈》本
+        'ZW0167': {
+            'name': '民国二十五年（1936）商务印书馆《丛书集成初编》本《听心斋客问》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC416-06jh007336-1954）',
+            'kind': 'multi_pdf',
+            'faces': False,
+            'label': '第{l}页',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b42/ZW0167_tingxinzhai_b.pdf', 'range': [5, 18]},
+            ],
+        },
+        # 2026-12-28 Batch 42: OT0007《乩仙偶录》清钞本（南京图书馆藏 NJlib-3012189-0001，已裁黑边色卡）
+        'OT0007': {
+            'name': '清钞本《养心书屋乩仙偶录》（南京图书馆藏，Wikimedia Commons 公版扫描本 NJlib-3012189-0001，已裁黑边色卡）',
+            'kind': 'multi_pdf',
+            'faces': False,
+            'label': '第{l}页',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b42/OT0007_clean.pdf', 'range': [1, 60], 'skip_pages': (10, 32, 40, 52)},
+            ],
+        },
+        # 2026-12-28 Batch 43: ZW0070《胎息经疏略》与 ZW0166《南岳遇师本末》（《丛书集成初编》0684 公版扫描）
+        'ZW0070': {
+            'name': '民国二十五年（1936）商务印书馆《丛书集成初编》本《胎息经疏略》（第 0684 册，Wikimedia Commons 公版扫描本）',
+            'kind': 'multi_pdf',
+            'faces': False,
+            'label': '第{l}页',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b43/ZW0070_csjc0684.pdf', 'range': [1, 2]},
+            ],
+        },
+        'ZW0166': {
+            'name': '民国二十五年（1936）商务印书馆《丛书集成初编》本《南岳遇师本末》（第 0684 册，Wikimedia Commons 公版扫描本）',
+            'kind': 'multi_pdf',
+            'faces': False,
+            'label': '第{l}页',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b43/ZW0166_csjc0684.pdf', 'range': [1, 8]},
+            ],
+        },
+        # 2026-12-28 Batch 45: OT0004《清微金箓祝延万寿好事三昼夜科》南京图书馆藏朱笔句读旧钞本 NJlib-0131861-0001..0009（全 9 册，414 叶面，已裁黑边色卡）
+        'OT0004': {
+            'name': '旧钞本《清微金箓祝延万寿好事三昼夜科》（南京图书馆藏朱笔句读本，Wikimedia Commons 公版扫描本 NJlib-0131861-0001..0009，已裁黑边色卡）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{v}册第{l}页',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b45/OT0004_v1_clean.pdf', 'range': [1, 57]},
+                {'vol': 2, 'file': '../commons_b45/OT0004_v2_clean.pdf', 'range': [1, 32]},
+                {'vol': 3, 'file': '../commons_b45/OT0004_v3_clean.pdf', 'range': [1, 58]},
+                {'vol': 4, 'file': '../commons_b45/OT0004_v4_clean.pdf', 'range': [1, 52]},
+                {'vol': 5, 'file': '../commons_b45/OT0004_v5_clean.pdf', 'range': [1, 40]},
+                {'vol': 6, 'file': '../commons_b45/OT0004_v6_clean.pdf', 'range': [1, 52]},
+                {'vol': 7, 'file': '../commons_b45/OT0004_v7_clean.pdf', 'range': [1, 59]},
+                {'vol': 8, 'file': '../commons_b45/OT0004_v8_clean.pdf', 'range': [1, 34]},
+                {'vol': 9, 'file': '../commons_b45/OT0004_v9_clean.pdf', 'range': [1, 30]},
+            ],
+        },
+        # 2026-12-28 Batch 46: ZW0168《金丹大要玄学正宗》明刻《金丹正理大全》本（台湾「国家图书馆」藏 NCL-09236-0006，51 跨页 101 叶面，已裁色卡黑边）
+        'ZW0168': {
+            'name': '明刻《金丹正理大全·玄学正宗》（台湾「国家图书馆」藏，Wikimedia Commons 公版扫描本 NCL-09236-0006，已裁色卡黑边）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b46/ZW0168_clean.pdf', 'range': [1, 53], 'skip_pages': (28, 36)},
+            ],
+        },
+        # 2026-12-28 Batch 47: ZW0162《仙佛合宗语录》清书业堂梓四册配本（国家图书馆藏 NLC892-GBZX0301013772-270900..03，225 跨页 450 半叶面）
+        'ZW0162': {
+            'name': '清书业堂梓四册配本《仙佛合宗语录》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-GBZX0301013772-270900..03）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b47/XF_v1.pdf', 'range': [3, 61]},
+                {'vol': 2, 'file': '../commons_b47/XF_v2.pdf', 'range': [2, 61]},
+                {'vol': 3, 'file': '../commons_b47/XF_v3.pdf', 'range': [2, 51]},
+                {'vol': 4, 'file': '../commons_b47/XF_v4.pdf', 'range': [2, 57]},
+            ],
+        },
+        # 2026-12-28 Batch 48: ZW0262《太上十三经注解》清道光刊本三册（NCPSSD-71005063..65，裁除黑边后 155 跨页 310 半叶面）
+        'ZW0262': {
+            'name': '清道光刊本《太上十三经注》（Wikimedia Commons 公版扫描本 NCPSSD-71005063..65，已裁黑边）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b48/T13_v1_clean.pdf', 'range': [1, 51]},
+                {'vol': 2, 'file': '../commons_b48/T13_v2_clean.pdf', 'range': [1, 48]},
+                {'vol': 3, 'file': '../commons_b48/T13_v3_clean.pdf', 'range': [1, 56]},
+            ],
+        },
+        # 2026-12-28 Batch 49: ZW0205 / ZW0212 / ZW0142（国家图书馆藏旧钞本与清光绪己卯刻本，共 96 跨页 192 半叶面）
+        'ZW0205': {
+            'name': '旧钞本《祈祷家书立限便宜檄》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-412000001161-224883）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b49_gems/ZW0205.pdf', 'range': [2, 16]},
+            ],
+        },
+        'ZW0212': {
+            'name': '旧钞本《太乙三山木郎祈雨神咒》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-412000000574-162688）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b49_gems/ZW0212.pdf', 'range': [2, 11]},
+            ],
+        },
+        'ZW0142': {
+            'name': '清光绪己卯（1879）京都永盛斋刻本《吕祖三品经》（国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-GBZX0301013853-270986）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b49_gems/ZW0142.pdf', 'range': [3, 73]},
+            ],
+        },
+        # 2026-12-28 Batch 50: ZW0175《养生编》（国家图书馆藏海昌观复堂旧钞本，24 跨页 48 半叶面）
+        'ZW0175': {
+            'name': '清旧钞本《养生编》（海昌观复堂辑，国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-411999023629-44000）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b50/ZW0175.pdf', 'range': [2, 25]},
+            ],
+        },
+        # 2026-12-28 Batch 50: OT0032《国朝耆献类征初编总目》（国家图书馆藏全彩刻本 NLC892-312001056900-316988，267 跨页 534 半叶面）
+        'OT0032': {
+            'name': '清光绪刻本《国朝耆献类征初编总目》（李桓辑，国家图书馆藏，Wikimedia Commons 公版扫描本 NLC892-312001056900-316988）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b50/OT0032.pdf', 'range': [3, 269]},
+            ],
+        },
+        # 2026-12-29 Batch 51: OT0157《洗髓经》（清道光三年市隐斋藏板，济一子傅金铨较刊，23 单面 p87–p109）
+        'OT0157': {
+            'name': '清道光三年市隐斋藏板《易筋经·洗髓经》（傅金铨较刊，Wikimedia Commons 公版扫描本 SSID-13617977）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{l}面',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b51/OT0157_SSID13617977.pdf', 'range': [87, 109]},
+            ],
+        },
+        # 2026-12-29 Batch 51: OT0016《玉历钞传警世》（北京中央刻经院《玉历宝钞劝世文》，剔除现代出版广告叶，112 单页 p5–p116）
+        'OT0016': {
+            'name': '民国三十二年北京中央刻经院印本《玉历宝钞劝世文》（Wikimedia Commons 公版扫描本 NLC416-06jh003594-76479）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{l}页',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b51/OT0016_NLC416.pdf', 'range': [5, 116]},
+            ],
+        },
+        # 2026-12-29 Batch 52: ZW0194《太上宝筏图说》（清光绪壬辰 1892 鸿文书局石印全八册孝第忠信礼义廉耻，1,047 单面）
+        'ZW0194': {
+            'name': '清光绪壬辰（1892）上海仁济善堂鸿文书局石印本《太上宝筏图说》全八册（Wikimedia Commons 公版扫描本 SSID-13464103..13463898）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{v}册第{l}面',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b51/ZW0194_1xiao.pdf',  'range': [3, 132]},
+                {'vol': 2, 'file': '../commons_b51/ZW0194_2di.pdf',    'range': [3, 139]},
+                {'vol': 3, 'file': '../commons_b51/ZW0194_3zhong.pdf', 'range': [3, 130]},
+                {'vol': 4, 'file': '../commons_b51/ZW0194_4xin.pdf',   'range': [3, 134]},
+                {'vol': 5, 'file': '../commons_b51/ZW0194_5li.pdf',    'range': [3, 134]},
+                {'vol': 6, 'file': '../commons_b51/ZW0194_6yi.pdf',    'range': [3, 130]},
+                {'vol': 7, 'file': '../commons_b51/ZW0194_7lian.pdf',  'range': [3, 142]},
+                {'vol': 8, 'file': '../commons_b51/ZW0194_8chi.pdf',   'range': [3, 122]},
+            ],
+        },
+        # 2026-12-29 Batch 53: ZW0180《祝由医学十三科》（民国元年上海江东书局石印本《轩辕碑记医学祝由十三科》，46 单面 p2–p47）
+        'ZW0180': {
+            'name': '民国元年（1912）上海江东书局石印本《轩辕碑记医学祝由十三科》（Wikimedia Commons 公版扫描本 SSID-12662220）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{l}面',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b53/ZW0180_ssid12662220.pdf', 'range': [2, 47]},
+            ],
+        },
+        # 2026-12-29 Batch 54: ZW0215《钦定太常寺则例》（节录七卷：卷99/100/101/106/107/108/109，188 跨页 376 半叶面）
+        'ZW0215': {
+            'name': '清官修刻本《钦定太常寺则例》（节录七卷，台湾「国家图书馆」藏 213.22 04575，Wikimedia Commons 公版扫描本 NCL-04575 3）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{v}卷第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b54/NCL_04575_3.pdf', 'range': [82, 101]},
+                {'vol': 2, 'file': '../commons_b54/NCL_04575_3.pdf', 'range': [103, 122]},
+                {'vol': 3, 'file': '../commons_b54/NCL_04575_3.pdf', 'range': [123, 141]},
+                {'vol': 4, 'file': '../commons_b54/NCL_04575_3.pdf', 'range': [199, 232]},
+                {'vol': 5, 'file': '../commons_b54/NCL_04575_3.pdf', 'range': [233, 266]},
+                {'vol': 6, 'file': '../commons_b54/NCL_04575_3.pdf', 'range': [267, 298]},
+                {'vol': 7, 'file': '../commons_b54/NCL_04575_3.pdf', 'range': [299, 327]},
+            ],
+        },
+        # 2026-12-29 Batch 55: OT0156《归藏（辑佚本）》（清同治十三年娜嬛馆补校《玉函山房辑佚书（二）》p32–p79，48 单面）
+        'OT0156': {
+            'name': '清同治十三年（1874）娜嬛馆补校《玉函山房辑佚书·经编易类》刻本（Internet Archive 公版扫描本 02097568.cn）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{l}面',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b55/IA_02097568_yhsf2.pdf', 'range': [32, 79]},
+            ],
+        },
+        # 2026-12-29 Batch 56: ZW0117《顶批上阳子原注参同契》（明姚汝循校刊《古文参同契分节解》，NCPSSD-71009461 净版 p1–p98，98 跨页 196 半叶面）
+        'ZW0117': {
+            'name': '明万历姚汝循校刊《古文参同契分节解》（国家哲学社会科学文献中心藏，Wikimedia Commons 公版扫描本 NCPSSD-71009461）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b56/ZW0117_clean.pdf', 'range': [1, 98]},
+            ],
+        },
+        # 2026-12-29 Batch 57: ZW0131《轩辕黄帝传》（清嘉庆《宛委别藏》影抄本，净版 p1–p98，98 单面，含阮元提要）
+        'ZW0131': {
+            'name': '清嘉庆《宛委别藏》影抄本《轩辕黄帝传》（附阮元《四库未收书提要》，Wikimedia Commons 公版扫描本 宛委別藏 097）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{l}面',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b57/ZW0131_clean.pdf', 'range': [1, 98]},
+            ],
+        },
+        # 2026-12-29 Batch 59: OT0180《悟真篇集註》（清康熙仇兆鳌集补，NCPSSD-71009474..76 净版三册 190 跨页）
+        'OT0180': {
+            'name': '清康熙间仇兆鳌（知几子）集补刊本《悟真篇集註》（国家哲学社会科学文献中心藏，Wikimedia Commons 公版扫描本 NCPSSD-71009474–71009476）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../ncpssd_b58/OT0180_v1_clean.pdf', 'range': [1, 64]},
+                {'vol': 2, 'file': '../ncpssd_b58/OT0180_v2_clean.pdf', 'range': [1, 65]},
+                {'vol': 3, 'file': '../ncpssd_b58/OT0180_v3_clean.pdf', 'range': [1, 61]},
+            ],
+        },
+        # 2026-12-29 Batch 60: OT0181《阴符经解》（明焦竑撰、万历辛丑顾起元引，东京大学藏森鸥外 1918 手校本，8 跨页）
+        'OT0181': {
+            'name': '明万历刊本《阴符经解》（东京大学综合图书馆藏森鸥外旧藏手校本，Internet Archive ogai-deda1725）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../ia_b59/OT0181_clean.pdf', 'range': [1, 8]},
+            ],
+        },
+        # 2026-12-29 Batch 61: ZW0032《玄机通》（明隆庆《百陵学山》本鳞号，CNTS-00047976251 v10 p2–p9，8 单面）
+        'ZW0032': {
+            'name': '明隆庆王文禄辑刊《百陵学山》本《玄机通》（韩国国立中央图书馆藏，Wikimedia Commons 公版扫描本 CNTS-00047976251 第 10 册）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{l}面',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b61/ZW0032_clean.pdf', 'range': [1, 8]},
+            ],
+        },
+        # 2026-12-29 Batch 61: ZW0033《天仙真诀》（明隆庆《百陵学山》本吊号，CNTS-00047976251 v14 p92–p101，10 单面）
+        'ZW0033': {
+            'name': '明隆庆王文禄辑刊《百陵学山》本《天仙真诀》（韩国国立中央图书馆藏，Wikimedia Commons 公版扫描本 CNTS-00047976251 第 14 册）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{l}面',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b61/ZW0033_clean.pdf', 'range': [1, 10]},
+            ],
+        },
+        # 2026-12-29 Batch 62: ZW0098《玄谭全集》卷二附录（明万历二十六年重锓本《玄譚》，日本国立公文书馆 1078674 / 子237-0007，CC0，10 跨页）
+        'ZW0098': {
+            'name': '明万历二十六年（1598）重锓本《玄譚》（日本国立公文书馆内阁文库藏，1078674 / 子237-0007，CC0）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': True,
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': '../naj_b62/ZW0098_naj_clean.pdf', 'range': [1, 10]},
+            ],
+        },
+        # 2026-12-29 Batch 63: OT0182《广成子疏略》（明隆庆《百陵学山》巨号，CNTS-00047976251 v8 p36–p55，20 单面）
+        'OT0182': {
+            'name': '明隆庆王文禄辑刊《百陵学山》本《广成子疏略》（韩国国立中央图书馆藏，Wikimedia Commons 公版扫描本 CNTS-00047976251 第 8 册）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{l}面',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b63/OT0182_clean.pdf', 'range': [1, 20]},
+            ],
+        },
+        # 2026-12-29 Batch 63: OT0183《阴符经疏略》（明隆庆《百陵学山》阙号，CNTS-00047976251 v8 p56–p77，22 单面）
+        'OT0183': {
+            'name': '明隆庆王文禄辑刊《百陵学山》本《阴符经疏略》（韩国国立中央图书馆藏，Wikimedia Commons 公版扫描本 CNTS-00047976251 第 8 册）',
+            'kind': 'multi_pdf',
+            'source': 'db',
+            'faces': False,
+            'label': '第{l}面',
+            'parts': [
+                {'vol': 1, 'file': '../commons_b63/OT0183_clean.pdf', 'range': [1, 22]},
             ],
         },
         # 2026-12-26 增补 OT0133《梵音斗科》清雍正时期四色套印刊本（Wikimedia Commons 公版扫描本，SHA-1 99bb64df49867436c21da1c0a19317b57e3904e6）

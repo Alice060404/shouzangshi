@@ -1232,9 +1232,6 @@
   "OT0150": {
     "summary": "Lectures given in the thirtieth year of the Republic (1941) by Wei Yao 魏尧 (style Zezhi 则之), the Daoist of Later Awakening, forty-nine in all. In plain language they cover the joint cultivation of nature and life, laying the foundation and refining the self, the fire phases of the circulation, and the alchemical methods of the Heavenly and Human Origins."
   },
-  "OT0151": {
-    "summary": "An inner-alchemy commentary by Huijue 惠觉 of the Qing, in the form of questions and answers between master and disciples, expounding the Taiyi jinhua zongzhi 太乙金华宗旨: turning the light around and guarding the centre, the prior-heaven mind and nature, and practice in movement and stillness."
-  },
   "OT0152": {
     "summary": "Seven-character regulated poems on inner alchemy attributed to the Tang immortal Lü Chunyang 吕纯阳, with a commentary on each poem by Bai Yuchan 白玉蟾, fifth patriarch of the Southern lineage. In upper, middle and lower parts (Zhixuan san can 指玄三灿), they sing of lead and mercury, dragon and tiger, and the fire phases of the returned elixir."
   },
@@ -1318,6 +1315,18 @@
   },
   "OT0179": {
     "summary": "A one-juan Tianshun 7 (1463) Ming woodblock illustrated edition of the Foshuo Shousheng jing 佛说寿生经, complete with twelve zodiac woodcuts, the sixty-jiazi treasury repayment table listing amounts owed, scripture rolls, treasuries, and officers, the repayment memorial for underworld debts, a guardian illustration, and the dated colophon. Though Buddhist in title, it shares the core Song–Ming syncretic practice of repaying birth-treasury debts with Daoist scriptures such as DZ0333 and DZ0653. Transcribed from public-domain scans held by the National Library of China (not yet proofread character by character; please verify names and figures against the scans)."
+  },
+  "OT0180": {
+    "summary": "A Qing-dynasty collected commentary on Northern Song master Zhang Boduan’s 张伯端 Wuzhen pian 悟真篇, compiled and supplemented by Qiu Zhao'ao 仇兆鳌 (Zhijizi 知几子, of Siming / Ningbo), prefaced in Kangxi 42 (1703), revised in 1710, and printed about ten years later. It gathers notes from nine earlier commentators—Lu Shu 陆墅, Weng Baoguang 翁葆光, Chen Zhixu 陈致虚, Dai Qizong 戴起宗, Lu Xixing 陆西星, Li Wenzhu 李文烛, Peng Haogu 彭好古, Zhen Shu 甄淑, and Tao Susi 陶素耜—together with Qiu’s own supplemental notes, seven guiding essentials, and twenty editorial principles. Structured across front matter, juan 1, juan 2a, juan 2b, juan 3, and closing appendices (Jindan sibaizi 金丹四百字, Du Cantongqi wen 读参同契文, Bailongdong ge 白龙洞歌, Shiqiao ge 石桥歌, and Fuli jing xu 浮黎经序)."
+  },
+  "OT0181": {
+    "summary": "A one-juan Ming-dynasty commentary on the Yinfu jing 阴符经 by Jiao Hong 焦竑 (courtesy name Ruohou 弱侯, of Moling), dated Wanli bingxu (1586), prefaced by the closing fragment of Gu Qiyuan’s 顾起元 Wanli xinchou (1601) introduction. Dividing the scripture into upper, middle, and lower sections, it expounds the text through non-action, stillness, returning to one’s root, and recovering original nature while rejecting military-strategy readings. Transcribed in full from the University of Tokyo General Library copy bearing Mori Ogai’s 1918 red- and black-ink collation notes, which remain visible in the scans and are excluded from the main transcription."
+  },
+  "OT0182": {
+    "summary": "A Ming-dynasty commentary on the Yellow Emperor’s audience with Guangchengzi 广成子 from the Zaiyou 在宥 chapter of the Zhuangzi 庄子, written by Wang Wenlu 王文禄 (courtesy name Shilian 世廉, of Haiyan) in Jiajing guihai (1563) and included in his Bailing xueshan 百陵学山. Unifying the dialogue around guarding the One, holding the Center, and keeping the spirit in stillness, it draws on earlier notes by Su Shi 苏轼, Lin Xiyi 林希逸, Chu Boxiu 褚伯秀, and Zhu Dezhi 朱得之. Transcribed in full from the Ming woodblock edition with Wang’s 1563 preface as front matter and commentary formatted as notes."
+  },
+  "OT0183": {
+    "summary": "A Ming-dynasty commentary on the Huangdi yinfu jing 黄帝阴符经 by Wang Wenlu 王文禄 (of Haiyan), drafted in 1563, revised after consulting thirty-five Daozang commentaries in the Dongzhen yujue 洞真玉诀, and printed in 1564 in the Bailing xueshan 百陵学山. Dividing the scripture into three chapters, it examines Former and Latter Heaven, the Five Thieves and the Pivot of Theft, stillness and joy, and holding the Center. Transcribed in full from the Ming woodblock edition with Wang’s 1564 preface and closing postscript."
   },
   "ZW0022": {
     "summary": "By Liu Huayang 柳华阳 of the Qing. Originally a Confucian scholar, Liu entered Chan and became a monk at the Shuanglian Temple on the Wan River, then studied inner alchemy in Wu Shouyang’s line, and wrote this book, explaining inner alchemy in Buddhist terms and advocating the common source of immortals and buddhas and pure, quiet practice; it includes diagrams explaining the exhaustion of leakage, the six periods, and the Ren and Du channels. In 1929 Richard Wilhelm translated it into German together with the Taiyi jinhua zongzhi, in The Secret of the Golden Flower."
