@@ -122,7 +122,7 @@ function volTitlePair(pair: (s: string) => { s: string; t: string }, title: stri
     if (src.length !== dst.length) return out;
     return dst.map((ch, i) => (src[i] === '卷' ? '卷' : ch)).join('');
   };
-  return { s: keep(r.s), t: keep(r.t) };
+  return { s: restoreQianInText(title, keep(r.s), false, false), t: keep(r.t) };
 }
 
 /**
@@ -147,7 +147,9 @@ function restoreQianInText(src: string, dst: string, allowBlockStart: boolean, i
     const post = s.slice(i + 1, i + 5).join('');
     const blockStartHit =
       allowBlockStart && i === 0 && ((s.length === 1 && isStandalone) || s[1] === '\u3000' || s[1] === ' ');
-    if (blockStartHit || QIAN_AFTER_RE.test(post) || QIAN_BEFORE_RE.test(pre)) {
+    const parenQianHit =
+      (pre.endsWith('（') && post.startsWith('）')) || (pre.endsWith('(') && post.startsWith(')'));
+    if (blockStartHit || parenQianHit || QIAN_AFTER_RE.test(post) || QIAN_BEFORE_RE.test(pre)) {
       d[i] = '乾';
       changed = true;
     }

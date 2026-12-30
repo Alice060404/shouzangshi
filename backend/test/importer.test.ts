@@ -119,6 +119,32 @@ describe('导入规范示例与演示经文', () => {
     assert.match(out, /唇干 干姜 煎而干之 干\[页:74-15b\]地黄/);
   });
 
+  it('卷名中的「（乾）」在繁体转简体时保留「乾」', async () => {
+    const tmp = newRoot();
+    const d = path.join(tmp, 'OT0199');
+    fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(
+      path.join(d, 'text.json'),
+      JSON.stringify({
+        id: 'OT0199',
+        title: '測試經',
+        collection: '其他',
+        script: 'trad',
+        punctuation: 'none',
+        volumes: [{ juan_no: 1, title: '第一冊（乾）：序論' }],
+        source: { base_edition: '抄本', digital: '测试', license: 'CC-BY-SA-4.0' },
+      })
+    );
+    fs.writeFileSync(path.join(d, '001.txt'), '乾坤清寧');
+    await importData(db, tmp, { only: new Set(['OT0199']) });
+    const v = db.prepare("SELECT title_s, title_t FROM volumes WHERE text_id = 'OT0199' AND juan_no = 1").get() as {
+      title_s: string;
+      title_t: string;
+    };
+    assert.equal(v.title_s, '第一册（乾）：序论');
+    assert.equal(v.title_t, '第一冊（乾）：序論');
+  });
+
   it('演示经文可导入', async () => {
     const r = await importData(db, SEED);
     assert.deepEqual(r.texts.map((t) => `${t.id}:${t.status}`), ['DZ0001:added', 'DZ0620:added', 'DZ0664:added']);

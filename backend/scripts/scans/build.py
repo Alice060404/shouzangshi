@@ -787,11 +787,11 @@ def build_ndl(out_root: Path, only: set[str], force: bool) -> int:
     return n
 
 
-def build_naj(out_root: Path, only: set[str], force: bool) -> int:
-    """日本国立公文書館（NAJ digital.archives.go.jp IIIF v2）公版彩图跨页扫本：
-    源图存于 .scans/src/<src_dir>/（单册 p_0001.jpg 或多册 v1_0001.jpg），保留右下角馆藏水印，
-    按 naj-books.json 跳过封面/空白叶，faces=True 与 DB [页:...] 锚点 1:1 精确对齐。"""
-    cfg_f = Path(__file__).with_name('naj-books.json')
+def build_naj(out_root: Path, only: set[str], force: bool, cfg_name: str = 'naj-books.json', tag: str = 'NAJ IIIF') -> int:
+    """日本国立公文書館（NAJ）或京都大学 RMDA IIIF 公版彩图跨页扫本：
+    源图存于 .scans/src/<src_dir>/（单册 p_0001.jpg 或多册 v1_0001.jpg），
+    按配置跳过封面/空白叶，faces=True 与 DB [页:...] 锚点 1:1 精确对齐。"""
+    cfg_f = Path(__file__).with_name(cfg_name)
     if not cfg_f.exists():
         return 0
     books = json.loads(cfg_f.read_text(encoding='utf-8'))
@@ -885,7 +885,7 @@ def build_naj(out_root: Path, only: set[str], force: bool) -> int:
             if is_faces:
                 manifest['faces'] = True
             (dest / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-            print(f'  {tid}  {len(pages)} 跨页（NAJ IIIF，faces={is_faces}，DB 锚点 {matched_anc}/{total_anc}，exact={exact}，unanchored={is_unanchored}，{len(vols)} 卷）', flush=True)
+            print(f'  {tid}  {len(pages)} 跨页（{tag}，faces={is_faces}，DB 锚点 {matched_anc}/{total_anc}，exact={exact}，unanchored={is_unanchored}，{len(vols)} 卷）', flush=True)
             n += 1
     finally:
         db.close()
@@ -3311,6 +3311,22 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
                 {'vol': 2, 'file': 'DS12_v08.pdf', 'range': (2, 55)},
             ],
         },
+        # 2026-12-30 新收 OT0185《秘诀奇书·祝由科》清乾隆六年（1741）徐焯留存抄本五册（台湾「国家图书馆」藏 304.1 05953，Wikimedia Commons 公版全彩跨页 faces:true）
+        'OT0185': {
+            'name': '清乾隆六年（1741）徐焯留存抄本《秘诀奇书·祝由科》（台湾「国家图书馆」藏 NCL-05953，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'src_subdir': '../commons',
+            'faces': True,
+            'source': 'db',
+            'label': '第{v}册第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0185_NCL-05953_祝由科.pdf', 'range': (2, 54)},
+                {'vol': 2, 'file': 'OT0185_NCL-05953_祝由科.pdf', 'range': (56, 93)},
+                {'vol': 3, 'file': 'OT0185_NCL-05953_祝由科.pdf', 'range': (95, 134)},
+                {'vol': 4, 'file': 'OT0185_NCL-05953_祝由科.pdf', 'range': (136, 175)},
+                {'vol': 5, 'file': 'OT0185_NCL-05953_祝由科.pdf', 'range': (177, 208)},
+            ],
+        },
     }
     ddjvu_candidates = [
         Path(r'C:\Program Files (x86)\DjVuLibre\ddjvu.exe'),
@@ -3615,6 +3631,7 @@ def main() -> None:
     n += build_ia(out_root, only, a.force)
     n += build_ndl(out_root, only, a.force)
     n += build_naj(out_root, only, a.force)
+    n += build_naj(out_root, only, a.force, 'rmda-books.json', 'RMDA IIIF')
     n += build_wyg(out_root, only, a.force)
     n += build_djy(out_root, only, a.force)
     n += build_idp(out_root, only, a.force)

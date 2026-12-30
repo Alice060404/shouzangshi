@@ -88,8 +88,18 @@
   --font-text-kai: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'AR PL UKai CN', var(--font-text);
 }
 
+/* 英文界面弯引号与撇号：Dao Serif（思源宋体）将 ‘ ’ “ ” 绘为全角字形，英文段落中偏松。
+   仅在英文界面下、仅对这四个码位优先使用常见西文衬线字体的比例字形，中文字形与其他界面不受影响。 */
+@font-face {
+  font-family: 'Dao En Punct';
+  src: local('Georgia'), local('Times New Roman'), local('Liberation Serif'), local('Noto Serif'), local('DejaVu Serif');
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
 /* 英文界面：拉丁字母不加中文那样的字距（经名等中文标题随之略紧，可以接受） */
 html:lang(en) {
+  --font-serif: 'Dao En Punct', 'Dao Serif', 'Dao Rare', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif', 'Songti SC', 'STSong', 'SimSun',
+    'Noto Serif CJK SC', serif;
   --tracking-display: 0.02em;
   --tracking-title: 0.01em;
   --tracking-widest: 0.02em;

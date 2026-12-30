@@ -967,6 +967,7 @@ const SUSPECT: Record<string, { guess: string; note: string; nonKrOnly?: boolean
 /** 个别条目的覆写（按「经|字|去标点上下文」匹配，不随序号漂移） */
 const SUS_OVERRIDE = new Map<string, { guess: string; note: string }>([
   ['OT0019|伹|阿伹佛', { guess: '閦', note: '语境「烟内现出阿伹佛」，疑为「閦」（阿閦佛），非「但」；无本地书影待核底本（2026-12-25 复核）' }],
+  ['ZW0040|伹|理气伹备', { guess: '俱', note: '2026-12-30 核图（DS12_v07 p40b 左叶第 9 行末，5× 放大）：原刻确作「亻+且」（伹），下方无「八」；语境「理气俱备」，疑系「俱」之刻误或俗写，非「但」，从原刻保留' }],
 ]);
 const fromKanripo = (t: TextRow) => /KR5[a-z]\d{4}/i.test((JSON.parse(t.source) as { digital?: string }).digital ?? '');
 const digitalOf = (t: TextRow) => ((JSON.parse(t.source) as { digital?: string }).digital ?? '').replace(/[：:]\s*https?:\/\/\S+/, '').slice(0, 40);
