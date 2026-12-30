@@ -3327,6 +3327,62 @@ def build_commons(out_root: Path, only: set[str], force: bool) -> int:
                 {'vol': 5, 'file': 'OT0185_NCL-05953_祝由科.pdf', 'range': (177, 208)},
             ],
         },
+        # 2026-12-30 新收 OT0188–OT0192（Wikimedia Commons NCPSSD / 天一阁公版全彩跨页 faces:true）
+        'OT0188': {
+            'name': '清嘉庆八年（1803）姑苏陈松风刊、兰州金天观藏板《修身正印》（NCPSSD-71005248，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'src_subdir': '../commons',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0188_NCPSSD-71005248_修身正印.pdf', 'range': (4, 42)},
+            ],
+        },
+        'OT0189': {
+            'name': '清光绪十七年（1891）重镌大字本《純陽普渡妙經》（NCPSSD-71005223，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'src_subdir': '../commons',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0189_NCPSSD-71005223_普度妙經.pdf', 'range': (2, 41)},
+            ],
+        },
+        'OT0190': {
+            'name': '清道光二十三年（1843）刻本后印《太上刪正玉皇尊經善本》三卷附《太上刪訂玉皇寶懺》（NCPSSD-71005231，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'src_subdir': '../commons',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0190_NCPSSD-71005231_太上刪正玉皇尊經善本.pdf', 'range': (4, 81)},
+            ],
+        },
+        'OT0191': {
+            'name': '清雍正十二年（1734）汉阳滋树堂藏版《道德經集註》二卷（天一阁藏 330000-1705-0004615，Wikimedia Commons 公版全彩跨页，无水印）',
+            'kind': 'multi_pdf',
+            'src_subdir': '../commons',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0191_Tianyige-0004615_道德經集註.pdf', 'range': (1, 59)},
+            ],
+        },
+        'OT0192': {
+            'name': '清同治二年（1863）法藏寺经房重刊本《儒釋道平心論》二卷（封面题《三教平心論》，NCPSSD-71004325，Wikimedia Commons 公版全彩跨页）',
+            'kind': 'multi_pdf',
+            'src_subdir': '../commons',
+            'faces': True,
+            'source': 'db',
+            'label': '第{l}叶',
+            'parts': [
+                {'vol': 1, 'file': 'OT0192_NCPSSD-71004325_儒釋道平心論.pdf', 'range': (2, 54)},
+            ],
+        },
     }
     ddjvu_candidates = [
         Path(r'C:\Program Files (x86)\DjVuLibre\ddjvu.exe'),

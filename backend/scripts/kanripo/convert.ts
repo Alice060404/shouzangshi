@@ -71,6 +71,7 @@ const mapped = entries.map((e) => ({ e, meta: mapEntry(e, usedIds) }));
 // 目录里记错的撰者（按本站编号）：DZ1044 目录作「覃峭」；KR5C0142 王士元朝代目录作「民國」，实为唐（2026-12-10 时代审核）
 const AUTHOR_FIX: Record<string, { name: string; role: string; dynasty?: string }[]> = {
   DZ1044: [{ name: '譚峭', role: '撰', dynasty: '五代' }],
+  DZ1257: [{ name: '董漢醇', role: '撰', dynasty: '元後期 or 明初期' }], // KR-Catalog 误作「董漌醇」，KR5g0066_000.txt 及原刻书影实作「董漢醇」
   KR5C0142: [{ name: '王士元', role: '撰', dynasty: '唐' }],
   // 以下据经中题署改正（目录误字，或把作序、编集、托名者记成了撰者）
   DZ1081: [{ name: '張伯端', role: '撰', dynasty: '宋' }],

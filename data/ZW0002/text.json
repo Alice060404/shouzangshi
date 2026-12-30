@@ -18,7 +18,7 @@
   ],
   "dynasty": "宋",
   "script": "simp",
-  "punctuation": "none",
+  "punctuation": "modern",
   "volumes": [
     {
       "juan_no": 1,
@@ -33,6 +33,6 @@
     "base_edition": "民国商务印书馆《丛书集成初编》0537 排印《宝颜堂秘笈》本《蟾仙解老》（白玉蟾注、陈继儒校）",
     "digital": "Wikimedia Commons（File:叢書集成初編0537 老子解 蟾仙解老 道德真經集解.djvu，Public domain，SHA-1 59eb4f5f67e2ff7dcac01f99428db7c126d17064）",
     "license": "CC-BY-SA-4.0",
-    "notes": "2026-12-26 核验旧识典录文（ZWDS0036）误标撰者为「李贽」且缺漏白玉蟾夹注、错讹甚多，遂据《丛书集成初编》0537 所据《宝颜堂秘笈》本 p72–p95 重新全页识别并转简体（含正文与白玉蟾简注及陆树声等跋，保留 [页:N] 精确锚点，exact:true），更正署名为南宋白玉蟾注；已列入 convert.ts REOCR_PROTECTED 防止重转覆盖。原识典编号：ZWDS0036"
+    "notes": "2026-12-26 核验旧识典录文（ZWDS0036）误标撰者为「李贽」且缺漏白玉蟾夹注、错讹甚多，遂据《丛书集成初编》0537 所据《宝颜堂秘笈》本 p72–p95 重新全页识别并转简体（含正文与白玉蟾简注及陆树声等跋，保留 [页:N] 精确锚点，exact:true），更正署名为南宋白玉蟾注；已列入 convert.ts REOCR_PROTECTED 防止重转覆盖。原识典编号：ZWDS0036；2026-12-30 补加新式标点（原文与逐页锚点零差异）。"
   }
 }
