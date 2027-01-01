@@ -342,7 +342,13 @@
     }
   ],
   "changelog": [
+    ["2027-01-01", [
+        "Added modern punctuation to the remaining unpunctuated juan of _Wuyishan zhi_ 武夷山志, _Nanhua benyi fulu_ 南华本义附录, _Fushan zhi_ 浮山志, and _Shangqing lingbao jidu dacheng jinshu_ 上清灵宝济度大成金书 and reflowed prose paragraphs, entries, and poems (toggleable to phrasing marks or unpunctuated text, original wording unchanged)"
+    ]],
     ["2026-12-31", [
+        "Added modern punctuation to the remaining unpunctuated juan of _Taishang shisanjing zhujie_ 太上十三经注解, _Xuantan quanji_ 玄谭全集, and _Luofu zhi bu_ 罗浮志补 (toggleable to phrasing marks or unpunctuated text, original wording unchanged; prose paragraphs and poems reflowed in _Luofu zhi bu_)",
+        "Added modern punctuation to _Taishang baofa tushuo_ 太上宝筏图说 and reflowed its prose paragraphs and poems (toggleable to phrasing marks or unpunctuated text, original wording unchanged; the merit ledger and donor list remain line by line)",
+        "Added modern punctuation to _Nanhua fafu_ 南华发覆 (toggleable to phrasing marks or unpunctuated text, original wording unchanged)",
         "Added modern punctuation to _Chongyin Xuanmiaoguan zhi_ 重印玄妙观志, _Nanhua zhenjing pangzhu_ 南华真经旁注, and _Nanhuajing dayi jiexuan canzhu_ 南华经大意解悬参注 (toggleable to phrasing marks or unpunctuated text, original wording unchanged; prose reflowed in _Chongyin Xuanmiaoguan zhi_)",
         "Added modern punctuation to _Yilin shangxia jing (Jiaoshi Yilin)_ 易林上下经（焦氏易林）, _Zhuangzi jijie_ 庄子集解, _Zhuangzi tong_ 庄子通, and _Zhuangzi tongyi_ 庄子通义 (toggleable to phrasing marks or unpunctuated text; reflowed hexagram entries, removed stray folio marks, and preserved base-edition gaps and wording in _Yilin shangxia jing_)",
         "Added modern punctuation to _Taishang Lingbao xiyu shenxin jing_ 太上灵宝洗浴身心经, _Daodejing zhu_ 道德经注 (by Xu Dachun 徐大椿, Qing), _Wushang neibi zhenzang jing_ 无上内秘真藏经, and _Yilin_ 意林 (toggleable to phrasing marks or unpunctuated text; restored omitted lines and corrected several transcription errors against the Dunhuang scan in _Taishang Lingbao xiyu shenxin jing_, filled nine missing glyphs against the scans in _Daodejing zhu_, and reflowed paragraphs and removed stray folio marks in _Yilin_)",
