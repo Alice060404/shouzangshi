@@ -343,6 +343,8 @@
   ],
   "changelog": [
     ["2027-01-02", [
+        "Added modern punctuation and separated paragraphs by layer (main text, Guo Xiang commentary, Cheng Xuanying subcommentary, _Shiwen_ glosses, and Guo Qingfan notes) for all twenty-five volumes of _Zhuangzi jishi_ 庄子集释 (preface and all thirty-three Inner, Outer, and Miscellaneous chapters; toggleable to phrasing marks or unpunctuated text, original wording unchanged)",
+        "Added modern punctuation and reflowed paragraphs for the remaining unpunctuated juan of _Yuli chaochuan jingshi_ 玉历钞传警世, _Yinfujing zhenquan_ 阴符经真诠, _Longmen zhengzong jueyun benzhi daotong xinchuan_ 龙门正宗觉云本支道统薪传, _Gujin liexian tongji_ 古今列仙通纪, _Minyang qianzhi sijuan houzhi_ 岷阳前志四卷后志, _Lüzu quanshu_ 吕祖全书, _Gezaoshan zhi_ 阁皂山志, and Dunhuang manuscript _Yuanshi yingbian lihua jing_ 元始应变历化经 (toggleable to phrasing marks or unpunctuated text, original wording unchanged; lineage diagrams and merit-ledger items remain line by line)",
         "Added modern punctuation and reflowed paragraphs for all fourteen juan of the Second and Third Collections (juan 9–22) of _Shenxian tongjian_ 神仙通鉴, completing all twenty-three volumes (toggleable to phrasing marks or unpunctuated text, original wording unchanged; the deity and cave-heaven roster in juan 15 and the hexagram table in juan 22 remain line by line)"
     ]],
     ["2027-01-01", [
